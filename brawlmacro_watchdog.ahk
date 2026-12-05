@@ -1,7 +1,7 @@
 ; ─────────────────────────────────────────────────────────────
 ; BrawlMacro Watchdog Externo
 ; ─────────────────────────────────────────────────────────────
-; Vigila el macro principal (brawlmacrotct.ahk) leyendo el archivo
+; Vigila el macro principal (brawlmacro.ahk) leyendo el archivo
 ; brawlmacro_heartbeat.txt que el macro actualiza cada 5 segundos.
 ;
 ; Si el heartbeat lleva >90s sin actualizarse Y el PID sigue vivo
@@ -20,7 +20,7 @@
 global scriptDir    := A_ScriptDir
 global heartbeatPath := scriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := scriptDir "\brawlmacro_historial.log"
-global macroPath    := scriptDir "\brawlmacrotct.ahk"
+global macroPath    := scriptDir "\brawlmacro.ahk"
 global logPath      := scriptDir "\brawlmacro_watchdog.log"
 global pidPath      := scriptDir "\brawlmacro_watchdog.pid"
 global configPath   := scriptDir "\brawlmacro_config.ini"
@@ -85,7 +85,11 @@ VerificarMacro() {
         return
     }
 
-    macroPid := Integer(parts[2])
+    macroPid := LeerPid(parts[2])
+    if (!macroPid) {
+        Log("PID inválido en el heartbeat")
+        return
+    }
 
     ; Edad del archivo (segundos desde último mtime)
     try {
@@ -128,8 +132,12 @@ VerificarMacro() {
         ; Heartbeat con >90s sin actualizar, proceso vivo Y sin actividad en el
         ; historial tampoco = colgado de verdad.
         Log("Heartbeat congelado (" edad "s) con PID " macroPid " vivo — matando y relanzando")
-        try ProcessClose(macroPid)
-        Sleep 1500
+        if (ultimoArranque && A_TickCount - ultimoArranque < 30000)
+            return
+        if !CerrarMacroVerificado(macroPid) {
+            Log("Reinicio omitido: no se pudo verificar o cerrar el proceso del macro")
+            return
+        }
         Relanzar("congelamiento detectado (" edad "s sin heartbeat)")
         return
     }
@@ -151,6 +159,36 @@ LeerActivoHeartbeat() {
             return Integer(Trim(parts[4]))
     }
     return -1
+}
+
+LeerPid(texto) {
+    texto := Trim(texto)
+    return RegExMatch(texto, "^[1-9]\d{0,9}$") && Integer(texto) <= 0xFFFFFFFF ? Integer(texto) : 0
+}
+
+CerrarMacroVerificado(pid) {
+    global macroPath
+    ; Conserva el handle durante la identificación y el cierre. Un PID reciclado
+    ; no autoriza a terminar otro proceso.
+    h := DllCall("OpenProcess", "UInt", 0x100001, "Int", 0, "UInt", pid, "Ptr")
+    if !h
+        return !ProcessExist(pid)
+    oculta := A_DetectHiddenWindows
+    try {
+        DetectHiddenWindows(true)
+        prefijo := macroPath " - AutoHotkey v"
+        for ventana in WinGetList("ahk_class AutoHotkey ahk_pid " pid) {
+            if (InStr(WinGetTitle("ahk_id " ventana), prefijo) != 1)
+                continue
+            if !DllCall("TerminateProcess", "Ptr", h, "UInt", 1)
+                break
+            return DllCall("WaitForSingleObject", "Ptr", h, "UInt", 3000) = 0
+        }
+        return !ProcessExist(pid)
+    } finally {
+        DetectHiddenWindows(oculta)
+        DllCall("CloseHandle", "Ptr", h)
+    }
 }
 
 Relanzar(razon) {
@@ -198,7 +236,7 @@ IntentarLanzar(razon, intento) {
     }
 
     try {
-        Run('"' macroPath '"')
+        Run('"' A_AhkPath '" "' macroPath '"', scriptDir)
         ultimoArranque := A_TickCount
         Log("Macro relanzado (intento " intento "). Razón: " razon)
     } catch as e {
@@ -213,7 +251,7 @@ IntentarLanzar(razon, intento) {
 }
 
 ; A los 15s del Run(): si el heartbeat sigue sin existir, la instancia murió
-; antes de llegar a EscribirHeartbeat() (brawlmacrotct.ahk la escribe recién
+; antes de llegar a EscribirHeartbeat() (brawlmacro.ahk la escribe recién
 ; tras montar toda la GUI). Reintentamos hasta MAX_REINTENTOS_ARRANQUE veces.
 VerificarArranque(razon, intento) {
     global heartbeatPath
@@ -238,6 +276,9 @@ ReintentarOAvisar(razon, intento) {
 
 ForzarReinicio() {
     global heartbeatPath, macroPath
+    global ultimoArranque
+    if (ultimoArranque && A_TickCount - ultimoArranque < 30000)
+        return
     Log("Reinicio manual solicitado desde el menú")
     ; Leer el PID actual e intentar matarlo limpiamente
     if (FileExist(heartbeatPath)) {
@@ -245,10 +286,10 @@ ForzarReinicio() {
             content := FileRead(heartbeatPath, "UTF-8")
             parts := StrSplit(content, "|")
             if (parts.Length >= 2) {
-                pid := Integer(parts[2])
-                if (ProcessExist(pid)) {
-                    try ProcessClose(pid)
-                    Sleep 1500
+                pid := LeerPid(parts[2])
+                if (pid && ProcessExist(pid) && !CerrarMacroVerificado(pid)) {
+                    Log("Reinicio manual omitido: no se pudo verificar o cerrar el macro")
+                    return
                 }
             }
         }

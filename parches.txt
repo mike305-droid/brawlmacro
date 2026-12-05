@@ -1,1 +1,15 @@
-32.11.0
+32.13.0
+
+• Selector de logo con modo Automático para el tema personalizado.
+• Aleatorizar conserva el logo y la decoración por defecto, con dos casillas independientes.
+
+• Neon estrena un rótulo de neón verde con reflejos animados.
+
+• Corregido el fallo de sintaxis en los saltos de línea del tutorial.
+
+• Gojo vuelve a mostrar el infinito blanco original con su punto de luz.
+• Editor de tema con borrador, vista previa, botón Aleatorizar y Guardar y activar.
+• 14 fondos redibujados para diferenciar paisajes, texturas y movimiento.
+• Tutorial con primeros pasos, pausa al cambiar de ventana, detección y personalización.
+
+Rediseño anterior: emblemas animados, miniaturas de temas, pausa de tct/sp al cambiar de ventana y retirada del ajuste automático de resolución.
