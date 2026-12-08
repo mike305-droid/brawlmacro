@@ -1,3 +1,9 @@
+32.14.1
+
+• Tres modos visuales: Eco, Medio y Ultra.
+• Retirado el indicador de partículas de la ventana principal.
+• El desplazamiento de las partículas se calcula según el tiempo entre fotogramas.
+
 32.13.0
 
 • Selector de logo con modo Automático para el tema personalizado.

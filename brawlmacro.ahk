@@ -54,7 +54,7 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global pausaPorVentana := false, juegoEnPrimerPlano := false, generacionEntrada := 0
 
-global VERSION_ACTUAL := "32.13.0"
+global VERSION_ACTUAL := "32.14.1"
 
 
 ; ===== TEMAS =====
@@ -698,17 +698,17 @@ global centroPersX := "", centroPersY := ""   ; posición recordada (no salta al
 
 ; ===== PRESETS DE RENDIMIENTO =====
 global presetRendimiento := 4
-global fpsLabel := ""
 global presetLabel := ""
 global presetHoverPoll := 16
 global presetHoverBreath := 40
-global presetParticulas := 50
+global presetParticulas := 33
+global presetDensidad := 50
 global presetPulsoBar := 40
 global presetPulsoLogo := 50
 global presetRGB := 60
 global presetBarras := 33            ; intervalo de AnimarBarras (gradiente shimmer)
 global presetDecoraciones := true    ; pintar slashes Sukuna / aura Gojo
-global presetDecoFps := 50           ; intervalo de TickDecoracionesPermanentes (Six Eyes Gojo, etc.)
+global presetDecoFps := 33           ; intervalo de TickDecoracionesPermanentes (Six Eyes Gojo, etc.)
 global presetTrayIcon := 1000        ; intervalo de ActualizarTrayIcon
 global presetLogros := 5000          ; intervalo de VerificarLogros
 
@@ -2313,13 +2313,15 @@ VarianteDeTema(t) {
 
 InicializarParticulas(arr, w, h, n := 35, entrada := false, tema := "") {
     global particulasCantidad, particulasVelocidad, particulasTamano, particulasOpacidad
-    global temas, temaActual, partVar
+    global temas, temaActual, partVar, presetDensidad
     arr.Length := 0
     if !IsObject(tema)
         tema := temas[temaActual]
     v := VarianteDeTema(tema)
     partVar := v
-    realN := Round(n * Max(0, Min(200, particulasCantidad)) / 100)
+    if !ParticulasDeFondoActivas()
+        return
+    realN := Round(n * Max(0, Min(200, particulasCantidad)) * presetDensidad / 10000)
     factorVel := particulasVelocidad / 100.0
     factorTam := particulasTamano / 100.0
     factorAlpha := particulasOpacidad / 100.0
@@ -2352,8 +2354,8 @@ InicializarParticulas(arr, w, h, n := 35, entrada := false, tema := "") {
 ; ~0.9s crecen y aparecen. El pintado usa partVarVieja durante la salida.
 ParticulasTransSalida() {
     global partVar, partVarVieja, partTransFase, partTransT0
-    global particulasMain, particulasHist, particulasMini, particulasActivas, presetParticulas
-    if (!particulasActivas || presetParticulas <= 0 || !IsObject(partVar))
+    global particulasMain, particulasHist, particulasMini
+    if (!ParticulasDeFondoActivas() || !IsObject(partVar))
         return
     partVarVieja := partVar
     partTransFase := "salida"
@@ -2419,11 +2421,11 @@ AplicarConfigParticulas() {
 ; pero el usuario quiere mantener la decoración (toggle "Decoración del tema").
 ActualizarEscenaSola() {
     global miGui, overlayPartMain, temaEnTransicion, optEscena
-    global particulasActivas, presetParticulas, modoMini
+    global modoMini
     static BAR_H := 25
     if (temaEnTransicion || !optEscena || modoMini)
         return
-    if (particulasActivas && presetParticulas > 0)
+    if ParticulasDeFondoActivas()
         return  ; las partículas ya están pintando la escena, no duplicar
     try if (IsObject(miGui) && IsObject(overlayPartMain) && !DllCall("IsIconic", "Ptr", miGui.Hwnd, "Int")) {
         miGui.GetPos(&mx, &my, &mw, &mh)
@@ -2442,9 +2444,9 @@ ActualizarEscenaSola() {
 ; - Si no, pero la decoración está activa → timer ligero (presetDecoFps) que pinta
 ;   SOLO la escena. Así Eco / partículas-off conservan la decoración del tema.
 RefrescarTimersVisuales() {
-    global particulasActivas, presetParticulas, presetDecoFps, optEscena, modoMini, historialVisible
+    global presetParticulas, presetDecoFps, optEscena, modoMini, historialVisible
     global overlayPartMain, overlayPartHist, overlayPartMini
-    particulasOn := particulasActivas && presetParticulas > 0
+    particulasOn := ParticulasDeFondoActivas()
     escenaSola := optEscena && !particulasOn && !modoMini
     SetTimer(ActualizarParticulas, particulasOn ? presetParticulas : 0)
     SetTimer(ActualizarEscenaSola, escenaSola ? presetDecoFps : 0)
@@ -2465,10 +2467,10 @@ RefrescarTimersVisuales() {
 ActualizarParticulas() {
     global particulasMain, particulasHist, miGui, historialGui, historialVisible, particulasInited
     global overlayPartMain, overlayPartHist
-    global temaEnTransicion, particulasActivas
+    global temaEnTransicion
     global temas, temaActual, modoMini, particulasMini
     global partTransFase, partTransT0, partVar, partVarVieja, partVarKey
-    if (!particulasInited || !particulasActivas)
+    if (!particulasInited || !ParticulasDeFondoActivas())
         return
     ; Durante la transición de tema SÍ seguimos pintando si hay coreografía de
     ; salida/entrada en marcha; si no la hay (p. ej. mini mode), congelar como antes.
@@ -2477,6 +2479,11 @@ ActualizarParticulas() {
 
     static BAR_H := 25  ; alto de la barra de título excluida del overlay
     static MINI_OVL_H := 85  ; alto del overlay mini (deja hueco a los 3 botones de abajo)
+
+    static ultimoFrame := 0
+    ahora := A_TickCount
+    avance := ultimoFrame ? Min(2.0, Max(0, ahora - ultimoFrame) / 33.0) : 1.0
+    ultimoFrame := ahora
 
     ; ── Fases de la transición de partículas ──
     if (partTransFase = "salida") {
@@ -2542,8 +2549,8 @@ ActualizarParticulas() {
         if (mx != ox || targetY != oy || mw != ow || targetH != oh)
             overlayPartMain.Move(mx, targetY, mw, targetH)
         for p in particulasMain {
-            p.x += p.vx
-            p.y += p.vy
+            p.x += p.vx * avance
+            p.y += p.vy * avance
             if (p.x < -8)
                 p.x := mw + 8
             else if (p.x > mw + 8)
@@ -2564,8 +2571,8 @@ ActualizarParticulas() {
         if (hx != ox || targetY != oy || hw != ow || targetH != oh)
             overlayPartHist.Move(hx, targetY, hw, targetH)
         for p in particulasHist {
-            p.x += p.vx
-            p.y += p.vy
+            p.x += p.vx * avance
+            p.y += p.vy * avance
             if (p.x < -8)
                 p.x := hw + 8
             else if (p.x > hw + 8)
@@ -2590,8 +2597,8 @@ ActualizarParticulas() {
         if (mnx != opx || tgtY != opy || mnw != opw || tgtH != oph)
             overlayPartMini.Move(mnx, tgtY, mnw, tgtH)
         for p in particulasMini {
-            p.x += p.vx
-            p.y += p.vy
+            p.x += p.vx * avance
+            p.y += p.vy * avance
             if (p.x < -8)
                 p.x := mnw + 8
             else if (p.x > mnw + 8)
@@ -6666,9 +6673,7 @@ particulasTamano    := Integer(IniRead(configPath, "Particulas", "Tamano",     "
 particulasOpacidad  := Integer(IniRead(configPath, "Particulas", "Opacidad",   "100"))
 
 ; Cargar preset de rendimiento
-presetRendimiento := Integer(IniRead(configPath, "UI", "PresetRendimiento", "4"))
-if (presetRendimiento < 1 || presetRendimiento > 7)
-    presetRendimiento := 4
+presetRendimiento := NormalizarPreset(Integer(IniRead(configPath, "UI", "PresetRendimiento", "4")))
 
 ; Cargar toggles de optimización
 optHoverAccent   := Integer(IniRead(configPath, "Optimizacion", "HoverAccent",   "1")) = 1
@@ -6757,11 +6762,9 @@ texto := "AFK Smart"
 tituloMacro := miGui.Add("Text", "x120 y70 w110 h20 Background" colorFondoPrincipal " c" colorTextoPrincipal, texto)
 tituloMacro.SetFont("s13 Bold", "Segoe UI Semibold")
 
-presetLabel := miGui.Add("Text", "x125 y155 w80 h14 +0x201 Background" colorFondoPrincipal " c" colorTextoPrincipal, Chr(0x26A1) " " NombrePreset(presetRendimiento))
+presetLabel := miGui.Add("Text", "x125 y155 w106 h14 +0x201 Background" colorFondoPrincipal " c" colorTextoPrincipal, Chr(0x26A1) " " NombrePreset(presetRendimiento))
 presetLabel.SetFont("s8 c" colorTextoPrincipal, "Segoe UI Semibold")
 presetLabel.OnEvent("Click", ClickPresetLeyendas)  ; cicla preset + egg secreto Pack Leyendas
-fpsLabel := miGui.Add("Text", "x335 y155 w55 h14 +0x201 Background" colorFondoPrincipal " c" colorTextoPrincipal, "-- fps")
-fpsLabel.SetFont("s8 c" colorTextoPrincipal, "Segoe UI")
 
 ; Luces: controles Text (sin borde) — el color de la luz es su Background.
 ; (Antes eran Progress, que dibujan un marco propio imposible de quitar en modo coloreable.)
@@ -6868,7 +6871,6 @@ for _btn in [btnIniciar, btnParar]
 for _btn in [luzActiva, luzAccion, luzApagado]
     RedondearControl(_btn, 10)
 logoVelObjetivo := 0.0
-SetTimer(ActualizarLogoAnimacion, 33)
 
 ; Restaurar posición guardada de la ventana principal
 _savedMainX := IniRead(configPath, "Pos", "MainX", "")
@@ -6901,10 +6903,7 @@ SetTimer(WatchdogAFK, 30000)     ; cada 30 s; si activo && > 90 s sin AFK → Re
 SetTimer(GojoPulsoHollowPurple, 4000)
 ; Hollow Purple: Aka + Aoi convergen cada 4s y explotan en morado (solo GOJO)
 SetTimer(TickAuraGojo, 4000)
-; Refresco de decoraciones permanentes (Six Eyes orbitando, kanji 両面宿儺,
-; anillos). El intervalo lo fija AplicarPreset (presetDecoFps): Eco ~8fps,
-; Normal ~30fps, Ultra ~60fps. Solo invalida si el tema es Gojo o Sukuna.
-; (AplicarPreset más abajo lo arranca; aquí no hace falta SetTimer fijo.)
+; AplicarPreset programa el refresco de las decoraciones permanentes.
 ; Auto-Desmantelamiento (解): cuando el tema Sukuna está activo, dispara
 ; un slash cada 4 segundos automáticamente — la presencia constante del Rey
 ; cortando la realidad. El timer corre siempre, pero solo dispara si Sukuna
@@ -6979,7 +6978,7 @@ if (Integer(IniRead(configPath, "UI", "MiniMode", "0")) = 1) {
         try miniGui.Move(Integer(_miniX), Integer(_miniY))
 }
 ; ===== HOVER via polling — efecto respiratorio =====
-SetTimer(ActualizarFPS, 1000)
+ActualizarCicloLabel()
 
 ; Registra un botón para que reciba hover + respiración.
 ;   btn      : control AHK
@@ -7229,173 +7228,77 @@ HoverBreath() {
 }
 
 ; ===== PRESETS DE RENDIMIENTO =====
-NombrePreset(p) {
+; Se conservan los identificadores de los tres modos para leer configuraciones antiguas.
+NormalizarPreset(p) {
     switch p {
-        case 1: return "Eco"
-        case 2: return "Bajo"
-        case 3: return "Ligero"
-        case 4: return "Normal"
-        case 5: return "Fluido"
-        case 6: return "Alto"
-        case 7: return "Ultra"
-        default: return "Normal"
+        case 1, 2: return 1
+        case 6, 7: return 7
+        default: return 4
     }
 }
 
-FpsObjetivoPreset(p) {
-    switch p {
-        case 1: return 8
-        case 2: return 16
-        case 3: return 20
-        case 4: return 30
-        case 5: return 33
-        case 6: return 50
-        case 7: return 60
-        default: return 30
+NombrePreset(p) {
+    switch NormalizarPreset(p) {
+        case 1: return "Eco"
+        case 7: return "Ultra"
+        default: return "Medio"
     }
+}
+
+ParticulasDeFondoActivas() {
+    global particulasActivas, presetParticulas, presetDensidad, particulasCantidad, particulasOpacidad
+    return particulasActivas && presetParticulas > 0 && presetDensidad > 0
+        && particulasCantidad > 0 && particulasOpacidad > 0
 }
 
 AplicarPreset(p) {
-    global presetRendimiento, presetHoverPoll, presetHoverBreath
-    global presetParticulas, presetPulsoBar, presetPulsoLogo, presetRGB
-    global presetBarras, presetDecoraciones, presetTrayIcon, presetLogros
-    global presetDecoFps
-    global presetLabel, fpsLabel, particulasActivas, rgbActivo
-    global activo, colorTextoPrincipal
+    global configPath, presetRendimiento, presetHoverPoll, presetHoverBreath
+    global presetParticulas, presetDensidad, presetPulsoBar, presetPulsoLogo, presetRGB
+    global presetBarras, presetDecoraciones, presetTrayIcon, presetLogros, presetDecoFps
+    global presetLabel, rgbActivo, activo
 
+    p := NormalizarPreset(p)
     presetRendimiento := p
-    ; Presets ordenados de MENOR a MAYOR fps (1=más ahorro, 7=más fluido/más CPU).
-    ; Nombres — ver NombrePreset(): Eco(8) Bajo(16) Ligero(20) Normal(30)
-    ; Fluido(33) Alto(50) Ultra(60).
-    switch p {
-        case 1:
-            ; Eco — 8 FPS, mínimo consumo de CPU posible sin romper funcionalidad
-            ; Apaga TODAS las animaciones cosmeticas. La deteccion sigue funcionando igual.
-            presetHoverPoll := 150       ; 1s ~ 6fps (era 50)
-            presetHoverBreath := 0       ; off — el boton hover no respira
-            presetParticulas := 0        ; off — sin particulas
-            presetPulsoBar := 0          ; off
-            presetPulsoLogo := 0         ; off
-            presetRGB := 500             ; lentisimo si esta on
-            presetBarras := 200          ; AnimarBarras a 5fps (gradiente shimmer casi parado)
-            presetDecoraciones := false  ; sin slashes/aura Gojo/Sukuna
-            presetDecoFps := 120         ; 8fps (apenas se usa, decoraciones off)
-            presetTrayIcon := 3000       ; cada 3s (era 1s)
-            presetLogros := 15000        ; cada 15s (era 5s)
-        case 2:
-            ; Bajo — 16 FPS
-            presetHoverPoll := 71
-            presetHoverBreath := 53
-            presetParticulas := 63
-            presetPulsoBar := 53
-            presetPulsoLogo := 67
-            presetRGB := 247
-            presetBarras := 100
-            presetDecoraciones := true
-            presetDecoFps := 63          ; 16fps
-            presetTrayIcon := 2000
-            presetLogros := 10333
-        case 3:
-            ; Ligero — 20 FPS
-            presetHoverPoll := 32
-            presetHoverBreath := 80
-            presetParticulas := 50
-            presetPulsoBar := 80
-            presetPulsoLogo := 100
-            presetRGB := 120
-            presetBarras := 50
-            presetDecoraciones := true
-            presetDecoFps := 50          ; 20fps
-            presetTrayIcon := 1500
-            presetLogros := 8000
-        case 4:
-            ; Normal — 30 FPS, equilibrio recomendado
-            presetHoverPoll := 16
-            presetHoverBreath := 40
-            presetParticulas := 33
-            presetPulsoBar := 40
-            presetPulsoLogo := 50
-            presetRGB := 60
-            presetBarras := 33
-            presetDecoraciones := true
-            presetDecoFps := 33          ; 30fps
-            presetTrayIcon := 1000
-            presetLogros := 5000
-        case 5:
-            ; Fluido — 33 FPS
-            presetHoverPoll := 15
-            presetHoverBreath := 38
-            presetParticulas := 30
-            presetPulsoBar := 38
-            presetPulsoLogo := 47
-            presetRGB := 57
-            presetBarras := 31
-            presetDecoraciones := true
-            presetDecoFps := 30          ; 33fps
-            presetTrayIcon := 1000
-            presetLogros := 5000
-        case 6:
-            ; Alto — 50 FPS
-            presetHoverPoll := 11
-            presetHoverBreath := 27
-            presetParticulas := 20
-            presetPulsoBar := 27
-            presetPulsoLogo := 33
-            presetRGB := 40
-            presetBarras := 22
-            presetDecoraciones := true
-            presetDecoFps := 20          ; 50fps
-            presetTrayIcon := 1000
-            presetLogros := 5000
-        case 7:
-            ; Ultra — 60 FPS, máxima fluidez (Six Eyes Gojo suaves)
-            presetHoverPoll := 8
-            presetHoverBreath := 20
-            presetParticulas := 16
-            presetPulsoBar := 20
-            presetPulsoLogo := 25
-            presetRGB := 30
-            presetBarras := 16
-            presetDecoraciones := true
-            presetDecoFps := 16          ; 60fps
-            presetTrayIcon := 1000
-            presetLogros := 5000
-    }
+    eco := p = 1
+    ultra := p = 7
+    fotograma := ultra ? 17 : 33
+    presetDensidad := eco ? 0 : (ultra ? 100 : 50)
+    presetParticulas := eco ? 0 : fotograma
+    presetDecoFps := eco ? 100 : fotograma
+    presetDecoraciones := !eco
+    presetBarras := eco ? 100 : fotograma
+    presetHoverPoll := 16
+    presetHoverBreath := eco ? 0 : fotograma
+    presetPulsoBar := eco ? 0 : fotograma
+    presetPulsoLogo := eco ? 0 : fotograma
+    presetRGB := eco ? 100 : fotograma
+    presetTrayIcon := eco ? 3000 : 1000
+    presetLogros := eco ? 15000 : 5000
 
     SetTimer(HoverPoll, presetHoverPoll)
-    SetTimer(HoverBreath, presetHoverBreath > 0 ? presetHoverBreath : 0)
-    RefrescarTimersVisuales()   ; partículas y/o escena-sola según preset + toggles
+    SetTimer(HoverBreath, presetHoverBreath)
+    SetTimer(ActualizarLogoAnimacion, 33)
     SetTimer(AnimarBarras, presetBarras)
-    SetTimer(TickDecoracionesPermanentes, presetDecoFps)
+    SetTimer(TickDecoracionesPermanentes, presetDecoraciones ? presetDecoFps : 0)
     SetTimer(ActualizarTrayIcon, presetTrayIcon)
     SetTimer(VerificarLogros, presetLogros)
-    if (rgbActivo)
+    if rgbActivo
         SetTimer(ActualizarRGB, presetRGB)
-    if (activo) {
-        SetTimer(PulsoBarraActivo, presetPulsoBar > 0 ? presetPulsoBar : 0)
-        SetTimer(PulsoLogoActivo, presetPulsoLogo > 0 ? presetPulsoLogo : 0)
+    if activo {
+        SetTimer(PulsoBarraActivo, presetPulsoBar)
+        SetTimer(PulsoLogoActivo, presetPulsoLogo)
     }
 
-    if (IsObject(presetLabel))
-        try presetLabel.Text := Chr(0x26A1) " " NombrePreset(p)
+    AplicarConfigParticulas()
+    if IsObject(presetLabel)
+        presetLabel.Text := Chr(0x26A1) " " NombrePreset(p)
     IniWrite(p, configPath, "UI", "PresetRendimiento")
 }
 
 CiclarPreset(*) {
     global presetRendimiento
-    p := presetRendimiento + 1
-    if (p > 7)
-        p := 1
-    AplicarPreset(p)
-}
-
-; Muestra el fps OBJETIVO del preset activo (no el medido en vivo): el real
-; depende del coste de dibujado del momento y confundía más de lo que ayudaba.
-ActualizarFPS() {
-    global presetRendimiento, fpsLabel
-    if (IsObject(fpsLabel))
-        try fpsLabel.Text := FpsObjetivoPreset(presetRendimiento) " fps"
-    try ActualizarCicloLabel()
+    siguiente := presetRendimiento = 1 ? 4 : (presetRendimiento = 4 ? 7 : 1)
+    AplicarPreset(siguiente)
 }
 
 ; El estado del ciclo ya NO se muestra bajo los botones: ahora va como
@@ -8740,12 +8643,12 @@ TutorialPaginas() {
          . "Los pasos con cooldown largo (10 segundos o más) no cambian con este botón — esos van a su ritmo fijo.`n`n"
          . "Se guarda solo: al reabrir el macro sigue en la velocidad que dejaste." },
 
-    { ico: Chr(0x26A1), tit: "Rendimiento (si va lento)",
-      txt: "Baja o sube los fps del macro para mejor rendimiento:`n`n"
-         . "• Eco : pocas animaciones (recomendado en pc lenta, como la del xavi).`n"
-         . "• Bajo · Ligero · Normal · Fluido · Alto · Ultra : cada paso anima más fluido pero usa más CPU.`n`n"
-         . "En ⚙ Optimizar apagas efectos sueltos. El toggle 'Decoración del tema' mantiene o quita los adornos del borde, aunque estés en Eco.`n`n"
-         . "No afecta en el funcionamiento del macro." },
+    { ico: Chr(0x26A1), tit: "Rendimiento visual",
+      txt: "Pulsa el botón del rayo para cambiar de modo.`n`n"
+         . "• Eco · Sin partículas de fondo. Mantiene el logo animado y reduce el ritmo del decorado.`n"
+         . "• Medio · La mitad de las partículas configuradas y una cadencia normal.`n"
+         . "• Ultra · Toda la densidad configurada y efectos con más fluidez.`n`n"
+         . "La velocidad de detección se ajusta por separado." },
 
     { ico: Chr(0x1F4DC), tit: "Historial",
       txt: "Registra cada acción del macro con hora y un color según el tipo de evento.`n`n"
@@ -8888,6 +8791,11 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x26A1), tit: "Parche v32.14.1",
+      txt: "• Tres modos visuales con densidades distintas: Eco, Medio y Ultra.`n"
+         . "• Retirado el indicador de partículas de la ventana principal.`n"
+         . "• El movimiento de las partículas sigue el tiempo real entre fotogramas." },
+
     { ico: Chr(0x1F3A8), tit: "Parche v32.13",
       txt: "• Selector de logo para el tema personalizado. Automático adapta el emblema a la paleta.`n"
          . "• Aleatorizar conserva el logo y la decoración por defecto. Puedes desmarcar cada opción por separado." },
@@ -9774,11 +9682,10 @@ DesbloquearLeyendas() {
 }
 
 ; Trigger LEYENDAS: click ×8 sobre el medidor ⚡ de rendimiento en 4 segundos.
-; CiclarPreset sigue funcionando (cada click cicla el preset); como 8 % 4 = 0,
-; acabas en el mismo preset donde empezaste. Original y no muy difícil.
+; Los mismos clics permiten cambiar de perfil de rendimiento.
 ClickPresetLeyendas(*) {
     global eggLeyendasClicks, eggLeyendasUltimo, eggLeyendasDesbloqueado
-    CiclarPreset()   ; comportamiento normal: ciclar Eco/Ligero/Normal/Ultra
+    CiclarPreset()
     if (eggLeyendasDesbloqueado)
         return
     if (A_TickCount - eggLeyendasUltimo < 4000)
@@ -10189,7 +10096,7 @@ TransicionPaso() {
     global temaTransOrigen, miGui, historialGui, TRANSICION_MS
     global barra, barraHistorial, colorBarraOverride
     global tituloMacro, timerLabel, cooldownText, afkText, secuenciasLabel, destruccionesLabel, contadorLabel, logoMacro
-    global presetLabel, fpsLabel
+    global presetLabel
     global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnClose
     global btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnPerfil
     global colorLogoEnTransicion, colorFondoEnTransicion, colorTextoBarra
@@ -10265,7 +10172,7 @@ TransicionPaso() {
     }
 
     ; Labels con bg sólido en miGui — fondo + texto
-    for ctrl in [tituloMacro, timerLabel, presetLabel, fpsLabel] {
+    for ctrl in [tituloMacro, timerLabel, presetLabel] {
         if (IsObject(ctrl))
             ctrl.Opt("Background" cFondo " c" cTexto)
     }
@@ -10556,8 +10463,6 @@ AplicarTema(tema, guardar := true, fromTrans := false) {
     timerLabel.Opt("Background" colorFondoPrincipal " c" colorTextoPrincipal)
     if (IsObject(presetLabel))
         presetLabel.Opt("Background" colorFondoPrincipal " c" colorTextoPrincipal)
-    if (IsObject(fpsLabel))
-        fpsLabel.Opt("Background" colorFondoPrincipal " c" colorTextoPrincipal)
     if (IsObject(cicloLabel))
         cicloLabel.Opt("Background" colorFondoPrincipal " c" colorTextoPrincipal)
     if (IsObject(contadorLabel))
@@ -10604,7 +10509,7 @@ AplicarTema(tema, guardar := true, fromTrans := false) {
     ; si no, se queda con el último frame pintado del tema ANTERIOR hasta el próximo
     ; tick del timer (visible como decoración "pegada" del tema viejo al cambiar).
     if (!modoMini) {
-        if (particulasActivas && presetParticulas > 0) {
+        if ParticulasDeFondoActivas() {
             try ActualizarParticulas()
         } else if (optEscena) {
             try ActualizarEscenaSola()
@@ -11002,7 +10907,7 @@ ToggleHistorial(*) {
         historialVisible := false
     } else {
         historialGui.Show("NoActivate")
-        if (IsObject(overlayPartHist) && particulasActivas && presetParticulas > 0 && !modoMini) {
+        if (IsObject(overlayPartHist) && ParticulasDeFondoActivas() && !modoMini) {
             historialGui.GetPos(&_hgx, &_hgy, &_hgw, &_hgh)
             try overlayPartHist.Show("x" _hgx " y" (_hgy + 25) " w" _hgw " h" (_hgh - 25) " NoActivate")
         }
