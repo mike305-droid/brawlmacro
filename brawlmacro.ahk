@@ -52,9 +52,9 @@ configPath := A_ScriptDir "\brawlmacro_config.ini"
 global eggsBackupPath := A_ScriptDir "\brawlmacro_eggs.txt"
 global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
-global pausaPorVentana := false, juegoEnPrimerPlano := false, generacionEntrada := 0
+global fueraDelJuegoDesde := 0, generacionEntrada := 0
 
-global VERSION_ACTUAL := "50.0.0"
+global VERSION_ACTUAL := "50.1.2"
 global VERSION_VISIBLE := "v" Integer(StrSplit(VERSION_ACTUAL, ".")[1])
 
 
@@ -159,10 +159,25 @@ temas.Push({ nombre:Chr(0x270E) " Personalizado", custom:true,
     btnTexto:"FFFFFF", histColor1:"E6E6E6", histColor2:"6FB0E0", histColor3:"3D7EBE" })
 global temaCustomIdx := temas.Length
 temas.Push({nombre:"Kitsune", secreto:true, unlock:"kitsune",
-    fondo:"20121F", texto:"FFE9D8", barra:"762943", textoBarra:"FFF0DD", historial:"180F1C",
-    panel:"36203C", cooldown:"FFC175", afk:"CF9DFF", boton:"552640", hover:"7E3556",
-    logo:"FFD18B", luzOn:"FDB969", luzAccion:"FF8668", luzOff:"392137", btnTexto:"FFF1DE",
+    fondo:"211321", texto:"FFEEE0", barra:"7A3045", textoBarra:"FFF0DD", historial:"180F1C",
+    panel:"36203C", cooldown:"FFC175", afk:"CF9DFF", boton:"51273C", hover:"7E3556",
+    logo:"FFC680", luzOn:"FDB969", luzAccion:"FF8668", luzOff:"392137", btnTexto:"FFF1DE",
     histColor1:"FFE9D8", histColor2:"FFD18B", histColor3:"D9ACFA"})
+temas.Push({nombre:"Jardín de Jade",
+    fondo:"10241F", texto:"E4FFEC", barra:"215143", textoBarra:"E4FFEC", historial:"10241F",
+    panel:"265348", cooldown:"92E4AF", afk:"92E4AF", boton:"265348", hover:"215143",
+    logo:"92E4AF", luzOn:"92E4AF", luzAccion:"E4FFEC", luzOff:"10241F", btnTexto:"E4FFEC",
+    histColor1:"E4FFEC", histColor2:"92E4AF", histColor3:"93E9AE"})
+temas.Push({nombre:"Cobre Orbital",
+    fondo:"21171B", texto:"FFE4CF", barra:"593831", textoBarra:"FFE4CF", historial:"21171B",
+    panel:"6B4135", cooldown:"F1A975", afk:"F1A975", boton:"6B4135", hover:"593831",
+    logo:"F1A975", luzOn:"F1A975", luzAccion:"FFE4CF", luzOff:"21171B", btnTexto:"FFE4CF",
+    histColor1:"FFE4CF", histColor2:"F1A975", histColor3:"EF9C6A"})
+temas.Push({nombre:"Tinta Lunar", secreto:true, unlock:"tintaLunar",
+    fondo:"151B2C", texto:"EAF0FF", barra:"303C62", textoBarra:"EAF0FF", historial:"151B2C",
+    panel:"273253", cooldown:"B1C0FF", afk:"B1C0FF", boton:"273253", hover:"303C62",
+    logo:"B1C0FF", luzOn:"B1C0FF", luzAccion:"EAF0FF", luzOff:"151B2C", btnTexto:"EAF0FF",
+    histColor1:"EAF0FF", histColor2:"B1C0FF", histColor3:"9AA7E9"})
 global temaCustomHue := 207, temaCustomOscuridad := 75   ; tono (0-360) y oscuridad (0-100) del tema personalizado
 global temaCustomDeco := "", temaCustomAccion := ""   ; decoración (escena) y efecto de acción elegidos ("" = automático)
 global temaCustomLogo := "", temaCustomConservarLogo := 1, temaCustomConservarDeco := 1
@@ -339,7 +354,7 @@ global miniGui := "", modoMini := false, logoMacroMini := "", miniSubclassCb := 
 global miniHistLabel := "", miniHistBuffer := []   ; mini historial del modo mini (últimas 3 líneas)
 global barraMini := "", miniBarraSubclassCb := 0
 global overlayPartMini := "", particulasMini := [], overlayDecoMini := "", overlayDecoMiniSubCb := 0
-global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnPerfil, btnMini, btnTutorial, btnParches, btnMiniTema
+global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnClose, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnPerfil, btnMini, btnTutorial, btnParches, btnMiniTema
 global btnMiniIniciar := "", btnMiniParar := ""
 global bordeInferiorMacro := ""
 global hoverAccentHist := "", hoverAccentBotHist := "", hoverAccentRightHist := ""
@@ -761,7 +776,7 @@ TiempoParaEstadisticas(ms) {
 }
 
 ActualizarVistaEstadisticas() {
-    global statsGuiActive, activo, pausaPorVentana, enDescanso, timerActivo, tiempoInicio, tiempoAcumulado
+    global statsGuiActive, activo, enDescanso, timerActivo, tiempoInicio, tiempoAcumulado
     global totalHorasGuardadas, totalSecuenciasGuardadas, totalDestruccionGuardada
     global contadorSecuencias, contadorDestruccion, contadorDestrabado
     if !IsObject(statsGuiActive)
@@ -775,7 +790,7 @@ ActualizarVistaEstadisticas() {
     valores := [["Tiempo activo", TiempoParaEstadisticas(ms)], ["Secuencias", FormatearMiles(sec)],
         ["Oro estimado", "~" FormatearMiles(sec * OroPorSecuencia())], ["XP estimada", "~" FormatearMiles(sec * XpPorSecuencia())],
         ["Reinicios del juego", FormatearMiles(relanz)], combinado]
-    datos.estado.Text := enDescanso ? "En descanso" : (activo ? "En marcha" : (pausaPorVentana ? "En pausa" : "Parado"))
+    datos.estado.Text := enDescanso ? "En descanso" : (activo ? "En marcha" : "Parado")
     for i, t in datos.tarjetas {
         if t.nombre.Text != valores[i][1]
             t.nombre.Text := valores[i][1]
@@ -803,11 +818,11 @@ CerrarStatsGui(*) {
 }
 
 AbrirGaleriaTemas(*) {
-    global configPath
+    global configPath, VERSION_ACTUAL
     recurso := "Galeria-BrawlMacro.html"
     localHtml := A_ScriptDir "\" recurso
     if !FileExist(localHtml) {
-        localHtml := A_Temp "\BrawlMacro-Galeria-v32.15.html"
+        localHtml := A_Temp "\BrawlMacro-Galeria-v" VERSION_ACTUAL ".html"
         temporal := localHtml "." ProcessExist() ".tmp"
         try {
             if !FileExist(localHtml) {
@@ -1968,6 +1983,7 @@ EfectoDeTema(t) {
             case "gojo":    return "estrellas"
             case "sukuna":  return "brasas"
             case "kitsune": return "brasas"
+            case "tintaLunar": return "estrellas"
             case "cosmos":  return "estrellas"
             case "void":    return "estrellas"
             case "solar":   return "brasas"     ; Fénix
@@ -1981,10 +1997,10 @@ EfectoDeTema(t) {
     ; aquí se infiere por color más abajo, así que TODOS los temas tienen efecto.
     pares := [
         ["Matrix","matrix"], ["Glitch","matrix"], ["Cyberpunk","matrix"], ["Cyber","matrix"], ["Neon","matrix"],
-        ["Naruto","hojas"], ["Minecraft","hojas"], ["Bosque","hojas"], ["Jungla","hojas"], ["Bamb","hojas"], ["Verde","hojas"],
+        ["Jardín de Jade","hojas"], ["Naruto","hojas"], ["Minecraft","hojas"], ["Bosque","hojas"], ["Jungla","hojas"], ["Bamb","hojas"], ["Verde","hojas"],
         ["One Piece","burbujas"], ["Agua","burbujas"], ["Océano","burbujas"], ["Submarino","burbujas"], ["Tropical","burbujas"], ["Profundo","burbujas"], ["Discord","burbujas"],
         ["Sky","nieve"], ["Hielo","nieve"], ["Polar","nieve"], ["Tundra","nieve"], ["Nube","nieve"],
-        ["Pok","chispas"], ["Brawl","chispas"], ["Valorant","chispas"], ["Spotify","chispas"], ["Dorado","chispas"], ["Miel","chispas"], ["Mostaza","chispas"], ["Electrico","chispas"],
+        ["Cobre Orbital","chispas"], ["Pok","chispas"], ["Brawl","chispas"], ["Valorant","chispas"], ["Spotify","chispas"], ["Dorado","chispas"], ["Miel","chispas"], ["Mostaza","chispas"], ["Electrico","chispas"],
         ["Retrowave","estrellas"], ["Noche","estrellas"], ["Aurora","estrellas"], ["Abismo","estrellas"],
         ["Sakura","petalos"], ["Rosa","petalos"], ["Lavanda","petalos"], ["Lila","petalos"], ["Chicle","petalos"], ["Vino","petalos"],
         ["Magma","brasas"], ["Sangre","brasas"]
@@ -6305,8 +6321,10 @@ btnPerfil.OnEvent("Click", CambiarPerfil)
 
 btnReset    := miGui.Add("Text", "x308 y33 w20 h20 +0x201 Background" colorBotonNormal " c" colorBtnTexto, Chr(8635))
 btnMin      := miGui.Add("Text", "x338 y33 w20 h20 +0x201 Background" colorBotonNormal " c" colorBtnTexto, Chr(8722))
+btnClose    := miGui.Add("Text", "x368 y33 w20 h20 +0x201 Background" colorBotonNormal " c" colorBtnTexto, Chr(215))
 btnReset.OnEvent("Click", Reiniciar)
 btnMin.OnEvent("Click", Minimizar)
+btnClose.OnEvent("Click", Cerrar)
 
 logoMacro := miGui.Add("Text", "x19 y31 w95 h95 Center BackgroundTrans c" colorLogoMacro " +0x1", Chr(9881))
 ; s49 desde el principio (antes lo re-ajustaba AplicarTema en cada cambio de tema)
@@ -6365,7 +6383,7 @@ sepAccionR  := miGui.Add("Text", "x0 y170 w0 h0", "")
 
 bordeInferiorMacro := miGui.Add("Text", "x12 y238 w376 h2 Background" colorBarra)
 
-for btn in [btnTema, btnHistorial, btnReset, btnMin]
+for btn in [btnTema, btnHistorial, btnReset, btnMin, btnClose]
     btn.SetFont("s11 c" colorBtnTexto " Bold", "Segoe UI Symbol")
 btnOverlay.SetFont("s9 c" colorBtnTexto, "Segoe UI Emoji")
 btnPersonalizar.SetFont("s9 c" colorBtnTexto, "Segoe UI Emoji")
@@ -6395,6 +6413,7 @@ RegistrarHover(btnCodigo,    () => colorBotonNormal)
 RegistrarHover(btnReset,     () => colorBotonNormal)
 RegistrarHover(btnPerfil,    () => colorBotonNormal)
 RegistrarHover(btnMin,       () => colorBotonNormal)
+RegistrarHover(btnClose,     () => colorBotonNormal, () => "C42B1C")
 RegistrarHover(btnUpdate,    () => colorBotonNormal)
 RegistrarHover(btnOverlay,   () => colorBotonNormal)
 RegistrarHover(btnStatsBtn,  () => colorBotonNormal)
@@ -6414,7 +6433,7 @@ RedondearVentana(miGui.Hwnd, 20)
 sinBorde := 0xFFFFFFFE
 try DllCall("dwmapi\DwmSetWindowAttribute", "Ptr", miGui.Hwnd, "UInt", 34, "UInt*", &sinBorde, "UInt", 4, "Int")
 RedondearControl(btnPerfil, 7)
-for _btn in [btnReset, btnMin]
+for _btn in [btnReset, btnMin, btnClose]
     RedondearControl(_btn, 10)
 for _btn in [btnTema, btnPersonalizar, btnOverlay, btnHistorial, btnMini]
     RedondearControl(_btn, 12)
@@ -7179,7 +7198,7 @@ ClickDestruccionesSukuna(*) {
 ; ===== BACKUP ROBUSTO DE EGGS (UTF-8 — inmune a problemas de codificación del .ini) =====
 CargarEggsBackup() {
     global eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado
-    global eggKitsuneDesbloqueado
+    global eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado
     global eggSolarDesbloqueado, eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado, eggsBackupPath
     global eggGojoDesbloqueado, eggSukunaDesbloqueado, eggLeyendasDesbloqueado
     if (!FileExist(eggsBackupPath))
@@ -7208,6 +7227,8 @@ CargarEggsBackup() {
             eggSukunaDesbloqueado := true
         if (InStr(txt, "kitsune"))
             eggKitsuneDesbloqueado := true
+        if InStr(txt, "tintaLunar")
+            eggTintaLunarDesbloqueado := true
     }
 }
 
@@ -7233,7 +7254,7 @@ GuardarTextoCompleto(ruta, texto, codificacion := "UTF-8") {
 
 GuardarEggsBackup() {
     global eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado
-    global eggKitsuneDesbloqueado
+    global eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado
     global eggSolarDesbloqueado, eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado, eggsBackupPath
     global eggGojoDesbloqueado, eggSukunaDesbloqueado, eggLeyendasDesbloqueado
     txt := ""
@@ -7259,6 +7280,8 @@ GuardarEggsBackup() {
         txt .= "sukuna`n"
     if eggKitsuneDesbloqueado
         txt .= "kitsune`n"
+    if eggTintaLunarDesbloqueado
+        txt .= "tintaLunar`n"
     try GuardarTextoCompleto(eggsBackupPath, txt)
     catch Error as err
         ManejarErrorGlobal(err, "Return")
@@ -7267,7 +7290,7 @@ GuardarEggsBackup() {
 ; Devuelve true si el usuario puede usar este tema (no-secreto o secreto desbloqueado).
 PuedeUsarTema(t) {
     global eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado
-    global eggKitsuneDesbloqueado
+    global eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado
     global eggSolarDesbloqueado, eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado
     global eggGojoDesbloqueado, eggSukunaDesbloqueado, eggLeyendasDesbloqueado
     if (!t.HasProp("secreto") || !t.secreto)
@@ -7286,6 +7309,7 @@ PuedeUsarTema(t) {
         case "gojo":     return eggGojoDesbloqueado
         case "sukuna":   return eggSukunaDesbloqueado
         case "kitsune":  return eggKitsuneDesbloqueado
+        case "tintaLunar": return eggTintaLunarDesbloqueado
     }
     return false
 }
@@ -7302,7 +7326,7 @@ BuscarTemaPorUnlock(unlockId) {
 
 LeerTemaGuardado() {
     global configPath, temas, eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado
-    global eggKitsuneDesbloqueado
+    global eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado
     global eggSolarDesbloqueado, eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado, VERSION_ACTUAL
     global eggGojoDesbloqueado, eggSukunaDesbloqueado, eggLeyendasDesbloqueado
     eggDesbloqueado        := Integer(IniRead(configPath, "Egg",        "Desbloqueado", "0")) = 1
@@ -7316,6 +7340,7 @@ LeerTemaGuardado() {
     eggGojoDesbloqueado    := Integer(IniRead(configPath, "EggGojo",    "Desbloqueado", "0")) = 1
     eggSukunaDesbloqueado  := Integer(IniRead(configPath, "EggSukuna",  "Desbloqueado", "0")) = 1
     eggKitsuneDesbloqueado := IniRead(configPath, "EggKitsune", "Desbloqueado", "0") = "1"
+    eggTintaLunarDesbloqueado := IniRead(configPath, "EggTintaLunar", "Desbloqueado", "0") = "1"
     ; Fallback: si el .ini está corrupto o en UTF-16, leer del backup UTF-8
     CargarEggsBackup()
     ; Re-guardar al backup para mantenerlo sincronizado
@@ -8090,10 +8115,9 @@ TutorialPaginas() {
          . "3. Pulsa Iniciar (F1). El historial te dice qué detectó y cuándo. Pulsa Parar (F2) para detenerlo.`n`n"
          . "Para cambiar estos atajos, abre Personalizar → Rendimiento → Atajos de teclado." },
 
-    { ico: Chr(0x23F8), tit: "Pausa al cambiar de ventana",
-      txt: "En tct y sp, el macro solo actúa cuando Brawlhalla está al frente.`n`n"
-         . "Si pulsas Alt+Tab, el historial indica que se ha pausado. Vuelve al juego y usa tu tecla de Iniciar para reanudar.`n`n"
-         . "Si acabas de abrir Brawlhalla, espera a que su ventana esté en primer plano antes de probar una detección." },
+    { ico: Chr(0x23F8), tit: "Cambiar de ventana",
+      txt: "En TCT y SP puedes cambiar de ventana sin parar el macro.`n`n"
+         . "Al volver a Brawlhalla, la detección y las acciones se reanudan solas. Los clics y las teclas se envían al juego cuando está en primer plano." },
 
     { ico: Chr(0x1F441), tit: "Si un píxel no se detecta",
       txt: "Abre Overlay desde el historial para ver qué zona comprueba el macro. Si tu ventana tapa esa zona, muévela.`n`n"
@@ -8291,6 +8315,16 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x1F504), tit: "Parche v50.1.2",
+      txt: "En TCT y SP el macro sigue encendido al cambiar de ventana. Vuelve a Brawlhalla para reanudar las acciones automáticamente." },
+
+    { ico: Chr(0x2715), tit: "Parche v50.1.1",
+      txt: "Restaurado el botón de cierre en la ventana principal, junto al de minimizar." },
+
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.1",
+      txt: "Kitsune renovado. Jardín de Jade, Cobre Orbital y Tinta Lunar tienen emblema, fondo y partículas propios.`n`n"
+         . "Tinta Lunar es un tema secreto. Su pista está en el logro Tinta de medianoche." },
+
     { ico: Chr(0x1F98A), tit: "MacroSmart v50",
       txt: "Nuevo tema secreto: Kitsune, con máscara de zorro, fuegos fatuos y un santuario al fondo.`n`n"
          . "Seis logros nuevos. El panel Temas incorpora los ajustes de tamaño y favoritos de las versiones recientes." },
@@ -8908,28 +8942,33 @@ ElegirTema(entry) {
     temaActual := entry.idx
     TransicionTema(entry.tema)
     GuardarTema()
-    kitsuneNuevo := ComprobarRutaKitsune(entry.nombre)
-    ToolTip("Tema: " (kitsuneNuevo ? "Kitsune desbloqueado" : entry.nombre))
+    secretoNuevo := ComprobarSecretosTemas(entry.nombre)
+    ToolTip("Tema: " (secretoNuevo != "" ? secretoNuevo " desbloqueado" : entry.nombre))
     SetTimer(() => ToolTip(), -900)
     ; Actualizar el panel 160ms después (asíncrono, no bloquea el hilo)
     SetTimer(() => ActualizarPanelTemas(), -160)
 }
 
-ComprobarRutaKitsune(nombre) {
-    global eggKitsuneDesbloqueado, configPath
-    static paso := 0
-    if eggKitsuneDesbloqueado
-        return false
-    if (paso = 2 && nombre = "Atardecer") {
+ComprobarSecretosTemas(nombre) {
+    global eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado, configPath
+    static anterior := "", penultimo := ""
+    secreto := "", tinta := ""
+    if (!eggKitsuneDesbloqueado && penultimo = "Atardecer" && anterior = "Noche" && nombre = "Atardecer") {
         IniWrite(1, configPath, "EggKitsune", "Desbloqueado")
         eggKitsuneDesbloqueado := true
-        GuardarEggsBackup()
-        AgregarHistorial("Tema secreto desbloqueado: Kitsune", "FFD18B")
-        SetTimer(VerificarLogros, -1)
-        return true
+        secreto := "Kitsune", tinta := "FFC680"
+    } else if (!eggTintaLunarDesbloqueado && penultimo = "Cobre Orbital" && anterior = "Jardín de Jade" && nombre = "Noche") {
+        IniWrite(1, configPath, "EggTintaLunar", "Desbloqueado")
+        eggTintaLunarDesbloqueado := true
+        secreto := "Tinta Lunar", tinta := "B1C0FF"
     }
-    paso := nombre = "Atardecer" ? 1 : (paso = 1 && nombre = "Noche" ? 2 : 0)
-    return false
+    penultimo := anterior, anterior := nombre
+    if (secreto != "") {
+        GuardarEggsBackup()
+        AgregarHistorial("Tema secreto desbloqueado: " secreto, tinta)
+        SetTimer(VerificarLogros, -1)
+    }
+    return secreto
 }
 
 CambiarTema(*) {
@@ -9579,7 +9618,7 @@ TransicionPaso() {
     global barra, barraHistorial, colorBarraOverride
     global tituloMacro, timerLabel, cooldownText, afkText, secuenciasLabel, destruccionesLabel, contadorLabel, logoMacro
     global presetLabel
-    global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin
+    global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnClose
     global btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnPerfil
     global colorLogoEnTransicion, colorFondoEnTransicion, colorTextoBarra
     global luzActiva, luzAccion, luzApagado, historialBox, separadorHistorial
@@ -9642,7 +9681,7 @@ TransicionPaso() {
     }
 
     ; Botones — fondo + texto (AplicarRegion después de Opt para mantener curvas)
-    for btn in [btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnMini, btnPersonalizar] {
+    for btn in [btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnClose, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnMini, btnPersonalizar] {
         if (IsObject(btn)) {
             btn.Opt("Background" cBoton " c" cBtnTexto)
             AplicarRegion(btn, false)
@@ -9821,7 +9860,7 @@ AplicarTema(tema, guardar := true, fromTrans := false) {
     TestTrace("AT> " tema.nombre)
     global miGui, historialGui, historialBox, barra, barraHistorial, logoMacro, tituloMacro, timerLabel
     global cooldownText, afkText, secuenciasLabel, destruccionesLabel, luzActiva, luzAccion, luzApagado
-    global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin
+    global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnClose
     global colorFondoPrincipal, colorTextoPrincipal, colorBarra, colorTextoBarra, colorVentanaHistorial, colorFondoHistorial, colorCooldown, colorAFK
     global colorBotonNormal, colorBotonHover, colorLogoMacro, colorLuzActiva, colorLuzAccion, colorLuzApagado
     global colorBtnTexto, colorHist1, colorHist2, colorHist3
@@ -9940,7 +9979,7 @@ AplicarTema(tema, guardar := true, fromTrans := false) {
     ; (Las luces, controles Text, las recolorea ActualizarEstadoVisual() más abajo
     ;  según el estado activo — su color es su Background.)
     DllCall("SendMessageW", "Ptr", historialBox.Hwnd, "UInt", 0x0443, "Ptr", 0, "Ptr", HexToBGR(colorFondoHistorial))
-    for btn in [btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnMini, btnPersonalizar] {
+    for btn in [btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnClose, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnMini, btnPersonalizar] {
         btn.Opt("Background" colorBotonNormal " c" colorBtnTexto)
         AplicarRegion(btn)
         if (!fromTrans) {
@@ -10160,10 +10199,9 @@ NombrePerfil(idx := 0) {
 CambiarPerfil(*) {
     global perfilActivo, btnPerfil, configPath, brawlhallaLanzado, PERFIL_MAX
     global ultimoCambio, modoDestruccion, tiempoUltimoLanzamiento, ultimoPasoEjecutado
-    global pausaPorVentana, juegoEnPrimerPlano, generacionEntrada
+    global fueraDelJuegoDesde, generacionEntrada
     generacionEntrada += 1
-    pausaPorVentana := false
-    juegoEnPrimerPlano := false
+    fueraDelJuegoDesde := 0
     perfilActivo := (perfilActivo >= PERFIL_MAX) ? 1 : perfilActivo + 1
     btnPerfil.Value := EmojiPerfil()
     DllCall("InvalidateRect", "Ptr", btnPerfil.Hwnd, "Ptr", 0, "Int", 1)
@@ -12230,7 +12268,7 @@ CheckPrioridad() {
             if paso.HasProp("esperarA") {
                 tiempoLimite := A_TickCount + 2000
                 loop {
-                    if (!activo)
+                    if !PermitirEntradaJuego(turno)
                         return false
 
                     for p in pasosNormales {
@@ -12528,10 +12566,8 @@ EjecutarMacro(*) {
     ; Evaluar ANTES del anti-AFK para que el reset de ultimoCambio a los 150s
     ; no impida alcanzar los 240s (4 min) necesarios para cerrar y relanzar.
     if (modoDestruccion && tiempoSinCambios > 240000) {
-        global juegoEnPrimerPlano
         if !PermitirEntradaJuego(turno)
             return
-        juegoEnPrimerPlano := false
         modoDestruccion := false
         contadorDestruccion += 1
         ActualizarDestrucciones()
@@ -12603,7 +12639,7 @@ TickCicloDescanso() {
     global cicloActivo, cicloInicio, enDescanso, descansoInicio, activo, CICLO_SEG, DESCANSO_SEG
     global brawlhallaLanzado, ultimoCambio, ultimaDeteccionReal, tiempoUltimoLanzamiento, modoDestruccion
     global perfilActivo
-    if (!cicloActivo || pausaPorVentana)
+    if !cicloActivo
         return
     ; El ciclo jugar/descanso es SOLO para tct (1) y sp (2) — Brawlhalla.
     ; En frt y dstv no se acumula tiempo ni se dispara el descanso; el reloj
@@ -12666,8 +12702,8 @@ TickCicloDescanso() {
 
 IniciarDescansoCiclo() {
     global enDescanso, descansoInicio, activo, CICLO_SEG, DESCANSO_SEG
-    global juegoEnPrimerPlano
-    juegoEnPrimerPlano := false
+    global fueraDelJuegoDesde
+    fueraDelJuegoDesde := 0
     enDescanso := true
     descansoInicio := A_Now
     GuardarCicloEstado()
@@ -13069,6 +13105,7 @@ DefinirLogros() {
         { id: "themeGojo",    nombre: "The Honored One",       desc: "El infinito nace donde chocan dos fuerzas.",                            icono: Chr(0x267E), desbloqueado: false, pagina: 0 },
         { id: "themeSukuna",  nombre: "King of Curses",        desc: "El rey reconoce su propia marca.",                            icono: Chr(0x26E9), desbloqueado: false, pagina: 0 },
         { id:"themeKitsune", nombre:"Nueve colas", desc:"La noche duerme entre dos ocasos.", icono:Chr(0x1F98A), desbloqueado:false, pagina:0 },
+        { id:"themeTintaLunar", nombre:"Tinta de medianoche", desc:"Del metal al brote, del brote al silencio.", icono:Chr(0x263E), desbloqueado:false, pagina:0 },
         { id:"archivoSecreto", nombre:"Archivo oculto", desc:"Descubre cinco secretos de temas.", icono:Chr(0x1F5DD), desbloqueado:false, pagina:0 },
         { id: "gamerpack",    nombre: "Pack Gamer",            desc: "Una jugada aislada no hace leyenda.",     icono: Chr(0x1F3AE), desbloqueado: false, pagina: 0 },
         { id: "leyendaspack", nombre: "Pack Leyendas",         desc: "Hasta un relámpago puede dejar huella.", icono: Chr(0x1F4FA), desbloqueado: false, pagina: 0 },
@@ -13115,7 +13152,7 @@ GuardarLogro(id) {
 
 VerificarLogros() {
     global logros, configPath
-    global eggKitsuneDesbloqueado
+    global eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado
     global totalSecuenciasGuardadas, contadorSecuencias
     global totalHorasGuardadas, totalDestruccionGuardada, contadorDestruccion
     global streakMax, tiempoAcumulado, tiempoInicio, timerActivo, totalCriticos
@@ -13129,13 +13166,14 @@ VerificarLogros() {
         sesionHoras += (A_TickCount - tiempoInicio) / 3600000.0
     secretos := [eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado, eggSolarDesbloqueado,
         eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado, eggLeyendasDesbloqueado,
-        eggGojoDesbloqueado, eggSukunaDesbloqueado, eggKitsuneDesbloqueado]
+        eggGojoDesbloqueado, eggSukunaDesbloqueado, eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado]
     eggsCount := 0
     for desbloqueado in secretos
         eggsCount += desbloqueado ? 1 : 0
     favoritos := CargarTemasFavoritos(IniRead(configPath, "Tema", "Favoritos", "")).Count
     cumplidos := Map(
         "themeKitsune", eggKitsuneDesbloqueado,
+        "themeTintaLunar", eggTintaLunarDesbloqueado,
         "archivoSecreto", eggsCount >= 5,
         "coleccionDiez", favoritos >= 10,
         "primerTemaPropio", IniRead(configPath, "Stats", "TemaPropioGuardado", "0") = "1",
@@ -13607,8 +13645,8 @@ LanzarJuegoDelPerfil() {
 }
 
 LanzarBrawlhallaConFoco() {
-    global tiempoLanzamientoSteam, activo, pausaPorVentana
-    if (!activo || pausaPorVentana)
+    global tiempoLanzamientoSteam, activo
+    if !activo
         return
     AgregarHistorial("Abriendo Brawlhalla por Steam...", "FF8800")
     try Run("steam://rungameid/291550")
@@ -13616,36 +13654,28 @@ LanzarBrawlhallaConFoco() {
 }
 
 PermitirEntradaJuego(turno) {
-    global activo, perfilActivo, generacionEntrada, juegoEnPrimerPlano
+    global activo, perfilActivo, generacionEntrada, fueraDelJuegoDesde
+    global ultimoCambio, ultimaDeteccionReal
     if (!activo || turno != generacionEntrada)
         return false
     if (perfilActivo != 1 && perfilActivo != 2)
         return true
-    if WinActive("ahk_exe Brawlhalla.exe") {
-        juegoEnPrimerPlano := true
-        return true
+
+    if !WinActive("ahk_exe Brawlhalla.exe") {
+        if !fueraDelJuegoDesde {
+            fueraDelJuegoDesde := A_TickCount
+            generacionEntrada += 1
+        }
+        return false
     }
-    if juegoEnPrimerPlano
-        PausarAlSalirDelJuego()
-    return false
-}
-
-VigilarVentanaJuego() {
-    global activo, perfilActivo, enDescanso, generacionEntrada
-    if (activo && !enDescanso && (perfilActivo = 1 || perfilActivo = 2))
-        PermitirEntradaJuego(generacionEntrada)
-}
-
-PausarAlSalirDelJuego() {
-    global pausaPorVentana, juegoEnPrimerPlano, hkIniciar, cooldownText
-    if pausaPorVentana
-        return
-    juegoEnPrimerPlano := false
-    pausaPorVentana := true
-    Parar()
-    mensaje := "En pausa al cambiar de ventana. Vuelve al juego y pulsa " (hkIniciar != "" ? hkIniciar : "Iniciar") "."
-    try cooldownText.Value := mensaje
-    AgregarHistorial(mensaje, "FFAA66")
+    if fueraDelJuegoDesde {
+        ; No contar tiempo en otras ventanas para las recuperaciones del juego.
+        ahora := A_TickCount
+        ultimoCambio += ahora - Max(ultimoCambio, fueraDelJuegoDesde)
+        ultimaDeteccionReal += ahora - Max(ultimaDeteccionReal, fueraDelJuegoDesde)
+        fueraDelJuegoDesde := 0
+    }
+    return true
 }
 
 PulsarConDuracion(tecla, duracion, turno) {
@@ -13684,12 +13714,12 @@ TickDestrabarC() {
         avisado := false
         return
     }
+    if !PermitirEntradaJuego(turno)
+        return false
     if (!avisado) {
         AgregarHistorial(Chr(0x2328) " Brawlhalla abierto sin detección — pulsando 'c' para destrabar", "FF8800")
         avisado := true
     }
-    if !PermitirEntradaJuego(turno)
-        return false
     try SendInput "c"
     contadorDestrabado += 1
 }
@@ -13730,12 +13760,10 @@ Iniciar(*) {
     global enDescanso, cicloInicio, descansoInicio, brawlhallaLanzado
     global abrirBrawlAlIniciar
     global configPath
-    global pausaPorVentana, juegoEnPrimerPlano, generacionEntrada
+    global fueraDelJuegoDesde, generacionEntrada
     if activo
         return
-    reanudando := pausaPorVentana
-    pausaPorVentana := false
-    juegoEnPrimerPlano := !!WinActive("ahk_exe Brawlhalla.exe")
+    fueraDelJuegoDesde := 0
     generacionEntrada += 1
     ; Si el usuario inicia DURANTE el descanso del ciclo (solo tct/sp), manda
     ; el usuario: se cancela el descanso y arranca un ciclo nuevo de 8h.
@@ -13783,14 +13811,13 @@ Iniciar(*) {
     ; — si EjecutarMacro corre durante el Win+brawlhalla puede mandar Esc y cerrar el menú.
     ; Solo si el usuario tiene activada la opción (Personalizar → "Abrir Brawlhalla
     ; al iniciar"). Si está apagada, el macro arranca sin tocar Brawlhalla.
-    if (abrirBrawlAlIniciar && !reanudando)
+    if abrirBrawlAlIniciar
         LanzarJuegoDelPerfil()
     ultimoCambio := A_TickCount  ; resetea AFK contando desde DESPUÉS del lanzamiento
 
     SetTimer(EjecutarMacro, 50)
     SetTimer(ActualizarCooldowns, 100)
     SetTimer(ActualizarAFK, 200)
-    SetTimer(VigilarVentanaJuego, 50)
     if (presetPulsoBar > 0)
         SetTimer(PulsoBarraActivo, presetPulsoBar)
     if (presetPulsoLogo > 0)
@@ -13809,9 +13836,9 @@ Parar(*) {
     global afkAlertaFlash, afkText, colorAFK, timerLabel, colorTextoPrincipal
     global circuloLockIdx
     global configPath
-    global generacionEntrada, juegoEnPrimerPlano
+    global generacionEntrada, fueraDelJuegoDesde
     generacionEntrada += 1
-    juegoEnPrimerPlano := false
+    fueraDelJuegoDesde := 0
     activo := false
     try IniWrite(0, configPath, "Estado", "QuiereActivo")   ; ver nota en Iniciar()
     circuloLockIdx := 0   ; soltar el enganche del detector circular — re-detectar fresco al reiniciar
@@ -13829,7 +13856,6 @@ Parar(*) {
     SetTimer(ActualizarAFK, 0)
     SetTimer(PulsoBarraActivo, 0)
     SetTimer(PulsoLogoActivo, 0)
-    SetTimer(VigilarVentanaJuego, 0)
     SetTimer(PulsarCDobleTrasDespertar, 0)
     ActualizarTimersFrt()  ; apaga los timers de spam si estaban activos
     ; Restaurar colores del timer AFK
@@ -15171,7 +15197,7 @@ GenerarGrafoLlamadas(rutaAhk, rutaHtml) {
     seedsJson := "", primero := true
     for s in ["Iniciar","Parar","Cerrar","EjecutarMacro","CheckPrioridad","ActualizarAFK"
             , "TickCicloDescanso","FrtClick","FrtKeyCycle","TickCirculoDetectorDstv"
-            , "WatchdogAFK","EscribirHeartbeat","LanzarWatchdogSiNoEsta","VigilarVentanaJuego"
+            , "WatchdogAFK","EscribirHeartbeat","LanzarWatchdogSiNoEsta"
             , "ActualizarCooldowns"] {
         if idx.Has(s) {
             seedsJson .= (primero ? "" : ",") idx[s]
@@ -16430,19 +16456,59 @@ PintarEmblemaTema(g, w, h) {
 ModeloEmblema(nombre) {
     switch nombre {
         case "Kitsune":
-            return {nombre:nombre, paleta:"311B32 762943 E26654 FFB76B FFF0D8 9773CE FFDE93", capas:[
-                "5|-1|1|0 0 0 0 0 0|M 30 80 C 41 83 56 83 68 80 C 59 87 39 88 30 80 Z",
-                "1|5|1.3|0 0 0 0 0 0|M 39 75 C 13 74 5 54 11 35 C 16 48 25 53 36 49 L 48 67 Z",
-                "1|5|1.3|0 0 0 0 0 0|M 56 76 C 82 75 91 56 86 35 C 80 46 73 52 63 48 L 48 67 Z",
-                "2|3|1|0 0 0 0 0 0|M 8 56 C 3 35 15 28 16 19 C 22 32 19 39 14 46 C 17 45 21 41 23 37 C 24 49 17 56 8 56 Z",
-                "2|3|1|0 0 0 0 0 0|M 88 56 C 94 35 81 28 80 19 C 74 32 77 39 82 46 C 79 45 75 41 73 37 C 72 49 79 56 88 56 Z",
-                "4|3|1.65|0 0 0 0 0 0|M 23 48 L 23 14 C 32 17 39 25 43 34 L 53 34 C 58 26 65 17 73 14 L 73 48 L 80 56 L 71 59 C 67 72 57 77 48 82 C 39 77 29 72 25 59 L 16 56 Z",
-                "1|-1|1|0 0 0 0 0 0|M 27 22 C 32 26 36 30 38 36 L 28 41 Z M 69 22 C 64 26 60 30 58 36 L 68 41 Z",
-                "2|-1|1|0 0 0 0 0 0|M 22 49 C 29 46 36 48 42 54 L 33 53 L 26 55 Z M 74 49 C 67 46 60 48 54 54 L 63 53 L 70 55 Z",
-                "0|-1|1|0 0 0 0 0 0|M 26 56 C 31 53 37 54 41 59 C 35 61 30 60 26 56 Z M 70 56 C 65 53 59 54 55 59 C 61 61 66 60 70 56 Z",
-                "2|-1|1|0 0 0 0 0 0|M 48 37 L 53 43 L 48 50 L 43 43 Z M 30 63 L 37 65 L 34 68 Z M 66 63 L 59 65 L 62 68 Z",
-                "0|-1|1|0 0 0 0 0 0|M 43 69 C 45 67 51 67 53 69 L 48 74 Z",
-                "6|-1|1|0 0 0 0 0 0|M 48 4 L 51 11 L 58 14 L 51 17 L 48 24 L 45 17 L 38 14 L 45 11 Z"
+            return {nombre:nombre, paleta:"211323 7F3748 E47755 FFC57A FFF0D7 B48EE9 FFDC90", capas:[
+                "-1|5|1.3|0 0 0 0 0 0|M 85.00 47.00 L 84.82 50.43 L 84.29 53.83 L 83.41 57.16 L 82.18 60.39 L 80.63 63.50 L 78.76 66.44 L 76.60 69.20 L 74.16 71.75 L 71.47 74.06 L 68.56 76.10 L 65.44 77.87 L 62.16 79.34 L 58.74 80.49 L 55.22 81.33 L 51.63 81.83 L 48.00 82.00 L 44.37 81.83 L 40.78 81.33 L 37.26 80.49 L 33.84 79.34 L 30.56 77.87 L 27.44 76.10 L 24.53 74.06 L 21.84 71.75 L 19.40 69.20 L 17.24 66.44 L 15.37 63.50 L 13.82 60.39 L 12.59 57.16 L 11.71 53.83 L 11.18 50.43 L 11.00 47.00 L 11.18 43.57 L 11.71 40.17 L 12.59 36.84 L 13.82 33.61 L 15.37 30.50 L 17.24 27.56 L 19.40 24.80 L 21.84 22.25 L 24.53 19.94 L 27.44 17.90 L 30.56 16.13 L 33.84 14.66 L 37.26 13.51 L 40.78 12.67 L 44.37 12.17 L 48.00 12.00 L 51.63 12.17 L 55.22 12.67 L 58.74 13.51 L 62.16 14.66 L 65.44 16.13 L 68.56 17.90 L 71.47 19.94 L 74.16 22.25 L 76.60 24.80 L 78.76 27.56 L 80.63 30.50 L 82.18 33.61 L 83.41 36.84 L 84.29 40.17 L 84.82 43.57 L 85.00 47.00",
+                "-1|3|0.65|0 0 0 0 0 0|M 88.75 51.28 L 88.50 53.04 L 88.17 54.80 L 87.76 56.53 L 87.26 58.25 L 86.68 59.94 L 86.02 61.60 L 85.28 63.24 L 84.46 64.84 L 83.57 66.40 L 82.60 67.92 L 81.56 69.40 L 80.45 70.83 L 79.28 72.22 L 78.03 73.55 L 76.73 74.82 L 75.37 76.04 L 73.95 77.20 L 72.47 78.29 L 70.94 79.32 L 69.37 80.28 L 67.75 81.18 L 66.09 82.00 L 64.40 82.75 L 62.67 83.42 L 60.90 84.02 L 59.12 84.54 L 57.30 84.98 L 55.47 85.35 L 53.63 85.63 L 51.77 85.83 L 49.90 85.96 L 48.03 86.00 L 46.16 85.96 L 44.30 85.84 L 42.44 85.64 L 40.59 85.36 L 38.76 85.00 L 36.95 84.56 L 35.16 84.04 L 33.40 83.44 L 31.66 82.77 L 29.97 82.02 L 28.30 81.21 L 26.69 80.32 L 25.11 79.36 L 23.58 78.33 L 22.11 77.24 L 20.68 76.08 L 19.32 74.87 L 18.01 73.59 L 16.77 72.26 L 15.59 70.88 L 14.48 69.45 L 13.43 67.97 L 12.46 66.45 L 11.57 64.89 L 10.75 63.29 L 10.01 61.66 L 9.34 60.00 L 8.76 58.30 L 8.26 56.59 L 7.84 54.86 L 7.51 53.11 L 7.26 51.34",
+                "2|5|0.65|-1.6 1.2 0 4.2 48 66|M 36.00 77.00 C 2.00 63.00 -1.00 52.00 12.00 32.00 C 11.00 50.00 28.00 57.00 33.00 76.00 Z",
+                "1|5|0.65|-1.2000000000000002 1.2 0 4.38 48 66|M 39.00 77.00 C 11.00 63.00 8.00 47.00 21.00 27.00 C 20.00 45.00 37.00 57.00 37.00 76.00 Z",
+                "2|5|0.65|-0.8 1.2 0 4.5600000000000005 48 66|M 42.00 77.00 C 20.00 63.00 17.00 42.00 30.00 22.00 C 29.00 40.00 46.00 57.00 41.00 76.00 Z",
+                "1|5|0.65|-0.4 1.2 0 4.74 48 66|M 45.00 77.00 C 29.00 63.00 26.00 37.00 39.00 17.00 C 38.00 35.00 55.00 57.00 45.00 76.00 Z",
+                "2|5|0.65|0.0 1.2 0 4.92 48 66|M 48.00 77.00 C 38.00 63.00 35.00 32.00 48.00 12.00 C 47.00 30.00 64.00 57.00 49.00 76.00 Z",
+                "1|5|0.65|0.4 1.2 0 5.1 48 66|M 51.00 77.00 C 47.00 63.00 44.00 37.00 57.00 17.00 C 56.00 35.00 73.00 57.00 53.00 76.00 Z",
+                "2|5|0.65|0.8 1.2 0 5.28 48 66|M 54.00 77.00 C 56.00 63.00 53.00 42.00 66.00 22.00 C 65.00 40.00 82.00 57.00 57.00 76.00 Z",
+                "1|5|0.65|1.2000000000000002 1.2 0 5.46 48 66|M 57.00 77.00 C 65.00 63.00 62.00 47.00 75.00 27.00 C 74.00 45.00 91.00 57.00 61.00 76.00 Z",
+                "2|5|0.65|1.6 1.2 0 5.640000000000001 48 66|M 60.00 77.00 C 74.00 63.00 71.00 52.00 84.00 32.00 C 83.00 50.00 100.00 57.00 65.00 76.00 Z",
+                "4|3|1.4|0 0 0 0 0 0|M 23 48 L 23 15 C 32 19 39 27 43 35 L 53 35 C 58 26 65 19 73 15 L 73 48 L 80 55 L 70 60 C 64 73 57 77 48 82 C 39 77 32 73 26 60 L 16 55 Z",
+                "1|-1|1|0 0 0 0 0 0|M 27 23 C 32 27 36 31 39 36 L 28 41 Z M 69 23 C 64 27 60 31 57 36 L 68 41 Z",
+                "2|-1|1|0 0 0 0 0 0|M 22 48 C 29 43 36 47 43 54 C 35 50 31 53 25 56 Z M 74 48 C 67 43 60 47 53 54 C 61 50 65 53 71 56 Z",
+                "0|-1|1|0 0 0 0 0 0|M 27 55 C 32 53 37 55 42 60 C 35 62 30 60 27 55 Z M 69 55 C 64 53 59 55 54 60 C 61 62 66 60 69 55 Z M 43 69 C 45 67 51 67 53 69 L 48 74 Z",
+                "-1|2|1.2|0 0 0 0 0 0|M 29 62 L 37 65 M 29 66 L 35 68 M 67 62 L 59 65 M 67 66 L 61 68 M 43 75 L 48 77 L 53 75",
+                "2|-1|1|0 0 0 0 0 0|M 48.00 37.00 L 49.82 42.11 L 55.00 44.00 L 49.82 45.89 L 48.00 51.00 L 46.18 45.89 L 41.00 44.00 L 46.18 42.11 Z",
+                "3|-1|1|0 0 0 0 0 0|M 48.00 41.00 L 48.78 43.19 L 51.00 44.00 L 48.78 44.81 L 48.00 47.00 L 47.22 44.81 L 45.00 44.00 L 47.22 43.19 Z",
+                "6|-1|1|0 1.4 8 3.8 48 9|M 48.00 2.00 L 49.82 7.11 L 55.00 9.00 L 49.82 10.89 L 48.00 16.00 L 46.18 10.89 L 41.00 9.00 L 46.18 7.11 Z",
+                "3|-1|1|0 2 0 4.2 48 60|M 12.00 58.00 L 12.78 60.19 L 15.00 61.00 L 12.78 61.81 L 12.00 64.00 L 11.22 61.81 L 9.00 61.00 L 11.22 60.19 Z M 84.00 58.00 L 84.78 60.19 L 87.00 61.00 L 84.78 61.81 L 84.00 64.00 L 83.22 61.81 L 81.00 61.00 L 83.22 60.19 Z"
+            ]}
+        case "Jardín de Jade":
+            return {nombre:nombre, paleta:"11261F 1A483A 42936D 93E9AE E6FFDF", capas:[
+                "1|3|1.65|0 0 0 0 0 0|M 48 7 L 82 22 L 89 48 L 75 78 L 48 88 L 21 78 L 7 48 L 14 22 Z",
+                "0|2|1|0 0 0 0 0 0|M 48 14 L 76 27 L 82 48 L 70 72 L 48 81 L 26 72 L 14 48 L 20 27 Z",
+                "-1|2|0.75|0 0 0 0 0 0|M 17 48 L 48 18 L 79 48 L 48 78 Z",
+                "-1|3|1.05|0 0 0 0 0 0|M 69.00 38.00 C 69.00 46.84 61.84 54.00 53.00 54.00 C 44.16 54.00 37.00 46.84 37.00 38.00 C 37.00 29.16 44.16 22.00 53.00 22.00 C 61.84 22.00 69.00 29.16 69.00 38.00 Z",
+                "4|-1|1|0 0 0 0 0 0|M 65.00 22.00 L 66.04 24.92 L 69.00 26.00 L 66.04 27.08 L 65.00 30.00 L 63.96 27.08 L 61.00 26.00 L 63.96 24.92 Z",
+                "-1|3|2.3|0 0 0 0 0 0|M 37 72 L 32 32 M 46 76 L 51 27 M 56 73 L 67 43 M 33 45 L 38 44 M 33 56 L 39 55 M 47 59 L 52 60 M 49 43 L 54 44 M 59 63 L 65 65",
+                "2|3|0.48|0.7 0 1.8 5.1 48 58|M 37 57 C 30 48 22 48 23 40 C 29 39 34 47 37 57 Z M 48 55 C 57 50 63 44 66 37 C 58 36 52 44 48 55 Z M 57 67 C 66 62 72 62 76 54 C 67 53 61 60 57 67 Z M 44 64 C 39 60 32 61 28 55 C 36 53 41 57 44 64 Z"
+            ]}
+        case "Cobre Orbital":
+            return {nombre:nombre, paleta:"23171B 673A37 A75B49 EF9C6A FFD8AD D4524E", capas:[
+                "-1|5|0.9|0 0 0 0 0 0|M 88.00 47.00 L 87.81 50.72 L 87.23 54.41 L 86.28 58.03 L 84.96 61.54 L 83.28 64.91 L 81.26 68.11 L 78.92 71.11 L 76.28 73.87 L 73.38 76.37 L 70.22 78.60 L 66.86 80.51 L 63.31 82.11 L 59.61 83.36 L 55.80 84.27 L 51.92 84.82 L 48.00 85.00 L 44.08 84.82 L 40.20 84.27 L 36.39 83.36 L 32.69 82.11 L 29.14 80.51 L 25.78 78.60 L 22.62 76.37 L 19.72 73.87 L 17.08 71.11 L 14.74 68.11 L 12.72 64.91 L 11.04 61.54 L 9.72 58.03 L 8.77 54.41 L 8.19 50.72 L 8.00 47.00 L 8.19 43.28 L 8.77 39.59 L 9.72 35.97 L 11.04 32.46 L 12.72 29.09 L 14.74 25.89 L 17.08 22.89 L 19.72 20.13 L 22.62 17.63 L 25.78 15.40 L 29.14 13.49 L 32.69 11.89 L 36.39 10.64 L 40.20 9.73 L 44.08 9.18 L 48.00 9.00 L 51.92 9.18 L 55.80 9.73 L 59.61 10.64 L 63.31 11.89 L 66.86 13.49 L 70.22 15.40 L 73.38 17.63 L 76.28 20.13 L 78.92 22.89 L 81.26 25.89 L 83.28 29.09 L 84.96 32.46 L 86.28 35.97 L 87.23 39.59 L 87.81 43.28 L 88.00 47.00",
+                "-1|3|1.1|0 0 0 0 0 0|M 9.60 69.48 L 9.26 68.77 L 9.02 68.01 L 8.87 67.20 L 8.81 66.34 L 8.85 65.44 L 8.99 64.50 L 9.21 63.52 L 9.53 62.50 L 9.95 61.45 L 10.45 60.36 L 11.05 59.24 L 11.73 58.10 L 12.50 56.93 L 13.36 55.75 L 14.30 54.54 L 15.32 53.31 L 16.42 52.08 L 17.60 50.83 L 18.85 49.58 L 20.17 48.32 L 21.56 47.07 L 23.01 45.81 L 24.52 44.56 L 26.09 43.32 L 27.71 42.09 L 29.38 40.87 L 31.09 39.67 L 32.85 38.49 L 34.64 37.34 L 36.46 36.21 L 38.31 35.11 L 40.19 34.04 L 42.08 33.00 L 43.99 32.00 L 45.91 31.04 L 47.83 30.11 L 49.75 29.24 L 51.67 28.40 L 53.58 27.62 L 55.48 26.88 L 57.36 26.19 L 59.21 25.56 L 61.04 24.98 L 62.84 24.46 L 64.60 23.99 L 66.32 23.58 L 68.00 23.23 L 69.63 22.94 L 71.21 22.71 L 72.73 22.54 L 74.19 22.43 L 75.59 22.38 L 76.92 22.40 L 78.18 22.47 L 79.37 22.61 L 80.49 22.81 L 81.52 23.07 L 82.48 23.39 L 83.35 23.77 L 84.14 24.21 L 84.84 24.70 L 85.45 25.25 L 85.97 25.86 L 86.40 26.52",
+                "1|3|1.8|0 0 0 0 0 0|M 74.00 48.00 C 74.00 62.36 62.36 74.00 48.00 74.00 C 33.64 74.00 22.00 62.36 22.00 48.00 C 22.00 33.64 33.64 22.00 48.00 22.00 C 62.36 22.00 74.00 33.64 74.00 48.00 Z",
+                "2|-1|1|0 0 0 0 0 0|M 24 47 C 30 39 40 39 48 41 C 57 43 64 40 71 34 C 76 43 75 53 73 58 C 65 61 56 61 49 58 C 42 55 33 56 25 62 Z",
+                "-1|4|1|0 0 0 0 0 0|M 26 41 C 43 30 54 43 67 34 M 28 55 C 44 48 55 61 70 50 M 37 67 C 48 63 59 68 65 62",
+                "0|4|0.8|0 0 0 0 0 0|M 44.00 37.00 C 44.00 39.21 42.21 41.00 40.00 41.00 C 37.79 41.00 36.00 39.21 36.00 37.00 C 36.00 34.79 37.79 33.00 40.00 33.00 C 42.21 33.00 44.00 34.79 44.00 37.00 Z M 60.60 61.00 C 60.60 62.99 58.99 64.60 57.00 64.60 C 55.01 64.60 53.40 62.99 53.40 61.00 C 53.40 59.01 55.01 57.40 57.00 57.40 C 58.99 57.40 60.60 59.01 60.60 61.00 Z",
+                "-1|3|1.8|0 0 0 0 0 0|M 86.40 26.52 L 86.74 27.23 L 86.98 27.99 L 87.13 28.80 L 87.19 29.66 L 87.15 30.56 L 87.01 31.50 L 86.79 32.48 L 86.47 33.50 L 86.05 34.55 L 85.55 35.64 L 84.95 36.76 L 84.27 37.90 L 83.50 39.07 L 82.64 40.25 L 81.70 41.46 L 80.68 42.69 L 79.58 43.92 L 78.40 45.17 L 77.15 46.42 L 75.83 47.68 L 74.44 48.93 L 72.99 50.19 L 71.48 51.44 L 69.91 52.68 L 68.29 53.91 L 66.62 55.13 L 64.91 56.33 L 63.15 57.51 L 61.36 58.66 L 59.54 59.79 L 57.69 60.89 L 55.81 61.96 L 53.92 63.00 L 52.01 64.00 L 50.09 64.96 L 48.17 65.89 L 46.25 66.76 L 44.33 67.60 L 42.42 68.38 L 40.52 69.12 L 38.64 69.81 L 36.79 70.44 L 34.96 71.02 L 33.16 71.54 L 31.40 72.01 L 29.68 72.42 L 28.00 72.77 L 26.37 73.06 L 24.79 73.29 L 23.27 73.46 L 21.81 73.57 L 20.41 73.62 L 19.08 73.60 L 17.82 73.53 L 16.63 73.39 L 15.51 73.19 L 14.48 72.93 L 13.52 72.61 L 12.65 72.23 L 11.86 71.79 L 11.16 71.30 L 10.55 70.75 L 10.03 70.14 L 9.60 69.48",
+                "4|-1|1|2.2 -1.2 7 5.7 48 48|M 87.60 37.00 C 87.60 38.99 85.99 40.60 84.00 40.60 C 82.01 40.60 80.40 38.99 80.40 37.00 C 80.40 35.01 82.01 33.40 84.00 33.40 C 85.99 33.40 87.60 35.01 87.60 37.00 Z",
+                "3|4|0.45|0 0 0 0 0 0|M 20.00 63.60 L 20.62 65.35 L 22.40 66.00 L 20.62 66.65 L 20.00 68.40 L 19.38 66.65 L 17.60 66.00 L 19.38 65.35 Z M 69.00 15.80 L 69.83 18.14 L 72.20 19.00 L 69.83 19.86 L 69.00 22.20 L 68.17 19.86 L 65.80 19.00 L 68.17 18.14 Z",
+                "-1|5|1|0 0 0 0 0 0|M 40 8 L 42 12 M 55 83 L 58 86 M 9 52 L 13 51 M 84 54 L 89 56"
+            ]}
+        case "Tinta Lunar":
+            return {nombre:nombre, paleta:"151B30 2C3C67 B7CEF7 9AA7E9 ECF2FF 647BAC", capas:[
+                "0|5|1.15|0 0 0 0 0 0|M 87.00 47.00 C 87.00 68.54 69.54 86.00 48.00 86.00 C 26.46 86.00 9.00 68.54 9.00 47.00 C 9.00 25.46 26.46 8.00 48.00 8.00 C 69.54 8.00 87.00 25.46 87.00 47.00 Z",
+                "-1|3|1|0 0 0 0 0 0|M 83.00 47.00 C 83.00 66.33 67.33 82.00 48.00 82.00 C 28.67 82.00 13.00 66.33 13.00 47.00 C 13.00 27.67 28.67 12.00 48.00 12.00 C 67.33 12.00 83.00 27.67 83.00 47.00 Z",
+                "2|4|1.05|0 0 0 0 0 0|M 69 60 C 49 69 30 51 36 32 C 38 25 43 20 48 17 C 31 18 19 33 21 50 C 23 68 41 78 56 73 C 62 71 66 66 69 60 Z",
+                "4|-1|1|0.55 1.15 3 5.1 65 41|M 65.00 23.00 L 66.82 28.11 L 72.00 30.00 L 66.82 31.89 L 65.00 37.00 L 63.18 31.89 L 58.00 30.00 L 63.18 28.11 Z M 74.00 50.00 L 75.04 52.92 L 78.00 54.00 L 75.04 55.08 L 74.00 58.00 L 72.96 55.08 L 70.00 54.00 L 72.96 52.92 Z M 54.00 38.00 L 54.78 40.19 L 57.00 41.00 L 54.78 41.81 L 54.00 44.00 L 53.22 41.81 L 51.00 41.00 L 53.22 40.19 Z",
+                "-1|5|1|1 0 0 5.4 48 69|M 12 63 C 26 60 37 63 49 64 C 61 65 75 62 85 58 M 10 69 C 26 66 36 70 50 71 C 64 72 76 69 86 65 M 14 76 C 30 73 39 77 53 78 C 68 79 75 75 82 72",
+                "-1|3|0.7|0 0 0 0 0 0|M 37 12 L 41 9 M 47 86 L 53 84 M 80 32 L 83 37"
             ]}
         case "Monocromo":
             return {nombre:nombre, paleta:"181B23 404556 768095 ABB6C6 EEF1EB 595B60 D6DBE0", capas:[
@@ -17966,14 +18032,55 @@ DatosVisualesTema(nombre) {
 GenerarDatosVisualesTema(nombre) {
     switch nombre {
         case "Kitsune":
-            return {id:nombre, particula:"M 12 2 C 18 7 21 10 20 15 C 19 20 12 23 7 20 C 2 17 5 13 8 11 C 8 15 11 16 13 13 C 15 11 13 8 12 2 Z", vx:[-13, 13], vy:[-36, -14], spin:0.018, sway:1.55,
-                escena:{nombre:nombre, paleta:"311B32 762943 E26654 FFB76B FFE0AF", capas:[
-                "0|-1|1|0 0 0 0 0 0|M 0 96 L 0 86 C 17 76 25 95 43 89 C 63 82 76 75 96 87 L 96 96 Z",
-                "1|4|0.65|0 0 0 0 0 0|M 0 96 L 0 92 C 16 85 26 99 47 93 C 68 88 80 82 96 91 L 96 96 Z",
-                "2|3|0.65|0 0 0 0 0 0|M 28 92 L 28 78 L 25 78 L 26 76 L 44 76 L 45 78 L 42 78 L 42 92 L 40 92 L 40 82 L 30 82 L 30 92 Z",
-                "-1|3|0.85|0 0 0 0 0 0|M 24 74 C 28 75 40 75 46 74 M 51 88 C 61 91 68 83 80 85",
-                "4|-1|1|0 0 0 0 0 0|M 64 78 L 65 74 L 66 78 L 70 79 L 66 80 L 65 84 L 64 80 L 60 79 Z M 11 83 L 12 79 L 13 83 L 17 84 L 13 85 L 12 89 L 11 85 L 7 84 Z",
-                "4|-1|1|0 0 0 0 0 0|M 84 80 L 85 76 L 86 80 L 89 81 L 86 82 L 85 86 L 84 82 L 81 81 Z"
+            return {id:nombre, particula:"M 12 1 C 12 8 21 9 21 16 C 21 23 11 25 6 21 C 2 17 6 13 9 10 C 8 15 11 16 13 13 C 15 10 14 6 12 1 Z M 13 17 C 11 18 10 21 13 22", vx:[-16, 11], vy:[-42, -17], spin:0.026, sway:2.4,
+                escena:{nombre:nombre, paleta:"211323 7F3748 E47755 FFC57A FFF0D7", capas:[
+                "0|-1|1|0 0 0 0 0 0|M 0 96 L 0 88 C 14 78 28 96 49 89 C 68 81 83 80 96 89 L 96 96 Z",
+                "3|-1|1|0 0 0 0 0 0|M 85.60 77.00 C 85.60 80.09 83.09 82.60 80.00 82.60 C 76.91 82.60 74.40 80.09 74.40 77.00 C 74.40 73.91 76.91 71.40 80.00 71.40 C 83.09 71.40 85.60 73.91 85.60 77.00 Z",
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 92 C 18 88 23 96 49 93 C 67 90 83 89 96 92 L 96 96 Z",
+                "2|3|0.65|0 0 0 0 0 0|M 31 93 L 31 80 L 28 80 L 29 78 L 45 78 L 46 80 L 43 80 L 43 93 L 41 93 L 41 84 L 33 84 L 33 93 Z",
+                "-1|4|0.65|0 0 0 0 0 0|M 26 76 C 31 79 42 79 48 76 M 29 81 L 45 81 M 54 92 C 66 92 70 90 88 91",
+                "3|-1|1|0 2.4 12 4.2 9 83|M 9.00 81.35 L 9.43 82.55 L 10.65 83.00 L 9.43 83.45 L 9.00 84.65 L 8.57 83.45 L 7.35 83.00 L 8.57 82.55 Z",
+                "3|-1|1|0 2.4 12 5.1 21 88|M 21.00 86.35 L 21.43 87.55 L 22.65 88.00 L 21.43 88.45 L 21.00 89.65 L 20.57 88.45 L 19.35 88.00 L 20.57 87.55 Z",
+                "3|-1|1|0 2.4 12 3.8 53 86|M 53.00 84.35 L 53.43 85.55 L 54.65 86.00 L 53.43 86.45 L 53.00 87.65 L 52.57 86.45 L 51.35 86.00 L 52.57 85.55 Z",
+                "3|-1|1|0 2.4 12 4.7 67 82|M 67.00 80.35 L 67.43 81.55 L 68.65 82.00 L 67.43 82.45 L 67.00 83.65 L 66.57 82.45 L 65.35 82.00 L 66.57 81.55 Z",
+                "3|-1|1|0 2.4 12 4.0 86 86|M 86.00 84.35 L 86.43 85.55 L 87.65 86.00 L 86.43 86.45 L 86.00 87.65 L 85.57 86.45 L 84.35 86.00 L 85.57 85.55 Z"
+                ]}}
+        case "Jardín de Jade":
+            return {id:nombre, particula:"M 3 21 C 14 19 22 13 21 3 C 10 4 4 10 3 21 Z M 3 21 L 16 8 M 9 15 L 9 9 M 13 11 L 18 11", vx:[-13, 17], vy:[16, 34], spin:0.043, sway:3.8,
+                escena:{nombre:nombre, paleta:"11261F 1A483A 42936D 93E9AE E6FFDF", capas:[
+                "0|-1|1|0 0 0 0 0 0|M 0 96 L 0 90 C 8 86 15 86 23 90 C 39 95 50 90 64 91 C 80 86 88 88 96 92 L 96 96 Z",
+                "-1|2|0.66|0 0 0 0 0 0|M 2 93 C 20 90 27 99 44 93 C 52 90 71 91 80 93 C 87 95 92 92 95 92",
+                "-1|4|0.33|0 0 0 0 0 0|M 25 95 C 32 96 42 92 47 93 M 58 94 C 65 93 71 94 78 95",
+                "-1|1|1.05|0.35 0 1.8 4.24 6 94|M 6 94 L 5.2 76 M 5.6 86 L 10 81 M 5.4 82 L 3 78",
+                "3|-1|1|0 0 0 0 0 0|M 9 83 C 10 80 11 80 12 80 C 12 83 11 84 9 83 Z",
+                "-1|2|1.05|0.35 0 1.8 4.44 11 94|M 11 94 L 10.2 69 M 10.6 86 L 15 81 M 10.4 82 L 8 78",
+                "3|-1|1|0 0 0 0 0 0|M 14 83 C 15 80 16 80 17 80 C 17 83 16 84 14 83 Z",
+                "-1|2|1.05|0.35 0 1.8 4.68 17 94|M 17 94 L 16.2 80 M 16.6 86 L 21 81 M 16.4 82 L 14 78",
+                "3|-1|1|0 0 0 0 0 0|M 20 83 C 21 80 22 80 23 80 C 23 83 22 84 20 83 Z",
+                "-1|1|1.05|0.35 0 1.8 7.48 87 94|M 87 94 L 86.2 75 M 86.6 86 L 91 81 M 86.4 82 L 84 78",
+                "3|-1|1|0 0 0 0 0 0|M 90 83 C 91 80 92 80 93 80 C 93 83 92 84 90 83 Z",
+                "-1|2|1.05|0.35 0 1.8 7.640000000000001 91 94|M 91 94 L 90.2 69 M 90.6 86 L 95 81 M 90.4 82 L 88 78",
+                "3|-1|1|0 0 0 0 0 0|M 94 83 C 95 80 96 80 97 80 C 97 83 96 84 94 83 Z"
+                ]}}
+        case "Cobre Orbital":
+            return {id:nombre, particula:"M 1 16 C 5 5 15 3 23 8 C 19 13 14 18 1 16 Z M 12 9 C 17 9 17 15 12 15 C 7 15 7 9 12 9 Z", vx:[28, 52], vy:[-9, 9], spin:0.014, sway:0.65,
+                escena:{nombre:nombre, paleta:"23171B 673A37 A75B49 EF9C6A FFD8AD", capas:[
+                "0|1|0.65|0 0 0 0 0 0|M 0 96 L 0 87 L 15 87 L 25 90 L 63 90 L 74 83 L 88 83 L 96 88 L 96 96 Z",
+                "-1|2|0.7|0 0 0 0 0 0|M 0 94 L 21 94 L 30 91 L 63 91 L 74 85 L 96 85 M 0 90 L 11 90 L 20 93 M 56 94 L 66 94 L 72 91 L 92 91 L 96 94",
+                "-1|3|0.7|0 0 0 0 0 0|M 0 96 L 24 96 L 32 94 L 47 94 M 75 87 L 85 87 L 89 88 L 96 88",
+                "4|-1|1|1.2 0 0 3.1125 15 87|M 15.76 87.00 C 15.76 87.42 15.42 87.76 15.00 87.76 C 14.58 87.76 14.24 87.42 14.24 87.00 C 14.24 86.58 14.58 86.24 15.00 86.24 C 15.42 86.24 15.76 86.58 15.76 87.00 Z",
+                "4|-1|1|1.2 0 0 3.7791666666666663 47 94|M 47.76 94.00 C 47.76 94.42 47.42 94.76 47.00 94.76 C 46.58 94.76 46.24 94.42 46.24 94.00 C 46.24 93.58 46.58 93.24 47.00 93.24 C 47.42 93.24 47.76 93.58 47.76 94.00 Z",
+                "4|-1|1|1.2 0 0 4.341666666666667 74 85|M 74.76 85.00 C 74.76 85.42 74.42 85.76 74.00 85.76 C 73.58 85.76 73.24 85.42 73.24 85.00 C 73.24 84.58 73.58 84.24 74.00 84.24 C 74.42 84.24 74.76 84.58 74.76 85.00 Z",
+                "4|-1|1|1.2 0 0 4.6125 87 91|M 87.76 91.00 C 87.76 91.42 87.42 91.76 87.00 91.76 C 86.58 91.76 86.24 91.42 86.24 91.00 C 86.24 90.58 86.58 90.24 87.00 90.24 C 87.42 90.24 87.76 90.58 87.76 91.00 Z",
+                "4|-1|1|1.2 0 0 4.175 66 94|M 66.76 94.00 C 66.76 94.42 66.42 94.76 66.00 94.76 C 65.58 94.76 65.24 94.42 65.24 94.00 C 65.24 93.58 65.58 93.24 66.00 93.24 C 66.42 93.24 66.76 93.58 66.76 94.00 Z"
+                ]}}
+        case "Tinta Lunar":
+            return {id:nombre, particula:"M 15 2 C 3 1 0 15 7 21 C 12 25 19 22 22 17 C 10 21 6 8 15 2 Z M 18 5 L 20 8 L 23 9 L 20 10 L 18 13 L 17 10 L 14 9 L 17 8 Z", vx:[-13, 4], vy:[-28, -11], spin:-0.023, sway:4.3,
+                escena:{nombre:nombre, paleta:"151B30 2C3C67 B7CEF7 9AA7E9 ECF2FF", capas:[
+                "0|-1|1|0 0 0 0 0 0|M 0 96 L 0 88 C 17 79 27 91 39 83 C 51 76 62 94 77 84 C 84 79 91 81 96 86 L 96 96 Z",
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 91 C 15 86 27 88 36 90 C 49 93 58 82 70 87 C 78 91 87 87 96 90 L 96 96 Z",
+                "-1|3|0.75|1.4 0 0 5.2 48 94|M 0 92 C 15 90 26 95 44 92 C 57 90 68 90 80 93 C 86 94 91 92 96 91 M 5 95 C 21 92 29 97 41 95 M 50 96 C 61 93 76 96 83 95",
+                "4|-1|1|0 1.4 7 4.4 80 78|M 80.00 70.00 L 80.78 72.19 L 83.00 73.00 L 80.78 73.81 L 80.00 76.00 L 79.22 73.81 L 77.00 73.00 L 79.22 72.19 Z M 73.00 76.60 L 73.36 77.62 L 74.40 78.00 L 73.36 78.38 L 73.00 79.40 L 72.64 78.38 L 71.60 78.00 L 72.64 77.62 Z M 17.00 79.60 L 17.36 80.62 L 18.40 81.00 L 17.36 81.38 L 17.00 82.40 L 16.64 81.38 L 15.60 81.00 L 16.64 80.62 Z"
                 ]}}
         case "Monocromo":
             return {id:nombre, particula:"M 2 2 L 12 2 L 12 12 L 2 12 Z M 12 12 L 22 12 L 22 22 L 12 22 Z", vx:[2, 22], vy:[6, 20], spin:0.03, sway:1,

@@ -1,5 +1,21 @@
 # Cambios de BrawlMacro
 
+## 50.1.2
+
+- En TCT y SP, cambiar de ventana mantiene el macro encendido. Las acciones vuelven al regresar a Brawlhalla.
+- El tutorial explica cómo funciona la reanudación.
+
+## 50.1.1
+
+- Restaurada la X de cierre junto al botón de minimizar de la ventana principal.
+
+## 50.1.0
+
+- Kitsune renovado con una máscara de marfil, nueve colas, un santuario y fuegos fatuos.
+- Añadidos Jardín de Jade y Cobre Orbital, con sus propios emblemas, escenas y partículas.
+- Tinta Lunar es un tema secreto. El logro Tinta de medianoche contiene la pista.
+- Galería animada actualizada con los cuatro diseños.
+
 ## 50.0.0 | MacroSmart v50
 
 - Kitsune, tema secreto con máscara de zorro, fuego fatuo y un santuario en el fondo.
