@@ -54,7 +54,8 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global pausaPorVentana := false, juegoEnPrimerPlano := false, generacionEntrada := 0
 
-global VERSION_ACTUAL := "32.21.0"
+global VERSION_ACTUAL := "50.0.0"
+global VERSION_VISIBLE := "v" Integer(StrSplit(VERSION_ACTUAL, ".")[1])
 
 
 ; ===== TEMAS =====
@@ -157,6 +158,11 @@ temas.Push({ nombre:Chr(0x270E) " Personalizado", custom:true,
     luzOn:"6FB0E0", luzAccion:"3D7EBE", luzOff:"161A24",
     btnTexto:"FFFFFF", histColor1:"E6E6E6", histColor2:"6FB0E0", histColor3:"3D7EBE" })
 global temaCustomIdx := temas.Length
+temas.Push({nombre:"Kitsune", secreto:true, unlock:"kitsune",
+    fondo:"20121F", texto:"FFE9D8", barra:"762943", textoBarra:"FFF0DD", historial:"180F1C",
+    panel:"36203C", cooldown:"FFC175", afk:"CF9DFF", boton:"552640", hover:"7E3556",
+    logo:"FFD18B", luzOn:"FDB969", luzAccion:"FF8668", luzOff:"392137", btnTexto:"FFF1DE",
+    histColor1:"FFE9D8", histColor2:"FFD18B", histColor3:"D9ACFA"})
 global temaCustomHue := 207, temaCustomOscuridad := 75   ; tono (0-360) y oscuridad (0-100) del tema personalizado
 global temaCustomDeco := "", temaCustomAccion := ""   ; decoración (escena) y efecto de acción elegidos ("" = automático)
 global temaCustomLogo := "", temaCustomConservarLogo := 1, temaCustomConservarDeco := 1
@@ -335,8 +341,8 @@ global barraMini := "", miniBarraSubclassCb := 0
 global overlayPartMini := "", particulasMini := [], overlayDecoMini := "", overlayDecoMiniSubCb := 0
 global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnPerfil, btnMini, btnTutorial, btnParches, btnMiniTema
 global btnMiniIniciar := "", btnMiniParar := ""
-global hoverAccent := "", hoverAnimStep := 0, hoverAccentTop := "", hoverAccentHist := ""
-global hoverAccentBot := "", hoverAccentRight := "", hoverAccentBotHist := "", hoverAccentRightHist := ""
+global bordeInferiorMacro := ""
+global hoverAccentHist := "", hoverAccentBotHist := "", hoverAccentRightHist := ""
 global glowTitulo := "", sepEstado := "", sepAccion := ""  ; polish visual estático
 global glowTituloL := "", glowTituloR := ""               ; degradado fade línea título
 global sepEstadoL  := "", sepEstadoR  := ""               ; degradado fade línea estado
@@ -1961,6 +1967,7 @@ EfectoDeTema(t) {
         switch t.unlock {
             case "gojo":    return "estrellas"
             case "sukuna":  return "brasas"
+            case "kitsune": return "brasas"
             case "cosmos":  return "estrellas"
             case "void":    return "estrellas"
             case "solar":   return "brasas"     ; Fénix
@@ -4669,46 +4676,21 @@ PintarEscenaTema(g, w, h, ef, rC, gC, bC, fondoClaro) {
             }
         }
     case "neon":
-        ; Marco de neón parpadeante por los bordes de la ventana
+        ; Acento de neón en el borde inferior.
         flick := (Sin(tNow / 90.0) > -0.85) ? 1.0 : 0.4
         flick *= 0.72 + 0.28 * Sin(tNow / 130.0)
         aG := Round(90 * flick), aC := Round(255 * flick)
         glow := (aG << 24) | (rC << 16) | (gC << 8) | bC
         core := (aC << 24) | (Min(255, rC + 70) << 16) | (Min(255, gC + 70) << 8) | Min(255, bC + 70)
         m := 3
-        bordes := [[m, m, w - m, m], [m, h - m, w - m, h - m], [m, m, m, h - m], [w - m, m, w - m, h - m]]
-        for b in bordes {
-            EscenaLinea(g, glow, b[1], b[2], b[3], b[4], 5)
-        }
-        for b in bordes {
-            EscenaLinea(g, core, b[1], b[2], b[3], b[4], 1.8)
-        }
-        ; Pulsos de corriente recorriendo el marco (2 puntos opuestos en el perímetro)
-        segW := w - 2 * m
-        segH := h - 2 * m
-        per := 2 * (segW + segH)
+        EscenaLinea(g, glow, m, h - m, w - m, h - m, 5)
+        EscenaLinea(g, core, m, h - m, w - m, h - m, 1.8)
+        recorrido := Max(1, w - 2 * m)
         loop 2 {
-            poff := Mod(tNow / 6.0 + (A_Index - 1) * per / 2, per)
-            if (poff < segW) {
-                pxn := m + poff, pyn := m
-            } else if (poff < segW + segH) {
-                pxn := w - m, pyn := m + (poff - segW)
-            } else if (poff < 2 * segW + segH) {
-                pxn := w - m - (poff - segW - segH), pyn := h - m
-            } else {
-                pxn := m, pyn := h - m - (poff - 2 * segW - segH)
-            }
+            pxn := m + Mod(tNow / 6.0 + (A_Index - 1) * recorrido / 2, recorrido)
+            pyn := h - m
             EscenaElipse(g, (110 << 24) | (rC << 16) | (gC << 8) | bC, pxn - 4, pyn - 4, 8, 8)
             EscenaElipse(g, (240 << 24) | (255 << 16) | (255 << 8) | 255, pxn - 2, pyn - 2, 4, 4)
-        }
-        ; Acentos dobles en las 4 esquinas
-        loop 4 {
-            cxn := (A_Index = 1 || A_Index = 3) ? m : w - m
-            cyn := (A_Index <= 2) ? m : h - m
-            dxn := (cxn = m) ? 1 : -1
-            dyn := (cyn = m) ? 1 : -1
-            EscenaLinea(g, core, cxn, cyn + dyn * 3, cxn + dxn * 7, cyn + dyn * 3, 1.2)
-            EscenaLinea(g, core, cxn + dxn * 3, cyn, cxn + dxn * 3, cyn + dyn * 7, 1.2)
         }
     case "oro":
         ; Tesoro: lingotes de oro apilados + destellos + monedas cayendo
@@ -5191,10 +5173,9 @@ InstalarSubclassParticulas() {
     particulasInited := true
 }
 
-; La interfaz ya está creada. La introducción prepara el primer dibujo y
-; reserva un poco de tiempo para presentar el tema antes de revelar la ventana.
+; Presenta el tema durante el primer segundo del arranque.
 MostrarIntroBoot() {
-    global introGui, introRefs, miGui, temas, temaActual, VERSION_ACTUAL
+    global introGui, introRefs, miGui, temas, temaActual, VERSION_VISIBLE
     if IsObject(introGui) || !IsObject(miGui)
         return
     tema := temas[temaActual]
@@ -5203,67 +5184,43 @@ MostrarIntroBoot() {
     acento := MezclarHex("D9E7F5", tema.barra, 0.32)
     introGui := Gui("+AlwaysOnTop -Caption +ToolWindow +Owner" miGui.Hwnd, "BrawlMacro")
     introGui.BackColor := fondo
-    introGui.OnEvent("Escape", (*) => IntroBootTerminar(true))
-    introGui.OnEvent("Close", (*) => IntroBootTerminar(true))
+    introGui.OnEvent("Close", (*) => true)
     introGui.Add("Text", "x0 y0 w400 h3 Background" acento)
     placa := MezclarHex(fondo, acento, 0.11)
     introGui.Add("Text", "x148 y23 w104 h73 Background" placa)
     logo := introGui.Add("Text", "x148 y28 w104 h60 Center Background" placa " c" acento,
         tema.HasProp("logoChar") ? tema.logoChar : Chr(0x2726))
     logo.SetFont("s31", "Segoe UI Symbol")
-    introGui.Add("Text", "x20 y106 w360 h35 Center Background" fondo " cF2F5FB", "BrawlMacro")
+    introGui.Add("Text", "x20 y106 w360 h35 Center Background" fondo " cF2F5FB", "MacroSmart")
         .SetFont("s22 Bold", "Segoe UI Semibold")
-    introGui.Add("Text", "x20 y144 w360 h20 Center Background" fondo " c" acento, tema.nombre "   ·   v" VERSION_ACTUAL)
+    introGui.Add("Text", "x20 y144 w360 h20 Center Background" fondo " c" acento, tema.nombre "   " Chr(0x00B7) "   " VERSION_VISIBLE)
         .SetFont("s9", "Segoe UI")
-    estado := introGui.Add("Text", "x28 y173 w270 h22 Background" fondo " cE3EAF2", "Preparando el tema…")
-    saltar := introGui.Add("Text", "x310 y171 w62 h24 Center +0x201 Background" placa " cF2F5FB", "Saltar")
-    saltar.OnEvent("Click", (*) => IntroBootTerminar(true))
+    introGui.Add("Text", "x28 y173 w344 h22 Center Background" fondo " cE3EAF2", "Preparando el tema")
     pista := MezclarHex(fondo, acento, 0.25)
     introGui.Add("Text", "x28 y204 w344 h5 Background" pista)
     barra := introGui.Add("Text", "x28 y204 w1 h5 Background" acento)
-    introRefs := {inicio:A_TickCount, fase:0, estado:estado, barra:barra}
     introGui.Show("x" x " y" y " w400 h240 NoActivate")
+    introRefs := {inicio:A_TickCount, barra:barra}
     RedondearVentana(introGui.Hwnd, 20)
     SetTimer(IntroBootTick, 33)
+    SetTimer(IntroBootTerminar, -1000)
 }
 
 IntroBootTick() {
     global introGui, introRefs
     if !IsObject(introGui) || !IsObject(introRefs)
         return
-    r := introRefs
-    edad := A_TickCount - r.inicio
-    if (r.fase = 0 && edad >= 400) {
-        r.fase := 1
-        try {
-            PintarLogo()
-            ActualizarEscenaSola()
-        }
-        try r.estado.Text := "Tema preparado"
-    }
-    if (r.fase = 1 && edad >= 2550) {
-        r.fase := 2
-        r.estado.Text := "Listo"
-    }
-    tramo := Min(1.0, edad / 4000)
-    try r.barra.Move(,, Max(1, Round(344 * tramo)))
-    if (edad >= 4000)
-        IntroBootTerminar(false)
+    tramo := Min(1.0, (A_TickCount - introRefs.inicio) / 1000)
+    try introRefs.barra.Move(,, Max(1, Round(344 * tramo)))
 }
 
-IntroBootTerminar(saltada := false) {
+IntroBootTerminar() {
     global introGui, introRefs
     SetTimer(IntroBootTick, 0)
     if !IsObject(introGui)
         return
     guiActiva := introGui
     introGui := "", introRefs := 0
-    if !saltada {
-        loop 8 {
-            try WinSetTransparent(255 - A_Index * 30, guiActiva)
-            Sleep(20)
-        }
-    }
     try guiActiva.Destroy()
 }
 
@@ -6150,7 +6107,7 @@ barraHistorial := historialGui.Add("Text", "x0 y0 w270 h25 Background" colorBarr
 barraHistorial.SetFont("s11 c" colorTextoBarra " Bold", "Segoe UI Semibold")
 ; Combinado: primero registra el click para el egg de Nika, LUEGO arrastra
 ; (si arrastra antes, el drag modal de Windows bloquea el segundo handler)
-barraHistorial.OnEvent("Click", (*) => (ClickBarraHistorialNika(), ArrastrarHistorial()))
+barraHistorial.OnEvent("Click", (*) => (ClickBarraHistorialNika(), ArrastrarGenerico(historialGui)))
 
 ; Sin WS_VSCROLL: el RichEdit no dibuja NINGUNA scrollbar nativa.
 ; La rueda del ratón se gestiona via hotkey #HotIf más abajo, que envía
@@ -6335,9 +6292,9 @@ if (enDescanso) {
     AgregarHistorial(Chr(0x1F4A4) " Macro reiniciado durante el descanso — Brawlhalla cerrado, esperando para reanudar", "FF8800")
 }
 
-barra := miGui.Add("Text", "x0 y0 w400 h25 Background" colorBarra " Center", "MacroSmart v32")
+barra := miGui.Add("Text", "x0 y0 w400 h25 Background" colorBarra " Center", "MacroSmart " VERSION_VISIBLE)
 barra.SetFont("s13 c" colorTextoBarra " Bold", "Segoe UI Semibold")
-ConfigurarBarraPanel(barra, Cerrar)
+barra.OnEvent("Click", ArrastrarGenerico.Bind(miGui))
 miGui.OnEvent("Close", Cerrar)
 
 ; Boton de perfil — pequeñito al lado izquierdo del reset.
@@ -6406,11 +6363,7 @@ sepAccionL  := miGui.Add("Text", "x0 y170 w0 h0", "")
 sepAccion   := miGui.Add("Text", "x40  y170 w320 h1 Background" MezclarHex(colorBarra, colorFondoPrincipal, 0.55), "")
 sepAccionR  := miGui.Add("Text", "x0 y170 w0 h0", "")
 
-; Franjas de acento para hover — 4 lados (izquierda, derecha, arriba, abajo)
-hoverAccent      := miGui.Add("Text", "x-20 y-20 w5 h0 Background" colorBarra, "")
-hoverAccentTop   := miGui.Add("Text", "x-20 y-20 w0 h4 Background" colorBarra, "")
-hoverAccentBot   := miGui.Add("Text", "x-20 y-20 w0 h4 Background" colorBarra, "")
-hoverAccentRight := miGui.Add("Text", "x-20 y-20 w5 h0 Background" colorBarra, "")
+bordeInferiorMacro := miGui.Add("Text", "x12 y238 w376 h2 Background" colorBarra)
 
 for btn in [btnTema, btnHistorial, btnReset, btnMin]
     btn.SetFont("s11 c" colorBtnTexto " Bold", "Segoe UI Symbol")
@@ -6457,6 +6410,9 @@ timerLabel.OnEvent("Click", ClickTimer)
 
 miGui.Show("w400 h240")
 RedondearVentana(miGui.Hwnd, 20)
+; DWMWA_BORDER_COLOR = DWMWA_COLOR_NONE (Windows 11).
+sinBorde := 0xFFFFFFFE
+try DllCall("dwmapi\DwmSetWindowAttribute", "Ptr", miGui.Hwnd, "UInt", 34, "UInt*", &sinBorde, "UInt", 4, "Int")
 RedondearControl(btnPerfil, 7)
 for _btn in [btnReset, btnMin]
     RedondearControl(_btn, 10)
@@ -7223,6 +7179,7 @@ ClickDestruccionesSukuna(*) {
 ; ===== BACKUP ROBUSTO DE EGGS (UTF-8 — inmune a problemas de codificación del .ini) =====
 CargarEggsBackup() {
     global eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado
+    global eggKitsuneDesbloqueado
     global eggSolarDesbloqueado, eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado, eggsBackupPath
     global eggGojoDesbloqueado, eggSukunaDesbloqueado, eggLeyendasDesbloqueado
     if (!FileExist(eggsBackupPath))
@@ -7249,6 +7206,8 @@ CargarEggsBackup() {
             eggGojoDesbloqueado := true
         if (InStr(txt, "sukuna"))
             eggSukunaDesbloqueado := true
+        if (InStr(txt, "kitsune"))
+            eggKitsuneDesbloqueado := true
     }
 }
 
@@ -7274,6 +7233,7 @@ GuardarTextoCompleto(ruta, texto, codificacion := "UTF-8") {
 
 GuardarEggsBackup() {
     global eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado
+    global eggKitsuneDesbloqueado
     global eggSolarDesbloqueado, eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado, eggsBackupPath
     global eggGojoDesbloqueado, eggSukunaDesbloqueado, eggLeyendasDesbloqueado
     txt := ""
@@ -7297,6 +7257,8 @@ GuardarEggsBackup() {
         txt .= "gojo`n"
     if (eggSukunaDesbloqueado)
         txt .= "sukuna`n"
+    if eggKitsuneDesbloqueado
+        txt .= "kitsune`n"
     try GuardarTextoCompleto(eggsBackupPath, txt)
     catch Error as err
         ManejarErrorGlobal(err, "Return")
@@ -7305,6 +7267,7 @@ GuardarEggsBackup() {
 ; Devuelve true si el usuario puede usar este tema (no-secreto o secreto desbloqueado).
 PuedeUsarTema(t) {
     global eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado
+    global eggKitsuneDesbloqueado
     global eggSolarDesbloqueado, eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado
     global eggGojoDesbloqueado, eggSukunaDesbloqueado, eggLeyendasDesbloqueado
     if (!t.HasProp("secreto") || !t.secreto)
@@ -7322,6 +7285,7 @@ PuedeUsarTema(t) {
         case "leyendas": return eggLeyendasDesbloqueado
         case "gojo":     return eggGojoDesbloqueado
         case "sukuna":   return eggSukunaDesbloqueado
+        case "kitsune":  return eggKitsuneDesbloqueado
     }
     return false
 }
@@ -7338,6 +7302,7 @@ BuscarTemaPorUnlock(unlockId) {
 
 LeerTemaGuardado() {
     global configPath, temas, eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado
+    global eggKitsuneDesbloqueado
     global eggSolarDesbloqueado, eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado, VERSION_ACTUAL
     global eggGojoDesbloqueado, eggSukunaDesbloqueado, eggLeyendasDesbloqueado
     eggDesbloqueado        := Integer(IniRead(configPath, "Egg",        "Desbloqueado", "0")) = 1
@@ -7350,6 +7315,7 @@ LeerTemaGuardado() {
     eggLeyendasDesbloqueado := Integer(IniRead(configPath, "EggLeyendas", "Desbloqueado", "0")) = 1
     eggGojoDesbloqueado    := Integer(IniRead(configPath, "EggGojo",    "Desbloqueado", "0")) = 1
     eggSukunaDesbloqueado  := Integer(IniRead(configPath, "EggSukuna",  "Desbloqueado", "0")) = 1
+    eggKitsuneDesbloqueado := IniRead(configPath, "EggKitsune", "Desbloqueado", "0") = "1"
     ; Fallback: si el .ini está corrupto o en UTF-16, leer del backup UTF-8
     CargarEggsBackup()
     ; Re-guardar al backup para mantenerlo sincronizado
@@ -8325,6 +8291,16 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x1F98A), tit: "MacroSmart v50",
+      txt: "Nuevo tema secreto: Kitsune, con máscara de zorro, fuegos fatuos y un santuario al fondo.`n`n"
+         . "Seis logros nuevos. El panel Temas incorpora los ajustes de tamaño y favoritos de las versiones recientes." },
+
+    { ico: Chr(0x2605), tit: "Parche v32.21.2",
+      txt: "Azar y Todos ocupan menos en la barra de Temas. Las estrellas de favoritos dejan más espacio a los nombres y los logos." },
+
+    { ico: Chr(0x1F3A8), tit: "Parche v32.21.1",
+      txt: "Intro de un segundo. Temas compacto con Azar a la izquierda, Todos a la derecha y el color del primer tema visible. La ventana principal conserva el borde inferior. El doble clic no cierra el macro ni el historial." },
+
     { ico: Chr(0x1F3AE), tit: "Parche v32.21.0",
       txt: "Retirados dos perfiles obsoletos. Las pistas de Logros ocupan menos y tienen más espacio. Un doble clic en la barra de Temas cierra el panel." },
 
@@ -8626,13 +8602,12 @@ CerrarParches(*) {
 AbrirPanelTemas(*) {
     global temaGui, temaGuiVisible, temaCardData, temaPanel, temaActual, temas, configPath
     global colorBarra, colorTextoBarra, colorFondoPrincipal, colorTextoPrincipal
-    global colorBotonNormal, colorBtnTexto
     if temaGuiVisible {
         CerrarPanelTemas()
         return
     }
 
-    ancho := 312, alto := 296
+    ancho := 264, alto := 240
     temaGui := Gui("+AlwaysOnTop -Caption +ToolWindow", "Temas")
     temaGui.BackColor := colorFondoPrincipal
     temaGui.SetFont("s9 c" colorTextoPrincipal, "Segoe UI")
@@ -8640,13 +8615,13 @@ AbrirPanelTemas(*) {
     temaPanel := {filas:[], resultados:[], offset:0,
         favoritos:CargarTemasFavoritos(IniRead(configPath, "Tema", "Favoritos", "")), soloFavoritos:false}
 
-    barra := temaGui.Add("Text", "x0 y0 w312 h31 +0x201 Background" colorBarra " c" colorTextoBarra, "   Temas")
-    barra.SetFont("s10 Bold", "Segoe UI Semibold")
+    barra := temaGui.Add("Text", "x0 y0 w" ancho " h28 +0x201 +0x04000000 Background" colorBarra " c" colorTextoBarra, "Temas")
+    barra.SetFont("s9 Bold", "Segoe UI Semibold")
     temaPanel.barra := barra
 
-    estiloBoton := " +0x201 Background" colorBotonNormal " c" colorBtnTexto
-    temaPanel.filtro := temaGui.Add("Text", "x8 y38 w144 h26" estiloBoton, "Todos")
-    temaPanel.azar := temaGui.Add("Text", "x160 y38 w144 h26" estiloBoton)
+    estiloBoton := " +0x201 Background" colorBarra " c" colorTextoBarra
+    temaPanel.azar := temaGui.Add("Text", "x8 y5 w39 h18" estiloBoton)
+    temaPanel.filtro := temaGui.Add("Text", "x209 y5 w47 h18" estiloBoton, "Todos")
     temaPanel.filtro.OnEvent("Click", AlternarFiltroFavoritos)
     temaPanel.azar.OnEvent("Click", AlternarTemaAleatorio)
     ActualizarBotonTemaAleatorio()
@@ -8654,13 +8629,13 @@ AbrirPanelTemas(*) {
     semilla := {tema: temas[temaActual], nombre: temas[temaActual].nombre}
     loop 5 {
         fila := A_Index
-        y := 72 + (fila - 1) * 44
-        tarjeta := temaGui.Add("Text", "x8 y" y " w296 h42 +0x201 Hidden", "")
+        y := 32 + (fila - 1) * 41
+        tarjeta := temaGui.Add("Text", "x7 y" y " w250 h38 +0x201 Hidden", "")
         tarjeta.OnEvent("Click", ElegirFilaTema.Bind(fila))
         InstalarSubclassTemaCard(tarjeta, semilla, false)
         temaPanel.filas.Push({tarjeta:tarjeta, entrada:0})
     }
-    temaPanel.vacio := temaGui.Add("Text", "x18 y128 w276 h62 Center Hidden", "Marca una estrella para guardar un favorito.")
+    temaPanel.vacio := temaGui.Add("Text", "x14 y95 w236 h54 +0x200 Center Hidden", "Marca una estrella para guardar un favorito.")
 
     guardadoX := IniRead(configPath, "Pos", "TemaX", "")
     guardadoY := IniRead(configPath, "Pos", "TemaY", "")
@@ -8675,9 +8650,10 @@ AbrirPanelTemas(*) {
     temaGui.Show("w" ancho " h" alto " " posicion)
     RedondearVentana(temaGui.Hwnd, 14)
     for boton in [temaPanel.filtro, temaPanel.azar] {
-        boton.SetFont("s9", "Segoe UI Semibold")
-        RegistrarHover(boton, () => colorBotonNormal)
-        RedondearControl(boton, 7)
+        boton.SetFont("s8", "Segoe UI Semibold")
+        RegistrarHover(boton, () => temaPanel.paleta.barra,
+            () => MezclarHex(temaPanel.paleta.barra, temaPanel.paleta.textoBarra, 0.18))
+        RedondearControl(boton, 5)
     }
     OnMessage(0x20A, ManejarScrollTema)
 }
@@ -8769,7 +8745,7 @@ ResultadosSelectorTemas(catalogo, favoritos, soloFavoritos) {
 AlternarFiltroFavoritos(*) {
     global temaPanel
     temaPanel.soloFavoritos := !temaPanel.soloFavoritos
-    temaPanel.filtro.Text := temaPanel.soloFavoritos ? (Chr(0x2605) " Favoritos") : "Todos"
+    temaPanel.filtro.Text := temaPanel.soloFavoritos ? (Chr(0x2605) " Fav.") : "Todos"
     ActualizarPanelTemas(true)
 }
 
@@ -8793,8 +8769,8 @@ ElegirFilaTema(numero, tarjeta, *) {
 }
 
 ZonaFavoritoTema(ancho, alto) {
-    escala := alto / 42.0
-    return {x: ancho - Round(28 * escala), y: 0, w: Round(24 * escala), h: Round(24 * escala)}
+    escala := alto / 38.0
+    return {x: ancho - Round(19 * escala), y: 0, w: Round(16 * escala), h: Round(18 * escala)}
 }
 
 AlternarTemaFavorito(entrada) {
@@ -8832,6 +8808,7 @@ ActualizarPanelTemas(reiniciar := false, *) {
         DllCall("InvalidateRect", "Ptr", fila.tarjeta.Hwnd, "Ptr", 0, "Int", 1)
     }
     panel.vacio.Visible := total = 0
+    AplicarTemaAlPanelTemas(total ? panel.resultados[panel.offset + 1].tema : temas[temaActual])
 }
 
 DesplazarPanelTemas(paso, *) {
@@ -8859,15 +8836,18 @@ ManejarScrollTema(wParam, lParam, msg, hwnd) {
 }
 
 AplicarTemaAlPanelTemas(tema) {
-    global temaGuiVisible, temaGui, temaPanel
-    if !temaGuiVisible
-        return
+    global temaGui, temaPanel, hoverActual, hoverBreathBase
+    temaPanel.paleta := tema
     temaGui.BackColor := tema.fondo
     temaPanel.barra.Opt("Background" tema.barra " c" tema.textoBarra)
     temaPanel.vacio.Opt("c" tema.texto)
-    estilo := "Background" tema.boton " c" tema.btnTexto
-    temaPanel.filtro.Opt(estilo)
-    temaPanel.azar.Opt(estilo)
+    estilo := "Background" tema.barra " c" tema.textoBarra
+    for boton in [temaPanel.azar, temaPanel.filtro] {
+        boton.Opt(estilo)
+        AplicarRegion(boton)
+        if (boton = hoverActual)
+            hoverActual := "", hoverBreathBase := ""
+    }
 }
 
 TemaAleatorioActivado() {
@@ -8877,7 +8857,7 @@ TemaAleatorioActivado() {
 
 ActualizarBotonTemaAleatorio() {
     global temaPanel
-    temaPanel.azar.Text := TemaAleatorioActivado() ? "Azar: Sí" : "Azar: No"
+    temaPanel.azar.Text := TemaAleatorioActivado() ? ("Azar " Chr(0x2022)) : "Azar"
 }
 
 AlternarTemaAleatorio(*) {
@@ -8928,10 +8908,28 @@ ElegirTema(entry) {
     temaActual := entry.idx
     TransicionTema(entry.tema)
     GuardarTema()
-    ToolTip("Tema: " entry.nombre)
+    kitsuneNuevo := ComprobarRutaKitsune(entry.nombre)
+    ToolTip("Tema: " (kitsuneNuevo ? "Kitsune desbloqueado" : entry.nombre))
     SetTimer(() => ToolTip(), -900)
     ; Actualizar el panel 160ms después (asíncrono, no bloquea el hilo)
     SetTimer(() => ActualizarPanelTemas(), -160)
+}
+
+ComprobarRutaKitsune(nombre) {
+    global eggKitsuneDesbloqueado, configPath
+    static paso := 0
+    if eggKitsuneDesbloqueado
+        return false
+    if (paso = 2 && nombre = "Atardecer") {
+        IniWrite(1, configPath, "EggKitsune", "Desbloqueado")
+        eggKitsuneDesbloqueado := true
+        GuardarEggsBackup()
+        AgregarHistorial("Tema secreto desbloqueado: Kitsune", "FFD18B")
+        SetTimer(VerificarLogros, -1)
+        return true
+    }
+    paso := nombre = "Atardecer" ? 1 : (paso = 1 && nombre = "Noche" ? 2 : 0)
+    return false
 }
 
 CambiarTema(*) {
@@ -9381,7 +9379,7 @@ PintarTemaCard(hdc, w, h, data) {
     swSize := 11.0
     swGap := 4.0
     totalSw := swSize * swatches.Length + swGap * (swatches.Length - 1)
-    swStartX := Min(w - 40.0, zonaFavorito.x - 12.0) - totalSw
+    swStartX := zonaFavorito.x - Round(5 * h / 38.0) - totalSw
     swY := h - 4.0
     family := 0
     DllCall("gdiplus\GdipCreateFontFamilyFromName", "WStr", "Segoe UI", "Ptr", 0, "Ptr*", &family)
@@ -9469,8 +9467,8 @@ PintarIndicadoresTarjetaTema(g, h, data, fondoHex, zona) {
         return
 
     fuente := 0
-    escala := h / 42.0
-    DllCall("gdiplus\GdipCreateFont", "Ptr", familia, "Float", 11.0 * escala, "Int", 0, "Int", 0, "Ptr*", &fuente)
+    escala := h / 38.0
+    DllCall("gdiplus\GdipCreateFont", "Ptr", familia, "Float", 9.0 * escala, "Int", 0, "Int", 0, "Ptr*", &fuente)
     if fuente {
         formato := 0
         DllCall("gdiplus\GdipCreateStringFormat", "Int", 0, "Int", 0, "Ptr*", &formato)
@@ -9482,7 +9480,7 @@ PintarIndicadoresTarjetaTema(g, h, data, fondoHex, zona) {
         NumPut("Float", zona.y, rect, 4)
         NumPut("Float", zona.w, rect, 8)
         NumPut("Float", zona.h, rect, 12)
-        aplique := (data.favorito || data.hovered) ? data.tema.texto : MezclarHex(fondoHex, data.tema.texto, 0.62)
+        aplique := (data.favorito || data.hovered) ? data.tema.texto : MezclarHex(fondoHex, data.tema.texto, 0.50)
         pincel := 0
         DllCall("gdiplus\GdipCreateSolidFill", "UInt", 0xFF000000 | Integer("0x" aplique), "Ptr*", &pincel)
         DllCall("gdiplus\GdipDrawString", "Ptr", g, "WStr", Chr(data.favorito ? 0x2605 : 0x2606),
@@ -9587,7 +9585,7 @@ TransicionPaso() {
     global luzActiva, luzAccion, luzApagado, historialBox, separadorHistorial
     global glowTitulo, glowTituloL, glowTituloR, sepEstado, sepEstadoL, sepEstadoR, sepAccion, sepAccionL, sepAccionR, activo
     global btnTutorial, cicloLabel
-    global hoverAccent, hoverAccentTop, hoverAccentBot, hoverAccentRight
+    global bordeInferiorMacro
     global hoverAccentHist, hoverAccentBotHist, hoverAccentRightHist
     global modoMini, miniGui, btnMiniIniciar, btnMiniParar, logoMacroMini
     global historialVisible
@@ -9743,7 +9741,7 @@ TransicionPaso() {
     if (IsObject(cicloLabel)) {
         cicloLabel.Opt("Background" cFondo " c" cTexto)
     }
-    for acc in [hoverAccent, hoverAccentTop, hoverAccentBot, hoverAccentRight, hoverAccentHist, hoverAccentBotHist, hoverAccentRightHist] {
+    for acc in [bordeInferiorMacro, hoverAccentHist, hoverAccentBotHist, hoverAccentRightHist] {
         if (IsObject(acc))
             acc.Opt("Background" cBarra)
     }
@@ -9890,14 +9888,7 @@ AplicarTema(tema, guardar := true, fromTrans := false) {
     }
     if (IsObject(separadorHistorial))
         separadorHistorial.Opt("Background" MezclarHex(colorBarra, colorFondoPrincipal, 0.45))
-    if (IsObject(hoverAccent))
-        hoverAccent.Opt("Background" colorBarra)
-    if (IsObject(hoverAccentTop))
-        hoverAccentTop.Opt("Background" colorBarra)
-    if (IsObject(hoverAccentBot))
-        hoverAccentBot.Opt("Background" colorBarra)
-    if (IsObject(hoverAccentRight))
-        hoverAccentRight.Opt("Background" colorBarra)
+    bordeInferiorMacro.Opt("Background" colorBarra)
     if (IsObject(hoverAccentHist))
         hoverAccentHist.Opt("Background" colorBarra)
     if (IsObject(hoverAccentBotHist))
@@ -9989,7 +9980,7 @@ AplicarTema(tema, guardar := true, fromTrans := false) {
             try ActualizarEscenaSola()
         }
     }
-    AplicarTemaAlPanelTemas(tema)
+    ActualizarPanelTemas()
     TestTrace("AT ok")
 }
 
@@ -11446,10 +11437,6 @@ ActualizarTimer(*) {
     minutos := Floor(total / 60000)
     segundos := Floor(total / 1000) - (minutos * 60)
     timerLabel.Value := Chr(0x23F0) " " Format("{:02}:{:02}", minutos, segundos)
-}
-
-ArrastrarHistorial(*) {
-    PostMessage(0xA1, 2,,, "A")
 }
 
 ; ===== HISTORIAL =====
@@ -13081,6 +13068,8 @@ DefinirLogros() {
         { id: "themePremium", nombre: "El elegido",            desc: "Una corona no se forja con una sola joya.",             icono: Chr(0x1F48E), desbloqueado: false, pagina: 0 },
         { id: "themeGojo",    nombre: "The Honored One",       desc: "El infinito nace donde chocan dos fuerzas.",                            icono: Chr(0x267E), desbloqueado: false, pagina: 0 },
         { id: "themeSukuna",  nombre: "King of Curses",        desc: "El rey reconoce su propia marca.",                            icono: Chr(0x26E9), desbloqueado: false, pagina: 0 },
+        { id:"themeKitsune", nombre:"Nueve colas", desc:"La noche duerme entre dos ocasos.", icono:Chr(0x1F98A), desbloqueado:false, pagina:0 },
+        { id:"archivoSecreto", nombre:"Archivo oculto", desc:"Descubre cinco secretos de temas.", icono:Chr(0x1F5DD), desbloqueado:false, pagina:0 },
         { id: "gamerpack",    nombre: "Pack Gamer",            desc: "Una jugada aislada no hace leyenda.",     icono: Chr(0x1F3AE), desbloqueado: false, pagina: 0 },
         { id: "leyendaspack", nombre: "Pack Leyendas",         desc: "Hasta un relámpago puede dejar huella.", icono: Chr(0x1F4FA), desbloqueado: false, pagina: 0 },
         { id: "kiko",         nombre: "kiko",                  desc: "Llega a 67 secuencias",            icono: Chr(0x1F60E), desbloqueado: false, pagina: 1 },
@@ -13105,6 +13094,10 @@ DefinirLogros() {
         { id:"temaSorpresa", nombre:"Tema sorpresa", desc:"Activa el tema al azar", icono:Chr(0x1F3B2), desbloqueado:false, pagina:4 },
         { id:"visitaGaleria", nombre:"Ojo de diseñador", desc:"Abre la galería de temas", icono:Chr(0x1F3A8), desbloqueado:false, pagina:4 },
         { id:"ruta25", nombre:"Buen ritmo", desc:"Completa 25 secuencias", icono:Chr(0x1F3AF), desbloqueado:false, pagina:4 },
+        { id:"coleccionDiez", nombre:"Vitrina personal", desc:"Guarda diez temas favoritos.", icono:Chr(0x1F5BC), desbloqueado:false, pagina:4 },
+        { id:"primerTemaPropio", nombre:"Firma propia", desc:"Guarda un tema personalizado.", icono:Chr(0x1F58C), desbloqueado:false, pagina:4 },
+        { id:"mediaHora", nombre:"Media hora", desc:"Acumula 30 minutos en una sesión.", icono:Chr(0x23F1), desbloqueado:false, pagina:4 },
+        { id:"ruta500", nombre:"Medio millar", desc:"Completa 500 secuencias.", icono:Chr(0x1F3C5), desbloqueado:false, pagina:4 },
         { id:"ruta250", nombre:"Constancia", desc:"Completa 250 secuencias", icono:Chr(0x1F4C8), desbloqueado:false, pagina:4 }
     ]
 }
@@ -13122,6 +13115,7 @@ GuardarLogro(id) {
 
 VerificarLogros() {
     global logros, configPath
+    global eggKitsuneDesbloqueado
     global totalSecuenciasGuardadas, contadorSecuencias
     global totalHorasGuardadas, totalDestruccionGuardada, contadorDestruccion
     global streakMax, tiempoAcumulado, tiempoInicio, timerActivo, totalCriticos
@@ -13133,11 +13127,20 @@ VerificarLogros() {
     sesionHoras := tiempoAcumulado / 3600000.0
     if (timerActivo)
         sesionHoras += (A_TickCount - tiempoInicio) / 3600000.0
-    eggsCount := (eggDesbloqueado ? 1 : 0) + (eggVoidDesbloqueado ? 1 : 0) + (eggShadowDesbloqueado ? 1 : 0)
-                 + (eggSolarDesbloqueado ? 1 : 0) + (eggBlancoDesbloqueado ? 1 : 0) + (eggPremiumDesbloqueado ? 1 : 0)
-                 + (eggGamerDesbloqueado ? 1 : 0) + (eggLeyendasDesbloqueado ? 1 : 0)
+    secretos := [eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado, eggSolarDesbloqueado,
+        eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado, eggLeyendasDesbloqueado,
+        eggGojoDesbloqueado, eggSukunaDesbloqueado, eggKitsuneDesbloqueado]
+    eggsCount := 0
+    for desbloqueado in secretos
+        eggsCount += desbloqueado ? 1 : 0
     favoritos := CargarTemasFavoritos(IniRead(configPath, "Tema", "Favoritos", "")).Count
     cumplidos := Map(
+        "themeKitsune", eggKitsuneDesbloqueado,
+        "archivoSecreto", eggsCount >= 5,
+        "coleccionDiez", favoritos >= 10,
+        "primerTemaPropio", IniRead(configPath, "Stats", "TemaPropioGuardado", "0") = "1",
+        "mediaHora", sesionHoras >= 0.5,
+        "ruta500", totalSecs >= 500,
         "primerFavorito", favoritos >= 1,
         "coleccionCinco", favoritos >= 5,
         "temaSorpresa", TemaAleatorioActivado(),
@@ -13156,7 +13159,7 @@ VerificarLogros() {
         "lucky",         totalCriticos >= 1,
         "luckyMax",      totalCriticos >= 50,
         "coleccionista", eggsCount >= 3,
-        "godmode",       eggsCount >= 8,
+        "godmode",       eggsCount = secretos.Length,
         "gamerpack",     eggGamerDesbloqueado,
         "leyendaspack",  eggLeyendasDesbloqueado,
         "themeShadow",   eggShadowDesbloqueado,
@@ -14854,7 +14857,7 @@ ToggleHumanizar() {
 ; para que cambiar de categoría no recoloque la ventana.
 AbrirCentroPersonalizacion(*) {
     global centroPersGui, centroPersVisible, centroPersCat, centroPersX, centroPersY
-    global abrirBrawlAlIniciar, humanizarActivo, VERSION_ACTUAL
+    global abrirBrawlAlIniciar, humanizarActivo, VERSION_VISIBLE
     global colorFondoPrincipal, colorTextoPrincipal, colorBarra, colorTextoBarra, colorBotonNormal, colorBtnTexto
     if (centroPersVisible && IsObject(centroPersGui)) {
         CerrarCentroPersonalizacion()
@@ -14892,7 +14895,7 @@ AbrirCentroPersonalizacion(*) {
         aRedondear.Push({c: b, r: 12})
         ySb += 54
     }
-    lblVer := g.Add("Text", "x10 y" (H - 24) " w" (SBW - 20) " h16 Center BackgroundTrans c" sep, "MacroSmart v" VERSION_ACTUAL)
+    lblVer := g.Add("Text", "x10 y" (H - 24) " w" (SBW - 20) " h16 Center BackgroundTrans c" sep, "MacroSmart " VERSION_VISIBLE)
     lblVer.SetFont("s7", "Segoe UI")
 
     ; separador vertical sidebar/contenido
@@ -16210,6 +16213,7 @@ EditorTemaAplicar(*) {
     GuardarTema()
     editorTemaCampos["guardado"] := estado
     editorTemaCampos["estado"].Text := "Tema guardado y activo"
+    try IniWrite(1, configPath, "Stats", "TemaPropioGuardado")
     AgregarHistorial(Chr(0x1F3A8) " Tema personalizado aplicado", "")
 }
 
@@ -16425,6 +16429,21 @@ PintarEmblemaTema(g, w, h) {
 
 ModeloEmblema(nombre) {
     switch nombre {
+        case "Kitsune":
+            return {nombre:nombre, paleta:"311B32 762943 E26654 FFB76B FFF0D8 9773CE FFDE93", capas:[
+                "5|-1|1|0 0 0 0 0 0|M 30 80 C 41 83 56 83 68 80 C 59 87 39 88 30 80 Z",
+                "1|5|1.3|0 0 0 0 0 0|M 39 75 C 13 74 5 54 11 35 C 16 48 25 53 36 49 L 48 67 Z",
+                "1|5|1.3|0 0 0 0 0 0|M 56 76 C 82 75 91 56 86 35 C 80 46 73 52 63 48 L 48 67 Z",
+                "2|3|1|0 0 0 0 0 0|M 8 56 C 3 35 15 28 16 19 C 22 32 19 39 14 46 C 17 45 21 41 23 37 C 24 49 17 56 8 56 Z",
+                "2|3|1|0 0 0 0 0 0|M 88 56 C 94 35 81 28 80 19 C 74 32 77 39 82 46 C 79 45 75 41 73 37 C 72 49 79 56 88 56 Z",
+                "4|3|1.65|0 0 0 0 0 0|M 23 48 L 23 14 C 32 17 39 25 43 34 L 53 34 C 58 26 65 17 73 14 L 73 48 L 80 56 L 71 59 C 67 72 57 77 48 82 C 39 77 29 72 25 59 L 16 56 Z",
+                "1|-1|1|0 0 0 0 0 0|M 27 22 C 32 26 36 30 38 36 L 28 41 Z M 69 22 C 64 26 60 30 58 36 L 68 41 Z",
+                "2|-1|1|0 0 0 0 0 0|M 22 49 C 29 46 36 48 42 54 L 33 53 L 26 55 Z M 74 49 C 67 46 60 48 54 54 L 63 53 L 70 55 Z",
+                "0|-1|1|0 0 0 0 0 0|M 26 56 C 31 53 37 54 41 59 C 35 61 30 60 26 56 Z M 70 56 C 65 53 59 54 55 59 C 61 61 66 60 70 56 Z",
+                "2|-1|1|0 0 0 0 0 0|M 48 37 L 53 43 L 48 50 L 43 43 Z M 30 63 L 37 65 L 34 68 Z M 66 63 L 59 65 L 62 68 Z",
+                "0|-1|1|0 0 0 0 0 0|M 43 69 C 45 67 51 67 53 69 L 48 74 Z",
+                "6|-1|1|0 0 0 0 0 0|M 48 4 L 51 11 L 58 14 L 51 17 L 48 24 L 45 17 L 38 14 L 45 11 Z"
+            ]}
         case "Monocromo":
             return {nombre:nombre, paleta:"181B23 404556 768095 ABB6C6 EEF1EB 595B60 D6DBE0", capas:[
                 "6|-1|1|0 0 0 0 0 0|M 72.00 83.00 C 72.00 84.88 61.25 86.40 48.00 86.40 C 34.75 86.40 24.00 84.88 24.00 83.00 C 24.00 81.12 34.75 79.60 48.00 79.60 C 61.25 79.60 72.00 81.12 72.00 83.00 Z",
@@ -17946,6 +17965,16 @@ DatosVisualesTema(nombre) {
 
 GenerarDatosVisualesTema(nombre) {
     switch nombre {
+        case "Kitsune":
+            return {id:nombre, particula:"M 12 2 C 18 7 21 10 20 15 C 19 20 12 23 7 20 C 2 17 5 13 8 11 C 8 15 11 16 13 13 C 15 11 13 8 12 2 Z", vx:[-13, 13], vy:[-36, -14], spin:0.018, sway:1.55,
+                escena:{nombre:nombre, paleta:"311B32 762943 E26654 FFB76B FFE0AF", capas:[
+                "0|-1|1|0 0 0 0 0 0|M 0 96 L 0 86 C 17 76 25 95 43 89 C 63 82 76 75 96 87 L 96 96 Z",
+                "1|4|0.65|0 0 0 0 0 0|M 0 96 L 0 92 C 16 85 26 99 47 93 C 68 88 80 82 96 91 L 96 96 Z",
+                "2|3|0.65|0 0 0 0 0 0|M 28 92 L 28 78 L 25 78 L 26 76 L 44 76 L 45 78 L 42 78 L 42 92 L 40 92 L 40 82 L 30 82 L 30 92 Z",
+                "-1|3|0.85|0 0 0 0 0 0|M 24 74 C 28 75 40 75 46 74 M 51 88 C 61 91 68 83 80 85",
+                "4|-1|1|0 0 0 0 0 0|M 64 78 L 65 74 L 66 78 L 70 79 L 66 80 L 65 84 L 64 80 L 60 79 Z M 11 83 L 12 79 L 13 83 L 17 84 L 13 85 L 12 89 L 11 85 L 7 84 Z",
+                "4|-1|1|0 0 0 0 0 0|M 84 80 L 85 76 L 86 80 L 89 81 L 86 82 L 85 86 L 84 82 L 81 81 Z"
+                ]}}
         case "Monocromo":
             return {id:nombre, particula:"M 2 2 L 12 2 L 12 12 L 2 12 Z M 12 12 L 22 12 L 22 22 L 12 22 Z", vx:[2, 22], vy:[6, 20], spin:0.03, sway:1,
                 escena:{nombre:nombre, paleta:"A6A8AF A8AEBA C9D0D8 747474 5A5A5A", capas:[

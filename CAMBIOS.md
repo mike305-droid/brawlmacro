@@ -1,5 +1,22 @@
 # Cambios de BrawlMacro
 
+## 50.0.0 | MacroSmart v50
+
+- Kitsune, tema secreto con máscara de zorro, fuego fatuo y un santuario en el fondo.
+- Seis logros nuevos de secretos, favoritos, personalización y progreso.
+- Incluye la intro breve y los cambios de Temas, botones y bordes de las versiones 32.21.1 y 32.21.2.
+
+## 32.21.2
+
+- Azar y Todos integrados en la barra de Temas con menos contraste y un tamaño más discreto.
+- Estrellas de favoritos más pequeñas y pegadas a la esquina para dejar más espacio al nombre y al logo.
+
+## 32.21.1
+
+- Intro de un segundo sin el botón Saltar.
+- Temas compacto con Azar a la izquierda, Todos a la derecha y la paleta del primer tema visible.
+- Borde inferior en la ventana principal y cierre por doble clic desactivado en la ventana principal y el historial.
+
 ## 32.21.0
 
 - Quedan cuatro perfiles. Una selección antigua retirada pasa a TCT y espera a que se pulse Iniciar.
