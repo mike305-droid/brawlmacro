@@ -54,7 +54,7 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global pausaPorVentana := false, juegoEnPrimerPlano := false, generacionEntrada := 0
 
-global VERSION_ACTUAL := "32.18.0"
+global VERSION_ACTUAL := "32.18.1"
 
 
 ; ===== TEMAS =====
@@ -8349,6 +8349,11 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x1F527), tit: "Parche v32.18.1",
+      txt: "• Corregido el error al comparar versiones en Update.`n"
+         . "• parches.txt publica solo el número de versión para admitir actualizadores antiguos.`n"
+         . "• Las notas de las versiones se encuentran aquí y en CAMBIOS.md." },
+
     { ico: Chr(0x2726), tit: "Parche v32.18",
       txt: "• Intro de cuatro segundos con opción de saltarla.`n"
          . "• Instalaciones nuevas con el decorado y los efectos opcionales apagados.`n"
@@ -14087,7 +14092,9 @@ ComprobarVersionRemota(lblVer, lblEstado, btnAct) {
             }
             return
         }
-        verRemota := Trim(whr.ResponseText, " `t`r`n")
+        verRemota := LeerNumeroVersion(whr.ResponseText)
+        if (verRemota = "")
+            throw Error("El archivo de versión de GitHub no contiene un número válido.")
 
         try lblVer.Value := "v" verRemota
 
@@ -14121,17 +14128,23 @@ ComprobarVersionRemota(lblVer, lblEstado, btnAct) {
     }
 }
 
+LeerNumeroVersion(texto) {
+    cabecera := Trim(StrSplit(texto, "`n", , 2)[1], " `t`r" Chr(0xFEFF))
+    return RegExMatch(cabecera, "^\d{1,5}\.\d{1,5}\.\d{1,5}$") ? cabecera : ""
+}
+
 VersionMayor(nueva, actual) {
-    ; Compara versiones tipo "1.2.3"
-    n := StrSplit(nueva,  ".")
+    nueva := LeerNumeroVersion(nueva)
+    actual := LeerNumeroVersion(actual)
+    if (nueva = "" || actual = "")
+        throw Error("Número de versión inválido.")
+    n := StrSplit(nueva, ".")
     a := StrSplit(actual, ".")
     loop 3 {
-        nv := (n.Length >= A_Index) ? Integer(n[A_Index]) : 0
-        av := (a.Length >= A_Index) ? Integer(a[A_Index]) : 0
-        if (nv > av)
-            return true
-        if (nv < av)
-            return false
+        nv := Integer(n[A_Index])
+        av := Integer(a[A_Index])
+        if (nv != av)
+            return nv > av
     }
     return false
 }
@@ -14146,6 +14159,7 @@ ColorEsClaro(ctrl) {
 
 DescargarYActualizar(verRemota, lblEstado, btnAct) {
     global GITHUB_SCRIPT_URL, updateGui, updateGuiVisible, configPath, perfilActivo, historialVisible
+    global colorBotonNormal, colorBtnTexto
 
     if !btnAct._habilitado
         return
@@ -14156,22 +14170,6 @@ DescargarYActualizar(verRemota, lblEstado, btnAct) {
     btnAct._habilitado := false
 
     try {
-        whr := ComObject("WinHttp.WinHttpRequest.5.1")
-        ; Timeout más generoso para descargas grandes: 30s
-        whr.SetTimeouts(5000, 5000, 30000, 30000)
-        ; Añadir timestamp para evitar caché
-        urlConTimestamp := GITHUB_SCRIPT_URL "?t=" A_TickCount
-        whr.Open("GET", urlConTimestamp, false)
-        whr.Send()
-        if (whr.Status != 200) {
-            lblEstado.Value := "Error al descargar (HTTP " whr.Status ")"
-            lblEstado.Opt("cFF5555")
-            btnAct.Opt("Background" colorBotonNormal " c" colorBtnTexto)
-            btnAct.SetFont("s10 c" colorBtnTexto " Bold", "Segoe UI Semibold")
-            btnAct._habilitado := true
-            return
-        }
-
         ; Obtener ruta del script de forma segura
         rutaScript := A_ScriptFullPath
         if (rutaScript = "" || !FileExist(rutaScript))
@@ -14189,21 +14187,7 @@ DescargarYActualizar(verRemota, lblEstado, btnAct) {
 
         try FileDelete(rutaTemp)
 
-        ; Escribir los BYTES crudos del response, no el texto decodificado.
-        ; Si usáramos whr.ResponseText con encoding "UTF-8", AHK duplicaba el BOM
-        ; (porque ResponseText ya devuelve U+FEFF al inicio, y "UTF-8" añade otro)
-        ; → el archivo guardado empezaba con EF BB BF EF BB BF → AHK error en línea 1.
-        try {
-            stream := ComObject("ADODB.Stream")
-            stream.Type := 1  ; adTypeBinary
-            stream.Open()
-            stream.Write(whr.ResponseBody)
-            stream.SaveToFile(rutaTemp, 2)  ; adSaveCreateOverWrite
-            stream.Close()
-        } catch Error as eStream {
-            ; Fallback por si ADODB.Stream falla: usar UTF-8-RAW para no duplicar el BOM
-            GuardarTextoCompleto(rutaTemp, LTrim(whr.ResponseText, Chr(0xFEFF)))
-        }
+        Download(GITHUB_SCRIPT_URL "?t=" A_TickCount, rutaTemp)
 
         if (!FileExist(rutaTemp)) {
             lblEstado.Value := "Error: no se pudo escribir el archivo temporal."
@@ -14237,8 +14221,6 @@ DescargarYActualizar(verRemota, lblEstado, btnAct) {
         if (RunWait('"' A_AhkPath '" /ErrorStdOut /Validate "' rutaTemp '"', A_ScriptDir, "Hide") != 0)
             throw Error("AutoHotkey no pudo validar la descarga. Se conserva el script actual.")
 
-        ; Nueva versión → el egg COSMOS debe ganarse de nuevo
-
         ; Guardar estado antes de reiniciar (perfil, stats, posiciones, etc.)
         GuardarStats()
         IniWrite(historialVisible ? 1 : 0, configPath, "UI", "HistorialVisible")
@@ -14257,11 +14239,13 @@ DescargarYActualizar(verRemota, lblEstado, btnAct) {
         updateGuiVisible := false
         Reload()
     } catch Error as e {
-        lblEstado.Value := "Error al guardar: " e.Message
-        lblEstado.Opt("cFF5555")
-        btnAct.Opt("Background" colorBotonNormal " c" colorBtnTexto)
+        try {
+            lblEstado.Value := "No se pudo actualizar: " e.Message
+            lblEstado.Opt("cFF5555")
+            btnAct.Opt("Background" colorBotonNormal " c" colorBtnTexto)
             btnAct.SetFont("s10 c" colorBtnTexto " Bold", "Segoe UI Semibold")
             btnAct._habilitado := true
+        }
     } finally {
         if IsSet(rutaTemp)
             try FileDelete(rutaTemp)
