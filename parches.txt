@@ -1,3 +1,11 @@
+32.18.0
+
+• Intro de unos cuatro segundos con el tema activo y botón Saltar.
+• Arranque limpio para instalaciones nuevas. Las partículas, la estela y otros efectos se activan desde Personalizar.
+• La estela reaparece al volver a una ventana del macro.
+• Nuevos avisos de logros, opción de envío a Discord y pistas más sutiles.
+• Retiradas las descripciones redundantes del centro de personalización.
+
 32.17.0
 
 • Estadísticas: sesión y total en vivo, exportación y acceso directo a logros.

@@ -54,7 +54,7 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global pausaPorVentana := false, juegoEnPrimerPlano := false, generacionEntrada := 0
 
-global VERSION_ACTUAL := "32.17.0"
+global VERSION_ACTUAL := "32.18.0"
 
 
 ; ===== TEMAS =====
@@ -395,7 +395,7 @@ global _ctrlRadios  := Map()  ; ctrl_obj -> {radio, rw, rh}
 
 ; ===== CONFIG DE PARTÍCULAS (panel de decoración) =====
 ; Porcentajes (0-200) sobre los valores base. Se cargan desde INI más abajo.
-global particulasActivas    := true
+global particulasActivas    := false
 global particulasCantidad   := 100   ; 0-200, escala el conteo base (32 main / 40 hist)
 global particulasVelocidad  := 100   ; 0-200, escala vx/vy
 global particulasTamano     := 100   ; 50-200, escala el radio
@@ -455,6 +455,7 @@ global logoSpeedLinesUntil := 0
 global totalCriticos := 0
 global confetiGui := "", confetiParticles := [], confetiActivo := false, confetiSubclassCb := 0
 global logros := []
+global colaAvisosLogro := [], avisoLogroGui := ""
 global logrosGui := "", logrosGuiVisible := false, btnLogros := ""
 global logrosPagina := 1  ; página actual del libro
 global ultimoAfkMove := A_TickCount  ; watchdog: timestamp del último MouseMove del AFK
@@ -469,25 +470,21 @@ global typeRevealColor := "", typeRevealActivo := false
 global barraOndaOffset := 0.0
 
 ; ===== OPTIMIZACION (toggles individuales de efectos visuales) =====
-global optHoverAccent    := true   ; franjas de color al pasar el ratón
-global optHoverBreath    := true   ; respiración animada del botón hover
-global optShimmerBarra   := true   ; gradiente animado en barras
-global optPulsoBarra     := true   ; onda en barra al detectar
-global optPulsoLogo      := true   ; pulso de brillo del logo
-global optLogoGiratorio  := true   ; animación del engranaje girando
-global optDecoraciones   := true   ; animaciones de los temas
-global optConfeti        := true   ; confeti en milestones
-global optTypeReveal     := true   ; revelado progresivo de texto
+global optHoverAccent    := false   ; franjas de color al pasar el ratón
+global optHoverBreath    := false   ; respiración animada del botón hover
+global optShimmerBarra   := false   ; gradiente animado en barras
+global optPulsoBarra     := false   ; onda en barra al detectar
+global optPulsoLogo      := false   ; pulso de brillo del logo
+global optLogoGiratorio  := false   ; animación del engranaje girando
+global optDecoraciones   := false   ; animaciones de los temas
+global optConfeti        := false   ; confeti en milestones
+global optTypeReveal     := false   ; revelado progresivo de texto
 global optEscena         := true   ; escena temática del borde (lo más pesado)
 global decoEscala        := 1.6    ; escala de la escena decorativa (1.0 = clásico, 1.6 = XL con presencia)
 global optGui := "", optGuiVisible := false
 global tutGui := "", tutGuiVisible := false, tutPagina := 1  ; tutorial tipo libro
 global parchesGui := "", parchesGuiVisible := false, parchesPagina := 1  ; libro de parches (📋)
 
-; ===== SONIDO RETRO (SFX procedurales — el propio script sintetiza sus .wav) =====
-; No hay archivos de audio en el repo: al primer arranque el macro genera unos
-; chiptunes cortos (onda cuadrada/seno/ruido + envolvente) en %TEMP% y de ahí
-; en adelante solo los reproduce. Volumen aparte del sistema (canal wave).
 global optIntroBoot   := true    ; secuencia de arranque cinematográfica al abrir
 global introGui := "", introRefs := 0   ; overlay + estado de la intro de arranque
 
@@ -500,12 +497,12 @@ global introGui := "", introRefs := 0   ; overlay + estado de la intro de arranq
 ; partícula se derrame por el monitor. Sondeo por timer (sin hook global de
 ; ratón — un WH_MOUSE_LL puede meter lag a TODO el sistema si el script está
 ; ocupado).
-global optTrailRaton := true
+global optTrailRaton := false
 global trailGui := ""              ; overlay click-through a pantalla completa (nace y muere solo)
 global trailParticles := []        ; partículas vivas, en coordenadas de PANTALLA
 global trailSubclassCb := 0
 global trailOffX := 0, trailOffY := 0    ; origen del overlay (pantalla virtual, puede ser negativo)
-global trailUltX := -1, trailUltY := -1  ; último punto muestreado (-1 = sin referencia)
+global trailUltX := 0, trailUltY := 0, trailVentanaAnterior := 0
 global trailTimerOn := false
 global trailFrame := 0             ; contador de frames (parpadeo de rayos, aleteo de abejas)
 global trailVacioDesde := 0        ; tick desde que no quedan partículas (para autodestruir)
@@ -526,7 +523,7 @@ global HUMANIZAR_JITTER_PX := 2      ; +/- píxeles de variación en cada click
 global HUMANIZAR_TIEMPO_PCT := 18    ; +/- % de variación en delays/cooldowns visibles
 
 ; ── Efectos de acción dinámicos (fade/glow/zoom/slide cuando se detecta una acción) ──
-global efectosAccionActivos := true
+global efectosAccionActivos := false
 global efAccionFrame := 0, efAccionColor := "", efAccionTipo := 1   ; tipo: 1=glow 2=zoom 3=slide
 global efAccionEstilo := "estrellas"   ; categoría elemental del tema: la misma que EfectoDeTema()
 global efAccionMaxFrame := 14
@@ -608,7 +605,8 @@ global webhookEventos := Map(
     "altf4",       true,
     "milestone",   true,
     "secuencia",   true,
-    "resumen",     true
+    "resumen",     true,
+    "logro",       true
 )
 
 CargarStats() {
@@ -5224,100 +5222,80 @@ InstalarSubclassParticulas() {
     particulasInited := true
 }
 
-; ===== INTRO DE ARRANQUE (boot cinematográfico sobre la ventana principal) =====
-; Overlay oscuro del tamaño exacto de la GUI: teclea el título, va soltando
-; líneas de "sistema" con su tick, llena una barra de progreso y se desvanece
-; revelando la interfaz real. Solo en arranques manuales fríos — nunca cuando
-; el watchdog relanza, en descansos del ciclo, en mini mode ni en tests.
+; La interfaz ya está creada. La introducción prepara el primer dibujo y
+; reserva un poco de tiempo para presentar el tema antes de revelar la ventana.
 MostrarIntroBoot() {
-    global introGui, introRefs, miGui, colorBarra, VERSION_ACTUAL, temas, logros, scaleX
-    if (IsObject(introGui) || !IsObject(miGui))
+    global introGui, introRefs, miGui, temas, temaActual, VERSION_ACTUAL
+    if IsObject(introGui) || !IsObject(miGui)
         return
-    miGui.GetPos(&mx, &my, &mw, &mh)
-    introGui := Gui("+AlwaysOnTop -Caption +ToolWindow +Owner" miGui.Hwnd)
-    introGui.BackColor := "0A0E14"   ; noche fija: la intro es cine, no depende del tema
-
-    lg := introGui.Add("Text", "x0 y16 w" mw " h62 Center BackgroundTrans c" colorBarra, Chr(9881))
-    lg.SetFont("s38 Bold", "Segoe UI Symbol")
-    tt := introGui.Add("Text", "x0 y84 w" mw " h24 Center BackgroundTrans cE8F0FF", "")
-    tt.SetFont("s12 Bold", "Consolas")
-
-    msjs := [
-        "> nucleo GDI+ ............. OK",
-        "> " temas.Length " temas + particulas ... OK",
-        "> " logros.Length " logros ............. cargados",
-        "> watchdog ................ enlazado",
-        "> escala " Round(scaleX, 2) "x ............ calibrada"
-    ]
-    lineas := []
-    loop msjs.Length {
-        l := introGui.Add("Text", "x40 y" (116 + (A_Index - 1) * 16) " w" (mw - 80) " h14 BackgroundTrans c9AA7B8", "")
-        l.SetFont("s8", "Consolas")
-        lineas.Push(l)
-    }
-
-    introGui.Add("Text", "x40 y" (mh - 30) " w" (mw - 80) " h6 Background1A2230", "")   ; pista
-    bar := introGui.Add("Text", "x40 y" (mh - 30) " w1 h6 Background" colorBarra, "")
-
-    ; capa invisible por encima: cualquier click salta la intro
-    skip := introGui.Add("Text", "x0 y0 w" mw " h" mh " BackgroundTrans", "")
-    skip.OnEvent("Click", (*) => IntroBootTerminar(true))
-
-    introRefs := {frame: 0, tt: tt, lineas: lineas, bar: bar, mostradas: 0,
-        titulo: "MACROSMART v" VERSION_ACTUAL, msjs: msjs, barW: mw - 80}
-    introGui.Show("x" mx " y" my " w" mw " h" mh " NoActivate")
+    tema := temas[temaActual]
+    miGui.GetPos(&x, &y)
+    fondo := MezclarHex("101621", tema.barra, 0.14)
+    acento := MezclarHex("D9E7F5", tema.barra, 0.32)
+    introGui := Gui("+AlwaysOnTop -Caption +ToolWindow +Owner" miGui.Hwnd, "BrawlMacro")
+    introGui.BackColor := fondo
+    introGui.OnEvent("Escape", (*) => IntroBootTerminar(true))
+    introGui.OnEvent("Close", (*) => IntroBootTerminar(true))
+    introGui.Add("Text", "x0 y0 w400 h3 Background" acento)
+    placa := MezclarHex(fondo, acento, 0.11)
+    introGui.Add("Text", "x148 y23 w104 h73 Background" placa)
+    logo := introGui.Add("Text", "x148 y28 w104 h60 Center Background" placa " c" acento,
+        tema.HasProp("logoChar") ? tema.logoChar : Chr(0x2726))
+    logo.SetFont("s31", "Segoe UI Symbol")
+    introGui.Add("Text", "x20 y106 w360 h35 Center Background" fondo " cF2F5FB", "BrawlMacro")
+        .SetFont("s22 Bold", "Segoe UI Semibold")
+    introGui.Add("Text", "x20 y144 w360 h20 Center Background" fondo " c" acento, tema.nombre "   ·   v" VERSION_ACTUAL)
+        .SetFont("s9", "Segoe UI")
+    estado := introGui.Add("Text", "x28 y173 w270 h22 Background" fondo " cE3EAF2", "Preparando el tema…")
+    saltar := introGui.Add("Text", "x310 y171 w62 h24 Center +0x201 Background" placa " cF2F5FB", "Saltar")
+    saltar.OnEvent("Click", (*) => IntroBootTerminar(true))
+    pista := MezclarHex(fondo, acento, 0.25)
+    introGui.Add("Text", "x28 y204 w344 h5 Background" pista)
+    barra := introGui.Add("Text", "x28 y204 w1 h5 Background" acento)
+    introRefs := {inicio:A_TickCount, fase:0, estado:estado, barra:barra}
+    introGui.Show("x" x " y" y " w400 h240 NoActivate")
     RedondearVentana(introGui.Hwnd, 20)
     SetTimer(IntroBootTick, 33)
 }
 
 IntroBootTick() {
     global introGui, introRefs
-    if (!IsObject(introGui) || !IsObject(introRefs)) {
-        SetTimer(IntroBootTick, 0)
+    if !IsObject(introGui) || !IsObject(introRefs)
         return
-    }
     r := introRefs
-    r.frame += 1
-    f := r.frame
-
-    ; título tecleado con cursor
-    lt := StrLen(r.titulo)
-    if (f <= lt + 2) {
-        n := Min(lt, f)
-        try r.tt.Text := SubStr(r.titulo, 1, n) . (n < lt ? Chr(0x258C) : "")
+    edad := A_TickCount - r.inicio
+    if (r.fase = 0 && edad >= 400) {
+        r.fase := 1
+        try {
+            PintarLogo()
+            ActualizarEscenaSola()
+        }
+        try r.estado.Text := "Tema preparado"
     }
-
-    ; líneas de boot: una cada 7 frames a partir del 16, con su tick
-    if (f >= 16 && r.mostradas < r.msjs.Length && Mod(f - 16, 7) = 0) {
-        r.mostradas += 1
-        try r.lineas[r.mostradas].Text := r.msjs[r.mostradas]
+    if (r.fase = 1 && edad >= 2550) {
+        r.fase := 2
+        r.estado.Text := "Listo"
     }
-
-    ; barra de progreso con easing in/out
-    T := 68
-    t := Min(1.0, f / T)
-    t2 := (t < 0.5) ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t)
-    try r.bar.Move(,, Max(1, Round(r.barW * t2)))
-
-    if (f >= T)
+    tramo := Min(1.0, edad / 4000)
+    try r.barra.Move(,, Max(1, Round(344 * tramo)))
+    if (edad >= 4000)
         IntroBootTerminar(false)
 }
 
 IntroBootTerminar(saltada := false) {
     global introGui, introRefs
     SetTimer(IntroBootTick, 0)
-    if (!IsObject(introGui))
+    if !IsObject(introGui)
         return
-    g := introGui
-    introGui := ""     ; reentradas (doble click / frame final) ven "ya cerrado"
-    introRefs := 0
-    if (!saltada) {
-        loop 8 {       ; fade-out revelando la GUI real
-            try WinSetTransparent(255 - A_Index * 30, g)
+    guiActiva := introGui
+    introGui := "", introRefs := 0
+    if !saltada {
+        loop 8 {
+            try WinSetTransparent(255 - A_Index * 30, guiActiva)
             Sleep(20)
         }
     }
-    try g.Destroy()
+    try guiActiva.Destroy()
 }
 
 ; ===== TRAIL DEL RATÓN — el cursor araña las ventanas del macro =====
@@ -5326,48 +5304,82 @@ IntroBootTerminar(saltada := false) {
 ; pintado se recorta a las ventanas del script: nada se dibuja fuera del
 ; macro. Las partículas viven en coordenadas de pantalla absolutas.
 
+ConfigurarRastro() {
+    global optTrailRaton
+    SetTimer(TrailPoll, optTrailRaton ? 20 : 0)
+    if !optTrailRaton
+        TrailApagar()
+}
+
 TrailPoll() {
-    global optTrailRaton, trailUltX, trailUltY, trailGui, trailTimerOn
-    if (!optTrailRaton)
+    global optTrailRaton, trailUltX, trailUltY, trailGui, trailTimerOn, trailVentanaAnterior
+    static primerPlanoAnterior := 0
+    if !optTrailRaton
         return
-    CoordMode("Mouse", "Screen")   ; thread-local: no toca los clicks del macro
+    CoordMode("Mouse", "Screen")
     MouseGetPos(&mx, &my)
-    if (trailUltX < 0) {
-        trailUltX := mx, trailUltY := my   ; primera muestra: solo referencia
+    primerPlano := DllCall("GetForegroundWindow", "Ptr")
+    cambioFoco := primerPlano != primerPlanoAnterior
+    primerPlanoAnterior := primerPlano
+    ventana := TrailVentanaBajoCursor(mx, my)
+    if !ventana {
+        trailVentanaAnterior := 0
         return
     }
+    if (ventana != trailVentanaAnterior || cambioFoco) {
+        trailVentanaAnterior := ventana
+        trailUltX := mx, trailUltY := my
+        if IsObject(trailGui)
+            try DllCall("SetWindowPos", "Ptr", trailGui.Hwnd, "Ptr", -1, "Int", 0, "Int", 0,
+                "Int", 0, "Int", 0, "UInt", 0x13)
+        return
+    }
+
     dx := mx - trailUltX, dy := my - trailUltY
-    dist := Sqrt(dx*dx + dy*dy)
-    if (dist < 3)   ; casi quieto — sin arrastre no hay arañazo
+    distancia := Sqrt(dx*dx + dy*dy)
+    if (distancia < 3)
         return
     x0 := trailUltX, y0 := trailUltY
     trailUltX := mx, trailUltY := my
-    ; Solo arañar sobre ventanas del PROPIO script: el trail es del macro, no
-    ; del monitor entero. (De paso, con el macro activo las partículas nunca
-    ; ensucian los píxeles del juego que PixelGetColor vigila.)
-    if (!TrailCursorSobreScript(mx, my))
-        return
-    if (dist > 300)   ; salto de cursor (click programático), no un arrastre real
+    if (distancia > 300)
         return
     TrailAsegurarOverlay()
-    if (!IsObject(trailGui))
+    if !IsObject(trailGui)
         return
-    TrailSpawn(x0, y0, mx, my, dx / dist, dy / dist, dist)
-    if (!trailTimerOn) {
+    TrailSpawn(x0, y0, mx, my, dx / distancia, dy / distancia, distancia)
+    if !trailTimerOn {
         trailTimerOn := true
         SetTimer(ActualizarTrail, 25)
     }
 }
 
-; ¿El punto (pantalla) cae sobre una ventana de ESTE script? El overlay del
-; trail es WS_EX_TRANSPARENT, así que WindowFromPoint lo salta solo.
-TrailCursorSobreScript(mx, my) {
-    hw := DllCall("WindowFromPoint", "Int64", (my << 32) | (mx & 0xFFFFFFFF), "Ptr")
-    if (!hw)
-        return false
-    pid := 0
-    DllCall("GetWindowThreadProcessId", "Ptr", hw, "UInt*", &pid)
-    return pid = DllCall("GetCurrentProcessId")
+TrailVentanaBajoCursor(x, y) {
+    punto := (y << 32) | (x & 0xFFFFFFFF)
+    hwnd := DllCall("WindowFromPoint", "Int64", punto, "Ptr")
+    if !hwnd
+        return 0
+    raiz := DllCall("GetAncestor", "Ptr", hwnd, "UInt", 2, "Ptr")
+    pidMacro := DllCall("GetCurrentProcessId", "UInt")
+    if !raiz
+        return 0
+    rect := Buffer(16)
+    ; WindowFromPoint puede devolver el overlay transparente, según el píxel
+    ; que esté pintado. Solo entonces recorremos el orden real de ventanas.
+    while raiz {
+        if (DllCall("IsWindowVisible", "Ptr", raiz, "Int") && !DllCall("IsIconic", "Ptr", raiz, "Int")
+            && DllCall("GetWindowRect", "Ptr", raiz, "Ptr", rect, "Int")
+            && x >= NumGet(rect,0,"Int") && x < NumGet(rect,8,"Int")
+            && y >= NumGet(rect,4,"Int") && y < NumGet(rect,12,"Int")) {
+            estilo := DllCall("GetWindowLongW", "Ptr", raiz, "Int", -20, "Int")
+            if !(estilo & 0x20) {
+                pid := 0
+                DllCall("GetWindowThreadProcessId", "Ptr", raiz, "UInt*", &pid)
+                return pid = pidMacro ? raiz : 0
+            }
+        }
+        raiz := DllCall("GetWindow", "Ptr", raiz, "UInt", 2, "Ptr")
+    }
+    return 0
 }
 
 ; Región (HRGN) = unión de las ventanas VISIBLES del script, en coordenadas
@@ -5409,6 +5421,12 @@ TrailAsegurarOverlay() {
     vx := SysGet(76), vy := SysGet(77), vw := SysGet(78), vh := SysGet(79)   ; SM_*VIRTUALSCREEN
     if (vw < 100 || vh < 100)
         return
+    if IsObject(trailGui) {
+        existe := false
+        try existe := DllCall("IsWindow", "Ptr", trailGui.Hwnd, "Int")
+        if !existe
+            trailGui := ""
+    }
     if (!IsObject(trailGui)) {
         trailGui := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x80020")   ; layered + click-through
         trailGui.BackColor := "010203"
@@ -5437,11 +5455,12 @@ TrailDestruirOverlay() {
 
 ; Apagado total inmediato (toggle OFF / Todo OFF): timer, partículas y overlay.
 TrailApagar() {
-    global trailParticles, trailTimerOn, trailUltX, trailUltY
+    global trailParticles, trailTimerOn, trailVentanaAnterior, trailVacioDesde
     SetTimer(ActualizarTrail, 0)
     trailTimerOn := false
     trailParticles := []
-    trailUltX := -1, trailUltY := -1
+    trailVentanaAnterior := 0
+    trailVacioDesde := 0
     TrailDestruirOverlay()
 }
 
@@ -5651,7 +5670,7 @@ ATan2Segura(y, x) {
 
 ; Física + vida. Se apaga solo: sin partículas durante 1.5s → overlay fuera.
 ActualizarTrail() {
-    global trailParticles, trailGui, trailTimerOn, trailVacioDesde, trailUltX, trailUltY, trailFrame
+    global trailParticles, trailGui, trailTimerOn, trailVacioDesde, trailVentanaAnterior, trailFrame
     if (!IsObject(trailGui)) {
         SetTimer(ActualizarTrail, 0)
         trailTimerOn := false
@@ -5713,7 +5732,7 @@ ActualizarTrail() {
             SetTimer(ActualizarTrail, 0)
             trailTimerOn := false
             TrailDestruirOverlay()
-            trailUltX := -1, trailUltY := -1
+            trailVentanaAnterior := 0
             return
         } else {
             return   ; el primer fotograma vacío ya borró el rastro
@@ -6272,7 +6291,7 @@ estMinReal    := Integer(IniRead(configPath, "Estimador", "MinPartidaReal",  "9"
 estMinMacro   := Integer(IniRead(configPath, "Estimador", "MinPartidaMacro", "3"))
 
 ; Cargar config de partículas
-particulasActivas   := Integer(IniRead(configPath, "Particulas", "Activas",    "1")) = 1
+particulasActivas   := Integer(IniRead(configPath, "Particulas", "Activas",    "0")) = 1
 particulasCantidad  := Integer(IniRead(configPath, "Particulas", "Cantidad",   "100"))
 particulasVelocidad := Integer(IniRead(configPath, "Particulas", "Velocidad",  "100"))
 particulasTamano    := Integer(IniRead(configPath, "Particulas", "Tamano",     "100"))
@@ -6282,20 +6301,20 @@ particulasOpacidad  := Integer(IniRead(configPath, "Particulas", "Opacidad",   "
 presetRendimiento := NormalizarPreset(Integer(IniRead(configPath, "UI", "PresetRendimiento", "4")))
 
 ; Cargar toggles de optimización
-optHoverAccent   := Integer(IniRead(configPath, "Optimizacion", "HoverAccent",   "1")) = 1
-optHoverBreath   := Integer(IniRead(configPath, "Optimizacion", "HoverBreath",   "1")) = 1
-optShimmerBarra  := Integer(IniRead(configPath, "Optimizacion", "ShimmerBarra",  "1")) = 1
-optPulsoBarra    := Integer(IniRead(configPath, "Optimizacion", "PulsoBarra",    "1")) = 1
-optPulsoLogo     := Integer(IniRead(configPath, "Optimizacion", "PulsoLogo",     "1")) = 1
-optLogoGiratorio := Integer(IniRead(configPath, "Optimizacion", "LogoGiratorio", "1")) = 1
-optDecoraciones  := Integer(IniRead(configPath, "Optimizacion", "Decoraciones",  "1")) = 1
-optConfeti       := Integer(IniRead(configPath, "Optimizacion", "Confeti",       "1")) = 1
-optTypeReveal    := Integer(IniRead(configPath, "Optimizacion", "TypeReveal",    "1")) = 1
+optHoverAccent   := Integer(IniRead(configPath, "Optimizacion", "HoverAccent",   "0")) = 1
+optHoverBreath   := Integer(IniRead(configPath, "Optimizacion", "HoverBreath",   "0")) = 1
+optShimmerBarra  := Integer(IniRead(configPath, "Optimizacion", "ShimmerBarra",  "0")) = 1
+optPulsoBarra    := Integer(IniRead(configPath, "Optimizacion", "PulsoBarra",    "0")) = 1
+optPulsoLogo     := Integer(IniRead(configPath, "Optimizacion", "PulsoLogo",     "0")) = 1
+optLogoGiratorio := Integer(IniRead(configPath, "Optimizacion", "LogoGiratorio", "0")) = 1
+optDecoraciones  := Integer(IniRead(configPath, "Optimizacion", "Decoraciones",  "0")) = 1
+optConfeti       := Integer(IniRead(configPath, "Optimizacion", "Confeti",       "0")) = 1
+optTypeReveal    := Integer(IniRead(configPath, "Optimizacion", "TypeReveal",    "0")) = 1
 optEscena        := Integer(IniRead(configPath, "Optimizacion", "Escena",        "1")) = 1
 
 ; Cargar intro de arranque (toggles en [Optimizacion] como el resto)
 optIntroBoot := Integer(IniRead(configPath, "Optimizacion", "IntroBoot", "1")) = 1
-optTrailRaton := Integer(IniRead(configPath, "Optimizacion", "TrailRaton", "1")) = 1
+optTrailRaton := Integer(IniRead(configPath, "Optimizacion", "TrailRaton", "0")) = 1
 ; Escala de la escena decorativa (160 = 1.6x). Ajustable a mano en el ini.
 decoEscala := Integer(IniRead(configPath, "UI", "EscenaEscala", "160")) / 100.0
 if (decoEscala < 1.0 || decoEscala > 2.2)
@@ -6303,7 +6322,7 @@ if (decoEscala < 1.0 || decoEscala > 2.2)
 
 
 ; Cargar configuración de efectos de acción
-efectosAccionActivos := Integer(IniRead(configPath, "Efectos", "Accion", "1")) = 1
+efectosAccionActivos := Integer(IniRead(configPath, "Efectos", "Accion", "0")) = 1
 
 ; Abrir Brawlhalla al pulsar Iniciar (por defecto sí, = comportamiento de siempre)
 abrirBrawlAlIniciar := Integer(IniRead(configPath, "UI", "AbrirBrawlAlIniciar", "1")) = 1
@@ -6555,7 +6574,7 @@ if ((!enDescanso || PerfilSinGestion()) && (quiereActivo || autoStartWatchdog)) 
     SetTimer(() => Iniciar(), -1500)
 }
 
-SetTimer(TrailPoll, 20)          ; trail de arañazo: sondeo del cursor (solo suelta sobre el macro)
+ConfigurarRastro()
 
 ; Intro de arranque cinematográfica — solo en arranques manuales "fríos":
 ; en relanzamientos del watchdog/auto-start taparía la GUI justo cuando
@@ -7664,15 +7683,16 @@ AbrirPanelWebhook(*) {
     cbMile := wg.Add("CheckBox", "x22 y202 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["milestone"] ? 1 : 0), " " Chr(0x1F3C6) " Hitos de secuencias")
     cbSeq  := wg.Add("CheckBox", "x22 y220 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["secuencia"] ? 1 : 0), " " Chr(0x2705) " Cada secuencia completada")
     cbRes  := wg.Add("CheckBox", "x22 y238 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["resumen"] ? 1 : 0), " " Chr(0x1F4CA) " Resumen periódico (cada 30 min)")
-    for cb in [cbInic, cbPar, cbDest, cbAlt, cbMile, cbSeq, cbRes]
+    cbLogro := wg.Add("CheckBox", "x22 y256 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["logro"] ? 1 : 0), "  Logros desbloqueados")
+    for cb in [cbInic, cbPar, cbDest, cbAlt, cbMile, cbSeq, cbRes, cbLogro]
         cb.SetFont("s9", "Segoe UI")
 
-    lblStatus := wg.Add("Text", "x12 y262 w" (W - 24) " h16 c" colorTextoPrincipal " Background" colorFondoPrincipal, "")
+    lblStatus := wg.Add("Text", "x12 y281 w" (W - 24) " h16 c" colorTextoPrincipal " Background" colorFondoPrincipal, "")
     lblStatus.SetFont("s9 Italic", "Segoe UI")
 
     btnW := Round((W - 36) / 2)
-    btnTest := wg.Add("Text", "x12 y284 w" btnW " h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", Chr(0x1F9EA) " Probar")
-    btnSave := wg.Add("Text", "x" (24 + btnW) " y284 w" btnW " h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", Chr(0x1F4BE) " Guardar")
+    btnTest := wg.Add("Text", "x12 y303 w" btnW " h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", Chr(0x1F9EA) " Probar")
+    btnSave := wg.Add("Text", "x" (24 + btnW) " y303 w" btnW " h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", Chr(0x1F4BE) " Guardar")
     for b in [btnTest, btnSave]
         b.SetFont("s10 c" colorBtnTexto " Bold", "Segoe UI")
 
@@ -7686,6 +7706,7 @@ AbrirPanelWebhook(*) {
         webhookEventos["milestone"]  := cbMile.Value,
         webhookEventos["secuencia"]  := cbSeq.Value,
         webhookEventos["resumen"]    := cbRes.Value,
+        webhookEventos["logro"]      := cbLogro.Value,
         GuardarWebhook(),
         AgregarHistorial(Chr(0x1F514) " Webhook guardado — "
             (webhookURL = "" ? "SIN URL" : (webhookEnabled ? "activado" : "DESACTIVADO")),
@@ -7704,7 +7725,7 @@ AbrirPanelWebhook(*) {
     RegistrarHover(btnTest, () => colorBotonNormal)
     RegistrarHover(btnSave, () => colorBotonNormal)
 
-    wg.Show("w" W " h324 Center")
+    wg.Show("w" W " h343 Center")
     RedondearVentana(wg.Hwnd, 14)
     RegistrarAutoCierre(wg, (*) => (LimpiarHoverGui(wg), wg.Destroy(), webhookGuiRef := ""))
 }
@@ -7882,13 +7903,13 @@ PartBtnAplicar(*) {
 
 PartBtnDefecto(*) {
     global particulasActivas, particulasCantidad, particulasVelocidad, particulasTamano, particulasOpacidad, configPath
-    particulasActivas   := true
+    particulasActivas   := false
     particulasCantidad  := 100
     particulasVelocidad := 100
     particulasTamano    := 100
     particulasOpacidad  := 100
     try {
-        IniWrite(1,   configPath, "Particulas", "Activas")
+        IniWrite(0,   configPath, "Particulas", "Activas")
         IniWrite(100, configPath, "Particulas", "Cantidad")
         IniWrite(100, configPath, "Particulas", "Velocidad")
         IniWrite(100, configPath, "Particulas", "Tamano")
@@ -8045,8 +8066,8 @@ OptToggleCallback(varName, ctrl, *) {
     IniWrite(val ? 1 : 0, configPath, "Optimizacion", iniKey)
     if (varName = "optEscena")
         RefrescarTimersVisuales()   ; encender/apagar la escena al instante (incluso en Eco)
-    if (varName = "optTrailRaton" && !val)
-        TrailApagar()   ; overlay y partículas fuera al instante
+    if (varName = "optTrailRaton")
+        ConfigurarRastro()
 }
 
 OptSetTodos(val) {
@@ -8066,9 +8087,7 @@ OptSetTodos(val) {
     optEscena        := val
     optIntroBoot     := val
     optTrailRaton    := val
-    if (!val) {
-        TrailApagar()
-    }
+    ConfigurarRastro()
     v := val ? 1 : 0
     IniWrite(v, configPath, "Optimizacion", "HoverAccent")
     IniWrite(v, configPath, "Optimizacion", "HoverBreath")
@@ -8330,6 +8349,13 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x2726), tit: "Parche v32.18",
+      txt: "• Intro de cuatro segundos con opción de saltarla.`n"
+         . "• Instalaciones nuevas con el decorado y los efectos opcionales apagados.`n"
+         . "• Estela del ratón recuperada al volver a la ventana.`n"
+         . "• Avisos de logros renovados, envío opcional a Discord y pistas más sutiles.`n"
+         . "• Personalización con menos texto." },
+
     { ico: Chr(0x1F4CA), tit: "Parche v32.17",
       txt: "• Estadísticas separadas en sesión y total, con datos en vivo.`n"
          . "• Seis logros nuevos y una página nueva en el panel de logros.`n"
@@ -13036,16 +13062,16 @@ DefinirLogros() {
     global logros
     logros := [
         { id: "godmode",      nombre: "God Mode",             desc: "Desbloquea TODOS los temas",       icono: Chr(0x1F451), desbloqueado: false, pagina: 0 },
-        { id: "themeShadow",  nombre: "Eclipse del tiempo",    desc: "??? (el ⏱ timer responde si insistes)",                       icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
-        { id: "themeCosmos",  nombre: "Viajero estelar",       desc: "??? (gira y gira )",                            icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
-        { id: "themeVoid",    nombre: "Abrazo del vacío",      desc: "??? (Tal vez algo AFK )",                icono: Chr(0x26A1), desbloqueado: false, pagina: 0 },
-        { id: "themeSolar",   nombre: "Renacer de las cenizas",desc: "??? (las 3 luces tienen un orden secreto: izq → centro → der)", icono: Chr(0x1F525), desbloqueado: false, pagina: 0 },
-        { id: "themeBlanco",  nombre: "Pureza absoluta",       desc: "??? (el historial guarda un secreto AFK)",              icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
-        { id: "themePremium", nombre: "El elegido",            desc: "??? (consigue TODOS los demás secretos primero)",             icono: Chr(0x1F48E), desbloqueado: false, pagina: 0 },
-        { id: "themeGojo",    nombre: "The Honored One",       desc: "??? (mezcla el azul con el rojo)",                            icono: Chr(0x267E), desbloqueado: false, pagina: 0 },
-        { id: "themeSukuna",  nombre: "King of Curses",        desc: "??? (lo que representa a sukuna)",                            icono: Chr(0x26E9), desbloqueado: false, pagina: 0 },
-        { id: "gamerpack",    nombre: "Pack Gamer",            desc: "??? (Las SECUENCIAS son el camino)",     icono: Chr(0x1F3AE), desbloqueado: false, pagina: 0 },
-        { id: "leyendaspack", nombre: "Pack Leyendas",         desc: "??? (el medidor ⚡ gira en bucle... no pares de tocarlo)", icono: Chr(0x1F4FA), desbloqueado: false, pagina: 0 },
+        { id: "themeShadow",  nombre: "Eclipse del tiempo",    desc: "A veces, el tiempo esconde una sombra.",                       icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
+        { id: "themeCosmos",  nombre: "Viajero estelar",       desc: "El regreso al mismo punto también es un viaje.",                            icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
+        { id: "themeVoid",    nombre: "Abrazo del vacío",      desc: "Hay señales que solo aparecen en el silencio.",                icono: Chr(0x26A1), desbloqueado: false, pagina: 0 },
+        { id: "themeSolar",   nombre: "Renacer de las cenizas",desc: "Antes del amanecer, algo rompe la oscuridad.", icono: Chr(0x1F525), desbloqueado: false, pagina: 0 },
+        { id: "themeBlanco",  nombre: "Pureza absoluta",       desc: "Incluso lo que ya pasó puede guardar una luz.",              icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
+        { id: "themePremium", nombre: "El elegido",            desc: "Una corona no se forja con una sola joya.",             icono: Chr(0x1F48E), desbloqueado: false, pagina: 0 },
+        { id: "themeGojo",    nombre: "The Honored One",       desc: "El infinito nace donde chocan dos fuerzas.",                            icono: Chr(0x267E), desbloqueado: false, pagina: 0 },
+        { id: "themeSukuna",  nombre: "King of Curses",        desc: "El rey reconoce su propia marca.",                            icono: Chr(0x26E9), desbloqueado: false, pagina: 0 },
+        { id: "gamerpack",    nombre: "Pack Gamer",            desc: "Una jugada aislada no hace leyenda.",     icono: Chr(0x1F3AE), desbloqueado: false, pagina: 0 },
+        { id: "leyendaspack", nombre: "Pack Leyendas",         desc: "Hasta un relámpago puede dejar huella.", icono: Chr(0x1F4FA), desbloqueado: false, pagina: 0 },
         { id: "kiko",         nombre: "kiko",                  desc: "Llega a 67 secuencias",            icono: Chr(0x1F60E), desbloqueado: false, pagina: 1 },
         { id: "jbs",          nombre: "JBS",                   desc: "Llega a 5000 secuencias",          icono: Chr(0x1F3C6), desbloqueado: false, pagina: 1 },
         { id: "primera",      nombre: "Primera secuencia",    desc: "Completa tu primera secuencia",    icono: Chr(0x1F947), desbloqueado: false, pagina: 1 },
@@ -13131,13 +13157,88 @@ VerificarLogros() {
         "themeGojo",     eggGojoDesbloqueado,
         "themeSukuna",   eggSukunaDesbloqueado
     )
+    nuevos := []
     for l in logros {
         if (!l.desbloqueado && cumplidos.Has(l.id) && cumplidos[l.id]) {
-            l.desbloqueado := true
             GuardarLogro(l.id)
-            MostrarToast(Chr(0x1F3C5) "  LOGRO: " l.nombre, 4000, "FFD700", "1A1A00")
+            l.desbloqueado := true
+            nuevos.Push(l)
         }
     }
+    if nuevos.Length
+        NotificarLogrosNuevos(nuevos)
+}
+
+NotificarLogrosNuevos(nuevos) {
+    global colaAvisosLogro, avisoLogroGui, webhookEventos
+    for logro in nuevos
+        colaAvisosLogro.Push(logro)
+    if !IsObject(avisoLogroGui)
+        MostrarSiguienteAvisoLogro()
+
+    if !webhookEventos.Get("logro", true)
+        return
+    mensaje := ""
+    for logro in nuevos
+        mensaje .= (mensaje = "" ? "" : "`n") "• **" logro.nombre "**"
+    titulo := nuevos.Length = 1 ? "🏆 Logro desbloqueado" : "🏆 " nuevos.Length " logros desbloqueados"
+    EnviarWebhook(titulo, mensaje, "DBB966")
+}
+
+MostrarSiguienteAvisoLogro() {
+    global colaAvisosLogro, avisoLogroGui, miGui, miniGui, modoMini, colorBarra
+    if !colaAvisosLogro.Length || IsObject(avisoLogroGui)
+        return
+    logro := colaAvisosLogro.RemoveAt(1)
+    padre := modoMini && IsObject(miniGui) ? miniGui : miGui
+    if !IsObject(padre)
+        return
+    fondo := "151C26"
+    borde := MezclarHex("DBB966", colorBarra, 0.18)
+    ventana := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x08000000 +Owner" padre.Hwnd, "Logro desbloqueado")
+    avisoLogroGui := ventana
+    ventana.BackColor := fondo
+    ventana.Add("Text", "x0 y0 w4 h110 Background" borde)
+    placa := MezclarHex(fondo, borde, 0.18)
+    icono := ventana.Add("Text", "x17 y21 w49 h49 Center +0x200 Background" placa " c" borde, logro.icono)
+    icono.SetFont("s19", "Segoe UI Emoji")
+    ventana.Add("Text", "x80 y15 w225 h16 Background" fondo " c" borde, "LOGRO DESBLOQUEADO")
+        .SetFont("s8 Bold", "Segoe UI")
+    ventana.Add("Text", "x80 y36 w230 h26 Background" fondo " cF2F5FB", logro.nombre)
+        .SetFont("s13 Bold", "Segoe UI Semibold")
+    ventana.Add("Text", "x80 y68 w230 h31 Background" fondo " cBAC5D2", logro.desc)
+        .SetFont("s9", "Segoe UI")
+    cerrar := ventana.Add("Text", "x311 y8 w20 h20 Center +0x201 Background" fondo " cBAC5D2", Chr(215))
+    cerrar.OnEvent("Click", (*) => CerrarAvisoLogro())
+    ventana.OnEvent("Close", (*) => CerrarAvisoLogro())
+
+    ventana.Show("Hide w340 h110")
+    ventana.GetPos(,, &ancho, &alto)
+    padre.GetPos(&x, &y, &w, &h)
+    monitor := DllCall("MonitorFromWindow", "Ptr", padre.Hwnd, "UInt", 2, "Ptr")
+    info := Buffer(40, 0)
+    NumPut("UInt", info.Size, info)
+    if DllCall("GetMonitorInfoW", "Ptr", monitor, "Ptr", info, "Int") {
+        izquierda := NumGet(info, 20, "Int"), arriba := NumGet(info, 24, "Int")
+        derecha := NumGet(info, 28, "Int"), abajo := NumGet(info, 32, "Int")
+        x := Max(izquierda + 8, Min(x, derecha - ancho - 8))
+        y := y + h + 8 <= abajo - alto ? y + h + 8 : Max(arriba + 8, y - alto - 8)
+    } else {
+        y += h + 8
+    }
+    ventana.Show("x" x " y" y " NoActivate")
+    RedondearVentana(ventana.Hwnd, 12)
+    SetTimer(CerrarAvisoLogro, -4200)
+}
+
+CerrarAvisoLogro() {
+    global avisoLogroGui, colaAvisosLogro
+    SetTimer(CerrarAvisoLogro, 0)
+    if IsObject(avisoLogroGui)
+        try avisoLogroGui.Destroy()
+    avisoLogroGui := ""
+    if colaAvisosLogro.Length
+        SetTimer(MostrarSiguienteAvisoLogro, -180)
 }
 
 AbrirPanelLogros(*) {
@@ -14920,10 +15021,10 @@ AbrirCentroPersonalizacion(*) {
     barr.OnEvent("DoubleClick", (*) => CerrarCentroPersonalizacion())
 
     cats := [
-        {ico: Chr(0x1F3A8), nom: "Apariencia",       sub: "Tema personalizado y efectos"},
-        {ico: Chr(0x2699),  nom: "Rendimiento",      sub: "Velocidad, efectos y atajos"},
-        {ico: Chr(0x1F527), nom: "Configurar macro", sub: "Preferencias de inicio"},
-        {ico: Chr(0x1F6E0), nom: "Herramientas",     sub: "Utilidades para ajustar el macro"},
+        {ico: Chr(0x1F3A8), nom: "Apariencia"},
+        {ico: Chr(0x2699),  nom: "Rendimiento"},
+        {ico: Chr(0x1F527), nom: "Configurar macro"},
+        {ico: Chr(0x1F6E0), nom: "Herramientas"},
     ]
 
     ; ── Sidebar: 4 categorías (la activa va en color de acento) ──
@@ -14950,11 +15051,9 @@ AbrirCentroPersonalizacion(*) {
     cat := cats[centroPersCat]
     hdr := g.Add("Text", "x" CX " y44 w" CW " h24 BackgroundTrans c" colorTextoPrincipal, cat.ico "  " cat.nom)
     hdr.SetFont("s12 Bold", "Segoe UI Semibold")
-    subt := g.Add("Text", "x" CX " y70 w" CW " h14 BackgroundTrans c" sep, cat.sub)
-    subt.SetFont("s8", "Segoe UI")
-    g.Add("Text", "x" CX " y88 w" CW " h1 Background" sep, "")
+    g.Add("Text", "x" CX " y74 w" CW " h1 Background" sep, "")
 
-    yI := 98
+    yI := 84
     switch centroPersCat {
         case 1:   ; 🎨 Apariencia
             for it in [{i: Chr(0x1F3A8), t: "Editor de tema", a: "tema"},
