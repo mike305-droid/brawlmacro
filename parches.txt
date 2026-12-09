@@ -1,3 +1,23 @@
+32.17.0
+
+• Estadísticas: sesión y total en vivo, exportación y acceso directo a logros.
+• Seis logros nuevos y mejoras de legibilidad en su ventana.
+• Galería antes y después en Personalizar → Herramientas.
+• Retirados el RGB global, los sonidos retro y el editor de pasos con sus tres perfiles Custom.
+
+32.16.0
+
+• Buscador de temas por nombre, con o sin tildes.
+• Favoritos guardados con prioridad en la lista y filtro propio.
+• Botón Azar para elegir otro tema desbloqueado al abrir.
+
+32.15.0
+
+• Logos con contornos más definidos, luces suaves y capas de profundidad.
+• Fondos por tema con planos animados.
+• 67 partículas vectoriales propias.
+• Gojo conserva el infinito blanco original.
+
 32.14.1
 
 • Tres modos visuales: Eco, Medio y Ultra.
