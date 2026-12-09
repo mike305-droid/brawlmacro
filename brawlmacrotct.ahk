@@ -54,7 +54,7 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global pausaPorVentana := false, juegoEnPrimerPlano := false, generacionEntrada := 0
 
-global VERSION_ACTUAL := "32.20.0"
+global VERSION_ACTUAL := "32.21.0"
 
 
 ; ===== TEMAS =====
@@ -287,7 +287,7 @@ global cicloActivo := true, cicloInicio := "", enDescanso := false, descansoInic
 global CICLO_SEG := 28800, DESCANSO_SEG := 3600   ; 8 h jugando / 1 h descanso (configurable en [Ciclo])
 global cicloLabel := ""   ; etiqueta que muestra cuánto falta para el descanso
 global historialVisible := true, accionEnCurso := false, contadorEsc := 0
-global perfilActivo := 1  ; 1=tct, 2=sp, 3=frt — los pasos sin marcar valen para tct y sp
+global perfilActivo := 1  ; 1=tct, 2=sp, 3=frt, 4=dstv. Los pasos sin marcar valen para tct y sp.
 ; ── Velocidad de pasos (botón 🐢/🚶/⚡): 1=lento, 2=medio, 3=rápido ──
 ; Multiplica la cadencia de escaneo POR PASO (ver IntervaloScanPaso). Los pasos
 ; con cooldown >= 10s mantienen su cadencia fija — el botón no los toca.
@@ -308,46 +308,7 @@ global frtClickY := 540
 ; Teclas que cicla automaticamente (1,2,3,4,5,6,7) — añade o quita aqui.
 global frtTeclas := ["1", "2", "3", "4", "5", "6", "7"]
 global frtIdxTecla := 1   ; indice de la tecla actual (rota automaticamente)
-; ── GTAV (perfilActivo=5) ── secuencia ciega de teclas que se ejecuta UNA vez:
-;   m, ↓×5, Enter, Enter, ←, ↓, Enter
-global gtavSecuencia := ["m", "Down", "Down", "Down", "Down", "Down", "Enter", "Enter", "Left", "Down", "Enter"]
-global gtavIdx := 1   ; indice del paso actual de la secuencia
-
-; ── WAR (perfilActivo=6) ── secuencia de tienda a medida, en bucle infinito.
-; Coordenadas en base a resolucion 1920x1080 (se escalan por scaleX/scaleY, igual que frt).
-; Cada paso puede llevar "bloqueoGlobal" (ms) → pausa fija DESPUES de su accion,
-; antes de pasar al siguiente paso (igual concepto que el bloqueoGlobal de tct/sp).
-; Tipos de paso:
-;   "click"        → un click en (x,y)
-;   "tecla"        → pulsa "tecla" una vez
-;   "spam_scroll"  → espera "retraso" sin hacer nada, y LUEGO clickea rapido en (x,y)
-;                    Y scrollea el doble de rapido a la vez, durante "ms"
-;   "spam_flecha"  → mantiene pulsada "flecha" mientras pulsa "tecla" en spam, durante "ms"
-global warSecuencia := [
-    { tipo: "click",       x: 645,  y: 62,               bloqueoGlobal: 1000 },  ; "Buy"
-    { tipo: "tecla",       tecla: "e",                    bloqueoGlobal: 2000 },  ; presionar e
-    { tipo: "spam_scroll", x: 1300, y: 594, retraso: 10000, ms: 20000, bloqueoGlobal: 1000 },  ; "comprarcosas": 10s de espera + 20s de spam+scroll
-    { tipo: "click",       x: 591,  y: 354,               bloqueoGlobal: 1000 },  ; "factory"
-    { tipo: "spam_scroll", x: 1300, y: 594, retraso: 10000, ms: 20000, bloqueoGlobal: 1000 },  ; "comprarcosas": 10s de espera + 20s de spam+scroll
-    { tipo: "click",       x: 1066, y: 346,               bloqueoGlobal: 1000 },  ; "militar"
-    { tipo: "click",       x: 1282, y: 59,                bloqueoGlobal: 1000 },  ; "sell click"
-    { tipo: "tecla",       tecla: "e",                    bloqueoGlobal: 2000 },  ; presionar e
-    { tipo: "click",       x: 946,  y: 416,               bloqueoGlobal: 1000 },  ; "vender click"
-    { tipo: "click",       x: 946,  y: 61,                bloqueoGlobal: 1000 },  ; "país click"
-    { tipo: "spam_flecha", tecla: "e", flecha: "Right", ms: 10000, bloqueoGlobal: 1000 },  ; spam e + flecha derecha 10s
-]
-global secIdx := 1          ; paso actual (al pasar del ultimo vuelve a 1 → bucle infinito)
-global secEstado := ""      ; "" = paso recien llegado | "correr" = fase con duracion en curso | "pausa" = bloqueoGlobal en curso
-global secFinEstado := 0    ; A_TickCount en el que termina el estado actual ("correr" o "pausa")
-global secActivoDesde := 0  ; A_TickCount desde el que spam_scroll empieza a clickear/scrollear (tras el "retraso")
-global secUltimoClick := 0  ; A_TickCount del ultimo click dentro de spam_scroll
-global secUltimoScroll := 0 ; A_TickCount del ultimo scroll dentro de spam_scroll
-global secUltimaTecla := 0  ; A_TickCount de la ultima pulsacion dentro de spam_flecha
-global secFlechaSostenida := "" ; nombre de la flecha mantenida pulsada (para soltarla si se para a mitad)
-
-; Perfil de fábrica que usa el motor de secuencias.
-global secuenciasPerfil := Map(6, warSecuencia)
-global PERFIL_MAX := 6
+global PERFIL_MAX := 4
 
 global histUltimoTexto := "", histUltimoCount := 0, histUltimoLongLinea := 0
 global separadorHistorial := ""
@@ -372,8 +333,8 @@ global miniGui := "", modoMini := false, logoMacroMini := "", miniSubclassCb := 
 global miniHistLabel := "", miniHistBuffer := []   ; mini historial del modo mini (últimas 3 líneas)
 global barraMini := "", miniBarraSubclassCb := 0
 global overlayPartMini := "", particulasMini := [], overlayDecoMini := "", overlayDecoMiniSubCb := 0
-global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnClose, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnPerfil, btnMini, btnTutorial, btnParches, btnMiniTema
-global btnMiniIniciar := "", btnMiniParar := "", btnMiniCerrar := ""
+global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnPerfil, btnMini, btnTutorial, btnParches, btnMiniTema
+global btnMiniIniciar := "", btnMiniParar := ""
 global hoverAccent := "", hoverAnimStep := 0, hoverAccentTop := "", hoverAccentHist := ""
 global hoverAccentBot := "", hoverAccentRight := "", hoverAccentBotHist := "", hoverAccentRightHist := ""
 global glowTitulo := "", sepEstado := "", sepAccion := ""  ; polish visual estático
@@ -730,12 +691,11 @@ MostrarEstadisticas(*) {
 
     barra := panel.Add("Text", "x0 y0 w468 h36 +0x201 Background" colorBarra " c" colorTextoBarra, "   Estadísticas")
     barra.SetFont("s11 Bold", "Segoe UI Semibold")
-    barra.OnEvent("Click", (*) => PostMessage(0xA1, 2,,, "ahk_id " panel.Hwnd))
-    botonCerrar := panel.Add("Button", "x428 y6 w30 h23", Chr(215))
-    botonCerrar.OnEvent("Click", CerrarStatsGui)
+    ConfigurarBarraPanel(barra, CerrarStatsGui)
 
-    hoy := panel.Add("Button", "x14 y47 w130 h28", "Sesión actual")
-    total := panel.Add("Button", "x150 y47 w130 h28", "Total acumulado")
+    estiloBoton := " +0x201 Background" colorBotonNormal " c" colorBtnTexto
+    hoy := panel.Add("Text", "x14 y47 w130 h28" estiloBoton, "Sesión actual")
+    total := panel.Add("Text", "x150 y47 w130 h28" estiloBoton, "Total acumulado")
     hoy.OnEvent("Click", VistaEstadisticas.Bind(false))
     total.OnEvent("Click", VistaEstadisticas.Bind(true))
     estado := panel.Add("Text", "x295 y49 w158 h23 Right +0x200")
@@ -752,9 +712,9 @@ MostrarEstadisticas(*) {
         valor.SetFont("s16 Bold", "Segoe UI Semibold")
         tarjetas.Push({cuerpo:cuerpo, nombre:nombre, valor:valor})
     }
-    exportar := panel.Add("Button", "x14 y305 w141 h28", "Exportar sesión")
+    exportar := panel.Add("Text", "x14 y305 w141 h28" estiloBoton, "Exportar sesión")
     exportar.OnEvent("Click", ExportarSesion)
-    ver := panel.Add("Button", "x313 y305 w141 h28", "Ver logros")
+    ver := panel.Add("Text", "x313 y305 w141 h28" estiloBoton, "Ver logros")
     ver.OnEvent("Click", (*) => (CerrarStatsGui(), AbrirPanelLogros()))
 
     panel._datos := {estado:estado, tarjetas:tarjetas, total:false, sesionBtn:hoy, totalBtn:total}
@@ -763,17 +723,29 @@ MostrarEstadisticas(*) {
     RedondearVentana(panel.Hwnd, 14)
     for tarjeta in tarjetas
         RedondearControl(tarjeta.cuerpo, 10)
+    for boton in [hoy, total, exportar, ver] {
+        boton.SetFont("s9 Bold", "Segoe UI Semibold")
+        RegistrarHover(boton, MakeColorFn(colorBotonNormal))
+        RedondearControl(boton, 8)
+    }
     SetTimer(ActualizarVistaEstadisticas, 1500)
 }
 
 VistaEstadisticas(verTotal, *) {
-    global statsGuiActive
+    global statsGuiActive, colorBarra, colorTextoBarra, colorBotonNormal, colorBtnTexto, hoverActual
     if !IsObject(statsGuiActive)
         return
     datos := statsGuiActive._datos
     datos.total := verTotal
-    datos.sesionBtn.Enabled := verTotal
-    datos.totalBtn.Enabled := !verTotal
+    for i, boton in [datos.sesionBtn, datos.totalBtn] {
+        seleccionado := (i = 2) = verTotal
+        boton.Enabled := !seleccionado
+        boton.Opt("Background" (seleccionado ? colorBarra : colorBotonNormal)
+            " c" (seleccionado ? colorTextoBarra : colorBtnTexto))
+        if (boton = hoverActual)
+            hoverActual := ""
+        AplicarRegion(boton)
+    }
     ActualizarVistaEstadisticas()
 }
 
@@ -817,8 +789,10 @@ ContarLogrosGanados() {
 CerrarStatsGui(*) {
     global statsGuiActive
     SetTimer(ActualizarVistaEstadisticas, 0)
-    if IsObject(statsGuiActive)
+    if IsObject(statsGuiActive) {
+        LimpiarHoverGui(statsGuiActive)
         statsGuiActive.Destroy()
+    }
     statsGuiActive := ""
 }
 
@@ -1564,7 +1538,7 @@ CrearMiniGui(posX, posY) {
     global colorFondoPrincipal, colorBarra, colorTextoBarra, colorLogoMacro, colorBotonNormal, colorBtnTexto
     global overlayPartMini, particulasMini, particulasActivas
     global overlayDecoMini, overlayDecoMiniSubCb, DECO_COLORKEY_HEX, DECO_COLORKEY_BGR
-    global btnMiniIniciar, btnMiniParar, btnMiniCerrar, btnMiniTema
+    global btnMiniIniciar, btnMiniParar, btnMiniTema
     global miniHistLabel, miniHistBuffer, colorTextoPrincipal
     global MINI_W, MINI_H, BAR_H, MINI_OVL_H
     static __init := (MINI_W := 120, MINI_H := 138, BAR_H := 25, MINI_OVL_H := 85)
@@ -1577,16 +1551,13 @@ CrearMiniGui(posX, posY) {
     barraMini.SetFont("s11 c" colorTextoBarra " Bold", "Segoe UI Semibold")
     barraMini.OnEvent("Click", ArrastrarMiniVentana)
     barraMini.OnEvent("DoubleClick", ToggleMiniMode)   ; doble clic = restaurar ventana grande
+    miniGui.OnEvent("Close", Cerrar)
 
     ; 🎨 Temas en la esquina izquierda debajo de la barra
     btnMiniTema := miniGui.Add("Text", "x2 y" (BAR_H + 2) " w10 h11 +0x201 Center Background" colorFondoPrincipal " c" colorTextoPrincipal, Chr(0x1F3A8))
     btnMiniTema.SetFont("s6 c" colorTextoPrincipal, "Segoe UI Emoji")
     btnMiniTema.OnEvent("Click", AbrirPanelTemas)
 
-    ; ✕ Cerrar en la esquina derecha debajo de la barra
-    btnMiniCerrar := miniGui.Add("Text", "x" (MINI_W - 13) " y" (BAR_H + 2) " w10 h11 +0x201 Center Background" colorFondoPrincipal " c" colorTextoPrincipal, Chr(215))
-    btnMiniCerrar.SetFont("s6 c" colorTextoPrincipal " Bold", "Segoe UI")
-    btnMiniCerrar.OnEvent("Click", Cerrar)
     ; WS_CLIPSIBLINGS en barraMini: su repintado (shimmer) taparía los botones sin esto
     estiloBarraMini := DllCall("GetWindowLong", "Ptr", barraMini.Hwnd, "Int", -16, "Int")
     DllCall("SetWindowLong", "Ptr", barraMini.Hwnd, "Int", -16, "Int", estiloBarraMini | 0x04000000)
@@ -1608,7 +1579,6 @@ CrearMiniGui(posX, posY) {
     RegistrarHover(btnMiniParar,   () => colorBotonNormal,
                                    () => MezclarHex(colorCooldown, colorBotonNormal, 0.45))
     RegistrarHover(btnMiniTema,    () => colorBotonNormal)
-    RegistrarHover(btnMiniCerrar,  () => colorFondoPrincipal, () => "C42B1C")
 
     ; Instalar subclass de ondas en la barra mini (mismo efecto que la barra principal).
     ; El callback se crea UNA vez y se reutiliza en cada recreación del mini —
@@ -1621,8 +1591,7 @@ CrearMiniGui(posX, posY) {
     RedondearVentana(miniGui.Hwnd, 14)
     for _btn in [btnMiniIniciar, btnMiniParar]
         RedondearControl(_btn, 8)
-    for _btn in [btnMiniTema, btnMiniCerrar]
-        RedondearControl(_btn, 4)
+    RedondearControl(btnMiniTema, 4)
 
     ; Se conserva mientras exista el mini, incluso si se alternan los efectos.
     try WinSetStyle("+0x02000000", "ahk_id " miniGui.Hwnd)
@@ -6272,9 +6241,11 @@ historialVisible := Integer(IniRead(configPath, "UI", "HistorialVisible", "1")) 
 if (!historialVisible)
     historialGui.Hide()
 
-; Restaurar perfil activo guardado (1=tct, 2=sp, 3=frt, 4=dstv, 5=gtav, 6=war)
-perfilActivo := Integer(IniRead(configPath, "UI", "PerfilActivo", "1"))
-if (perfilActivo < 1 || perfilActivo > PERFIL_MAX)
+; Restaurar perfil activo (1=tct, 2=sp, 3=frt, 4=dstv).
+perfilActivo := 0
+try perfilActivo := Integer(IniRead(configPath, "UI", "PerfilActivo", "1"))
+perfilRestablecido := perfilActivo < 1 || perfilActivo > PERFIL_MAX
+if perfilRestablecido
     perfilActivo := 1
 
 ; Restaurar velocidad de pasos (1=lento, 2=medio, 3=rápido)
@@ -6338,6 +6309,14 @@ DESCANSO_SEG := Integer(IniRead(configPath, "Ciclo", "Minutos", "60")) * 60
 cicloInicio    := IniRead(configPath, "Ciclo", "InicioTS",   "")
 descansoInicio := IniRead(configPath, "Ciclo", "DescansoTS", "")
 enDescanso     := Integer(IniRead(configPath, "Ciclo", "EnDescanso", "0")) = 1
+if perfilRestablecido {
+    try ResetearCicloEstado()
+    try {
+        IniWrite(0, configPath, "Estado", "QuiereActivo")
+        try IniDelete(configPath, "Watchdog", "AutoStart")
+        IniWrite(perfilActivo, configPath, "UI", "PerfilActivo")
+    }
+}
 ; Validar los timestamps (deben ser 14 dígitos tipo A_Now); si no, descartarlos
 if !(StrLen(cicloInicio) = 14 && IsInteger(cicloInicio))
     cicloInicio := ""
@@ -6358,8 +6337,8 @@ if (enDescanso) {
 
 barra := miGui.Add("Text", "x0 y0 w400 h25 Background" colorBarra " Center", "MacroSmart v32")
 barra.SetFont("s13 c" colorTextoBarra " Bold", "Segoe UI Semibold")
-barra.OnEvent("Click", ArrastrarVentana)
-barra.OnEvent("DoubleClick", ClickTitulo)
+ConfigurarBarraPanel(barra, Cerrar)
+miGui.OnEvent("Close", Cerrar)
 
 ; Boton de perfil — pequeñito al lado izquierdo del reset.
 ; Click cicla 🌐 tct → 🔒 sp → ⚔ frt → 🌐 tct.
@@ -6369,10 +6348,8 @@ btnPerfil.OnEvent("Click", CambiarPerfil)
 
 btnReset    := miGui.Add("Text", "x308 y33 w20 h20 +0x201 Background" colorBotonNormal " c" colorBtnTexto, Chr(8635))
 btnMin      := miGui.Add("Text", "x338 y33 w20 h20 +0x201 Background" colorBotonNormal " c" colorBtnTexto, Chr(8722))
-btnClose    := miGui.Add("Text", "x368 y33 w20 h20 +0x201 Background" colorBotonNormal " c" colorBtnTexto, Chr(215))
 btnReset.OnEvent("Click", Reiniciar)
 btnMin.OnEvent("Click", Minimizar)
-btnClose.OnEvent("Click", Cerrar)
 
 logoMacro := miGui.Add("Text", "x19 y31 w95 h95 Center BackgroundTrans c" colorLogoMacro " +0x1", Chr(9881))
 ; s49 desde el principio (antes lo re-ajustaba AplicarTema en cada cambio de tema)
@@ -6382,6 +6359,7 @@ InstalarSubclassLogo()
 texto := "AFK Smart"
 tituloMacro := miGui.Add("Text", "x120 y70 w110 h20 Background" colorFondoPrincipal " c" colorTextoPrincipal, texto)
 tituloMacro.SetFont("s13 Bold", "Segoe UI Semibold")
+tituloMacro.OnEvent("DoubleClick", ClickTitulo)
 
 presetLabel := miGui.Add("Text", "x125 y155 w106 h14 +0x201 Background" colorFondoPrincipal " c" colorTextoPrincipal, Chr(0x26A1) " " NombrePreset(presetRendimiento))
 presetLabel.SetFont("s8 c" colorTextoPrincipal, "Segoe UI Semibold")
@@ -6434,7 +6412,7 @@ hoverAccentTop   := miGui.Add("Text", "x-20 y-20 w0 h4 Background" colorBarra, "
 hoverAccentBot   := miGui.Add("Text", "x-20 y-20 w0 h4 Background" colorBarra, "")
 hoverAccentRight := miGui.Add("Text", "x-20 y-20 w5 h0 Background" colorBarra, "")
 
-for btn in [btnTema, btnHistorial, btnReset, btnMin, btnClose]
+for btn in [btnTema, btnHistorial, btnReset, btnMin]
     btn.SetFont("s11 c" colorBtnTexto " Bold", "Segoe UI Symbol")
 btnOverlay.SetFont("s9 c" colorBtnTexto, "Segoe UI Emoji")
 btnPersonalizar.SetFont("s9 c" colorBtnTexto, "Segoe UI Emoji")
@@ -6452,7 +6430,7 @@ btnMini.OnEvent("Click", ToggleMiniMode)
 
 ; ── Registro de hover para los botones principales ──
 ; Semántica: Iniciar activo mantiene su tinte luzOn; Parar avisa en hover con
-; tinte cooldown (el rojo del tema); × cierra en rojo estándar de Windows.
+; tinte cooldown (el rojo del tema).
 RegistrarHover(btnIniciar,   () => (activo ? MezclarHex(colorLuzActiva, colorBotonNormal, 0.45) : colorBotonNormal),
                              () => (activo ? AclararHex(MezclarHex(colorLuzActiva, colorBotonNormal, 0.45), 0.18) : colorBotonHover))
 RegistrarHover(btnParar,     () => colorBotonNormal,
@@ -6464,7 +6442,6 @@ RegistrarHover(btnCodigo,    () => colorBotonNormal)
 RegistrarHover(btnReset,     () => colorBotonNormal)
 RegistrarHover(btnPerfil,    () => colorBotonNormal)
 RegistrarHover(btnMin,       () => colorBotonNormal)
-RegistrarHover(btnClose,     () => colorBotonNormal, () => "C42B1C")
 RegistrarHover(btnUpdate,    () => colorBotonNormal)
 RegistrarHover(btnOverlay,   () => colorBotonNormal)
 RegistrarHover(btnStatsBtn,  () => colorBotonNormal)
@@ -6481,7 +6458,7 @@ timerLabel.OnEvent("Click", ClickTimer)
 miGui.Show("w400 h240")
 RedondearVentana(miGui.Hwnd, 20)
 RedondearControl(btnPerfil, 7)
-for _btn in [btnReset, btnMin, btnClose]
+for _btn in [btnReset, btnMin]
     RedondearControl(_btn, 10)
 for _btn in [btnTema, btnPersonalizar, btnOverlay, btnHistorial, btnMini]
     RedondearControl(_btn, 12)
@@ -6567,8 +6544,8 @@ SetTimer(AvisarMonitorPrincipal, -2500)
 ;   - Watchdog/AutoStart: señal de un solo uso que pone el watchdog externo
 ;     cuando mata un proceso colgado (se mantiene como respaldo).
 ; El descanso solo bloquea el auto-arranque en tct/sp — en frt/dstv el ciclo no aplica.
-quiereActivo := IniRead(configPath, "Estado", "QuiereActivo", "0") = "1"
-autoStartWatchdog := IniRead(configPath, "Watchdog", "AutoStart", "0") = "1"
+quiereActivo := !perfilRestablecido && IniRead(configPath, "Estado", "QuiereActivo", "0") = "1"
+autoStartWatchdog := !perfilRestablecido && IniRead(configPath, "Watchdog", "AutoStart", "0") = "1"
 if ((!enDescanso || PerfilSinGestion()) && (quiereActivo || autoStartWatchdog)) {
     try IniDelete(configPath, "Watchdog", "AutoStart")  ; consumir flag (single-shot)
     SetTimer(() => Iniciar(), -1500)
@@ -7665,7 +7642,10 @@ AbrirPanelWebhook(*) {
 
     barr := wg.Add("Text", "x0 y0 w" W " h28 Background" colorBarra " Center", Chr(0x1F514) " Webhook Discord")
     barr.SetFont("s11 c" colorTextoBarra " Bold", "Segoe UI Semibold")
-    barr.OnEvent("Click", (*) => (LimpiarHoverGui(wg), wg.Destroy(), webhookGuiRef := ""))
+    cerrar := (*) => (LimpiarHoverGui(wg), wg.Destroy(), webhookGuiRef := "")
+    ConfigurarBarraPanel(barr, cerrar)
+    wg.OnEvent("Close", cerrar)
+    wg.OnEvent("Escape", cerrar)
 
     wg.Add("Text", "x12 y36 w" (W - 24) " h14 c" colorTextoPrincipal " Background" colorFondoPrincipal, "URL del webhook:").SetFont("s9", "Segoe UI")
     urlEdit := wg.Add("Edit", "x12 y54 w" (W - 24) " h22 Background" colorFondoHistorial " c" colorTextoPrincipal " -E0x200", webhookURL)
@@ -7727,7 +7707,7 @@ AbrirPanelWebhook(*) {
 
     wg.Show("w" W " h343 Center")
     RedondearVentana(wg.Hwnd, 14)
-    RegistrarAutoCierre(wg, (*) => (LimpiarHoverGui(wg), wg.Destroy(), webhookGuiRef := ""))
+    RegistrarAutoCierre(wg, cerrar)
 }
 
 EnviarWebhookForce(titulo, mensaje, colorHex) {
@@ -7735,7 +7715,12 @@ EnviarWebhookForce(titulo, mensaje, colorHex) {
     SetTimer(EnviarWebhookSync.Bind(titulo, mensaje, colorHex), -1)
 }
 
-ArrastrarGenerico(g) {
+ConfigurarBarraPanel(barra, cerrar) {
+    barra.OnEvent("Click", ArrastrarGenerico.Bind(barra.Gui))
+    barra.OnEvent("DoubleClick", cerrar)
+}
+
+ArrastrarGenerico(g, *) {
     PostMessage(0xA1, 2,,, "ahk_id " g.Hwnd)
 }
 
@@ -7782,12 +7767,11 @@ AbrirPanelParticulas(*) {
     partGui.BackColor := colorFondoPrincipal
     W := 260
 
-    ; Barra superior arrastrable + cierre al click
+    ; Barra superior arrastrable con cierre por doble clic
     barr := partGui.Add("Text", "x0 y0 w" W " h28 Background" colorBarra " Center +0x200",
                         "  " Chr(0x2728) "  Partículas")
     barr.SetFont("s10 c" colorTextoBarra " Bold", "Segoe UI Semibold")
-    barr.OnEvent("Click", (*) => PostMessage(0xA1, 2,,, "ahk_id " partGui.Hwnd))
-    barr.OnEvent("DoubleClick", (*) => CerrarPanelParticulas())
+    ConfigurarBarraPanel(barr, CerrarPanelParticulas)
 
     y := 40
 
@@ -7920,7 +7904,7 @@ PartBtnDefecto(*) {
     AbrirPanelParticulas()  ; reabrir para que los sliders se vuelvan a posicionar en 100%
 }
 
-CerrarPanelParticulas() {
+CerrarPanelParticulas(*) {
     global partGui, partGuiVisible
     if (partGuiVisible && IsObject(partGui)) {
         try LimpiarHoverGui(partGui)
@@ -7953,8 +7937,7 @@ AbrirPanelOptimizacion(*) {
     barr := optGui.Add("Text", "x0 y0 w" W " h28 Background" colorBarra " Center +0x200",
                        "  " Chr(0x2699) "  Optimización")
     barr.SetFont("s10 c" colorTextoBarra " Bold", "Segoe UI Semibold")
-    barr.OnEvent("Click", (*) => PostMessage(0xA1, 2,,, "ahk_id " optGui.Hwnd))
-    barr.OnEvent("DoubleClick", (*) => CerrarPanelOptimizacion())
+    ConfigurarBarraPanel(barr, CerrarPanelOptimizacion)
 
     toggles := [
         {var: "optHoverAccent",   label: "Hover Accent",         desc: "Colores de efecto de los botones"},
@@ -8121,7 +8104,7 @@ OptTodoOff(*) {
     }
 }
 
-CerrarPanelOptimizacion() {
+CerrarPanelOptimizacion(*) {
     global optGui, optGuiVisible
     if (optGuiVisible && IsObject(optGui)) {
         try LimpiarHoverGui(optGui)
@@ -8156,12 +8139,10 @@ TutorialPaginas() {
          . "• 🌐 tct — farmeo público: Juega todos contra todos en Brawlhalla.`n`n"
          . "• 🔒 sp — farmeo privado: crea sala en Brawlhalla y juega con un bot.`n`n"
          . "• ⚔ frt — modo fruta: farmea nivel en fruits battleground.`n`n"
-         . "• ∅ dstv — generadores: Para distrito de violencia para hacer los generadores.`n`n"
-         . "• G gtav — secuencia de teclas para GTA V (m, flechas y enters), una vez por Iniciar.`n`n"
-         . "• " Chr(0x1FA96) " war — secuencia de tienda a medida (compra, factory, militar, venta, país...), en bucle infinito." },
+         . "• ∅ dstv — generadores: Para distrito de violencia para hacer los generadores." },
 
     { ico: Chr(0x2605), tit: "Encuentra tus temas",
-      txt: "Abre Temas y escribe parte del nombre para encontrarlo.`n`n"
+      txt: "Abre Temas y recorre la lista con la rueda. Haz doble clic en la barra superior para cerrarla.`n`n"
          . "Pulsa la estrella de una fila para guardarla arriba. El botón Todos cambia a un filtro para ver solo los favoritos.`n`n"
          . "Activa Azar para estrenar un tema desbloqueado al abrir el macro. Los favoritos se guardan aunque cierres la ventana." },
 
@@ -8263,13 +8244,8 @@ AbrirTutorial(*) {
     barr := tutGui.Add("Text", "x0 y0 w" W " h32 Background" colorBarra " Center +0x200",
                        "  " Chr(0x1F4D6) "  Tutorial — AFK Smart")
     barr.SetFont("s11 c" colorTextoBarra " Bold", "Segoe UI Semibold")
-    barr.OnEvent("Click", (*) => PostMessage(0xA1, 2,,, "ahk_id " tutGui.Hwnd))
-    barr.OnEvent("DoubleClick", (*) => CerrarTutorial())
+    ConfigurarBarraPanel(barr, CerrarTutorial)
 
-    ; Botón cerrar (×) en la esquina de la barra
-    btnX := tutGui.Add("Text", "x" (W - 30) " y4 w24 h24 +0x201 Background" colorBarra " c" colorTextoBarra " Center", Chr(215))
-    btnX.SetFont("s12 Bold", "Segoe UI")
-    btnX.OnEvent("Click", (*) => CerrarTutorial())
 
     ; Título de página (icono + texto)
     lblTit := tutGui.Add("Text", "x20 y44 w" (W - 40) " h26 Background" colorFondoPrincipal " c" colorTextoPrincipal)
@@ -8349,6 +8325,18 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x1F3AE), tit: "Parche v32.21.0",
+      txt: "Retirados dos perfiles obsoletos. Las pistas de Logros ocupan menos y tienen más espacio. Un doble clic en la barra de Temas cierra el panel." },
+
+    { ico: Chr(0x2605), tit: "Parche v32.20.3",
+      txt: "Las estrellas de favoritos ahora son pequeñas y quedan integradas en la esquina superior de cada tarjeta." },
+
+    { ico: Chr(0x1F3A8), tit: "Parche v32.20.2",
+      txt: "Los botones de Estadísticas siguen el tema. Haz doble clic en la barra superior para cerrar una ventana. En Mini, el doble clic vuelve a la ventana principal." },
+
+    { ico: Chr(0x1F3A8), tit: "Parche v32.20.1",
+      txt: "• Panel Temas simplificado. Usa la rueda para recorrer la lista y Esc o Temas para cerrarla. Favoritos y Azar usan el estilo de los botones del macro." },
+
     { ico: Chr(0x1F5A5), tit: "Parche v32.20",
       txt: "• Retirado el selector de resolución y el código que cambiaba el modo de pantalla." },
 
@@ -8424,8 +8412,7 @@ ParchesPaginas() {
          . "· La ráfaga al detectar también lleva el sello del`n"
          . "   tema: su silueta, su paleta y su ritmo`n"
          . "· Transición de tema nueva: el viento barre las`n"
-         . "   partículas viejas y las nuevas brotan creciendo`n"
-         . "· Perfil " Chr(0x1FA96) " war: secuencia de tienda en bucle`n" },
+         . "   partículas viejas y las nuevas brotan creciendo`n" },
 
     { ico: Chr(0x1F50A), tit: "Parche v32.8",
       txt: "· Intro de arranque estilo consola retro`n"
@@ -8460,8 +8447,7 @@ ParchesPaginas() {
          . "   zoom, buscador y filtro de flujo principal`n" },
 
     { ico: Chr(0x1F4CB), tit: "Parche v32.4",
-      txt: "· Gtav más lento: 150ms entre teclas (antes 60ms)`n"
-         . "· Fix: el total de secuencias del webhook se`n"
+      txt: "· Fix: el total de secuencias del webhook se`n"
          . "   quedaba pegado si el macro se reiniciaba antes`n"
          . "   de guardar — ahora se guarda al completar cada`n"
          . "   secuencia, no solo cada 5 min`n" },
@@ -8479,9 +8465,7 @@ ParchesPaginas() {
          . "   instante, no depende del heartbeat de cada 5s`n" },
 
     { ico: Chr(0x1F4CB), tit: "Parche v32.1",
-      txt: "· Nuevo perfil 'gtav' (botón G): teclas una sola vez`n"
-         . "   m, ↓×5, Enter, Enter, ←, ↓, Enter (60ms)`n"
-         . "· Historial: registra cada acción, no solo cooldowns`n"
+      txt: "· Historial: registra cada acción, no solo cooldowns`n"
          . "· Anti-AFK: cierra y reabre Brawlhalla a los 4 min`n"
          . "· Quitado el spam de Esc/c antes del cierre`n"
          . "· Watchdog reintenta si el macro no arranca`n"
@@ -8521,7 +8505,6 @@ ParchesPaginas() {
          . "· Efectos de acción en TODOS los temas`n"
          . "· Expansión de Dominio Gojo: animación de 30 frames`n"
          . "· Temas 100% personalizables: editor de colores`n"
-         . "· Perfiles 5 y 6 vacíos: modo base libre`n"
          . "· Hotkeys F1/F2/Mini reasignables desde la UI`n"
          . "· Visor en vivo: ● muestra el paso detectado`n"
          . "· Botón 📝 abre el macro en el Bloc de notas`n" },
@@ -8570,12 +8553,8 @@ AbrirParches(*) {
     barr := parchesGui.Add("Text", "x0 y0 w" W " h32 Background" colorBarra " Center +0x200",
                        "  " Chr(0x1F4CB) "  Parches — MacroSmart")
     barr.SetFont("s11 c" colorTextoBarra " Bold", "Segoe UI Semibold")
-    barr.OnEvent("Click", (*) => PostMessage(0xA1, 2,,, "ahk_id " parchesGui.Hwnd))
-    barr.OnEvent("DoubleClick", (*) => CerrarParches())
+    ConfigurarBarraPanel(barr, CerrarParches)
 
-    btnX := parchesGui.Add("Text", "x" (W - 30) " y4 w24 h24 +0x201 Background" colorBarra " c" colorTextoBarra " Center", Chr(215))
-    btnX.SetFont("s12 Bold", "Segoe UI")
-    btnX.OnEvent("Click", (*) => CerrarParches())
 
     lblTit := parchesGui.Add("Text", "x20 y44 w" (W - 40) " h26 Background" colorFondoPrincipal " c" colorTextoPrincipal)
     lblTit.SetFont("s13 Bold", "Segoe UI Semibold")
@@ -8647,12 +8626,13 @@ CerrarParches(*) {
 AbrirPanelTemas(*) {
     global temaGui, temaGuiVisible, temaCardData, temaPanel, temaActual, temas, configPath
     global colorBarra, colorTextoBarra, colorFondoPrincipal, colorTextoPrincipal
+    global colorBotonNormal, colorBtnTexto
     if temaGuiVisible {
         CerrarPanelTemas()
         return
     }
 
-    ancho := 312, alto := 336
+    ancho := 312, alto := 296
     temaGui := Gui("+AlwaysOnTop -Caption +ToolWindow", "Temas")
     temaGui.BackColor := colorFondoPrincipal
     temaGui.SetFont("s9 c" colorTextoPrincipal, "Segoe UI")
@@ -8662,17 +8642,12 @@ AbrirPanelTemas(*) {
 
     barra := temaGui.Add("Text", "x0 y0 w312 h31 +0x201 Background" colorBarra " c" colorTextoBarra, "   Temas")
     barra.SetFont("s10 Bold", "Segoe UI Semibold")
-    barra.OnEvent("Click", ArrastrarPanelTemas)
-    cerrar := temaGui.Add("Button", "x276 y4 w31 h23", Chr(215))
-    cerrar.OnEvent("Click", CerrarPanelTemas)
+    temaPanel.barra := barra
 
-    temaPanel.buscar := temaGui.Add("Edit", "x8 y39 w158 h25 Background" colorFondoPrincipal " c" colorTextoPrincipal)
-    pista := "Buscar tema..."
-    DllCall("SendMessageW", "Ptr", temaPanel.buscar.Hwnd, "UInt", 0x1501, "Ptr", 1, "Ptr", StrPtr(pista), "Ptr")
-    temaPanel.buscar.OnEvent("Change", BuscarEnPanelTemas)
-    temaPanel.filtro := temaGui.Add("Button", "x172 y39 w58 h25", "Todos")
+    estiloBoton := " +0x201 Background" colorBotonNormal " c" colorBtnTexto
+    temaPanel.filtro := temaGui.Add("Text", "x8 y38 w144 h26" estiloBoton, "Todos")
+    temaPanel.azar := temaGui.Add("Text", "x160 y38 w144 h26" estiloBoton)
     temaPanel.filtro.OnEvent("Click", AlternarFiltroFavoritos)
-    temaPanel.azar := temaGui.Add("Button", "x236 y39 w68 h25")
     temaPanel.azar.OnEvent("Click", AlternarTemaAleatorio)
     ActualizarBotonTemaAleatorio()
 
@@ -8680,20 +8655,12 @@ AbrirPanelTemas(*) {
     loop 5 {
         fila := A_Index
         y := 72 + (fila - 1) * 44
-        tarjeta := temaGui.Add("Text", "x8 y" y " w262 h42 +0x201 Hidden", "")
+        tarjeta := temaGui.Add("Text", "x8 y" y " w296 h42 +0x201 Hidden", "")
         tarjeta.OnEvent("Click", ElegirFilaTema.Bind(fila))
         InstalarSubclassTemaCard(tarjeta, semilla, false)
-        estrella := temaGui.Add("Button", "x276 y" (y + 6) " w28 h30 Hidden", "☆")
-        estrella.SetFont("s14", "Segoe UI Symbol")
-        estrella.OnEvent("Click", AlternarTemaFavorito.Bind(fila))
-        temaPanel.filas.Push({tarjeta:tarjeta, estrella:estrella, entrada:0})
+        temaPanel.filas.Push({tarjeta:tarjeta, entrada:0})
     }
-    temaPanel.vacio := temaGui.Add("Text", "x18 y128 w276 h62 Center Hidden")
-    temaPanel.estado := temaGui.Add("Text", "x10 y308 w211 h21 +0x200")
-    temaPanel.anterior := temaGui.Add("Button", "x232 y304 w34 h24", "↑")
-    temaPanel.siguiente := temaGui.Add("Button", "x270 y304 w34 h24", "↓")
-    temaPanel.anterior.OnEvent("Click", DesplazarPanelTemas.Bind(-1))
-    temaPanel.siguiente.OnEvent("Click", DesplazarPanelTemas.Bind(1))
+    temaPanel.vacio := temaGui.Add("Text", "x18 y128 w276 h62 Center Hidden", "Marca una estrella para guardar un favorito.")
 
     guardadoX := IniRead(configPath, "Pos", "TemaX", "")
     guardadoY := IniRead(configPath, "Pos", "TemaY", "")
@@ -8702,22 +8669,51 @@ AbrirPanelTemas(*) {
     temaGui.OnEvent("Close", CerrarPanelTemas)
     temaGui.OnEvent("Escape", CerrarPanelTemas)
     temaGuiVisible := true
-    BuscarEnPanelTemas()
+    OnMessage(0x84, HitTestBarraTemas)        ; WM_NCHITTEST
+    OnMessage(0xA3, DobleClicBarraTemas)     ; WM_NCLBUTTONDBLCLK
+    ActualizarPanelTemas(true)
     temaGui.Show("w" ancho " h" alto " " posicion)
-    temaPanel.buscar.Focus()
     RedondearVentana(temaGui.Hwnd, 14)
+    for boton in [temaPanel.filtro, temaPanel.azar] {
+        boton.SetFont("s9", "Segoe UI Semibold")
+        RegistrarHover(boton, () => colorBotonNormal)
+        RedondearControl(boton, 7)
+    }
     OnMessage(0x20A, ManejarScrollTema)
 }
 
-ArrastrarPanelTemas(*) {
-    global temaGui
-    if IsObject(temaGui)
-        PostMessage(0xA1, 2,,, "ahk_id " temaGui.Hwnd)
+HitTestBarraTemas(wParam, lParam, msg, hwnd) {
+    global temaGuiVisible, temaGui, temaPanel
+    if !temaGuiVisible
+        return
+    if (hwnd = temaPanel.barra.Hwnd)
+        return -1  ; HTTRANSPARENT: el mensaje pasa a la ventana que contiene la barra.
+    if (hwnd != temaGui.Hwnd)
+        return
+
+    rect := Buffer(16, 0)
+    if !DllCall("GetWindowRect", "Ptr", temaPanel.barra.Hwnd, "Ptr", rect, "Int")
+        return
+    x := lParam & 0xFFFF, y := (lParam >> 16) & 0xFFFF
+    x := x >= 0x8000 ? x - 0x10000 : x, y := y >= 0x8000 ? y - 0x10000 : y
+    if (x >= NumGet(rect, 0, "Int") && x < NumGet(rect, 8, "Int")
+        && y >= NumGet(rect, 4, "Int") && y < NumGet(rect, 12, "Int"))
+        return 2  ; HTCAPTION
+}
+
+DobleClicBarraTemas(wParam, lParam, msg, hwnd) {
+    global temaGuiVisible, temaGui
+    if (temaGuiVisible && hwnd = temaGui.Hwnd && wParam = 2) {
+        PostMessage(0x10, 0, 0,, "ahk_id " hwnd)  ; WM_CLOSE
+        return 0
+    }
 }
 
 CerrarPanelTemas(*) {
     global temaGui, temaGuiVisible, configPath, temaCardData, temaPanel
     temaGuiVisible := false
+    OnMessage(0x84, HitTestBarraTemas, 0)
+    OnMessage(0xA3, DobleClicBarraTemas, 0)
     OnMessage(0x20A, ManejarScrollTema, 0)
     if IsObject(temaGui) {
         try {
@@ -8729,13 +8725,6 @@ CerrarPanelTemas(*) {
         temaGui.Destroy()
     }
     temaGui := "", temaCardData := Map(), temaPanel := 0
-}
-
-NormalizarBusquedaTema(texto) {
-    texto := StrLower(Trim(texto))
-    for inicial, sustituto in Map("á","a","é","e","í","i","ó","o","ú","u","ü","u")
-        texto := StrReplace(texto, inicial, sustituto)
-    return RegExReplace(texto, "[^\p{L}\p{N}]+", "")
 }
 
 CargarTemasFavoritos(texto) {
@@ -8762,15 +8751,13 @@ GuardarTemasFavoritos(favoritos) {
     IniWrite(texto, configPath, "Tema", "Favoritos")
 }
 
-ResultadosSelectorTemas(catalogo, consulta, favoritos, soloFavoritos) {
-    consulta := NormalizarBusquedaTema(consulta)
+ResultadosSelectorTemas(catalogo, favoritos, soloFavoritos) {
     fijados := [], resto := []
     for idx, tema in catalogo {
         if !PuedeUsarTema(tema)
             continue
         favorito := favoritos.Has(tema.nombre)
         if (soloFavoritos && !favorito)
-            || (consulta != "" && !InStr(NormalizarBusquedaTema(tema.nombre), consulta))
             continue
         destino := favorito ? fijados : resto
         destino.Push({idx:idx, nombre:tema.nombre, tema:tema, favorito:favorito})
@@ -8779,29 +8766,39 @@ ResultadosSelectorTemas(catalogo, consulta, favoritos, soloFavoritos) {
     return fijados
 }
 
-BuscarEnPanelTemas(*) {
-    ActualizarPanelTemas(true)
-}
-
 AlternarFiltroFavoritos(*) {
     global temaPanel
     temaPanel.soloFavoritos := !temaPanel.soloFavoritos
-    temaPanel.filtro.Text := temaPanel.soloFavoritos ? "★ Favs." : "Todos"
-    BuscarEnPanelTemas()
+    temaPanel.filtro.Text := temaPanel.soloFavoritos ? (Chr(0x2605) " Favoritos") : "Todos"
+    ActualizarPanelTemas(true)
 }
 
-ElegirFilaTema(numero, *) {
-    global temaPanel
-    entrada := temaPanel.filas[numero].entrada
-    if IsObject(entrada)
-        ElegirTema(entrada)
-}
-
-AlternarTemaFavorito(numero, *) {
+ElegirFilaTema(numero, tarjeta, *) {
     global temaPanel
     entrada := temaPanel.filas[numero].entrada
     if !IsObject(entrada)
         return
+
+    punto := Buffer(8, 0)
+    rect := Buffer(16, 0)
+    DllCall("GetCursorPos", "Ptr", punto)
+    DllCall("ScreenToClient", "Ptr", tarjeta.Hwnd, "Ptr", punto)
+    DllCall("GetClientRect", "Ptr", tarjeta.Hwnd, "Ptr", rect)
+    zona := ZonaFavoritoTema(NumGet(rect, 8, "Int"), NumGet(rect, 12, "Int"))
+    x := NumGet(punto, 0, "Int"), y := NumGet(punto, 4, "Int")
+    if (x >= zona.x && x < zona.x + zona.w && y >= zona.y && y < zona.y + zona.h)
+        AlternarTemaFavorito(entrada)
+    else
+        ElegirTema(entrada)
+}
+
+ZonaFavoritoTema(ancho, alto) {
+    escala := alto / 42.0
+    return {x: ancho - Round(28 * escala), y: 0, w: Round(24 * escala), h: Round(24 * escala)}
+}
+
+AlternarTemaFavorito(entrada) {
+    global temaPanel
     favoritos := temaPanel.favoritos.Clone()
     CambiarFavoritoEnMapa(favoritos, entrada.nombre)
     GuardarTemasFavoritos(favoritos)
@@ -8814,7 +8811,7 @@ ActualizarPanelTemas(reiniciar := false, *) {
     if !temaGuiVisible
         return
     panel := temaPanel
-    panel.resultados := ResultadosSelectorTemas(temas, panel.buscar.Value, panel.favoritos, panel.soloFavoritos)
+    panel.resultados := ResultadosSelectorTemas(temas, panel.favoritos, panel.soloFavoritos)
     total := panel.resultados.Length
     maximo := Max(0, total - panel.filas.Length)
     panel.offset := reiniciar ? 0 : Min(panel.offset, maximo)
@@ -8823,7 +8820,6 @@ ActualizarPanelTemas(reiniciar := false, *) {
         if indice > total {
             fila.entrada := 0
             fila.tarjeta.Visible := false
-            fila.estrella.Visible := false
             continue
         }
         fila.entrada := panel.resultados[indice]
@@ -8831,20 +8827,11 @@ ActualizarPanelTemas(reiniciar := false, *) {
         datos.tema := fila.entrada.tema
         datos.nombre := fila.entrada.nombre
         datos.esActivo := fila.entrada.idx = temaActual
-        fila.estrella.Text := fila.entrada.favorito ? "★" : "☆"
+        datos.favorito := fila.entrada.favorito
         fila.tarjeta.Visible := true
-        fila.estrella.Visible := true
         DllCall("InvalidateRect", "Ptr", fila.tarjeta.Hwnd, "Ptr", 0, "Int", 1)
     }
-    panel.vacio.Text := panel.soloFavoritos && Trim(panel.buscar.Value) = ""
-        ? "Marca una estrella para guardar un favorito."
-        : "No se encontraron temas."
     panel.vacio.Visible := total = 0
-    panel.estado.Text := total
-        ? (panel.offset + 1) "–" Min(total, panel.offset + panel.filas.Length) " de " total
-        : "0 resultados"
-    panel.anterior.Enabled := panel.offset > 0
-    panel.siguiente.Enabled := panel.offset < maximo
 }
 
 DesplazarPanelTemas(paso, *) {
@@ -8869,6 +8856,18 @@ ManejarScrollTema(wParam, lParam, msg, hwnd) {
         return
     DesplazarPanelTemas(wParam & 0x80000000 ? 1 : -1)
     return 0
+}
+
+AplicarTemaAlPanelTemas(tema) {
+    global temaGuiVisible, temaGui, temaPanel
+    if !temaGuiVisible
+        return
+    temaGui.BackColor := tema.fondo
+    temaPanel.barra.Opt("Background" tema.barra " c" tema.textoBarra)
+    temaPanel.vacio.Opt("c" tema.texto)
+    estilo := "Background" tema.boton " c" tema.btnTexto
+    temaPanel.filtro.Opt(estilo)
+    temaPanel.azar.Opt(estilo)
 }
 
 TemaAleatorioActivado() {
@@ -9274,6 +9273,7 @@ InstalarSubclassTemaCard(btn, entry, esActivo) {
         tema: entry.tema,
         nombre: entry.nombre,
         esActivo: esActivo,
+        favorito: false,
         hovered: false
     }
     if (!temaCardCb)
@@ -9376,6 +9376,13 @@ PintarTemaCard(hdc, w, h, data) {
     DllCall("gdiplus\GdipDeleteBrush", "Ptr", brushAcc)
 
     ; ── 3. Nombre del tema ──
+    zonaFavorito := ZonaFavoritoTema(w, h)
+    swatches := [tema.barra, tema.boton, tema.hover]
+    swSize := 11.0
+    swGap := 4.0
+    totalSw := swSize * swatches.Length + swGap * (swatches.Length - 1)
+    swStartX := Min(w - 40.0, zonaFavorito.x - 12.0) - totalSw
+    swY := h - 4.0
     family := 0
     DllCall("gdiplus\GdipCreateFontFamilyFromName", "WStr", "Segoe UI", "Ptr", 0, "Ptr*", &family)
     if (family) {
@@ -9388,7 +9395,7 @@ PintarTemaCard(hdc, w, h, data) {
             DllCall("gdiplus\GdipSetStringFormatLineAlign", "Ptr", fmt, "Int", 1)  ; centrado vertical
 
             xText := stripeW + 10.0
-            wText := w - xText - 75.0
+            wText := swStartX - xText - 10.0
 
             rT := Integer("0x" SubStr(tema.texto, 1, 2))
             gT := Integer("0x" SubStr(tema.texto, 3, 2))
@@ -9411,12 +9418,6 @@ PintarTemaCard(hdc, w, h, data) {
     }
 
     ; ── 4. Swatches (barra, boton, hover) ──
-    swatches := [tema.barra, tema.boton, tema.hover]
-    swSize := 11.0
-    swGap := 4.0
-    totalSw := swSize * swatches.Length + swGap * (swatches.Length - 1)
-    swStartX := w - totalSw - 24.0
-    swY := h - 4.0
     nombreArte := NombreEmblemaTema(tema)
     if (!data.HasProp("nombreArte") || data.nombreArte != nombreArte) {
         data.nombreArte := nombreArte
@@ -9448,36 +9449,8 @@ PintarTemaCard(hdc, w, h, data) {
         DllCall("gdiplus\GdipDeleteBrush", "Ptr", brushS)
     }
 
-    ; ── 5. Check si está activo ──
-    if (data.esActivo) {
-        familyChk := 0
-        DllCall("gdiplus\GdipCreateFontFamilyFromName", "WStr", "Segoe UI Symbol", "Ptr", 0, "Ptr*", &familyChk)
-        if (!familyChk)
-            DllCall("gdiplus\GdipCreateFontFamilyFromName", "WStr", "Segoe UI", "Ptr", 0, "Ptr*", &familyChk)
-        if (familyChk) {
-            fontChk := 0
-            DllCall("gdiplus\GdipCreateFont", "Ptr", familyChk, "Float", 12.0, "Int", 1, "Int", 0, "Ptr*", &fontChk)
-            if (fontChk) {
-                fmtChk := 0
-                DllCall("gdiplus\GdipCreateStringFormat",       "Int", 0, "Int", 0, "Ptr*", &fmtChk)
-                DllCall("gdiplus\GdipSetStringFormatAlign",     "Ptr", fmtChk, "Int", 1)
-                DllCall("gdiplus\GdipSetStringFormatLineAlign", "Ptr", fmtChk, "Int", 1)
-                brushChk := 0
-                DllCall("gdiplus\GdipCreateSolidFill", "UInt", 0xFF00DD66, "Ptr*", &brushChk)
-                rChk := Buffer(16, 0)
-                NumPut("Float", w - 22.0, rChk, 0)
-                NumPut("Float", 0.0,      rChk, 4)
-                NumPut("Float", 20.0,     rChk, 8)
-                NumPut("Float", h * 1.0,  rChk, 12)
-                chkTxt := Chr(0x2713)
-                DllCall("gdiplus\GdipDrawString", "Ptr", g, "WStr", chkTxt, "Int", 1, "Ptr", fontChk, "Ptr", rChk, "Ptr", fmtChk, "Ptr", brushChk)
-                DllCall("gdiplus\GdipDeleteBrush", "Ptr", brushChk)
-                DllCall("gdiplus\GdipDeleteStringFormat", "Ptr", fmtChk)
-                DllCall("gdiplus\GdipDeleteFont", "Ptr", fontChk)
-            }
-            DllCall("gdiplus\GdipDeleteFontFamily", "Ptr", familyChk)
-        }
-    }
+    ; Estrella discreta arriba y marca del tema activo debajo.
+    PintarIndicadoresTarjetaTema(g, h, data, fondoHex, zonaFavorito)
 
     DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
 
@@ -9485,6 +9458,50 @@ PintarTemaCard(hdc, w, h, data) {
     DllCall("SelectObject", "Ptr", memDC, "Ptr", oldBmp)
     DllCall("DeleteObject", "Ptr", hbm)
     DllCall("DeleteDC",     "Ptr", memDC)
+}
+
+PintarIndicadoresTarjetaTema(g, h, data, fondoHex, zona) {
+    familia := 0
+    DllCall("gdiplus\GdipCreateFontFamilyFromName", "WStr", "Segoe UI Symbol", "Ptr", 0, "Ptr*", &familia)
+    if !familia
+        DllCall("gdiplus\GdipCreateFontFamilyFromName", "WStr", "Segoe UI", "Ptr", 0, "Ptr*", &familia)
+    if !familia
+        return
+
+    fuente := 0
+    escala := h / 42.0
+    DllCall("gdiplus\GdipCreateFont", "Ptr", familia, "Float", 11.0 * escala, "Int", 0, "Int", 0, "Ptr*", &fuente)
+    if fuente {
+        formato := 0
+        DllCall("gdiplus\GdipCreateStringFormat", "Int", 0, "Int", 0, "Ptr*", &formato)
+        DllCall("gdiplus\GdipSetStringFormatAlign", "Ptr", formato, "Int", 1)
+        DllCall("gdiplus\GdipSetStringFormatLineAlign", "Ptr", formato, "Int", 1)
+
+        rect := Buffer(16, 0)
+        NumPut("Float", zona.x, rect, 0)
+        NumPut("Float", zona.y, rect, 4)
+        NumPut("Float", zona.w, rect, 8)
+        NumPut("Float", zona.h, rect, 12)
+        aplique := (data.favorito || data.hovered) ? data.tema.texto : MezclarHex(fondoHex, data.tema.texto, 0.62)
+        pincel := 0
+        DllCall("gdiplus\GdipCreateSolidFill", "UInt", 0xFF000000 | Integer("0x" aplique), "Ptr*", &pincel)
+        DllCall("gdiplus\GdipDrawString", "Ptr", g, "WStr", Chr(data.favorito ? 0x2605 : 0x2606),
+            "Int", 1, "Ptr", fuente, "Ptr", rect, "Ptr", formato, "Ptr", pincel)
+        DllCall("gdiplus\GdipDeleteBrush", "Ptr", pincel)
+
+        if data.esActivo {
+            NumPut("Float", zona.h, rect, 4)
+            NumPut("Float", h - zona.h, rect, 12)
+            pincel := 0
+            DllCall("gdiplus\GdipCreateSolidFill", "UInt", 0xFF00DD66, "Ptr*", &pincel)
+            DllCall("gdiplus\GdipDrawString", "Ptr", g, "WStr", Chr(0x2713),
+                "Int", 1, "Ptr", fuente, "Ptr", rect, "Ptr", formato, "Ptr", pincel)
+            DllCall("gdiplus\GdipDeleteBrush", "Ptr", pincel)
+        }
+        DllCall("gdiplus\GdipDeleteStringFormat", "Ptr", formato)
+        DllCall("gdiplus\GdipDeleteFont", "Ptr", fuente)
+    }
+    DllCall("gdiplus\GdipDeleteFontFamily", "Ptr", familia)
 }
 
 ; ===== TRANSICIÓN DE TEMA — GDI crossfade directo, sin flickering =====
@@ -9564,7 +9581,7 @@ TransicionPaso() {
     global barra, barraHistorial, colorBarraOverride
     global tituloMacro, timerLabel, cooldownText, afkText, secuenciasLabel, destruccionesLabel, contadorLabel, logoMacro
     global presetLabel
-    global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnClose
+    global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin
     global btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnPerfil
     global colorLogoEnTransicion, colorFondoEnTransicion, colorTextoBarra
     global luzActiva, luzAccion, luzApagado, historialBox, separadorHistorial
@@ -9572,7 +9589,7 @@ TransicionPaso() {
     global btnTutorial, cicloLabel
     global hoverAccent, hoverAccentTop, hoverAccentBot, hoverAccentRight
     global hoverAccentHist, hoverAccentBotHist, hoverAccentRightHist
-    global modoMini, miniGui, btnMiniIniciar, btnMiniParar, btnMiniCerrar, logoMacroMini
+    global modoMini, miniGui, btnMiniIniciar, btnMiniParar, logoMacroMini
     global historialVisible
 
     static WM_SETREDRAW := 0x000B
@@ -9627,7 +9644,7 @@ TransicionPaso() {
     }
 
     ; Botones — fondo + texto (AplicarRegion después de Opt para mantener curvas)
-    for btn in [btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnClose, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnMini, btnPersonalizar] {
+    for btn in [btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnMini, btnPersonalizar] {
         if (IsObject(btn)) {
             btn.Opt("Background" cBoton " c" cBtnTexto)
             AplicarRegion(btn, false)
@@ -9747,7 +9764,7 @@ TransicionPaso() {
     if (modoMini && IsObject(miniGui)) {
         DllCall("SendMessageW", "Ptr", miniGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 0, "Ptr", 0)
         try miniGui.BackColor := cFondo
-        for b in [btnMiniIniciar, btnMiniParar, btnMiniCerrar] {
+        for b in [btnMiniIniciar, btnMiniParar] {
             if (IsObject(b)) {
                 b.Opt("Background" cBoton " c" cBtnTexto)
                 AplicarRegion(b)
@@ -9806,7 +9823,7 @@ AplicarTema(tema, guardar := true, fromTrans := false) {
     TestTrace("AT> " tema.nombre)
     global miGui, historialGui, historialBox, barra, barraHistorial, logoMacro, tituloMacro, timerLabel
     global cooldownText, afkText, secuenciasLabel, destruccionesLabel, luzActiva, luzAccion, luzApagado
-    global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnClose
+    global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin
     global colorFondoPrincipal, colorTextoPrincipal, colorBarra, colorTextoBarra, colorVentanaHistorial, colorFondoHistorial, colorCooldown, colorAFK
     global colorBotonNormal, colorBotonHover, colorLogoMacro, colorLuzActiva, colorLuzAccion, colorLuzApagado
     global colorBtnTexto, colorHist1, colorHist2, colorHist3
@@ -9932,7 +9949,7 @@ AplicarTema(tema, guardar := true, fromTrans := false) {
     ; (Las luces, controles Text, las recolorea ActualizarEstadoVisual() más abajo
     ;  según el estado activo — su color es su Background.)
     DllCall("SendMessageW", "Ptr", historialBox.Hwnd, "UInt", 0x0443, "Ptr", 0, "Ptr", HexToBGR(colorFondoHistorial))
-    for btn in [btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnClose, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnMini, btnPersonalizar] {
+    for btn in [btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnMini, btnPersonalizar] {
         btn.Opt("Background" colorBotonNormal " c" colorBtnTexto)
         AplicarRegion(btn)
         if (!fromTrans) {
@@ -9972,11 +9989,12 @@ AplicarTema(tema, guardar := true, fromTrans := false) {
             try ActualizarEscenaSola()
         }
     }
+    AplicarTemaAlPanelTemas(tema)
     TestTrace("AT ok")
 }
 
 AplicarTemaAlMini(tema) {
-    global miniGui, barraMini, logoMacroMini, btnMiniIniciar, btnMiniParar, btnMiniTema, btnMiniCerrar
+    global miniGui, barraMini, logoMacroMini, btnMiniIniciar, btnMiniParar, btnMiniTema
     if (!modoMini || !IsObject(miniGui))
         return
     miniGui.BackColor := tema.fondo
@@ -9986,10 +10004,8 @@ AplicarTemaAlMini(tema) {
         btn.Opt("Background" tema.boton " c" tema.btnTexto)
         AplicarRegion(btn, false)
     }
-    for btn in [btnMiniTema, btnMiniCerrar] {
-        btn.Opt("Background" tema.fondo " c" tema.texto)
-        AplicarRegion(btn, false)
-    }
+    btnMiniTema.Opt("Background" tema.fondo " c" tema.texto)
+    AplicarRegion(btnMiniTema, false)
     DllCall("RedrawWindow", "Ptr", miniGui.Hwnd, "Ptr", 0, "Ptr", 0, "UInt", 0x85)
 }
 
@@ -10048,10 +10064,6 @@ ActualizarEstadoVisual() {
         DllCall("InvalidateRect", "Ptr", btn.Hwnd, "Ptr", 0, "Int", 1)
         DllCall("UpdateWindow",   "Ptr", btn.Hwnd)
     }
-}
-
-ArrastrarVentana(*) {
-    PostMessage(0xA1, 2,,, "A")
 }
 
 Minimizar(*) {
@@ -10113,8 +10125,7 @@ AbrirCodigo(*) {
 }
 
 ; Perfiles que NO gestionan Brawlhalla: sin anti-AFK, sin modo destrucción,
-; sin ciclo de descanso, sin relanzamientos ni Alt+F4. Son frt(3), dstv(4),
-; gtav (5) y war (6) se ejecutan sin la gestión de Brawlhalla.
+; sin ciclo de descanso, sin relanzamientos ni Alt+F4. Se aplica a frt (3) y dstv (4).
 PerfilSinGestion(idx := 0) {
     global perfilActivo
     if (idx = 0)
@@ -10135,10 +10146,6 @@ EmojiPerfil(idx := 0) {
         return Chr(0x2694)   ; ⚔ frt (spam mode)
     if (idx = 4)
         return Chr(0x2205)   ; ∅ dstv (detector circular)
-    if (idx = 5)
-        return "G"           ; G de gtav (secuencia de teclas)
-    if (idx = 6)
-        return Chr(0x1FA96)  ; 🪖 war (secuencia de tienda)
     return EmojiPerfil(1)
 }
 
@@ -10155,14 +10162,10 @@ NombrePerfil(idx := 0) {
         return Chr(0x2694) " frt"      ; ⚔ frt (spam clicks + 1-7)
     if (idx = 4)
         return Chr(0x2205) " dstv"      ; ∅ dstv (detector circular)
-    if (idx = 5)
-        return "gtav"                   ; gtav (secuencia ciega de teclas en bucle)
-    if (idx = 6)
-        return Chr(0x1FA96) " war"      ; 🪖 war (secuencia de tienda en bucle)
     return NombrePerfil(1)
 }
 
-; Cicla 1 → 2 → 3 → 4 → 5 → 6 → 1 → ...
+; Cicla los perfiles del 1 al 4.
 CambiarPerfil(*) {
     global perfilActivo, btnPerfil, configPath, brawlhallaLanzado, PERFIL_MAX
     global ultimoCambio, modoDestruccion, tiempoUltimoLanzamiento, ultimoPasoEjecutado
@@ -13210,14 +13213,13 @@ MostrarSiguienteAvisoLogro() {
     placa := MezclarHex(fondo, borde, 0.18)
     icono := ventana.Add("Text", "x17 y21 w49 h49 Center +0x200 Background" placa " c" borde, logro.icono)
     icono.SetFont("s19", "Segoe UI Emoji")
-    ventana.Add("Text", "x80 y15 w225 h16 Background" fondo " c" borde, "LOGRO DESBLOQUEADO")
-        .SetFont("s8 Bold", "Segoe UI")
+    cabecera := ventana.Add("Text", "x80 y15 w248 h20 +0x200 Background" fondo " c" borde, "LOGRO DESBLOQUEADO")
+    cabecera.SetFont("s8 Bold", "Segoe UI")
+    cabecera.OnEvent("DoubleClick", CerrarAvisoLogro)
     ventana.Add("Text", "x80 y36 w230 h26 Background" fondo " cF2F5FB", logro.nombre)
         .SetFont("s13 Bold", "Segoe UI Semibold")
     ventana.Add("Text", "x80 y68 w230 h31 Background" fondo " cBAC5D2", logro.desc)
         .SetFont("s9", "Segoe UI")
-    cerrar := ventana.Add("Text", "x311 y8 w20 h20 Center +0x201 Background" fondo " cBAC5D2", Chr(215))
-    cerrar.OnEvent("Click", (*) => CerrarAvisoLogro())
     ventana.OnEvent("Close", (*) => CerrarAvisoLogro())
 
     ventana.Show("Hide w340 h110")
@@ -13239,7 +13241,7 @@ MostrarSiguienteAvisoLogro() {
     SetTimer(CerrarAvisoLogro, -4200)
 }
 
-CerrarAvisoLogro() {
+CerrarAvisoLogro(*) {
     global avisoLogroGui, colaAvisosLogro
     SetTimer(CerrarAvisoLogro, 0)
     if IsObject(avisoLogroGui)
@@ -13304,7 +13306,9 @@ MostrarPaginaLogrosGrid(pagina) {
 
     barr := logrosGui.Add("Text", "x0 y0 w" W " h32 Background" colorBarra " Center +0x200", Chr(0x1F3C5) "  " nombrePagina "  " Chr(0x2022) "  " desbloqueadosCount "/" logrosEnPagina.Length)
     barr.SetFont("s10 c" colorTextoBarra " Bold", "Segoe UI Semibold")
-    barr.OnEvent("Click", (*) => (LimpiarHoverGui(logrosGui), logrosGui.Destroy(), logrosGuiVisible := false))
+    cerrar := (*) => (LimpiarHoverGui(logrosGui), logrosGui.Destroy(), logrosGuiVisible := false)
+    ConfigurarBarraPanel(barr, cerrar)
+    logrosGui.OnEvent("Close", cerrar)
 
     ; Layout en grid 3×N — cabe en altura fija
     progreso := logrosGui.Add("Progress", "x8 y38 w468 h5 Range0-100 c" colorBarra,
@@ -13337,8 +13341,9 @@ MostrarPaginaLogrosGrid(pagina) {
         lblIcon.SetFont("s14", "Segoe UI Emoji")
         lblName := logrosGui.Add("Text", "x" (cx + 34) " y" (cy + 5) " w" (cellW - 38) " h15 Background" cBg " c" cFg, l.nombre)
         lblName.SetFont("s9 Bold", "Segoe UI Semibold")
-        lblDesc := logrosGui.Add("Text", "x" (cx + 34) " y" (cy + 22) " w" (cellW - 38) " h28 Background" cBg " c" cFg, l.desc)
-        lblDesc.SetFont("s8", "Segoe UI")
+        colorPista := l.desbloqueado ? cFg : "A6A6A6"
+        lblDesc := logrosGui.Add("Text", "x" (cx + 32) " y" (cy + 21) " w" (cellW - 36) " h35 Background" cBg " c" colorPista, l.desc)
+        lblDesc.SetFont("s7", "Segoe UI")
     }
 
     ; Botones de navegación (como el libro de parches)
@@ -13366,7 +13371,7 @@ MostrarPaginaLogrosGrid(pagina) {
         btnNext.Opt("Background888888 c666666")
     }
 
-    logrosGui.OnEvent("Escape", (*) => (LimpiarHoverGui(logrosGui), logrosGui.Destroy(), logrosGuiVisible := false))
+    logrosGui.OnEvent("Escape", cerrar)
     logrosGui.Show("w" W " h" H " Center")
     try RedondearVentana(logrosGui.Hwnd, 14)
     for c in aCeldas
@@ -13374,7 +13379,7 @@ MostrarPaginaLogrosGrid(pagina) {
     RedondearControl(btnPrev, 12), RedondearControl(btnNext, 12)
     logrosGuiVisible := true
     logrosPagina := pagina
-    RegistrarAutoCierre(logrosGui, (*) => (LimpiarHoverGui(logrosGui), logrosGui.Destroy(), logrosGuiVisible := false))
+    RegistrarAutoCierre(logrosGui, cerrar)
 }
 
 CambiarPaginaLogrosGrid(nuevaPagina) {
@@ -13551,127 +13556,9 @@ FrtKeyCycle() {
         frtIdxTecla := 1
 }
 
-; GtavTick: timer que recorre gtavSecuencia paso a paso UNA sola vez.
-; Una tecla por disparo → cadencia uniforme; al terminar se apaga el timer
-; (no se repite en bucle: hay que volver a pulsar Iniciar para repetirla).
-GtavTick() {
-    global activo, perfilActivo, gtavSecuencia, gtavIdx
-    if (!activo || perfilActivo != 5) {
-        SetTimer(GtavTick, 0)
-        return
-    }
-    if (gtavIdx < 1 || gtavIdx > gtavSecuencia.Length) {
-        SetTimer(GtavTick, 0)   ; secuencia ya completada
-        return
-    }
-    Send "{" gtavSecuencia[gtavIdx] "}"
-    gtavIdx++
-    if (gtavIdx > gtavSecuencia.Length)
-        SetTimer(GtavTick, 0)   ; era la última tecla → no repetir
-}
-
-; SecuenciaTick: motor GENÉRICO de secuencias por pasos (perfiles 6-9: war +
-; los 3 perfiles personalizables). Recorre secuenciasPerfil[perfilActivo] paso
-; a paso; los pasos con duracion (spam_scroll/spam_flecha) se quedan "dentro"
-; varios ticks hasta cumplir su tiempo, y cada paso puede llevar un bloqueoGlobal
-; (pausa fija tras su accion, antes del siguiente paso). Al llegar al final vuelve
-; al paso 1 → bucle infinito. Un perfil sin pasos configurados simplemente no
-; hace nada (el usuario aún no ha creado su secuencia en el editor).
-SecuenciaTick() {
-    global activo, perfilActivo, secuenciasPerfil, secIdx, secEstado, secFinEstado, secActivoDesde
-    global secUltimoClick, secUltimoScroll, secUltimaTecla, secFlechaSostenida
-    global scaleX, scaleY
-    if (!activo || !secuenciasPerfil.Has(perfilActivo)) {
-        SetTimer(SecuenciaTick, 0)
-        return
-    }
-    sec := secuenciasPerfil[perfilActivo]
-    if (sec.Length = 0)
-        return   ; perfil personalizable sin pasos todavía — nada que ejecutar
-    if (secIdx < 1 || secIdx > sec.Length)
-        secIdx := 1   ; fin de la secuencia → se repite desde el principio
-
-    paso := sec[secIdx]
-    ahora := A_TickCount
-
-    ; Pausa de bloqueoGlobal tras la accion del paso: no hace nada hasta cumplirse.
-    if (secEstado = "pausa") {
-        if (ahora >= secFinEstado) {
-            secEstado := ""
-            secIdx++
-        }
-        return
-    }
-
-    if (paso.tipo = "click") {
-        MouseMove(Round(paso.x * scaleX), Round(paso.y * scaleY), 0)
-        Click
-        SecuenciaTerminarPaso(paso)
-    } else if (paso.tipo = "tecla") {
-        Send "{" paso.tecla "}"
-        SecuenciaTerminarPaso(paso)
-    } else if (paso.tipo = "spam_scroll") {
-        if (secEstado = "") {
-            secActivoDesde := ahora + (paso.HasProp("retraso") ? paso.retraso : 0)
-            secFinEstado := secActivoDesde + paso.ms
-            secUltimoClick := 0
-            secUltimoScroll := 0
-            secEstado := "correr"
-        }
-        if (ahora >= secActivoDesde) {
-            x := Round(paso.x * scaleX)
-            y := Round(paso.y * scaleY)
-            if (ahora - secUltimoClick >= 20) {    ; 50 clicks/seg
-                MouseMove(x, y, 0)
-                Click
-                secUltimoClick := ahora
-            }
-            if (ahora - secUltimoScroll >= 450) {  ; scroll al doble de rapido (antes 900ms)
-                MouseMove(x, y, 0)
-                Click("WheelDown")
-                secUltimoScroll := ahora
-            }
-        }
-        if (ahora >= secFinEstado)
-            SecuenciaTerminarPaso(paso)
-    } else if (paso.tipo = "spam_flecha") {
-        if (secEstado = "") {
-            secFinEstado := ahora + paso.ms
-            secUltimaTecla := 0
-            Send "{" paso.flecha " down}"
-            secFlechaSostenida := paso.flecha
-            secEstado := "correr"
-        }
-        if (ahora - secUltimaTecla >= 110) {
-            Send "{" paso.tecla "}"
-            secUltimaTecla := ahora
-        }
-        if (ahora >= secFinEstado) {
-            Send "{" paso.flecha " up}"
-            secFlechaSostenida := ""
-            SecuenciaTerminarPaso(paso)
-        }
-    }
-}
-
-; Cierra el paso actual: si tiene bloqueoGlobal entra en pausa ese tiempo;
-; si no, avanza directo al siguiente paso (con vuelta al 1 al llegar al final).
-SecuenciaTerminarPaso(paso) {
-    global secIdx, secEstado, secFinEstado, secuenciasPerfil, perfilActivo
-    if (paso.HasProp("bloqueoGlobal") && paso.bloqueoGlobal > 0) {
-        secEstado := "pausa"
-        secFinEstado := A_TickCount + paso.bloqueoGlobal
-    } else {
-        secEstado := ""
-        secIdx++
-        if (secIdx > secuenciasPerfil[perfilActivo].Length)
-            secIdx := 1
-    }
-}
-
-; Activa o desactiva los timers de frt/gtav/secuencia-por-pasos segun el estado actual.
+; Gestiona los timers del perfil frt.
 ActualizarTimersFrt() {
-    global activo, perfilActivo, frtIdxTecla, gtavIdx, secIdx, secEstado, secFlechaSostenida, secuenciasPerfil
+    global activo, perfilActivo, frtIdxTecla
     if (activo && perfilActivo = 3) {
         frtIdxTecla := 1   ; reset al arrancar
         SetTimer(FrtClick, 50)       ; 20 clicks/seg
@@ -13679,30 +13566,6 @@ ActualizarTimersFrt() {
     } else {
         SetTimer(FrtClick, 0)
         SetTimer(FrtKeyCycle, 0)
-    }
-    ; gtav (perfil 5): secuencia ciega de teclas UNA vez, 150ms entre teclas
-    if (activo && perfilActivo = 5) {
-        gtavIdx := 1   ; reset al arrancar la secuencia desde el principio
-        SetTimer(GtavTick, 150)
-        GtavTick()     ; primer disparo inmediato → la 'm' sale al instante, sin esperar 150ms
-    } else {
-        SetTimer(GtavTick, 0)
-    }
-    ; war (6): secuencia de pasos por perfil, en bucle infinito.
-    ; secuenciasPerfil.Has(idx) es lo que decide si un perfil usa este motor — así
-    ; añadir un perfil nuevo es solo registrarlo ahí, sin tocar este dispatcher.
-    if (activo && secuenciasPerfil.Has(perfilActivo)) {
-        secIdx := 1
-        secEstado := ""
-        SetTimer(SecuenciaTick, 40)
-        SecuenciaTick()   ; primer disparo inmediato, igual que gtav
-    } else {
-        if (secFlechaSostenida != "") {
-            Send "{" secFlechaSostenida " up}"   ; soltar la flecha si se para a mitad de la fase
-            secFlechaSostenida := ""
-        }
-        SetTimer(SecuenciaTick, 0)
-        secEstado := ""
     }
 }
 
@@ -14003,10 +13866,13 @@ AbrirVentanaActualizacion(*) {
     updateGui.BackColor := colorFondoPrincipal
     W := 340
 
-    ; ── Barra superior (click = cerrar) ──
+    ; ── Barra superior (doble clic para cerrar) ──
     barrUpd := updateGui.Add("Text", "x0 y0 w" W " h30 Background" colorBarra " Center +0x200", "  " Chr(0x1F504) "  Actualizador AFK Macro")
     barrUpd.SetFont("s11 c" colorTextoBarra " Bold", "Segoe UI Semibold")
-    barrUpd.OnEvent("Click", (*) => (LimpiarHoverGui(updateGui), updateGui.Destroy(), updateGuiVisible := false))
+    cerrar := (*) => (LimpiarHoverGui(updateGui), updateGui.Destroy(), updateGuiVisible := false)
+    ConfigurarBarraPanel(barrUpd, cerrar)
+    updateGui.OnEvent("Close", cerrar)
+    updateGui.OnEvent("Escape", cerrar)
 
     ; ── Cards de versión: INSTALADA → DISPONIBLE ──
     cardY := 44
@@ -14055,7 +13921,7 @@ AbrirVentanaActualizacion(*) {
     updateGui.Show("w" W " h" H " Center")
     RedondearVentana(updateGui.Hwnd, 14)
     updateGuiVisible := true
-    RegistrarAutoCierre(updateGui, (*) => (LimpiarHoverGui(updateGui), updateGui.Destroy(), updateGuiVisible := false))
+    RegistrarAutoCierre(updateGui, cerrar)
 
     ; Comprobar versión en segundo plano
     SetTimer(() => ComprobarVersionRemota(lblVerRemota, lblEstado, btnActualizar), -100)
@@ -15004,8 +14870,7 @@ AbrirCentroPersonalizacion(*) {
 
     barr := g.Add("Text", "x0 y0 w" W " h32 Background" colorBarra " Center +0x200", "  " Chr(0x1F39B) "  Centro de Personalización")
     barr.SetFont("s10 c" colorTextoBarra " Bold", "Segoe UI Semibold")
-    barr.OnEvent("Click", (*) => PostMessage(0xA1, 2,,, "ahk_id " centroPersGui.Hwnd))
-    barr.OnEvent("DoubleClick", (*) => CerrarCentroPersonalizacion())
+    ConfigurarBarraPanel(barr, CerrarCentroPersonalizacion)
 
     cats := [
         {ico: Chr(0x1F3A8), nom: "Apariencia"},
@@ -15302,7 +15167,7 @@ GenerarGrafoLlamadas(rutaAhk, rutaHtml) {
     ; timers, watchdog...). El HTML calcula qué se alcanza desde aquí.
     seedsJson := "", primero := true
     for s in ["Iniciar","Parar","Cerrar","EjecutarMacro","CheckPrioridad","ActualizarAFK"
-            , "TickCicloDescanso","GtavTick","SecuenciaTick","FrtClick","FrtKeyCycle","TickCirculoDetectorDstv"
+            , "TickCicloDescanso","FrtClick","FrtKeyCycle","TickCirculoDetectorDstv"
             , "WatchdogAFK","EscribirHeartbeat","LanzarWatchdogSiNoEsta","VigilarVentanaJuego"
             , "ActualizarCooldowns"] {
         if idx.Has(s) {
@@ -15344,7 +15209,7 @@ GrafoCategoria(n) {
     for s in ["Webhook","Milestone","Screenshot","Json","Descargar","Version","Remota","Update"]
         if InStr(n, s)
             return "webhook"
-    for s in ["Gtav","Frt","Dstv","Circulo","Perfil"]
+    for s in ["Frt","Dstv","Circulo","Perfil"]
         if InStr(n, s)
             return "perfiles"
     for s in ["Stats","Logro","Secuencia","Estadistic","Oro","Racha","Miles","Sesion"]
@@ -15422,7 +15287,7 @@ GrafoConstruirHtml(nodesJson, edgesJson, seedsJson) {
     h .= 'const NODES=[' nodesJson '];`n'
     h .= 'const EDGES=[' edgesJson '];`n'
     h .= 'const SEEDS=[' seedsJson '];`n'
-    h .= 'const CATS={nucleo:["Nucleo / deteccion","#4cd964"],ciclo:["Juego / ciclo / watchdog","#ffa94d"],perfiles:["Perfiles (gtav/frt/dstv)","#ff6b6b"],webhook:["Webhook / updater","#4aa8ff"],stats:["Stats / logros","#ffd93d"],ui:["UI / temas","#b47aff"],otros:["Otros","#9aa0a6"]};`n'
+    h .= 'const CATS={nucleo:["Nucleo / deteccion","#4cd964"],ciclo:["Juego / ciclo / watchdog","#ffa94d"],perfiles:["Perfiles (tct/sp/frt/dstv)","#ff6b6b"],webhook:["Webhook / updater","#4aa8ff"],stats:["Stats / logros","#ffd93d"],ui:["UI / temas","#b47aff"],otros:["Otros","#9aa0a6"]};`n'
     h .= 'const CATANG={nucleo:0,ciclo:0.9,perfiles:1.8,webhook:2.7,stats:3.6,ui:4.5,otros:5.4};`n'
     h .= 'const N=NODES.length;const IN=[],OUT=[];const EIDX=new Map();`n'
     h .= 'for(let i=0;i<N;i++){IN.push([]);OUT.push([]);}`n'
@@ -15719,8 +15584,7 @@ AbrirEditorHotkeys(*) {
     W := 320
     barr := hotkeysGui.Add("Text", "x0 y0 w" W " h28 Background" colorBarra " Center +0x200", "  " Chr(0x2328) "  Atajos de teclado")
     barr.SetFont("s10 c" colorTextoBarra " Bold", "Segoe UI Semibold")
-    barr.OnEvent("Click", (*) => PostMessage(0xA1, 2,,, "ahk_id " hotkeysGui.Hwnd))
-    barr.OnEvent("DoubleClick", (*) => CerrarEditorHotkeys())
+    ConfigurarBarraPanel(barr, CerrarEditorHotkeys)
 
     acciones := ["Iniciar", "Parar", "Mini"]
     y := 38
@@ -16024,14 +15888,10 @@ AbrirEditorTema(*) {
     cSep := MezclarHex(colorBarra, colorFondoPrincipal, 0.55)   ; color de los separadores
     barr := editorTemaGui.Add("Text", "x0 y0 w" W " h30 Background" colorBarra " Center +0x200", "  " Chr(0x1F3A8) "  Editor de tema personalizado")
     barr.SetFont("s10 c" colorTextoBarra " Bold", "Segoe UI Semibold")
-    barr.OnEvent("Click", (*) => PostMessage(0xA1, 2,,, "ahk_id " editorTemaGui.Hwnd))
-    barr.OnEvent("DoubleClick", (*) => CerrarEditorTema())
+    ConfigurarBarraPanel(barr, CerrarEditorTema)
 
     editorTemaGui.OnEvent("Escape", CerrarEditorTema)
     editorTemaGui.OnEvent("Close", CerrarEditorTema)
-    cerrar := editorTemaGui.Add("Text", "x364 y3 w26 h24 +0x201 Center Background" colorBarra " c" colorTextoBarra, Chr(215))
-    cerrar.SetFont("s12", "Segoe UI")
-    cerrar.OnEvent("Click", CerrarEditorTema)
     editorTemaGui.Add("Text", "x14 y40 w372 h20", "Paleta y contraste").SetFont("s11 Bold", "Segoe UI")
     yT := 67
     lblHue := editorTemaGui.Add("Text", "x14 y" yT " w372 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal,

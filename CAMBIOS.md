@@ -1,5 +1,27 @@
 # Cambios de BrawlMacro
 
+## 32.21.0
+
+- Quedan cuatro perfiles. Una selección antigua retirada pasa a TCT y espera a que se pulse Iniciar.
+- Pistas de Logros con letra más pequeña, más espacio y mayor contraste.
+- Doble clic en la barra de Temas para cerrar el panel. La barra se puede arrastrar.
+
+## 32.20.3
+
+- Estrellas de favoritos más pequeñas, integradas en la esquina superior de cada tarjeta de Temas.
+
+## 32.20.2
+
+- Botones de Estadísticas redondeados y con los colores del tema.
+- Retiradas las X de cierre. Doble clic en la barra superior para cerrar las ventanas.
+- En modo Mini, el doble clic vuelve a la ventana principal. El gesto del tema secreto pasa al título interior.
+
+## 32.20.1
+
+- Panel Temas más compacto. Retirados la X, el buscador, las flechas y el contador.
+- Favoritos y Azar usan los botones del macro y siguen los colores del tema activo.
+- La lista se desplaza con la rueda. Esc o el botón Temas cierran el panel.
+
 ## 32.20.0
 
 - Retirado el selector de resolución y la aplicación de modos de pantalla.
