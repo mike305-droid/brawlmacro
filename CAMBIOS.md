@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 32.20.0
+
+- Retirado el selector de resolución y la aplicación de modos de pantalla.
+
 ## 32.19.0
 
 - Selector manual de resolución para la pantalla principal en Personalización → Configurar macro.
