@@ -1,5 +1,11 @@
 # Cambios de BrawlMacro
 
+## 32.19.0
+
+- Selector manual de resolución para la pantalla principal en Personalización → Configurar macro.
+- Si pasan 15 segundos sin confirmar, Windows vuelve al modo anterior.
+- Las coordenadas de detección se recalculan tras el cambio.
+
 ## 32.18.1
 
 - Corrección del error de Update al comparar la versión descargada con las notas del parche.

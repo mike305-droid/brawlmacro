@@ -54,7 +54,9 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global pausaPorVentana := false, juegoEnPrimerPlano := false, generacionEntrada := 0
 
-global VERSION_ACTUAL := "32.18.1"
+global VERSION_ACTUAL := "32.19.0"
+global resolucionGui := "", pruebaResolucion := 0
+OnExit(RestaurarResolucionPendiente)
 
 
 ; ===== TEMAS =====
@@ -6395,6 +6397,7 @@ luzApagado := miGui.Add("Text", "x100 y130 w20 h20 +0x201 +0x100 Background" col
 luzActiva.OnEvent("Click", (*) => ClickLuzSecuencia(1))
 luzAccion.OnEvent("Click", (*) => ClickLuzSecuencia(2))
 luzApagado.OnEvent("Click", (*) => ClickLuzSecuencia(3))
+OnMessage(0x007E, RefrescarEscalaPantalla)  ; WM_DISPLAYCHANGE
 OnMessage(0x0003, OnMiGuiMove)   ; WM_MOVE → reposicionar overlays EN VIVO al mover la ventana
 miGui.OnEvent("Size", GuiPrincipalSize)   ; restaurar redondeo tras minimizar→restaurar
 
@@ -8349,6 +8352,11 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x1F5A5), tit: "Parche v32.19",
+      txt: "• Selector de resolución en Personalización → Configurar macro.`n"
+         . "• Lista de modos compatibles con la pantalla principal.`n"
+         . "• El cambio es manual. Si pasan 15 segundos sin confirmarlo, se recupera la resolución anterior." },
+
     { ico: Chr(0x1F527), tit: "Parche v32.18.1",
       txt: "• Corregido el error al comparar versiones en Update.`n"
          . "• parches.txt publica solo el número de versión para admitir actualizadores antiguos.`n"
@@ -12609,8 +12617,8 @@ EjecutarMacro(*) {
 TickCicloDescanso() {
     global cicloActivo, cicloInicio, enDescanso, descansoInicio, activo, CICLO_SEG, DESCANSO_SEG
     global brawlhallaLanzado, ultimoCambio, ultimaDeteccionReal, tiempoUltimoLanzamiento, modoDestruccion
-    global perfilActivo
-    if (!cicloActivo || pausaPorVentana)
+    global perfilActivo, pruebaResolucion
+    if (!cicloActivo || pausaPorVentana || IsObject(pruebaResolucion))
         return
     ; El ciclo jugar/descanso es SOLO para tct (1) y sp (2) — Brawlhalla.
     ; En frt y dstv no se acumula tiempo ni se dispara el descanso; el reloj
@@ -13861,8 +13869,8 @@ Iniciar(*) {
     global enDescanso, cicloInicio, descansoInicio, brawlhallaLanzado
     global abrirBrawlAlIniciar
     global configPath
-    global pausaPorVentana, juegoEnPrimerPlano, generacionEntrada
-    if activo
+    global pausaPorVentana, juegoEnPrimerPlano, generacionEntrada, pruebaResolucion
+    if activo || IsObject(pruebaResolucion)
         return
     reanudando := pausaPorVentana
     pausaPorVentana := false
@@ -15071,6 +15079,9 @@ AbrirCentroPersonalizacion(*) {
             fH.row.OnEvent("Click", hH), fH.chip.OnEvent("Click", hH)
             aRedondear.Push({c: fH.row, r: 10}), aRedondear.Push({c: fH.chip, r: 11})
             yI += 44
+            pantalla := CentroPersFila(g, CX, yI, CW, Chr(0x1F5A5), "Resolución de pantalla")
+            pantalla.row.OnEvent("Click", AbrirPanelResolucion)
+            aRedondear.Push({c:pantalla.row, r:10})
         case 4:   ; 🛠 Herramientas
             for it in [{i: Chr(0x1F50D), t: "Pixelfinder",       a: "pixelfinder"},
                        {i: Chr(0x1F578), t: "Grafo de llamadas", a: "grafo"},
@@ -15140,6 +15151,153 @@ CentroPersAbrir(accion, *) {
         case "grafo":   AbrirGrafoLlamadas()
         case "galeria": AbrirGaleriaTemas()
     }
+}
+
+; DEVMODEW, parte pública de 220 bytes. El dispositivo nulo es la pantalla principal.
+ModoPantallaWindows(indice) {
+    datos := Buffer(220, 0)
+    NumPut("UShort", datos.Size, datos, 68) ; dmSize
+    if !DllCall("user32\EnumDisplaySettingsW", "Ptr", 0, "Int", indice, "Ptr", datos, "Int")
+        return 0
+    return {datos:datos, giro:NumGet(datos, 84, "UInt"), color:NumGet(datos, 168, "UInt"),
+        ancho:NumGet(datos, 172, "UInt"), alto:NumGet(datos, 176, "UInt"), hz:NumGet(datos, 184, "UInt")}
+}
+
+ResolucionesCompatibles(actual) {
+    modos := Map()
+    i := 0
+    while (modo := ModoPantallaWindows(i)) {
+        i += 1
+        if (modo.giro != actual.giro || modo.color != actual.color)
+            continue
+        clave := modo.ancho " × " modo.alto
+        modo.diferencia := Abs(modo.hz - actual.hz)
+        if !modos.Has(clave) || modo.diferencia < modos[clave].diferencia
+            modos[clave] := modo
+    }
+    modos[actual.ancho " × " actual.alto] := actual
+    return modos
+}
+
+AbrirPanelResolucion(*) {
+    global resolucionGui, pruebaResolucion, colorBarra, colorTextoBarra, colorFondoPrincipal, colorTextoPrincipal
+    if IsObject(resolucionGui) {
+        if !IsObject(pruebaResolucion)
+            resolucionGui.Show()
+        return
+    }
+    actual := ModoPantallaWindows(-1)
+    if !IsObject(actual) {
+        MsgBox("Windows no pudo leer la resolución de la pantalla principal.", "Resolución de pantalla", "Icon!")
+        return
+    }
+
+    panel := Gui("+AlwaysOnTop -Caption +ToolWindow", "Resolución de pantalla")
+    resolucionGui := panel
+    panel.BackColor := colorFondoPrincipal
+    panel.SetFont("s9 c" colorTextoPrincipal, "Segoe UI")
+    cabecera := panel.Add("Text", "x0 y0 w356 h35 +0x201 Background" colorBarra " c" colorTextoBarra, "   Resolución de pantalla")
+    cabecera.SetFont("s11 Bold", "Segoe UI Semibold")
+    cabecera.OnEvent("Click", (*) => PostMessage(0xA1, 2,,, "ahk_id " panel.Hwnd))
+    panel.Add("Button", "x315 y6 w28 h23", Chr(215)).OnEvent("Click", CerrarPanelResolucion)
+    panel.OnEvent("Escape", CerrarPanelResolucion)
+    panel.OnEvent("Close", CerrarPanelResolucion)
+
+    modos := ResolucionesCompatibles(actual)
+    lista := []
+    for nombre in modos
+        lista.Push(nombre)
+    panel._actual := panel.Add("Text", "x15 y48 w326 h20", "Pantalla principal · " actual.ancho " × " actual.alto)
+    panel._modos := modos
+    losModos := panel.Add("DropDownList", "x15 y77 w326 R11", lista)
+    losModos.Choose(actual.ancho " × " actual.alto)
+    ajustes := panel.Add("Button", "x15 y118 w145 h29", "Ajustes de Windows")
+    ajustes.OnEvent("Click", (*) => Run("ms-settings:display"))
+    aplicar := panel.Add("Button", "x226 y118 w115 h29", "Aplicar")
+    aplicar.OnEvent("Click", (*) => AplicarResolucionElegida(panel, losModos.Text))
+    panel.Show("w356 h162 Center")
+    RedondearVentana(panel.Hwnd, 12)
+}
+
+CerrarPanelResolucion(*) {
+    global resolucionGui, pruebaResolucion
+    if IsObject(pruebaResolucion)
+        return
+    if IsObject(resolucionGui)
+        resolucionGui.Destroy()
+    resolucionGui := ""
+}
+
+AplicarResolucionElegida(panel, clave) {
+    global pruebaResolucion, activo
+    if IsObject(pruebaResolucion) || !panel._modos.Has(clave)
+        return
+    actual := ModoPantallaWindows(-1)
+    if !IsObject(actual) {
+        MsgBox("No se pudo leer la resolución actual.", "Resolución de pantalla", "Icon!")
+        return
+    }
+    elegido := panel._modos[clave]
+    if (elegido.ancho = actual.ancho && elegido.alto = actual.alto) {
+        panel._actual.Text := "Pantalla principal · " clave
+        return
+    }
+    if (elegido.giro != actual.giro || DllCall("user32\ChangeDisplaySettingsW", "Ptr", elegido.datos, "UInt", 0x2, "Int") != 0) {
+        MsgBox("Windows no permitió aplicar este modo. Puedes elegir otro o usar Ajustes de Windows.", "Resolución de pantalla", "Icon!")
+        return
+    }
+    pruebaResolucion := actual
+    guardada := false
+    aviso := ""
+    try {
+        if activo
+            Parar()
+        panel.Hide()
+        if (DllCall("user32\ChangeDisplaySettingsW", "Ptr", elegido.datos, "UInt", 0, "Int") != 0)
+            throw Error("Windows no pudo aplicar " clave ".")
+        respuesta := MsgBox("¿Quieres conservar " clave "? Si no confirmas en 15 segundos, se restaura la anterior.",
+            "Resolución de pantalla", "262404 T15") ; Sí/No, No por defecto, siempre visible
+        if (respuesta = "Yes") {
+            if (DllCall("user32\ChangeDisplaySettingsW", "Ptr", elegido.datos, "UInt", 1, "Int") != 0)
+                throw Error("Windows no pudo guardar " clave ".")
+            guardada := true
+        }
+    } catch Error as err {
+        aviso := err.Message
+    } finally {
+        if guardada
+            pruebaResolucion := 0
+        else
+            RestaurarResolucionPendiente()
+        RefrescarEscalaPantalla()
+        resultado := ModoPantallaWindows(-1)
+        if IsObject(resultado) {
+            panel._actual.Text := "Pantalla principal · " resultado.ancho " × " resultado.alto
+        }
+        panel.Show("Center")
+    }
+    if (aviso != "")
+        MsgBox(aviso, "Resolución de pantalla", "Icon! T8")
+}
+
+RestaurarResolucionPendiente(*) {
+    global pruebaResolucion
+    if !IsObject(pruebaResolucion)
+        return
+    anterior := pruebaResolucion
+    pruebaResolucion := 0
+    if (DllCall("user32\ChangeDisplaySettingsW", "Ptr", anterior.datos, "UInt", 0, "Int") != 0)
+        DllCall("user32\ChangeDisplaySettingsW", "Ptr", 0, "UInt", 0, "Int")
+}
+
+RefrescarEscalaPantalla(*) {
+    global scaleX, scaleY, baseW, baseH, overlayVisible, circuloLockIdx
+    sx := A_ScreenWidth / baseW, sy := A_ScreenHeight / baseH
+    if (sx = scaleX && sy = scaleY)
+        return
+    scaleX := sx, scaleY := sy, circuloLockIdx := 0
+    if overlayVisible
+        DibujarOverlayPixeles()
 }
 
 CerrarCentroPersonalizacion(*) {
