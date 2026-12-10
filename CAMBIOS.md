@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.4.0
+
+- Acabado de los seis temas claros y los trece oscuros recientes. Los emblemas recuperan sus siluetas, con degradados en las superficies principales y contornos más legibles. Los fondos conservan una luz más suave.
+
 ## 50.3.1
 
 - Pergamino, Limón, Porcelana, Escarcha, Malva y Nácar reciben emblemas con luces, sombras y más detalle en los fondos.
