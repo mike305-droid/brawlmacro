@@ -355,8 +355,8 @@ pasosNormales.Push({ tipo:"pimg", nombre:"dragonpurple",		   color:0x8B52FF, cat
 ; ─── FASE 2: NAVEGACION ENTRE PANTALLAS ────────────────────
 pasosNormales.Push({ tipo:"pimg", nombre:"enteringsp1",   color:0x15171A, categoria:3, hold:200, tolerancia:1, delayClick:500, delayTecla:500, cooldown:500, sp:true, lastUsed:0, x1:465, y1:471, x2:466, y2:476 })
 pasosNormales.Push({ tipo:"pimg", nombre:"enteringsp2",   color:0x9EA9BB, categoria:3, hold:200, tolerancia:1, delayClick:500, delayTecla:500, cooldown:500, sp:true, lastUsed:0, x1:734, y1:427, x2:738, y2:429 })
-pasosNormales.Push({ tipo:"pimg", nombre:"enteringroom1", color:0xCC6EA6, categoria:3, hold:400, tolerancia:1, delayClick:30,  delayTecla:80,  cooldown:500, tct:true, lastUsed:0, x1:1585, y1:547, x2:1597, y2:551 })
-pasosNormales.Push({ tipo:"pimg", nombre:"enteringroom2", color:0xFF89D0, categoria:3, hold:400, tolerancia:1, delayClick:30,  delayTecla:80,  cooldown:500, tct:true, lastUsed:0, x1:1595, y1:547, x2:1607, y2:551 })
+pasosNormales.Push({ tipo:"pimg", nombre:"enteringroom1", color:0xCC6EA6, categoria:3, hold:400, tolerancia:1, delayClick:30,  delayTecla:80,  cooldown:500, tct:true, lastUsed:0, x1:1329, y1:557, x2:1329, y2:557 })
+pasosNormales.Push({ tipo:"pimg", nombre:"enteringroom2", color:0xFF89D0, categoria:3, hold:400, tolerancia:1, delayClick:30,  delayTecla:80,  cooldown:500, tct:true, lastUsed:0, x1:1329, y1:557, x2:1329, y2:557 })
 
 ; ─── FASE 3: SETUP DEL LOBBY / BOTS ────────────────────────
 pasosNormales.Push({ tipo:"pimg", nombre:"addrobot",      color:0x70C9D3, categoria:6, hold:200, tolerancia:1, delayClick:500, delayTecla:500, cooldown:500, sp:true, lastUsed:0, x1:31,  y1:256, x2:34,  y2:256 })
