@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.5.0
+
+- Hotel Umbral estrena un portal con llave suspendida, Atlas Hundido una ballena celeste y Corona de Polen una diadema de ámbar. Kitsune y Tinta Lunar reciben nuevos degradados. Los 25 temas secretos tienen emojis en el selector.
+
 ## 50.4.3
 
 - Reescritas las pistas de 15 logros secretos. Cada una da una referencia al panel, al gesto o a los temas implicados y deja parte del acertijo por resolver.
