@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.5.1
+
+- Luciérnaga bate las alas y enciende su abdomen. Invernadero estrena un pabellón de cristal con una orquídea que se mece. Los detalles de los emblemas recientes acompañan a su pieza y el selector permite ver el movimiento al pasar el ratón.
+
 ## 50.5.0
 
 - Hotel Umbral estrena un portal con llave suspendida, Atlas Hundido una ballena celeste y Corona de Polen una diadema de ámbar. Kitsune y Tinta Lunar reciben nuevos degradados. Los 25 temas secretos tienen emojis en el selector.
