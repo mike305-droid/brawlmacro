@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.5.2
+
+- Void tiene un agujero negro con disco de acreción rojo y un fondo a juego. Premium recupera el engranaje original del macro con un degradado RGB animado.
+
 ## 50.5.1
 
 - Luciérnaga bate las alas y enciende su abdomen. Invernadero estrena un pabellón de cristal con una orquídea que se mece. Los detalles de los emblemas recientes acompañan a su pieza y el selector permite ver el movimiento al pasar el ratón.
