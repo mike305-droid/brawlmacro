@@ -1,5 +1,13 @@
 # Cambios de BrawlMacro
 
+## 50.4.2
+
+- Los temas públicos se agrupan de claro a oscuro, con los nuevos junto a tonos parecidos. Los secretos desbloqueados aparecen al final. La galería y el selector de logos siguen el mismo orden.
+
+## 50.4.1
+
+- Las pistas de 15 logros secretos indican dónde hacer clic o qué temas elegir en orden. Las tarjetas dan más espacio al texto.
+
 ## 50.4.0
 
 - Acabado de los seis temas claros y los trece oscuros recientes. Los emblemas recuperan sus siluetas, con degradados en las superficies principales y contornos más legibles. Los fondos conservan una luz más suave.

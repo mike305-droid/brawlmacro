@@ -54,7 +54,7 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
 
-global VERSION_ACTUAL := "50.4.0"
+global VERSION_ACTUAL := "50.4.2"
 global VERSION_VISIBLE := "v" Integer(StrSplit(VERSION_ACTUAL, ".")[1])
 
 
@@ -275,12 +275,14 @@ temas.Push({nombre:"Nácar",
     histColor1:"422C2E", histColor2:"854E51", histColor3:"6F4942"})
 ; Orden visual del selector. El catálogo conserva sus índices guardados.
 global ordenVisualTemas := [
-    50, 51, 54, 3, 9, 8, 7, 11, 12, 15, 14, 19, 20, 21, 2,
-    4, 6, 5, 90, 85, 1, 87, 49, 88, 13, 16, 18, 89, 17, 86,
-    10, 55, 41, 59, 83, 71, 73, 79, 72, 77, 69, 80, 84, 23, 52,
-    75, 74, 78, 82, 81, 36, 37, 39, 76, 66, 44, 63, 64, 46, 57,
-    68, 70, 29, 28, 27, 22, 32, 31, 48, 33, 35, 53, 25, 42, 61,
-    62, 45, 60, 40, 38, 34, 30, 26, 65, 24, 43, 58, 47, 56, 67
+    1, 15, 85, 9, 3, 90, 2, 5, 6, 4, 8, 7,
+    86, 10, 11, 12, 88, 13, 87, 14, 16, 18, 17, 89,
+    19, 20, 21, 78, 74, 75, 70, 27, 28, 29, 80, 77,
+    33, 69, 81, 36, 72, 79, 41, 73, 23, 76, 42, 39,
+    37, 35, 31, 32, 34, 40, 38, 44, 43, 46, 25, 24,
+    26, 30, 45, 22, 67, 47, 48, 49, 50, 51, 52, 53,
+    54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65,
+    66, 68, 71, 82, 83, 84
 ]
 global temaCustomHue := 207, temaCustomOscuridad := 75   ; tono (0-360) y oscuridad (0-100) del tema personalizado
 global temaCustomDeco := "", temaCustomAccion := ""   ; decoración (escena) y efecto de acción elegidos ("" = automático)
@@ -8453,6 +8455,12 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.4.2",
+      txt: "Los temas públicos se agrupan de claro a oscuro, con los nuevos junto a tonos parecidos. Los secretos desbloqueados aparecen al final. La galería y el selector de logos siguen el mismo orden." },
+
+    { ico: Chr(0x1F4D6), tit: "MacroSmart v50.4.1",
+      txt: "Las pistas de 15 logros secretos indican dónde hacer clic o qué temas elegir en orden. Las tarjetas dan más espacio al texto." },
+
     { ico: Chr(0x2600), tit: "MacroSmart v50.4",
       txt: "Acabado de los seis temas claros y los trece oscuros recientes. Los emblemas recuperan sus siluetas, con degradados en las superficies principales y contornos más legibles. Los fondos conservan una luz más suave." },
 
@@ -13277,22 +13285,22 @@ DefinirLogros() {
     global logros
     logros := [
         { id: "godmode",      nombre: "God Mode",             desc: "Desbloquea TODOS los temas",       icono: Chr(0x1F451), desbloqueado: false, pagina: 0 },
-        { id: "themeShadow",  nombre: "Eclipse del tiempo",    desc: "A veces, el tiempo esconde una sombra.",                       icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
-        { id: "themeCosmos",  nombre: "Viajero estelar",       desc: "El regreso al mismo punto también es un viaje.",                            icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
-        { id: "themeVoid",    nombre: "Abrazo del vacío",      desc: "Hay señales que solo aparecen en el silencio.",                icono: Chr(0x26A1), desbloqueado: false, pagina: 0 },
-        { id: "themeSolar",   nombre: "Renacer de las cenizas",desc: "Antes del amanecer, algo rompe la oscuridad.", icono: Chr(0x1F525), desbloqueado: false, pagina: 0 },
-        { id: "themeBlanco",  nombre: "Pureza absoluta",       desc: "Incluso lo que ya pasó puede guardar una luz.",              icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
-        { id: "themePremium", nombre: "El elegido",            desc: "Una corona no se forja con una sola joya.",             icono: Chr(0x1F48E), desbloqueado: false, pagina: 0 },
-        { id: "themeGojo",    nombre: "The Honored One",       desc: "El infinito nace donde chocan dos fuerzas.",                            icono: Chr(0x267E), desbloqueado: false, pagina: 0 },
-        { id: "themeSukuna",  nombre: "King of Curses",        desc: "El rey reconoce su propia marca.",                            icono: Chr(0x26E9), desbloqueado: false, pagina: 0 },
-        { id:"themeKitsune", nombre:"Nueve colas", desc:"La noche duerme entre dos ocasos.", icono:Chr(0x1F98A), desbloqueado:false, pagina:0 },
-        { id:"themeTintaLunar", nombre:"Tinta de medianoche", desc:"Del metal al brote, del brote al silencio.", icono:Chr(0x263E), desbloqueado:false, pagina:0 },
-        { id:"themeHotelUmbral", nombre:"La última llave", desc:"Sal, andén vacío y luz de ámbar.", icono:Chr(0x1F5DD), desbloqueado:false, pagina:0 },
-        { id:"themeAtlasHundido", nombre:"Carta sin costa", desc:"Bajo el norte, dos aguas guardan la carta.", icono:Chr(0x1F30A), desbloqueado:false, pagina:0 },
-        { id:"themeCoronaPolen", nombre:"Jardín encendido", desc:"Cristal al brote, luz al vuelo y fruta.", icono:Chr(0x1F33C), desbloqueado:false, pagina:0 },
+        { id: "themeShadow",  nombre: "Eclipse del tiempo",    desc: "Haz varios clics en el cronómetro del macro.",                       icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
+        { id: "themeCosmos",  nombre: "Viajero estelar",       desc: "Haz varios clics seguidos en el logo grande del macro.",                            icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
+        { id: "themeVoid",    nombre: "Abrazo del vacío",      desc: "Haz doble clic varias veces seguidas en «AFK Smart», junto al logo.",                icono: Chr(0x26A1), desbloqueado: false, pagina: 0 },
+        { id: "themeSolar",   nombre: "Renacer de las cenizas",desc: "Pulsa las tres luces del macro en orden. Empieza por la izquierda.", icono: Chr(0x1F525), desbloqueado: false, pagina: 0 },
+        { id: "themeBlanco",  nombre: "Pureza absoluta",       desc: "Abre el Historial y pulsa varias veces seguidas su barra de título.",              icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
+        { id: "themePremium", nombre: "El elegido",            desc: "Consigue Cosmos, Void, Eclipse, Fénix y Nika. Luego pulsa el logo varias veces seguidas.",             icono: Chr(0x1F48E), desbloqueado: false, pagina: 0 },
+        { id: "themeGojo",    nombre: "The Honored One",       desc: "En Temas, elige Azul y después el color de una brasa.",                            icono: Chr(0x267E), desbloqueado: false, pagina: 0 },
+        { id: "themeSukuna",  nombre: "King of Curses",        desc: "Abre el Historial y pulsa varias veces seguidas «Destrucciones».",                            icono: Chr(0x26E9), desbloqueado: false, pagina: 0 },
+        { id:"themeKitsune", nombre:"Nueve colas", desc:"En Temas, elige Atardecer, luego Noche y vuelve al primero.", icono:Chr(0x1F98A), desbloqueado:false, pagina:0 },
+        { id:"themeTintaLunar", nombre:"Tinta de medianoche", desc:"En Temas, empieza por Cobre Orbital, pasa por el jardín y termina en Noche.", icono:Chr(0x263E), desbloqueado:false, pagina:0 },
+        { id:"themeHotelUmbral", nombre:"La última llave", desc:"En Temas, ve del faro a la estación y termina en el vitral.", icono:Chr(0x1F5DD), desbloqueado:false, pagina:0 },
+        { id:"themeAtlasHundido", nombre:"Carta sin costa", desc:"En Temas, empieza por la brújula, pasa por Laca Turquesa y acaba en el faro.", icono:Chr(0x1F30A), desbloqueado:false, pagina:0 },
+        { id:"themeCoronaPolen", nombre:"Jardín encendido", desc:"En Temas, ve de Invernadero a Luciérnaga y acaba en el tema de la mandarina.", icono:Chr(0x1F33C), desbloqueado:false, pagina:0 },
         { id:"archivoSecreto", nombre:"Archivo oculto", desc:"Descubre cinco secretos de temas.", icono:Chr(0x1F5DD), desbloqueado:false, pagina:0 },
-        { id: "gamerpack",    nombre: "Pack Gamer",            desc: "Una jugada aislada no hace leyenda.",     icono: Chr(0x1F3AE), desbloqueado: false, pagina: 0 },
-        { id: "leyendaspack", nombre: "Pack Leyendas",         desc: "Hasta un relámpago puede dejar huella.", icono: Chr(0x1F4FA), desbloqueado: false, pagina: 0 },
+        { id: "gamerpack",    nombre: "Pack Gamer",            desc: "Abre el Historial y pulsa varias veces seguidas «Secuencias».",     icono: Chr(0x1F3AE), desbloqueado: false, pagina: 0 },
+        { id: "leyendaspack", nombre: "Pack Leyendas",         desc: "En la ventana principal, pulsa varias veces seguidas el nivel de rendimiento junto al rayo.", icono: Chr(0x1F4FA), desbloqueado: false, pagina: 0 },
         { id: "kiko",         nombre: "kiko",                  desc: "Llega a 67 secuencias",            icono: Chr(0x1F60E), desbloqueado: false, pagina: 1 },
         { id: "jbs",          nombre: "JBS",                   desc: "Llega a 5000 secuencias",          icono: Chr(0x1F3C6), desbloqueado: false, pagina: 1 },
         { id: "primera",      nombre: "Primera secuencia",    desc: "Completa tu primera secuencia",    icono: Chr(0x1F947), desbloqueado: false, pagina: 1 },
@@ -13567,12 +13575,12 @@ MostrarPaginaLogrosGrid(pagina) {
         }
         cell := logrosGui.Add("Text", "x" cx " y" cy " w" cellW " h" cellH " Background" cBg, "")
         aCeldas.Push(cell)
-        lblIcon := logrosGui.Add("Text", "x" (cx + 4) " y" (cy + 4) " w26 h" (cellH - 8) " Center Background" cBg " c" iconC, l.icono)
+        lblIcon := logrosGui.Add("Text", "x" (cx + 4) " y" (cy + 2) " w26 h20 Center Background" cBg " c" iconC, l.icono)
         lblIcon.SetFont("s14", "Segoe UI Emoji")
         lblName := logrosGui.Add("Text", "x" (cx + 34) " y" (cy + 5) " w" (cellW - 38) " h15 Background" cBg " c" cFg, l.nombre)
         lblName.SetFont("s9 Bold", "Segoe UI Semibold")
         colorPista := l.desbloqueado ? cFg : "A6A6A6"
-        lblDesc := logrosGui.Add("Text", "x" (cx + 32) " y" (cy + 21) " w" (cellW - 36) " h35 Background" cBg " c" colorPista, l.desc)
+        lblDesc := logrosGui.Add("Text", "x" (cx + 6) " y" (cy + 22) " w" (cellW - 12) " h35 Background" cBg " c" colorPista, l.desc)
         lblDesc.SetFont("s7", "Segoe UI")
     }
 
@@ -16310,9 +16318,10 @@ OtroEstiloTema(opciones, actual) {
 }
 
 TemaCustomLogoOpciones() {
-    global temas
+    global temas, ordenVisualTemas
     logos := [""]
-    for tema in temas {
+    for idx in ordenVisualTemas {
+        tema := temas[idx]
         if !tema.HasProp("custom") && PuedeUsarTema(tema) && IsObject(ModeloEmblema(tema.nombre))
             logos.Push(tema.nombre)
     }
