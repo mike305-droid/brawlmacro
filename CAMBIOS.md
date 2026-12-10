@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.4.3
+
+- Reescritas las pistas de 15 logros secretos. Cada una da una referencia al panel, al gesto o a los temas implicados y deja parte del acertijo por resolver.
+
 ## 50.4.2
 
 - Los temas públicos se agrupan de claro a oscuro, con los nuevos junto a tonos parecidos. Los secretos desbloqueados aparecen al final. La galería y el selector de logos siguen el mismo orden.

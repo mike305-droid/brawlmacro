@@ -54,7 +54,7 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
 
-global VERSION_ACTUAL := "50.4.2"
+global VERSION_ACTUAL := "50.4.3"
 global VERSION_VISIBLE := "v" Integer(StrSplit(VERSION_ACTUAL, ".")[1])
 
 
@@ -8455,6 +8455,9 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x1F4D6), tit: "MacroSmart v50.4.3",
+      txt: "Reescritas las pistas de 15 logros secretos. Cada una da una referencia al panel, al gesto o a los temas implicados y deja parte del acertijo por resolver." },
+
     { ico: Chr(0x1F3A8), tit: "MacroSmart v50.4.2",
       txt: "Los temas públicos se agrupan de claro a oscuro, con los nuevos junto a tonos parecidos. Los secretos desbloqueados aparecen al final. La galería y el selector de logos siguen el mismo orden." },
 
@@ -13285,22 +13288,22 @@ DefinirLogros() {
     global logros
     logros := [
         { id: "godmode",      nombre: "God Mode",             desc: "Desbloquea TODOS los temas",       icono: Chr(0x1F451), desbloqueado: false, pagina: 0 },
-        { id: "themeShadow",  nombre: "Eclipse del tiempo",    desc: "Haz varios clics en el cronómetro del macro.",                       icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
-        { id: "themeCosmos",  nombre: "Viajero estelar",       desc: "Haz varios clics seguidos en el logo grande del macro.",                            icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
-        { id: "themeVoid",    nombre: "Abrazo del vacío",      desc: "Haz doble clic varias veces seguidas en «AFK Smart», junto al logo.",                icono: Chr(0x26A1), desbloqueado: false, pagina: 0 },
-        { id: "themeSolar",   nombre: "Renacer de las cenizas",desc: "Pulsa las tres luces del macro en orden. Empieza por la izquierda.", icono: Chr(0x1F525), desbloqueado: false, pagina: 0 },
-        { id: "themeBlanco",  nombre: "Pureza absoluta",       desc: "Abre el Historial y pulsa varias veces seguidas su barra de título.",              icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
-        { id: "themePremium", nombre: "El elegido",            desc: "Consigue Cosmos, Void, Eclipse, Fénix y Nika. Luego pulsa el logo varias veces seguidas.",             icono: Chr(0x1F48E), desbloqueado: false, pagina: 0 },
-        { id: "themeGojo",    nombre: "The Honored One",       desc: "En Temas, elige Azul y después el color de una brasa.",                            icono: Chr(0x267E), desbloqueado: false, pagina: 0 },
-        { id: "themeSukuna",  nombre: "King of Curses",        desc: "Abre el Historial y pulsa varias veces seguidas «Destrucciones».",                            icono: Chr(0x26E9), desbloqueado: false, pagina: 0 },
-        { id:"themeKitsune", nombre:"Nueve colas", desc:"En Temas, elige Atardecer, luego Noche y vuelve al primero.", icono:Chr(0x1F98A), desbloqueado:false, pagina:0 },
-        { id:"themeTintaLunar", nombre:"Tinta de medianoche", desc:"En Temas, empieza por Cobre Orbital, pasa por el jardín y termina en Noche.", icono:Chr(0x263E), desbloqueado:false, pagina:0 },
-        { id:"themeHotelUmbral", nombre:"La última llave", desc:"En Temas, ve del faro a la estación y termina en el vitral.", icono:Chr(0x1F5DD), desbloqueado:false, pagina:0 },
-        { id:"themeAtlasHundido", nombre:"Carta sin costa", desc:"En Temas, empieza por la brújula, pasa por Laca Turquesa y acaba en el faro.", icono:Chr(0x1F30A), desbloqueado:false, pagina:0 },
-        { id:"themeCoronaPolen", nombre:"Jardín encendido", desc:"En Temas, ve de Invernadero a Luciérnaga y acaba en el tema de la mandarina.", icono:Chr(0x1F33C), desbloqueado:false, pagina:0 },
+        { id: "themeShadow",  nombre: "Eclipse del tiempo",    desc: "El reloj del macro también cuenta algo que haces tú.",                       icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
+        { id: "themeCosmos",  nombre: "Viajero estelar",       desc: "El logo grande es el punto de partida. Un solo toque te deja en tierra.",                            icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
+        { id: "themeVoid",    nombre: "Abrazo del vacío",      desc: "Junto al logo, el nombre del macro entiende los toques por parejas.",                icono: Chr(0x26A1), desbloqueado: false, pagina: 0 },
+        { id: "themeSolar",   nombre: "Renacer de las cenizas",desc: "Las luces del macro forman una fila. ¿Por dónde empezarías a leerla?", icono: Chr(0x1F525), desbloqueado: false, pagina: 0 },
+        { id: "themeBlanco",  nombre: "Pureza absoluta",       desc: "El Historial guarda algo incluso vacío. Busca por encima de la primera línea.",              icono: Chr(0x2728), desbloqueado: false, pagina: 0 },
+        { id: "themePremium", nombre: "El elegido",            desc: "Tras los cinco secretos clásicos, el logo aún se guarda uno para el final.",             icono: Chr(0x1F48E), desbloqueado: false, pagina: 0 },
+        { id: "themeGojo",    nombre: "The Honored One",       desc: "En Temas, al azul de Gojo le falta el otro color que forma el morado.",                            icono: Chr(0x267E), desbloqueado: false, pagina: 0 },
+        { id: "themeSukuna",  nombre: "King of Curses",        desc: "Sukuna tiene cuatro brazos. ¿Qué contador del Historial le pegaría más?",                            icono: Chr(0x26E9), desbloqueado: false, pagina: 0 },
+        { id:"themeKitsune", nombre:"Nueve colas", desc:"En Temas, el zorro sale al Atardecer. ¿Qué viene después, antes de volver a casa?", icono:Chr(0x1F98A), desbloqueado:false, pagina:0 },
+        { id:"themeTintaLunar", nombre:"Tinta de medianoche", desc:"En Temas, la ruta empieza en una órbita de cobre. Cae la noche al salir del jardín.", icono:Chr(0x263E), desbloqueado:false, pagina:0 },
+        { id:"themeHotelUmbral", nombre:"La última llave", desc:"En Temas, un tren une dos luces. Una guía barcos y la otra atraviesa un vitral.", icono:Chr(0x1F5DD), desbloqueado:false, pagina:0 },
+        { id:"themeAtlasHundido", nombre:"Carta sin costa", desc:"En Temas, una aguja marca el rumbo. Hay un tramo turquesa antes de llegar al puerto.", icono:Chr(0x1F30A), desbloqueado:false, pagina:0 },
+        { id:"themeCoronaPolen", nombre:"Jardín encendido", desc:"En Temas, algo brilla de camino entre el invernadero y un fruto cítrico.", icono:Chr(0x1F33C), desbloqueado:false, pagina:0 },
         { id:"archivoSecreto", nombre:"Archivo oculto", desc:"Descubre cinco secretos de temas.", icono:Chr(0x1F5DD), desbloqueado:false, pagina:0 },
-        { id: "gamerpack",    nombre: "Pack Gamer",            desc: "Abre el Historial y pulsa varias veces seguidas «Secuencias».",     icono: Chr(0x1F3AE), desbloqueado: false, pagina: 0 },
-        { id: "leyendaspack", nombre: "Pack Leyendas",         desc: "En la ventana principal, pulsa varias veces seguidas el nivel de rendimiento junto al rayo.", icono: Chr(0x1F4FA), desbloqueado: false, pagina: 0 },
+        { id: "gamerpack",    nombre: "Pack Gamer",            desc: "En el Historial, hasta una secuencia terminada puede responder a tus toques.",     icono: Chr(0x1F3AE), desbloqueado: false, pagina: 0 },
+        { id: "leyendaspack", nombre: "Pack Leyendas",         desc: "El rayo del rendimiento vuelve al nivel de partida. ¿Qué pasa si das otra vuelta?", icono: Chr(0x1F4FA), desbloqueado: false, pagina: 0 },
         { id: "kiko",         nombre: "kiko",                  desc: "Llega a 67 secuencias",            icono: Chr(0x1F60E), desbloqueado: false, pagina: 1 },
         { id: "jbs",          nombre: "JBS",                   desc: "Llega a 5000 secuencias",          icono: Chr(0x1F3C6), desbloqueado: false, pagina: 1 },
         { id: "primera",      nombre: "Primera secuencia",    desc: "Completa tu primera secuencia",    icono: Chr(0x1F947), desbloqueado: false, pagina: 1 },
