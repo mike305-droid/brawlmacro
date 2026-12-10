@@ -1,5 +1,12 @@
 # Cambios de BrawlMacro
 
+## 50.3.1
+
+- Pergamino, Limón, Porcelana, Escarcha, Malva y Nácar reciben emblemas con luces, sombras y más detalle en los fondos.
+- Orden de claro a oscuro con transiciones entre tonos en el selector y en la galería.
+- La galería incluye los 90 temas, las comparaciones animadas y este historial de cambios.
+- Los favoritos y los ajustes guardados reconocen los nombres anteriores.
+
 ## 50.3.0
 
 - Seis temas claros con sus propios emblemas, fondos animados y partículas. Disponibles en Temas desde el primer arranque.
