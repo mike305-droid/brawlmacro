@@ -1,5 +1,21 @@
 # Cambios de BrawlMacro
 
+## 50.3.0
+
+- Seis temas claros con sus propios emblemas, fondos animados y partículas. Disponibles en Temas desde el primer arranque.
+- Colección Claros v50.3 en la galería.
+
+## 50.2.1
+
+- Trece emblemas rediseñados con siluetas propias para los diez temas abiertos y los tres secretos de v50.2.
+- Comparación animada de los emblemas en la galería.
+
+## 50.2.0
+
+- Diez temas abiertos y tres secretos con emblemas, escenas y partículas propias.
+- Tres logros con pistas para descubrir los temas secretos en Logros → Temas.
+- Galería animada actualizada con los trece diseños.
+
 ## 50.1.2
 
 - En TCT y SP, cambiar de ventana mantiene el macro encendido. Las acciones vuelven al regresar a Brawlhalla.

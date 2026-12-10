@@ -54,7 +54,7 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
 
-global VERSION_ACTUAL := "50.1.2"
+global VERSION_ACTUAL := "50.3.0"
 global VERSION_VISIBLE := "v" Integer(StrSplit(VERSION_ACTUAL, ".")[1])
 
 
@@ -178,6 +178,101 @@ temas.Push({nombre:"Tinta Lunar", secreto:true, unlock:"tintaLunar",
     panel:"273253", cooldown:"B1C0FF", afk:"B1C0FF", boton:"273253", hover:"303C62",
     logo:"B1C0FF", luzOn:"B1C0FF", luzAccion:"EAF0FF", luzOff:"151B2C", btnTexto:"EAF0FF",
     histColor1:"EAF0FF", histColor2:"B1C0FF", histColor3:"9AA7E9"})
+temas.Push({nombre:"Faro de Sal",
+    fondo:"0E2027", texto:"E4FBF9", barra:"214958", textoBarra:"E4FBF9", historial:"0E2027",
+    panel:"214958", cooldown:"7FDBD6", afk:"70A7BD", boton:"214958", hover:"386C76",
+    logo:"7FDBD6", luzOn:"7FDBD6", luzAccion:"E4FBF9", luzOff:"0E2027", btnTexto:"E4FBF9",
+    histColor1:"E4FBF9", histColor2:"7FDBD6", histColor3:"70A7BD"})
+temas.Push({nombre:"Estación Niebla",
+    fondo:"1A1D29", texto:"E5EFFF", barra:"3B465D", textoBarra:"E5EFFF", historial:"1A1D29",
+    panel:"3B465D", cooldown:"B8C8FD", afk:"8093BB", boton:"3B465D", hover:"596583",
+    logo:"B8C8FD", luzOn:"B8C8FD", luzAccion:"E5EFFF", luzOff:"1A1D29", btnTexto:"E5EFFF",
+    histColor1:"E5EFFF", histColor2:"B8C8FD", histColor3:"8093BB"})
+temas.Push({nombre:"Vitral Ámbar",
+    fondo:"241B22", texto:"FFF0D7", barra:"65403F", textoBarra:"FFF0D7", historial:"241B22",
+    panel:"65403F", cooldown:"FFC475", afk:"C98376", boton:"65403F", hover:"8A604C",
+    logo:"FFC475", luzOn:"FFC475", luzAccion:"FFF0D7", luzOff:"241B22", btnTexto:"FFF0D7",
+    histColor1:"FFF0D7", histColor2:"FFC475", histColor3:"C98376"})
+temas.Push({nombre:"Mandarina",
+    fondo:"29202A", texto:"FFECD8", barra:"6E4135", textoBarra:"FFECD8", historial:"29202A",
+    panel:"6E4135", cooldown:"FFB47A", afk:"B96851", boton:"6E4135", hover:"915D46",
+    logo:"FFB47A", luzOn:"FFB47A", luzAccion:"FFECD8", luzOff:"29202A", btnTexto:"FFECD8",
+    histColor1:"FFECD8", histColor2:"FFB47A", histColor3:"B96851"})
+temas.Push({nombre:"Barranco Índigo",
+    fondo:"141A30", texto:"EBECFF", barra:"34385E", textoBarra:"EBECFF", historial:"141A30",
+    panel:"34385E", cooldown:"B6AEFF", afk:"7F77BC", boton:"34385E", hover:"535485",
+    logo:"B6AEFF", luzOn:"B6AEFF", luzAccion:"EBECFF", luzOff:"141A30", btnTexto:"EBECFF",
+    histColor1:"EBECFF", histColor2:"B6AEFF", histColor3:"7F77BC"})
+temas.Push({nombre:"Invernadero",
+    fondo:"151F22", texto:"EEFAE8", barra:"354F42", textoBarra:"EEFAE8", historial:"151F22",
+    panel:"354F42", cooldown:"B6EB9C", afk:"6FAB83", boton:"354F42", hover:"547458",
+    logo:"B6EB9C", luzOn:"B6EB9C", luzAccion:"EEFAE8", luzOff:"151F22", btnTexto:"EEFAE8",
+    histColor1:"EEFAE8", histColor2:"B6EB9C", histColor3:"6FAB83"})
+temas.Push({nombre:"Arcilla Rosa",
+    fondo:"2B1D29", texto:"FFEAF0", barra:"653E54", textoBarra:"FFEAF0", historial:"2B1D29",
+    panel:"653E54", cooldown:"F5A6B8", afk:"BC778A", boton:"653E54", hover:"88576C",
+    logo:"F5A6B8", luzOn:"F5A6B8", luzAccion:"FFEAF0", luzOff:"2B1D29", btnTexto:"FFEAF0",
+    histColor1:"FFEAF0", histColor2:"F5A6B8", histColor3:"BC778A"})
+temas.Push({nombre:"Brújula Polar",
+    fondo:"11202E", texto:"E6F9FF", barra:"2F5170", textoBarra:"E6F9FF", historial:"11202E",
+    panel:"2F5170", cooldown:"8DDCF8", afk:"587EA4", boton:"2F5170", hover:"467291",
+    logo:"8DDCF8", luzOn:"8DDCF8", luzAccion:"E6F9FF", luzOff:"11202E", btnTexto:"E6F9FF",
+    histColor1:"E6F9FF", histColor2:"8DDCF8", histColor3:"587EA4"})
+temas.Push({nombre:"Luciérnaga",
+    fondo:"19241F", texto:"F4FFE2", barra:"3C5139", textoBarra:"F4FFE2", historial:"19241F",
+    panel:"3C5139", cooldown:"D8EC8A", afk:"8CA553", boton:"3C5139", hover:"61764C",
+    logo:"D8EC8A", luzOn:"D8EC8A", luzAccion:"F4FFE2", luzOff:"19241F", btnTexto:"F4FFE2",
+    histColor1:"F4FFE2", histColor2:"D8EC8A", histColor3:"8CA553"})
+temas.Push({nombre:"Laca Turquesa",
+    fondo:"14282E", texto:"E5FFF8", barra:"225F64", textoBarra:"E5FFF8", historial:"14282E",
+    panel:"225F64", cooldown:"7BDED0", afk:"46A6A1", boton:"225F64", hover:"377D7E",
+    logo:"7BDED0", luzOn:"7BDED0", luzAccion:"E5FFF8", luzOff:"14282E", btnTexto:"E5FFF8",
+    histColor1:"E5FFF8", histColor2:"7BDED0", histColor3:"46A6A1"})
+temas.Push({nombre:"Hotel Umbral", secreto:true, unlock:"hotelUmbral",
+    fondo:"221926", texto:"FFE9EC", barra:"643354", textoBarra:"FFE9EC", historial:"221926",
+    panel:"643354", cooldown:"F7A9B0", afk:"9281AD", boton:"643354", hover:"874F6A",
+    logo:"F7A9B0", luzOn:"F7A9B0", luzAccion:"FFE9EC", luzOff:"221926", btnTexto:"FFE9EC",
+    histColor1:"FFE9EC", histColor2:"F7A9B0", histColor3:"9281AD"})
+temas.Push({nombre:"Atlas Hundido", secreto:true, unlock:"atlasHundido",
+    fondo:"111F36", texto:"E6F6FF", barra:"343E64", textoBarra:"E6F6FF", historial:"111F36",
+    panel:"343E64", cooldown:"83DCCE", afk:"7287CB", boton:"343E64", hover:"47647D",
+    logo:"83DCCE", luzOn:"83DCCE", luzAccion:"E6F6FF", luzOff:"111F36", btnTexto:"E6F6FF",
+    histColor1:"E6F6FF", histColor2:"83DCCE", histColor3:"7287CB"})
+temas.Push({nombre:"Corona de Polen", secreto:true, unlock:"coronaPolen",
+    fondo:"25271A", texto:"FDFFD9", barra:"534F33", textoBarra:"FDFFD9", historial:"25271A",
+    panel:"534F33", cooldown:"F7DE81", afk:"A5B875", boton:"534F33", hover:"7A7146",
+    logo:"F7DE81", luzOn:"F7DE81", luzAccion:"FDFFD9", luzOff:"25271A", btnTexto:"FDFFD9",
+    histColor1:"FDFFD9", histColor2:"F7DE81", histColor3:"A5B875"})
+temas.Push({nombre:"Papel y Tinta",
+    fondo:"F8F3E9", texto:"34251E", barra:"E8DEC9", textoBarra:"34251E", historial:"F8F3E9",
+    panel:"ECE0CB", cooldown:"8A3F2B", afk:"694A31", boton:"ECE0CB", hover:"E3CCB2",
+    logo:"8A3F2B", luzOn:"8A3F2B", luzAccion:"694A31", luzOff:"ECE0CB", btnTexto:"34251E",
+    histColor1:"34251E", histColor2:"8A3F2B", histColor3:"694A31"})
+temas.Push({nombre:"Limonada",
+    fondo:"FAF6DF", texto:"333318", barra:"EDE5B6", textoBarra:"333318", historial:"FAF6DF",
+    panel:"F0E9BE", cooldown:"66491A", afk:"436047", boton:"F0E9BE", hover:"E5DA9B",
+    logo:"66491A", luzOn:"66491A", luzAccion:"436047", luzOff:"F0E9BE", btnTexto:"333318",
+    histColor1:"333318", histColor2:"66491A", histColor3:"436047"})
+temas.Push({nombre:"Porcelana Azul",
+    fondo:"EFF5F8", texto:"213B50", barra:"D9E9F4", textoBarra:"213B50", historial:"EFF5F8",
+    panel:"DCEBF5", cooldown:"2E5A80", afk:"456884", boton:"DCEBF5", hover:"CCDFEB",
+    logo:"2E5A80", luzOn:"2E5A80", luzAccion:"456884", luzOff:"DCEBF5", btnTexto:"213B50",
+    histColor1:"213B50", histColor2:"2E5A80", histColor3:"456884"})
+temas.Push({nombre:"Menta Helada",
+    fondo:"EAF6F0", texto:"284237", barra:"D4EBDE", textoBarra:"284237", historial:"EAF6F0",
+    panel:"D9EDE3", cooldown:"25614F", afk:"516949", boton:"D9EDE3", hover:"C7E5D6",
+    logo:"25614F", luzOn:"25614F", luzAccion:"516949", luzOff:"D9EDE3", btnTexto:"284237",
+    histColor1:"284237", histColor2:"25614F", histColor3:"516949"})
+temas.Push({nombre:"Tejado Malva",
+    fondo:"F5EEF7", texto:"402C48", barra:"EADDF0", textoBarra:"402C48", historial:"F5EEF7",
+    panel:"EDDEF1", cooldown:"774580", afk:"584168", boton:"EDDEF1", hover:"E1C9E9",
+    logo:"774580", luzOn:"774580", luzAccion:"584168", luzOff:"EDDEF1", btnTexto:"402C48",
+    histColor1:"402C48", histColor2:"774580", histColor3:"584168"})
+temas.Push({nombre:"Duna de Nácar",
+    fondo:"FCF0E7", texto:"422C2E", barra:"F2DCD2", textoBarra:"422C2E", historial:"FCF0E7",
+    panel:"F4E0D6", cooldown:"854E51", afk:"6F4942", boton:"F4E0D6", hover:"EBCFC1",
+    logo:"854E51", luzOn:"854E51", luzAccion:"6F4942", luzOff:"F4E0D6", btnTexto:"422C2E",
+    histColor1:"422C2E", histColor2:"854E51", histColor3:"6F4942"})
 global temaCustomHue := 207, temaCustomOscuridad := 75   ; tono (0-360) y oscuridad (0-100) del tema personalizado
 global temaCustomDeco := "", temaCustomAccion := ""   ; decoración (escena) y efecto de acción elegidos ("" = automático)
 global temaCustomLogo := "", temaCustomConservarLogo := 1, temaCustomConservarDeco := 1
@@ -7198,6 +7293,7 @@ ClickDestruccionesSukuna(*) {
 ; ===== BACKUP ROBUSTO DE EGGS (UTF-8 — inmune a problemas de codificación del .ini) =====
 CargarEggsBackup() {
     global eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado
+    global eggHotelUmbralDesbloqueado, eggAtlasHundidoDesbloqueado, eggCoronaPolenDesbloqueado
     global eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado
     global eggSolarDesbloqueado, eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado, eggsBackupPath
     global eggGojoDesbloqueado, eggSukunaDesbloqueado, eggLeyendasDesbloqueado
@@ -7229,6 +7325,12 @@ CargarEggsBackup() {
             eggKitsuneDesbloqueado := true
         if InStr(txt, "tintaLunar")
             eggTintaLunarDesbloqueado := true
+        if InStr(txt, "hotelUmbral")
+            eggHotelUmbralDesbloqueado := true
+        if InStr(txt, "atlasHundido")
+            eggAtlasHundidoDesbloqueado := true
+        if InStr(txt, "coronaPolen")
+            eggCoronaPolenDesbloqueado := true
     }
 }
 
@@ -7254,6 +7356,7 @@ GuardarTextoCompleto(ruta, texto, codificacion := "UTF-8") {
 
 GuardarEggsBackup() {
     global eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado
+    global eggHotelUmbralDesbloqueado, eggAtlasHundidoDesbloqueado, eggCoronaPolenDesbloqueado
     global eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado
     global eggSolarDesbloqueado, eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado, eggsBackupPath
     global eggGojoDesbloqueado, eggSukunaDesbloqueado, eggLeyendasDesbloqueado
@@ -7282,6 +7385,12 @@ GuardarEggsBackup() {
         txt .= "kitsune`n"
     if eggTintaLunarDesbloqueado
         txt .= "tintaLunar`n"
+    if eggHotelUmbralDesbloqueado
+        txt .= "hotelUmbral`n"
+    if eggAtlasHundidoDesbloqueado
+        txt .= "atlasHundido`n"
+    if eggCoronaPolenDesbloqueado
+        txt .= "coronaPolen`n"
     try GuardarTextoCompleto(eggsBackupPath, txt)
     catch Error as err
         ManejarErrorGlobal(err, "Return")
@@ -7290,6 +7399,7 @@ GuardarEggsBackup() {
 ; Devuelve true si el usuario puede usar este tema (no-secreto o secreto desbloqueado).
 PuedeUsarTema(t) {
     global eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado
+    global eggHotelUmbralDesbloqueado, eggAtlasHundidoDesbloqueado, eggCoronaPolenDesbloqueado
     global eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado
     global eggSolarDesbloqueado, eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado
     global eggGojoDesbloqueado, eggSukunaDesbloqueado, eggLeyendasDesbloqueado
@@ -7310,6 +7420,9 @@ PuedeUsarTema(t) {
         case "sukuna":   return eggSukunaDesbloqueado
         case "kitsune":  return eggKitsuneDesbloqueado
         case "tintaLunar": return eggTintaLunarDesbloqueado
+        case "hotelUmbral": return eggHotelUmbralDesbloqueado
+        case "atlasHundido": return eggAtlasHundidoDesbloqueado
+        case "coronaPolen": return eggCoronaPolenDesbloqueado
     }
     return false
 }
@@ -7326,6 +7439,7 @@ BuscarTemaPorUnlock(unlockId) {
 
 LeerTemaGuardado() {
     global configPath, temas, eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado
+    global eggHotelUmbralDesbloqueado, eggAtlasHundidoDesbloqueado, eggCoronaPolenDesbloqueado
     global eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado
     global eggSolarDesbloqueado, eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado, VERSION_ACTUAL
     global eggGojoDesbloqueado, eggSukunaDesbloqueado, eggLeyendasDesbloqueado
@@ -7341,6 +7455,9 @@ LeerTemaGuardado() {
     eggSukunaDesbloqueado  := Integer(IniRead(configPath, "EggSukuna",  "Desbloqueado", "0")) = 1
     eggKitsuneDesbloqueado := IniRead(configPath, "EggKitsune", "Desbloqueado", "0") = "1"
     eggTintaLunarDesbloqueado := IniRead(configPath, "EggTintaLunar", "Desbloqueado", "0") = "1"
+    eggHotelUmbralDesbloqueado := IniRead(configPath, "EggHotelUmbral", "Desbloqueado", "0") = "1"
+    eggAtlasHundidoDesbloqueado := IniRead(configPath, "EggAtlasHundido", "Desbloqueado", "0") = "1"
+    eggCoronaPolenDesbloqueado := IniRead(configPath, "EggCoronaPolen", "Desbloqueado", "0") = "1"
     ; Fallback: si el .ini está corrupto o en UTF-16, leer del backup UTF-8
     CargarEggsBackup()
     ; Re-guardar al backup para mantenerlo sincronizado
@@ -8315,6 +8432,17 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x2600), tit: "MacroSmart v50.3",
+      txt: "Seis temas claros con fondos suaves, texto oscuro y emblemas propios.`n`n"
+         . "Papel y Tinta, Limonada, Porcelana Azul, Menta Helada, Tejado Malva y Duna de Nácar." },
+
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.2.1",
+      txt: "Rediseñados los 13 emblemas de la colección v50.2. Cada tema tiene una silueta y detalles propios. La galería muestra su evolución." },
+
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.2",
+      txt: "Diez temas abiertos y tres secretos, cada uno con emblema, fondo y partículas propios.`n`n"
+         . "Las pistas de los secretos nuevos están en Logros → Temas." },
+
     { ico: Chr(0x1F504), tit: "Parche v50.1.2",
       txt: "En TCT y SP el macro sigue encendido al cambiar de ventana. Vuelve a Brawlhalla para reanudar las acciones automáticamente." },
 
@@ -8951,6 +9079,7 @@ ElegirTema(entry) {
 
 ComprobarSecretosTemas(nombre) {
     global eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado, configPath
+    global eggHotelUmbralDesbloqueado, eggAtlasHundidoDesbloqueado, eggCoronaPolenDesbloqueado
     static anterior := "", penultimo := ""
     secreto := "", tinta := ""
     if (!eggKitsuneDesbloqueado && penultimo = "Atardecer" && anterior = "Noche" && nombre = "Atardecer") {
@@ -8961,6 +9090,18 @@ ComprobarSecretosTemas(nombre) {
         IniWrite(1, configPath, "EggTintaLunar", "Desbloqueado")
         eggTintaLunarDesbloqueado := true
         secreto := "Tinta Lunar", tinta := "B1C0FF"
+    } else if (!eggHotelUmbralDesbloqueado && penultimo = "Faro de Sal" && anterior = "Estación Niebla" && nombre = "Vitral Ámbar") {
+        IniWrite(1, configPath, "EggHotelUmbral", "Desbloqueado")
+        eggHotelUmbralDesbloqueado := true
+        secreto := "Hotel Umbral", tinta := "F7A9B0"
+    } else if (!eggAtlasHundidoDesbloqueado && penultimo = "Brújula Polar" && anterior = "Laca Turquesa" && nombre = "Faro de Sal") {
+        IniWrite(1, configPath, "EggAtlasHundido", "Desbloqueado")
+        eggAtlasHundidoDesbloqueado := true
+        secreto := "Atlas Hundido", tinta := "83DCCE"
+    } else if (!eggCoronaPolenDesbloqueado && penultimo = "Invernadero" && anterior = "Luciérnaga" && nombre = "Mandarina") {
+        IniWrite(1, configPath, "EggCoronaPolen", "Desbloqueado")
+        eggCoronaPolenDesbloqueado := true
+        secreto := "Corona de Polen", tinta := "F7DE81"
     }
     penultimo := anterior, anterior := nombre
     if (secreto != "") {
@@ -13106,6 +13247,9 @@ DefinirLogros() {
         { id: "themeSukuna",  nombre: "King of Curses",        desc: "El rey reconoce su propia marca.",                            icono: Chr(0x26E9), desbloqueado: false, pagina: 0 },
         { id:"themeKitsune", nombre:"Nueve colas", desc:"La noche duerme entre dos ocasos.", icono:Chr(0x1F98A), desbloqueado:false, pagina:0 },
         { id:"themeTintaLunar", nombre:"Tinta de medianoche", desc:"Del metal al brote, del brote al silencio.", icono:Chr(0x263E), desbloqueado:false, pagina:0 },
+        { id:"themeHotelUmbral", nombre:"La última llave", desc:"Sal, andén vacío y luz de ámbar.", icono:Chr(0x1F5DD), desbloqueado:false, pagina:0 },
+        { id:"themeAtlasHundido", nombre:"Carta sin costa", desc:"Bajo el norte, dos aguas guardan la carta.", icono:Chr(0x1F30A), desbloqueado:false, pagina:0 },
+        { id:"themeCoronaPolen", nombre:"Jardín encendido", desc:"Cristal al brote, luz al vuelo y fruta.", icono:Chr(0x1F33C), desbloqueado:false, pagina:0 },
         { id:"archivoSecreto", nombre:"Archivo oculto", desc:"Descubre cinco secretos de temas.", icono:Chr(0x1F5DD), desbloqueado:false, pagina:0 },
         { id: "gamerpack",    nombre: "Pack Gamer",            desc: "Una jugada aislada no hace leyenda.",     icono: Chr(0x1F3AE), desbloqueado: false, pagina: 0 },
         { id: "leyendaspack", nombre: "Pack Leyendas",         desc: "Hasta un relámpago puede dejar huella.", icono: Chr(0x1F4FA), desbloqueado: false, pagina: 0 },
@@ -13152,6 +13296,7 @@ GuardarLogro(id) {
 
 VerificarLogros() {
     global logros, configPath
+    global eggHotelUmbralDesbloqueado, eggAtlasHundidoDesbloqueado, eggCoronaPolenDesbloqueado
     global eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado
     global totalSecuenciasGuardadas, contadorSecuencias
     global totalHorasGuardadas, totalDestruccionGuardada, contadorDestruccion
@@ -13166,7 +13311,8 @@ VerificarLogros() {
         sesionHoras += (A_TickCount - tiempoInicio) / 3600000.0
     secretos := [eggDesbloqueado, eggVoidDesbloqueado, eggShadowDesbloqueado, eggSolarDesbloqueado,
         eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado, eggLeyendasDesbloqueado,
-        eggGojoDesbloqueado, eggSukunaDesbloqueado, eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado]
+        eggGojoDesbloqueado, eggSukunaDesbloqueado, eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado,
+        eggHotelUmbralDesbloqueado, eggAtlasHundidoDesbloqueado, eggCoronaPolenDesbloqueado]
     eggsCount := 0
     for desbloqueado in secretos
         eggsCount += desbloqueado ? 1 : 0
@@ -13174,6 +13320,9 @@ VerificarLogros() {
     cumplidos := Map(
         "themeKitsune", eggKitsuneDesbloqueado,
         "themeTintaLunar", eggTintaLunarDesbloqueado,
+        "themeHotelUmbral", eggHotelUmbralDesbloqueado,
+        "themeAtlasHundido", eggAtlasHundidoDesbloqueado,
+        "themeCoronaPolen", eggCoronaPolenDesbloqueado,
         "archivoSecreto", eggsCount >= 5,
         "coleccionDiez", favoritos >= 10,
         "primerTemaPropio", IniRead(configPath, "Stats", "TemaPropioGuardado", "0") = "1",
@@ -16455,6 +16604,171 @@ PintarEmblemaTema(g, w, h) {
 
 ModeloEmblema(nombre) {
     switch nombre {
+        case "Papel y Tinta":
+            return {nombre:nombre, paleta:"F8F3E9 C8AD83 A75A40 634634 3C2B22", capas:[
+                "1|3|1.3|0 0 0 0 0 0|M 9 31 L 24 21 L 42 21 L 49 25 L 63 18 L 87 21 L 88 71 L 67 70 L 50 82 L 30 75 L 9 78 Z",
+                "0|3|1.3|0 0 0 0 0 0|M 12 27 C 24 21 39 22 48 31 L 50 77 C 38 68 23 68 12 73 Z M 50 32 C 59 20 73 18 86 23 L 86 68 C 73 65 61 70 50 77 Z",
+                "-1|1|1.25|0 0 0 0 0 0|M 20 37 C 27 33 37 36 42 40 M 20 43 C 29 40 37 42 42 46 M 20 50 C 30 47 37 50 42 52 M 61 38 C 67 33 73 32 79 34 M 61 45 C 67 40 74 40 79 41",
+                "2|3|0.65|0 0 0 0 0 0|M 61 48 L 65 49 L 68 66 L 64 63 L 61 69 Z",
+                "2|4|1.2|0.55 0.8 0 4.7 48 64|M 45 67 L 56 48 L 73 35 L 87 30 L 83 44 L 62 56 Z M 45 67 L 38 75 L 49 72 Z",
+                "-1|0|1.1|0 0 0 0 0 0|M 49 63 L 82 35 M 58 54 L 64 54 M 64 48 L 66 44"
+            ]}
+        case "Limonada":
+            return {nombre:nombre, paleta:"FFF8CB EAC25A BE8C33 577548 3E5238", capas:[
+                "1|4|1.6|0 0 0 0 0 0|M 9 56 C 17 42 29 29 47 22 C 53 24 63 20 67 22 C 75 24 81 30 82 38 C 78 54 62 62 56 67 C 42 76 25 80 13 71 L 8 68 Z",
+                "0|2|1.1|0 0 0 0 0 0|M 17 61 C 25 49 40 36 59 30 C 69 26 77 29 76 38 C 72 49 62 54 49 61 C 34 71 24 75 17 61 Z",
+                "-1|2|1.45|0 0 0 0 0 0|M 35 59 L 36 46 M 35 59 L 23 60 M 35 59 L 43 65 M 49 51 L 49 37 M 49 51 L 60 52 M 59 43 L 66 30",
+                "3|4|1|0.4 1.5 0 4.8 48 64|M 56 22 C 58 9 70 8 86 13 C 84 20 70 26 56 22 Z M 59 22 C 51 24 46 20 42 13 C 51 11 58 15 59 22 Z",
+                "-1|0|1.15|0 0 0 0 0 0|M 61 20 L 81 14 M 61 20 L 65 14",
+                "-1|2|1.45|1.1 0.85 0 5.5 48 64|M 26 84 L 33 83 M 41 83 L 51 80 M 75 66 L 78 58"
+            ]}
+        case "Porcelana Azul":
+            return {nombre:nombre, paleta:"F8FCFF C5D7E9 6A9ABD 447399 29475F", capas:[
+                "0|4|1.65|0 0 0 0 0 0|M 29 17 L 57 16 L 59 23 L 55 31 L 60 42 C 70 49 79 57 74 71 L 64 85 L 33 87 L 22 73 C 17 60 23 51 35 40 L 38 29 L 32 25 Z",
+                "1|3|0.7|0 0 0 0 0 0|M 24 62 C 42 58 49 64 73 56 L 74 62 C 59 71 43 65 23 69 Z M 25 73 C 40 70 53 75 73 67 L 70 74 C 51 81 42 75 29 80 Z",
+                "-1|3|1.6|0.7 0 0 5 48 64|M 30 58 C 39 52 45 47 44 38 M 39 51 C 35 46 32 45 29 45 M 40 52 C 52 51 59 45 60 40 M 51 49 C 53 55 55 57 61 57",
+                "2|-1|1|0 0 0 0 0 0|M 44.00 36.00 L 45.04 38.92 L 48.00 40.00 L 45.04 41.08 L 44.00 44.00 L 42.96 41.08 L 40.00 40.00 L 42.96 38.92 Z M 58.00 38.50 L 58.91 41.05 L 61.50 42.00 L 58.91 42.95 L 58.00 45.50 L 57.09 42.95 L 54.50 42.00 L 57.09 41.05 Z",
+                "-1|4|1.1|0 0 0 0 0 0|M 33 21 C 39 23 53 23 58 20 M 35 26 C 40 29 48 29 55 26 M 25 89 L 70 88",
+                "2|-1|1|1 1.2 0 4.7 48 64|M 73 48 L 84 43 L 89 48 L 84 54 Z M 14 71 L 7 74 L 10 81 L 18 79 Z"
+            ]}
+        case "Menta Helada":
+            return {nombre:nombre, paleta:"F3FFF9 B9DBCF 6BAD9D 447F6A 335B51", capas:[
+                "1|4|1.4|0 0 0 0 0 0|M 15 51 L 30 37 L 48 45 L 55 62 L 40 81 L 16 77 Z M 50 46 L 67 29 L 86 34 L 90 56 L 75 74 L 55 62 Z",
+                "0|3|1|0 0 0 0 0 0|M 15 51 L 33 57 L 55 62 L 40 81 L 38 62 L 30 37 Z M 50 46 L 72 46 L 90 56 L 75 74 L 72 46 L 67 29 Z",
+                "2|4|1.15|0.75 1.1 0 4.9 48 64|M 43 49 C 39 29 31 16 18 12 C 14 28 27 45 43 49 Z M 44 48 C 49 32 57 20 73 16 C 75 32 60 40 44 48 Z",
+                "-1|0|1.35|0 0 0 0 0 0|M 43 48 L 23 17 M 32 32 L 26 32 M 44 48 L 69 22 M 55 36 L 56 29",
+                "3|-1|1|0.5 1.5 0 5.2 48 64|M 13.00 32.30 L 13.96 35.00 L 16.70 36.00 L 13.96 37.00 L 13.00 39.70 L 12.04 37.00 L 9.30 36.00 L 12.04 35.00 Z M 79.00 75.90 L 80.07 78.89 L 83.10 80.00 L 80.07 81.11 L 79.00 84.10 L 77.93 81.11 L 74.90 80.00 L 77.93 78.89 Z M 64.00 6.90 L 64.81 9.16 L 67.10 10.00 L 64.81 10.84 L 64.00 13.10 L 63.19 10.84 L 60.90 10.00 L 63.19 9.16 Z"
+            ]}
+        case "Tejado Malva":
+            return {nombre:nombre, paleta:"FFF5FA E5C9E6 B889BA 85598B 533656", capas:[
+                "2|4|1.5|0 0 0 0 0 0|M 10 53 L 44 23 L 51 23 L 85 52 L 75 57 L 49 35 L 20 57 Z",
+                "1|4|1.4|0 0 0 0 0 0|M 25 52 L 48 33 L 72 53 L 72 79 L 59 85 L 28 83 Z",
+                "0|3|1|0 0 0 0 0 0|M 48 52 L 60 52 L 60 69 L 46 70 Z M 35 60 L 41 60 L 41 78 L 35 79 Z",
+                "-1|3|1.3|0 0 0 0 0 0|M 28 74 L 44 73 M 62 74 L 71 74 M 35 50 L 46 40 M 53 42 L 63 50 M 21 62 L 25 61 M 57 55 L 48 64",
+                "3|4|1|0 0 0 0 0 0|M 66 38 L 65 24 L 73 22 L 74 43 Z",
+                "-1|2|1.15|0.5 1.4 0 4.7 48 64|M 72 19 C 77 13 66 12 70 8 C 74 4 79 7 81 4 M 17 31 L 12 41 M 83 70 L 77 81 M 91 57 L 86 67"
+            ]}
+        case "Duna de Nácar":
+            return {nombre:nombre, paleta:"FFF4E8 F0D0C0 CE9B8C A86167 754A53", capas:[
+                "1|4|1.55|0 0 0 0 0 0|M 42 84 C 24 79 11 66 12 52 C 6 47 7 37 13 32 C 12 24 21 16 30 20 C 35 11 44 10 51 18 C 59 13 68 16 72 25 C 81 26 87 35 85 43 C 94 50 87 64 77 67 C 66 78 53 85 42 84 Z",
+                "0|3|0.95|0 0 0 0 0 0|M 44 77 C 29 72 16 65 18 51 C 12 46 14 37 19 35 C 18 29 24 25 32 26 C 37 20 45 18 52 24 C 58 21 66 24 69 31 C 78 32 82 39 80 46 C 85 50 79 60 72 61 C 65 70 53 76 44 77 Z",
+                "-1|2|1.55|0 0 0 0 0 0|M 44 76 C 35 60 26 47 18 40 M 44 76 C 43 57 41 36 36 24 M 44 76 C 48 57 57 37 64 25 M 44 76 C 57 61 69 53 80 46",
+                "3|4|0.9|0 0 0 0 0 0|M 32 78 C 43 75 51 76 58 77 L 64 83 L 57 87 L 36 87 Z",
+                "3|-1|1|0.45 1.9 0 4.9 48 64|M 79.00 15.00 L 80.04 17.92 L 83.00 19.00 L 80.04 20.08 L 79.00 23.00 L 77.96 20.08 L 75.00 19.00 L 77.96 17.92 Z M 17.00 74.30 L 17.70 76.27 L 19.70 77.00 L 17.70 77.73 L 17.00 79.70 L 16.30 77.73 L 14.30 77.00 L 16.30 76.27 Z",
+                "-1|4|1.15|0.75 1 0 5.8 48 64|M 6 89 C 18 84 27 90 34 91 M 60 90 C 70 86 80 88 89 83"
+            ]}
+        case "Faro de Sal":
+            return {nombre:nombre, paleta:"0E2027 214958 E4FBF9 7FDBD6 70A7BD", capas:[
+                "3|-1|1|0 0 0 0 0 0|M 46 26 L 8 13 L 8 31 L 46 32 Z M 57 27 L 90 18 L 86 37 L 57 33 Z",
+                "1|2|1.3|0 0 0 0 0 0|M 12 81 L 25 65 L 36 66 L 41 35 L 60 35 L 67 65 L 78 71 L 88 82 L 75 84 L 67 91 L 32 91 Z",
+                "4|-1|1|0 0 0 0 0 0|M 42 39 L 50 39 L 51 77 L 36 77 Z",
+                "3|-1|1|0 0 0 0 0 0|M 36 63 L 63 58 L 65 67 L 35 73 Z",
+                "2|0|1.1|0 0 0 0 0 0|M 36 34 L 41 24 L 45 24 L 50 17 L 59 23 L 62 25 L 65 34 Z",
+                "3|0|1.3|0 0 0 4.4 48 64|M 45 28 L 56 28 L 56 35 L 45 35 Z",
+                "-1|4|1.35|1 0.7 0 5.2 48 64|M 7 85 L 24 83 L 33 87 M 65 84 L 77 81 L 91 83 M 17 93 L 46 93 M 62 93 L 79 92"
+            ]}
+        case "Estación Niebla":
+            return {nombre:nombre, paleta:"1A1D29 3B465D E5EFFF B8C8FD 8093BB", capas:[
+                "1|4|1.55|0 0 0 0 0 0|M 13 61 L 13 41 L 35 17 L 68 18 L 87 29 L 87 59 L 59 81 L 22 75 Z",
+                "0|3|1.45|0 0 0 0 0 0|M 18 42 L 36 24 L 57 24 L 54 42 Z M 58 26 L 71 25 L 81 31 L 81 48 L 56 53 Z",
+                "4|-1|1|0 0 0 0 0 0|M 22 51 L 54 46 L 55 58 L 22 62 Z M 57 60 L 82 54 L 82 60 L 58 72 Z",
+                "3|-1|1|0 0 0 0 0 0|M 29.80 67.00 C 29.80 69.10 28.10 70.80 26.00 70.80 C 23.90 70.80 22.20 69.10 22.20 67.00 C 22.20 64.90 23.90 63.20 26.00 63.20 C 28.10 63.20 29.80 64.90 29.80 67.00 Z M 51.80 65.00 C 51.80 67.10 50.10 68.80 48.00 68.80 C 45.90 68.80 44.20 67.10 44.20 65.00 C 44.20 62.90 45.90 61.20 48.00 61.20 C 50.10 61.20 51.80 62.90 51.80 65.00 Z M 75.40 68.00 C 75.40 69.33 74.33 70.40 73.00 70.40 C 71.67 70.40 70.60 69.33 70.60 68.00 C 70.60 66.67 71.67 65.60 73.00 65.60 C 74.33 65.60 75.40 66.67 75.40 68.00 Z",
+                "-1|3|1.3|0 0 0 0 0 0|M 37 15 L 45 9 L 57 9 M 28 79 L 15 88 M 57 84 L 45 92 M 63 83 L 78 80",
+                "-1|2|1.25|2 0.45 0 4.4 48 64|M 6 72 L 18 73 M 6 79 L 25 79 M 67 88 L 88 84"
+            ]}
+        case "Vitral Ámbar":
+            return {nombre:nombre, paleta:"241B22 65403F FFF0D7 FFC475 C98376", capas:[
+                "4|3|1.4|0 0 0 0 0 0|M 37 81 L 22 61 L 23 33 L 53 7 L 68 29 L 56 49 L 58 75 Z",
+                "1|3|1.15|0 0 0 0 0 0|M 13 69 L 8 42 L 23 36 L 19 63 L 33 82 Z M 58 80 L 64 44 L 83 21 L 89 52 L 75 78 Z",
+                "3|0|1.35|0 0 0 0 0 0|M 23 33 L 44 43 L 53 7 M 22 61 L 44 43 L 56 49 M 37 81 L 44 43 M 64 44 L 89 52 L 68 60 L 75 78",
+                "2|-1|1|0 0 0 0 0 0|M 44.00 34.00 L 46.34 40.57 L 53.00 43.00 L 46.34 45.43 L 44.00 52.00 L 41.66 45.43 L 35.00 43.00 L 41.66 40.57 Z",
+                "3|-1|1|0.5 1.2 0 4.6 48 64|M 73.00 6.00 L 74.04 8.92 L 77.00 10.00 L 74.04 11.08 L 73.00 14.00 L 71.96 11.08 L 69.00 10.00 L 71.96 8.92 Z M 48.00 82.00 L 49.30 85.65 L 53.00 87.00 L 49.30 88.35 L 48.00 92.00 L 46.70 88.35 L 43.00 87.00 L 46.70 85.65 Z"
+            ]}
+        case "Mandarina":
+            return {nombre:nombre, paleta:"29202A 6E4135 FFECD8 FFB47A B96851", capas:[
+                "4|1|1.55|0 0 0 0 0 0|M 10 69 C 7 51 16 32 29 24 C 40 20 48 34 48 45 C 38 55 25 68 10 69 Z",
+                "3|1|1.55|0 0 0 0 0 0|M 36 74 C 32 59 44 37 56 29 C 64 24 77 30 81 41 C 74 59 57 72 36 74 Z",
+                "4|0|1.25|0 0 0 0 0 0|M 57 81 C 66 66 79 61 88 52 C 94 63 88 75 79 81 C 71 85 64 84 57 81 Z",
+                "-1|3|1.4|0 0 0 0 0 0|M 13 64 L 40 36 M 19 62 L 17 48 M 27 53 L 27 39 M 34 45 L 35 32",
+                "-1|2|1.3|0 0 0 0 0 0|M 43 68 L 73 38 M 48 63 L 46 48 M 56 55 L 58 37 M 63 49 L 71 46 M 66 77 L 83 64",
+                "0|3|1.2|0.6 1 0 5.1 48 64|M 45 26 C 44 13 57 8 69 11 C 65 22 56 26 45 26 Z M 44 26 C 32 26 27 19 24 13 C 35 13 41 18 44 26 Z"
+            ]}
+        case "Barranco Índigo":
+            return {nombre:nombre, paleta:"141A30 34385E EBECFF B6AEFF 7F77BC", capas:[
+                "1|4|1.1|0 0 0 0 0 0|M 7 76 L 18 56 L 18 31 L 38 15 L 46 31 L 40 48 L 46 60 L 31 82 Z M 60 80 L 54 60 L 64 41 L 60 30 L 75 14 L 90 33 L 86 50 L 94 71 L 83 83 Z",
+                "4|3|1.45|0 0 0 0 0 0|M 28 83 L 41 62 L 37 48 L 48 20 L 60 41 L 53 54 L 61 77 L 52 89 Z",
+                "-1|0|1.35|0 0 0 0 0 0|M 48 20 L 48 51 L 52 89 M 37 48 L 48 51 L 60 41 M 41 62 L 48 51 L 61 77",
+                "-1|2|1.2|0 0 0 0 0 0|M 11 75 L 32 65 L 40 48 M 18 37 L 33 26 M 65 57 L 86 50 M 61 72 L 88 65",
+                "3|-1|1|0.4 1.1 0 4.2 48 64|M 71.00 28.00 L 72.30 31.65 L 76.00 33.00 L 72.30 34.35 L 71.00 38.00 L 69.70 34.35 L 66.00 33.00 L 69.70 31.65 Z M 21.00 80.00 L 21.78 82.19 L 24.00 83.00 L 21.78 83.81 L 21.00 86.00 L 20.22 83.81 L 18.00 83.00 L 20.22 82.19 Z"
+            ]}
+        case "Invernadero":
+            return {nombre:nombre, paleta:"151F22 354F42 EEFAE8 B6EB9C 6FAB83", capas:[
+                "1|4|1.5|0 0 0 0 0 0|M 10 80 L 10 42 L 42 19 L 68 21 L 87 44 L 87 80 L 72 87 L 26 86 Z",
+                "0|3|1.1|0 0 0 0 0 0|M 16 45 L 42 25 L 42 44 Z M 48 25 L 67 26 L 81 45 L 48 43 Z",
+                "-1|4|1.1|0 0 0 0 0 0|M 10 46 L 87 46 M 26 36 L 26 84 M 69 33 L 69 85",
+                "0|2|1.5|0 0 0 0 0 0|M 43 85 L 43 52 L 62 50 L 62 85 Z",
+                "-1|3|1.6|0.7 0.4 0 5.2 48 64|M 29 80 C 37 64 30 57 30 51 M 30 75 C 26 70 21 68 17 68 M 31 68 C 34 61 36 61 42 58 M 67 80 C 65 73 73 68 83 65 M 72 74 L 73 63 M 75 70 L 84 71",
+                "3|-1|1|0 0 0 0 0 0|M 76.00 28.00 L 76.78 30.19 L 79.00 31.00 L 76.78 31.81 L 76.00 34.00 L 75.22 31.81 L 73.00 31.00 L 75.22 30.19 Z M 21.00 50.00 L 21.52 51.46 L 23.00 52.00 L 21.52 52.54 L 21.00 54.00 L 20.48 52.54 L 19.00 52.00 L 20.48 51.46 Z"
+            ]}
+        case "Arcilla Rosa":
+            return {nombre:nombre, paleta:"2B1D29 653E54 FFEAF0 F5A6B8 BC778A", capas:[
+                "1|3|1.6|0 0 0 0 0 0|M 55 34 C 80 22 90 42 77 62 C 72 69 62 70 59 67 L 60 60 C 74 60 80 43 71 39 C 68 37 62 41 57 43 Z",
+                "4|3|1.65|0 0 0 0 0 0|M 29 18 C 34 20 42 20 47 17 L 59 20 L 56 29 C 55 36 62 41 65 52 C 72 77 61 87 46 88 C 25 88 15 74 18 56 C 20 45 32 36 31 29 L 23 23 Z",
+                "1|3|1|0 0 0 0 0 0|M 20 55 C 32 61 34 50 43 51 C 52 52 55 60 67 57 L 68 65 C 61 70 54 61 44 61 C 36 60 34 69 19 65 Z",
+                "-1|2|1.3|0 0 0 0 0 0|M 30 22 C 37 26 51 24 57 22 M 23 73 C 36 79 51 81 63 74 M 29 81 C 40 86 48 86 57 81",
+                "3|-1|1|0.5 1.6 0 4 48 64|M 16.00 39.00 L 17.04 41.92 L 20.00 43.00 L 17.04 44.08 L 16.00 47.00 L 14.96 44.08 L 12.00 43.00 L 14.96 41.92 Z M 76.00 75.80 L 76.83 78.14 L 79.20 79.00 L 76.83 79.86 L 76.00 82.20 L 75.17 79.86 L 72.80 79.00 L 75.17 78.14 Z"
+            ]}
+        case "Brújula Polar":
+            return {nombre:nombre, paleta:"11202E 2F5170 E6F9FF 8DDCF8 587EA4", capas:[
+                "1|4|1.5|0 0 0 0 0 0|M 48 7 L 56 38 L 82 48 L 57 56 L 48 78 L 39 57 L 13 48 L 39 39 Z",
+                "3|2|1.05|0 0 0 0 0 0|M 48 7 L 48 49 L 39 39 Z M 48 49 L 82 48 L 57 56 Z M 48 49 L 48 78 L 39 57 Z",
+                "4|1|1.4|0 0 0 0 0 0|M 12 79 L 26 66 L 39 76 L 47 72 L 67 77 L 84 67 L 88 79 L 75 89 L 23 87 Z",
+                "-1|2|1.2|0 0 0 0 0 0|M 12 79 L 36 82 L 47 72 M 36 82 L 44 88 M 59 88 L 67 77 L 88 79",
+                "4|-1|1|0.4 1 0 4.6 48 64|M 48.00 43.00 L 49.56 47.38 L 54.00 49.00 L 49.56 50.62 L 48.00 55.00 L 46.44 50.62 L 42.00 49.00 L 46.44 47.38 Z M 63.00 20.00 L 63.78 22.19 L 66.00 23.00 L 63.78 23.81 L 63.00 26.00 L 62.22 23.81 L 60.00 23.00 L 62.22 22.19 Z M 26.00 58.00 L 26.78 60.19 L 29.00 61.00 L 26.78 61.81 L 26.00 64.00 L 25.22 61.81 L 23.00 61.00 L 25.22 60.19 Z"
+            ]}
+        case "Luciérnaga":
+            return {nombre:nombre, paleta:"19241F 3C5139 F4FFE2 D8EC8A 8CA553", capas:[
+                "1|4|1.4|1.1 0.85 0 3.1 48 64|M 44 54 C 24 52 15 43 9 23 C 25 14 46 29 50 47 Z M 48 46 C 53 21 68 17 88 15 C 89 30 69 49 53 53 Z",
+                "-1|3|1.15|0 0 0 0 0 0|M 15 25 L 30 33 L 44 48 M 83 19 L 64 31 L 54 46 M 30 33 L 24 42 M 64 31 L 73 35",
+                "0|4|1.5|0 0 0 0 0 0|M 61 34 C 64 47 55 66 42 77 C 30 75 28 67 34 57 C 43 52 45 40 51 35 Z",
+                "3|-1|1|-0.3 1.1 0 3.9 48 64|M 45 63 C 43 73 40 78 32 80 C 26 77 26 72 29 67 C 34 63 38 61 45 63 Z",
+                "-1|4|1.6|0 0 0 0 0 0|M 54 36 L 49 27 M 61 35 L 65 26",
+                "3|-1|1|0.7 1.1 0 4.9 48 64|M 19.00 77.00 L 20.04 79.92 L 23.00 81.00 L 20.04 82.08 L 19.00 85.00 L 17.96 82.08 L 15.00 81.00 L 17.96 79.92 Z M 74.00 50.00 L 75.04 52.92 L 78.00 54.00 L 75.04 55.08 L 74.00 58.00 L 72.96 55.08 L 70.00 54.00 L 72.96 52.92 Z M 17.00 52.80 L 17.57 54.41 L 19.20 55.00 L 17.57 55.59 L 17.00 57.20 L 16.43 55.59 L 14.80 55.00 L 16.43 54.41 Z"
+            ]}
+        case "Laca Turquesa":
+            return {nombre:nombre, paleta:"14282E 225F64 E5FFF8 7BDED0 46A6A1", capas:[
+                "1|4|1.65|0 0 0 0 0 0|M 48 76 L 9 37 L 17 25 L 31 21 L 45 13 L 55 16 L 67 20 L 78 23 L 87 35 Z",
+                "4|2|1.13|0 0 0 0 0 0|M 11 36 L 17 26 L 30 21 L 48 72 Z M 48 72 L 45 15 L 56 17 L 67 21 Z M 48 72 L 78 23 L 86 35 Z",
+                "-1|3|1.25|0.6 0.45 0 4.7 48 64|M 15 38 C 26 44 33 33 44 37 C 53 42 59 39 67 34 C 75 29 80 35 83 35 M 31 50 C 39 51 46 45 53 47 C 58 48 63 47 68 44",
+                "-1|3|1.4|0 0 0 0 0 0|M 48 75 L 30 22 M 48 75 L 45 15 M 48 75 L 67 21",
+                "3|4|1.05|0.9 0.8 0 4.3 48 64|M 48 77 C 49 82 57 82 60 86 L 59 90 L 54 90 C 54 85 49 85 45 80 Z"
+            ]}
+        case "Hotel Umbral":
+            return {nombre:nombre, paleta:"221926 643354 FFE9EC F7A9B0 9281AD", capas:[
+                "1|4|1.5|0 0 0 0 0 0|M 21 74 L 21 33 L 37 15 L 66 15 L 66 75 L 76 81 L 24 84 Z",
+                "3|-1|1|0 0 0 0 0 0|M 30 75 L 41 73 L 84 88 L 66 92 L 23 87 Z",
+                "0|3|1.4|0 0 0 0 0 0|M 31 78 L 31 35 L 49 23 L 63 18 L 63 71 Z",
+                "4|-1|1|0 0 0 0 0 0|M 60 28 L 63 24 L 63 71 L 58 72 Z",
+                "-1|4|1.5|0.4 0.9 0 5.1 48 64|M 48.00 50.00 C 48.00 52.76 45.76 55.00 43.00 55.00 C 40.24 55.00 38.00 52.76 38.00 50.00 C 38.00 47.24 40.24 45.00 43.00 45.00 C 45.76 45.00 48.00 47.24 48.00 50.00 Z M 48 52 L 57 62 L 54 64 M 52 57 L 55 55",
+                "-1|2|1.2|0 0 0 0 0 0|M 20 81 L 10 85 M 27 88 L 21 92 M 67 79 L 79 82"
+            ]}
+        case "Atlas Hundido":
+            return {nombre:nombre, paleta:"111F36 343E64 E6F6FF 83DCCE 7287CB", capas:[
+                "1|4|1.55|0 0 0 0 0 0|M 13 35 C 19 25 35 30 48 27 L 75 19 C 82 20 89 28 87 35 L 78 36 L 74 62 C 71 71 63 72 58 68 L 31 79 L 18 75 Z",
+                "4|3|1.25|0 0 0 0 0 0|M 14 35 C 21 28 27 31 29 36 L 23 75 C 16 82 10 76 10 71 Z M 75 19 C 86 16 94 20 91 28 L 87 35 L 75 37 C 81 30 75 23 75 19 Z",
+                "-1|3|1.4|0.5 1 0 4.8 48 64|M 33 63 L 42 51 L 51 54 L 60 44 L 72 43 M 36 43 L 41 39 L 52 40 M 45 64 L 54 63 L 59 59",
+                "3|-1|1|0 0 0 0 0 0|M 50.00 49.00 L 51.04 51.92 L 54.00 53.00 L 51.04 54.08 L 50.00 57.00 L 48.96 54.08 L 46.00 53.00 L 48.96 51.92 Z M 70.00 39.40 L 70.94 42.03 L 73.60 43.00 L 70.94 43.97 L 70.00 46.60 L 69.06 43.97 L 66.40 43.00 L 69.06 42.03 Z",
+                "-1|2|1.25|0 0 0 0 0 0|M 7 83 C 21 78 31 89 44 81 C 55 75 70 83 87 73 M 17 91 C 28 86 40 92 53 86 M 63 87 L 79 82"
+            ]}
+        case "Corona de Polen":
+            return {nombre:nombre, paleta:"25271A 534F33 FDFFD9 F7DE81 A5B875", capas:[
+                "1|4|1.5|0 0 0 0 0 0|M 13 39 L 35 54 L 49 29 L 66 53 L 84 37 L 72 73 L 28 73 Z",
+                "4|0|1.15|0 0 0 0 0 0|M 27 72 L 73 72 L 69 82 L 32 82 Z",
+                "-1|3|1.5|0 0 0 0 0 0|M 29 70 C 39 54 44 65 49 49 C 51 63 61 58 69 69 M 30 70 L 26 59 M 68 68 L 74 54",
+                "3|4|1|0.3 1.4 0 3.8 48 64|M 49 39 C 40 35 37 32 39 26 C 43 24 46 28 48 31 C 48 21 55 18 59 24 C 62 30 55 35 49 39 Z M 18 51 C 7 51 8 39 14 39 C 19 38 24 47 18 51 Z M 78 51 C 75 44 83 35 89 38 C 95 43 87 49 78 51 Z",
+                "2|-1|1|0 0 0 0 0 0|M 49.00 58.00 L 50.04 60.92 L 53.00 62.00 L 50.04 63.08 L 49.00 66.00 L 47.96 63.08 L 45.00 62.00 L 47.96 60.92 Z M 33.00 60.50 L 33.65 62.33 L 35.50 63.00 L 33.65 63.67 L 33.00 65.50 L 32.35 63.67 L 30.50 63.00 L 32.35 62.33 Z M 68.00 59.50 L 68.65 61.33 L 70.50 62.00 L 68.65 62.67 L 68.00 64.50 L 67.35 62.67 L 65.50 62.00 L 67.35 61.33 Z",
+                "3|-1|1|1 1.3 0 5.2 48 64|M 34.00 18.50 L 34.91 21.05 L 37.50 22.00 L 34.91 22.95 L 34.00 25.50 L 33.09 22.95 L 30.50 22.00 L 33.09 21.05 Z M 73.00 19.00 L 74.04 21.92 L 77.00 23.00 L 74.04 24.08 L 73.00 27.00 L 71.96 24.08 L 69.00 23.00 L 71.96 21.92 Z"
+            ]}
         case "Kitsune":
             return {nombre:nombre, paleta:"211323 7F3748 E47755 FFC57A FFF0D7 B48EE9 FFDC90", capas:[
                 "-1|5|1.3|0 0 0 0 0 0|M 85.00 47.00 L 84.82 50.43 L 84.29 53.83 L 83.41 57.16 L 82.18 60.39 L 80.63 63.50 L 78.76 66.44 L 76.60 69.20 L 74.16 71.75 L 71.47 74.06 L 68.56 76.10 L 65.44 77.87 L 62.16 79.34 L 58.74 80.49 L 55.22 81.33 L 51.63 81.83 L 48.00 82.00 L 44.37 81.83 L 40.78 81.33 L 37.26 80.49 L 33.84 79.34 L 30.56 77.87 L 27.44 76.10 L 24.53 74.06 L 21.84 71.75 L 19.40 69.20 L 17.24 66.44 L 15.37 63.50 L 13.82 60.39 L 12.59 57.16 L 11.71 53.83 L 11.18 50.43 L 11.00 47.00 L 11.18 43.57 L 11.71 40.17 L 12.59 36.84 L 13.82 33.61 L 15.37 30.50 L 17.24 27.56 L 19.40 24.80 L 21.84 22.25 L 24.53 19.94 L 27.44 17.90 L 30.56 16.13 L 33.84 14.66 L 37.26 13.51 L 40.78 12.67 L 44.37 12.17 L 48.00 12.00 L 51.63 12.17 L 55.22 12.67 L 58.74 13.51 L 62.16 14.66 L 65.44 16.13 L 68.56 17.90 L 71.47 19.94 L 74.16 22.25 L 76.60 24.80 L 78.76 27.56 L 80.63 30.50 L 82.18 33.61 L 83.41 36.84 L 84.29 40.17 L 84.82 43.57 L 85.00 47.00",
@@ -18031,6 +18345,162 @@ DatosVisualesTema(nombre) {
 
 GenerarDatosVisualesTema(nombre) {
     switch nombre {
+        case "Papel y Tinta":
+            return {id:nombre, particula:"M 3 6 L 15 3 L 21 9 L 21 18 L 9 22 L 3 17 Z M 15 3 L 15 10 L 21 9 M 3 17 L 11 14", vx:[-12, 9], vy:[17, 34], spin:0.043, sway:2.1,
+                escena:{nombre:nombre, paleta:"F8F3E9 C8AD83 A75A40 634634 3C2B22", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 92 C 18 86 26 97 48 92 C 71 88 86 94 96 89 L 96 96 Z",
+                "-1|3|0.55|1.1 0.45 0 4.9 48 64|M 0 94 C 16 90 25 98 48 94 C 61 92 77 91 96 93",
+                "-1|2|0.55|0 0 0 0 0 0|M 8 96 L 18 90 L 23 91 L 15 96 M 75 96 L 86 89 L 92 88",
+                "2|-1|1|0.5 1.1 0 4.3 48 64|M 71.00 85.75 L 71.33 86.66 L 72.25 87.00 L 71.33 87.34 L 71.00 88.25 L 70.67 87.34 L 69.75 87.00 L 70.67 86.66 Z"
+                ]}}
+        case "Limonada":
+            return {id:nombre, particula:"M 19 3 C 10 5 4 11 5 17 C 7 24 18 22 20 15 C 21 11 20 6 19 3 Z M 9 18 L 16 9", vx:[-18, 15], vy:[11, 29], spin:0.054, sway:3.8,
+                escena:{nombre:nombre, paleta:"FFF8CB EAC25A BE8C33 577548 3E5238", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 94 C 17 89 32 97 50 93 C 71 87 88 91 96 93 L 96 96 Z",
+                "-1|3|0.75|0 0 0 0 0 0|M 5 96 C 13 90 19 87 25 85 M 91 96 C 87 91 82 90 76 87",
+                "3|4|0.35|0.6 0.7 0 5.4 48 64|M 11 92 C 11 87 18 85 21 86 C 18 91 13 93 11 92 Z M 81 91 C 82 87 88 87 91 88 C 89 92 84 93 81 91 Z",
+                "2|-1|1|0 1.2 0 4.5 48 64|M 21.65 88.00 C 21.65 88.91 20.91 89.65 20.00 89.65 C 19.09 89.65 18.35 88.91 18.35 88.00 C 18.35 87.09 19.09 86.35 20.00 86.35 C 20.91 86.35 21.65 87.09 21.65 88.00 Z M 79.70 89.00 C 79.70 89.94 78.94 90.70 78.00 90.70 C 77.06 90.70 76.30 89.94 76.30 89.00 C 76.30 88.06 77.06 87.30 78.00 87.30 C 78.94 87.30 79.70 88.06 79.70 89.00 Z"
+                ]}}
+        case "Porcelana Azul":
+            return {id:nombre, particula:"M 2 17 L 8 5 L 20 3 L 22 10 L 17 21 L 10 22 Z M 8 5 L 13 13 L 22 10 M 13 13 L 10 22", vx:[-6, 17], vy:[9, 27], spin:-0.036, sway:1.65,
+                escena:{nombre:nombre, paleta:"F8FCFF C5D7E9 6A9ABD 447399 29475F", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 92 L 23 92 L 26 89 L 43 89 L 46 92 L 66 92 L 70 89 L 87 89 L 90 92 L 96 92 L 96 96 Z",
+                "-1|3|0.6|0.8 0.6 0 6.3 48 64|M 0 94 L 14 94 C 22 86 28 87 36 94 L 56 94 C 65 86 72 87 81 94 L 96 94",
+                "-1|4|0.55|0 0 0 0 0 0|M 7 96 L 19 96 M 40 96 L 57 96 M 85 96 L 94 96",
+                "2|-1|1|0 1.5 0 4.5 48 64|M 49.00 85.88 L 49.29 86.70 L 50.12 87.00 L 49.29 87.30 L 49.00 88.12 L 48.71 87.30 L 47.88 87.00 L 48.71 86.70 Z"
+                ]}}
+        case "Menta Helada":
+            return {id:nombre, particula:"M 12 2 L 18 7 L 21 16 L 15 22 L 4 17 L 3 9 Z M 12 2 L 11 12 L 21 16 M 11 12 L 4 17", vx:[-7, 18], vy:[-18, 9], spin:0.028, sway:3.3,
+                escena:{nombre:nombre, paleta:"F3FFF9 B9DBCF 6BAD9D 447F6A 335B51", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 92 L 18 88 L 29 92 L 39 90 L 65 92 L 83 89 L 96 94 L 96 96 Z",
+                "-1|3|0.6|0 0 0 0 0 0|M 0 94 L 18 90 L 29 94 M 39 91 L 45 96 M 65 94 L 82 90 L 96 95",
+                "2|4|0.5|0.5 1 0 5.2 48 64|M 11 92 L 15 85 L 20 90 L 17 94 Z M 81 91 L 86 83 L 91 91 L 86 94 Z",
+                "3|-1|1|1.1 1.2 0 4 48 64|M 64.00 85.80 L 64.31 86.68 L 65.20 87.00 L 64.31 87.32 L 64.00 88.20 L 63.69 87.32 L 62.80 87.00 L 63.69 86.68 Z"
+                ]}}
+        case "Tejado Malva":
+            return {id:nombre, particula:"M 7 3 L 16 5 L 23 15 L 18 21 L 7 19 L 1 11 Z M 7 3 L 7 19 M 16 5 L 18 21", vx:[9, 28], vy:[19, 35], spin:0.018, sway:1.25,
+                escena:{nombre:nombre, paleta:"FFF5FA E5C9E6 B889BA 85598B 533656", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 92 L 20 87 L 31 92 L 44 91 L 57 86 L 74 93 L 88 89 L 96 92 L 96 96 Z",
+                "-1|3|0.65|1.5 0.6 0 5.9 48 64|M 1 94 L 20 89 L 31 95 L 44 93 L 57 88 L 74 95 L 88 91 L 96 94",
+                "-1|4|0.6|0.25 1.1 0 3.3 48 64|M 12 85 L 10 88 M 29 86 L 27 89 M 64 84 L 62 87 M 86 83 L 84 86",
+                "-1|2|0.55|0 0 0 0 0 0|M 10 96 L 22 94 M 70 96 L 82 95"
+                ]}}
+        case "Duna de Nácar":
+            return {id:nombre, particula:"M 2 16 C 1 7 11 2 18 3 C 21 9 21 16 12 22 L 8 20 Z M 7 17 C 8 12 12 8 17 7", vx:[-17, 15], vy:[-25, -10], spin:0.04, sway:4.3,
+                escena:{nombre:nombre, paleta:"FFF4E8 F0D0C0 CE9B8C A86167 754A53", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 93 C 21 86 32 93 46 92 C 60 88 80 87 96 93 L 96 96 Z",
+                "-1|3|0.6|1.5 1 0 6.1 48 64|M 0 95 C 18 91 32 96 47 94 C 60 92 81 89 96 94",
+                "-1|2|0.65|0 0 0 0 0 0|M 20 95 C 26 88 34 88 38 91 M 67 94 C 72 89 78 89 84 90",
+                "4|-1|1|0.5 1.3 0 4.8 48 64|M 33.00 86.90 L 33.29 87.70 L 34.10 88.00 L 33.29 88.30 L 33.00 89.10 L 32.71 88.30 L 31.90 88.00 L 32.71 87.70 Z M 82.00 86.80 L 82.31 87.68 L 83.20 88.00 L 82.31 88.32 L 82.00 89.20 L 81.69 88.32 L 80.80 88.00 L 81.69 87.68 Z"
+                ]}}
+        case "Faro de Sal":
+            return {id:nombre, particula:"M 12 2 C 10 8 4 12 4 17 C 4 23 20 24 20 17 C 20 13 14 7 12 2 Z M 8 17 L 11 20", vx:[-11, 13], vy:[-22, -9], spin:0.012, sway:1.7,
+                escena:{nombre:nombre, paleta:"0E2027 214958 E4FBF9 7FDBD6 70A7BD", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 90 C 20 81 30 98 52 90 C 68 84 79 80 96 90 L 96 96 Z",
+                "-1|3|1|1.6 0 0 5.2 48 64|M 0 93 C 20 88 30 99 50 93 C 65 88 79 85 96 93 M 0 96 C 17 89 30 100 48 96",
+                "1|2|0.65|0 0 0 0 0 0|M 79 93 L 80 80 L 84 80 L 85 93 Z M 79 80 L 82 77 L 85 80 Z",
+                "-1|2|0.85|0 0 0 0 0 0|M 82 81 L 69 84 M 83 81 L 96 84",
+                "4|-1|1|0 1.8 0 4.2 48 64|M 18.00 86.80 L 18.31 87.68 L 19.20 88.00 L 18.31 88.32 L 18.00 89.20 L 17.69 88.32 L 16.80 88.00 L 17.69 87.68 Z"
+                ]}}
+        case "Estación Niebla":
+            return {id:nombre, particula:"M 3 6 L 21 6 L 21 9 C 17 9 17 15 21 15 L 21 18 L 3 18 L 3 15 C 7 15 7 9 3 9 Z M 12 9 L 12 11 M 12 13 L 12 15", vx:[16, 31], vy:[-5, 9], spin:0.018, sway:0.75,
+                escena:{nombre:nombre, paleta:"1A1D29 3B465D E5EFFF B8C8FD 8093BB", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 87 L 26 87 L 29 84 L 47 84 L 49 87 L 96 87 L 96 96 Z",
+                "-1|2|0.85|0 0 0 0 0 0|M 32 91 L 43 84 M 64 91 L 52 84 M 0 94 L 96 94 M 0 96 L 96 96",
+                "3|-1|1|0 0 0 0 0 0|M 12 92 L 12 78 L 14 78 L 14 81 L 12.6 81 L 12.6 92 Z M 84 92 L 84 80 L 86 80 L 86 82 L 84.6 82 L 84.6 92 Z",
+                "-1|4|0.9|4 0 0 6.4 48 64|M 0 89 C 18 86 37 92 56 88 C 65 86 84 89 96 87 M 0 91 C 18 87 28 93 47 91"
+                ]}}
+        case "Vitral Ámbar":
+            return {id:nombre, particula:"M 12 2 L 20 7 L 21 16 L 12 22 L 5 17 L 3 8 Z M 3 8 L 15 11 L 12 22 M 15 11 L 20 7", vx:[-14, 4], vy:[12, 31], spin:0.042, sway:2.1,
+                escena:{nombre:nombre, paleta:"241B22 65403F FFF0D7 FFC475 C98376", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 94 L 15 83 L 28 95 L 40 87 L 53 94 L 65 82 L 81 92 L 96 85 L 96 96 Z",
+                "4|3|0.55|0 0 0 0 0 0|M 4 96 L 15 84 L 24 95 Z M 55 96 L 65 84 L 76 94 Z M 87 95 L 96 87 L 96 96 Z",
+                "4|-1|1|0 1.8 0 4.4 48 64|M 15.00 84.30 L 15.44 85.54 L 16.70 86.00 L 15.44 86.46 L 15.00 87.70 L 14.56 86.46 L 13.30 86.00 L 14.56 85.54 Z",
+                "4|-1|1|0 1.8 0 5.2 48 64|M 56.00 88.50 L 56.39 89.59 L 57.50 90.00 L 56.39 90.41 L 56.00 91.50 L 55.61 90.41 L 54.50 90.00 L 55.61 89.59 Z",
+                "4|-1|1|0 1.8 0 5.1 48 64|M 73.00 81.80 L 73.31 82.68 L 74.20 83.00 L 73.31 83.32 L 73.00 84.20 L 72.69 83.32 L 71.80 83.00 L 72.69 82.68 Z"
+                ]}}
+        case "Mandarina":
+            return {id:nombre, particula:"M 12 3 C 10 9 4 12 5 17 C 7 24 18 22 19 16 C 20 11 15 8 12 3 Z M 10 12 C 8 15 9 18 13 19", vx:[-4, 9], vy:[18, 33], spin:0.045, sway:2.8,
+                escena:{nombre:nombre, paleta:"29202A 6E4135 FFECD8 FFB47A B96851", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 90 C 18 87 24 94 46 91 C 66 87 76 87 96 91 L 96 96 Z",
+                "-1|4|1.2|0 0 0 0 0 0|M 0 95 C 2 88 11 87 18 85 M 96 95 C 92 88 85 87 79 85",
+                "3|1|1|0 1.2 0 4 48 64|M 19.20 89.00 C 19.20 90.22 18.22 91.20 17.00 91.20 C 15.78 91.20 14.80 90.22 14.80 89.00 C 14.80 87.78 15.78 86.80 17.00 86.80 C 18.22 86.80 19.20 87.78 19.20 89.00 Z M 85.20 89.00 C 85.20 90.22 84.22 91.20 83.00 91.20 C 81.78 91.20 80.80 90.22 80.80 89.00 C 80.80 87.78 81.78 86.80 83.00 86.80 C 84.22 86.80 85.20 87.78 85.20 89.00 Z",
+                "4|-1|1|0 1.8 0 3.8 48 64|M 65.00 89.80 L 65.31 90.68 L 66.20 91.00 L 65.31 91.32 L 65.00 92.20 L 64.69 91.32 L 63.80 91.00 L 64.69 90.68 Z"
+                ]}}
+        case "Barranco Índigo":
+            return {id:nombre, particula:"M 10 2 L 15 8 L 18 20 L 12 23 L 5 18 L 6 10 Z M 10 2 L 12 23 M 6 10 L 15 8", vx:[-18, 18], vy:[-18, -7], spin:-0.045, sway:2.1,
+                escena:{nombre:nombre, paleta:"141A30 34385E EBECFF B6AEFF 7F77BC", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 86 L 14 82 L 31 93 L 53 91 L 68 85 L 83 88 L 96 83 L 96 96 Z",
+                "-1|4|0.85|0 0 0 0 0 0|M 0 90 L 14 86 L 31 95 L 54 92 L 68 89 L 84 90 L 96 87",
+                "3|2|0.65|0 0 0 0 0 0|M 10 91 L 13 83 L 17 92 Z M 81 92 L 85 82 L 89 91 Z",
+                "4|-1|1|0 1.8 0 4 48 64|M 43.00 89.80 L 43.31 90.68 L 44.20 91.00 L 43.31 91.32 L 43.00 92.20 L 42.69 91.32 L 41.80 91.00 L 42.69 90.68 Z"
+                ]}}
+        case "Invernadero":
+            return {id:nombre, particula:"M 12 2 C 4 4 6 12 12 12 C 18 12 20 4 12 2 Z M 12 12 C 6 12 4 20 12 22 C 19 20 18 14 12 12 Z", vx:[-9, 11], vy:[-28, -13], spin:0.016, sway:4.1,
+                escena:{nombre:nombre, paleta:"151F22 354F42 EEFAE8 B6EB9C 6FAB83", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 92 L 96 92 L 96 96 Z",
+                "-1|3|1|0.9 0 0 5.3 48 64|M 2 94 C 7 91 8 87 11 84 M 7 90 L 6 84 M 8 89 L 14 86 M 16 93 C 19 90 19 87 23 83 M 82 94 C 83 89 88 85 94 83 M 88 87 L 88 83 M 90 86 L 96 86",
+                "4|-1|1|0 1.8 0 4.6 48 64|M 22.00 85.85 L 22.30 86.69 L 23.15 87.00 L 22.30 87.31 L 22.00 88.15 L 21.70 87.31 L 20.85 87.00 L 21.70 86.69 Z",
+                "4|-1|1|0 1.8 0 4.7 48 64|M 79.00 87.70 L 79.34 88.65 L 80.30 89.00 L 79.34 89.35 L 79.00 90.30 L 78.66 89.35 L 77.70 89.00 L 78.66 88.65 Z"
+                ]}}
+        case "Arcilla Rosa":
+            return {id:nombre, particula:"M 12 21 C 17 20 23 17 22 10 C 20 9 18 9 16 10 C 13 4 8 3 4 4 C 2 10 5 18 12 21 Z M 12 21 L 11 13", vx:[8, 19], vy:[15, 26], spin:0.051, sway:2.1,
+                escena:{nombre:nombre, paleta:"2B1D29 653E54 FFEAF0 F5A6B8 BC778A", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 91 C 21 86 34 98 48 92 C 65 88 79 92 96 88 L 96 96 Z",
+                "-1|3|1|1.5 0.4 0 5.1 48 64|M 0 94 C 13 87 36 99 51 94 C 72 87 85 94 96 91 M 5 96 C 19 94 31 97 38 97",
+                "4|-1|1|0 1.8 0 4.6 48 64|M 38.00 89.80 L 38.31 90.68 L 39.20 91.00 L 38.31 91.32 L 38.00 92.20 L 37.69 91.32 L 36.80 91.00 L 37.69 90.68 Z",
+                "4|-1|1|0 1.8 0 4 48 64|M 77.00 87.65 L 77.35 88.64 L 78.35 89.00 L 77.35 89.36 L 77.00 90.35 L 76.65 89.36 L 75.65 89.00 L 76.65 88.64 Z"
+                ]}}
+        case "Brújula Polar":
+            return {id:nombre, particula:"M 12 1 L 14 10 L 23 12 L 14 14 L 12 23 L 10 14 L 1 12 L 10 10 Z M 6 6 L 9 9 M 15 15 L 18 18", vx:[-4, 12], vy:[-20, -9], spin:0.022, sway:1.3,
+                escena:{nombre:nombre, paleta:"11202E 2F5170 E6F9FF 8DDCF8 587EA4", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 88 L 18 84 L 29 91 L 48 86 L 63 91 L 84 83 L 96 90 L 96 96 Z",
+                "-1|3|0.65|0 0 0 0 0 0|M 0 92 L 18 88 L 28 94 L 48 89 L 62 94 L 84 87 L 96 93 M 53 93 L 56 96 M 15 90 L 19 96",
+                "4|-1|1|0 1.8 0 4.6 48 64|M 21.00 84.40 L 21.42 85.57 L 22.60 86.00 L 21.42 86.43 L 21.00 87.60 L 20.58 86.43 L 19.40 86.00 L 20.58 85.57 Z",
+                "4|-1|1|0 1.8 0 4.4 48 64|M 83.00 83.25 L 83.45 84.53 L 84.75 85.00 L 83.45 85.47 L 83.00 86.75 L 82.55 85.47 L 81.25 85.00 L 82.55 84.53 Z"
+                ]}}
+        case "Luciérnaga":
+            return {id:nombre, particula:"M 12 2 L 14 9 L 21 10 L 15 14 L 16 21 L 12 17 L 7 21 L 9 14 L 3 10 L 10 9 Z M 3 5 L 6 7 M 18 17 L 21 20", vx:[-22, 22], vy:[-13, 11], spin:0.012, sway:5.5,
+                escena:{nombre:nombre, paleta:"19241F 3C5139 F4FFE2 D8EC8A 8CA553", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 91 C 15 87 28 97 49 92 C 68 87 84 89 96 91 L 96 96 Z",
+                "-1|4|0.85|1 0 0 4.6 48 64|M 7 96 L 5 81 M 9 95 L 14 83 M 8 96 L 7 87 L 11 84 M 84 96 L 86 82 M 88 96 L 94 81 M 90 95 L 89 87",
+                "4|-1|1|0 1.8 0 3.3 48 64|M 20.00 86.55 L 20.38 87.61 L 21.45 88.00 L 20.38 88.39 L 20.00 89.45 L 19.62 88.39 L 18.55 88.00 L 19.62 87.61 Z",
+                "4|-1|1|0 1.8 0 4.2 48 64|M 65.00 88.90 L 65.29 89.70 L 66.10 90.00 L 65.29 90.30 L 65.00 91.10 L 64.71 90.30 L 63.90 90.00 L 64.71 89.70 Z",
+                "4|-1|1|0 1.8 0 3.95 48 64|M 88.00 83.65 L 88.35 84.64 L 89.35 85.00 L 88.35 85.36 L 88.00 86.35 L 87.65 85.36 L 86.65 85.00 L 87.65 84.64 Z"
+                ]}}
+        case "Laca Turquesa":
+            return {id:nombre, particula:"M 12 21 L 2 9 C 6 3 18 2 22 9 Z M 12 21 L 8 7 M 12 21 L 16 7", vx:[-25, 5], vy:[14, 31], spin:-0.035, sway:2.25,
+                escena:{nombre:nombre, paleta:"14282E 225F64 E5FFF8 7BDED0 46A6A1", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 91 C 13 78 26 92 37 90 C 49 86 55 85 68 90 C 79 95 92 84 96 88 L 96 96 Z",
+                "-1|3|0.8|1 1.0 0 5.3 48 64|M 0 94 C 12 86 23 94 37 94 C 48 89 57 87 68 93 C 79 97 91 88 96 92",
+                "-1|2|0.85|0 0 0 0 0 0|M 12 96 C 21 91 27 98 38 96 M 57 94 C 66 95 74 99 83 94",
+                "4|-1|1|0 1.8 0 4.5 48 64|M 79.00 83.85 L 79.30 84.69 L 80.15 85.00 L 79.30 85.31 L 79.00 86.15 L 78.70 85.31 L 77.85 85.00 L 78.70 84.69 Z"
+                ]}}
+        case "Hotel Umbral":
+            return {id:nombre, particula:"M 8 2 C 1 2 1 12 8 12 C 14 12 14 2 8 2 Z M 8 12 L 21 22 M 15 17 L 18 14 M 19 20 L 22 17", vx:[-10, 15], vy:[-25, -9], spin:0.047, sway:2.2,
+                escena:{nombre:nombre, paleta:"221926 643354 FFE9EC F7A9B0 9281AD", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 40 86 L 56 86 L 96 96 Z",
+                "-1|4|0.75|0 0 0 0 0 0|M 0 96 L 45 86 M 24 96 L 47 86 M 72 96 L 49 86 M 96 96 L 51 86",
+                "0|3|0.55|0 0 0 0 0 0|M 45 86 L 45 76 C 45 72 51 72 51 76 L 51 86 Z",
+                "4|-1|1|0 1.8 0 4.2 48 64|M 48.00 76.80 L 48.31 77.68 L 49.20 78.00 L 48.31 78.32 L 48.00 79.20 L 47.69 78.32 L 46.80 78.00 L 47.69 77.68 Z"
+                ]}}
+        case "Atlas Hundido":
+            return {id:nombre, particula:"M 2 7 L 8 4 L 15 7 L 22 4 L 22 17 L 15 20 L 8 17 L 2 20 Z M 8 4 L 8 17 M 15 7 L 15 20", vx:[-12, 9], vy:[-30, -14], spin:0.053, sway:3.75,
+                escena:{nombre:nombre, paleta:"111F36 343E64 E6F6FF 83DCCE 7287CB", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 92 C 19 81 30 98 47 92 C 62 86 76 94 96 85 L 96 96 Z",
+                "-1|3|0.75|1 1 0 6.3 48 64|M 0 94 C 20 88 29 98 49 93 C 62 88 75 96 96 90 M 2 96 C 19 93 31 98 44 96",
+                "-1|4|0.65|0 0 0 0 0 0|M 18 90 L 31 84 L 42 88 L 57 81 L 71 86 L 84 82",
+                "4|-1|1|0 0 0 0 0 0|M 31.00 82.70 L 31.34 83.65 L 32.30 84.00 L 31.34 84.35 L 31.00 85.30 L 30.66 84.35 L 29.70 84.00 L 30.66 83.65 Z M 57.00 79.70 L 57.34 80.65 L 58.30 81.00 L 57.34 81.35 L 57.00 82.30 L 56.66 81.35 L 55.70 81.00 L 56.66 80.65 Z M 84.00 80.40 L 84.42 81.57 L 85.60 82.00 L 84.42 82.43 L 84.00 83.60 L 83.58 82.43 L 82.40 82.00 L 83.58 81.57 Z"
+                ]}}
+        case "Corona de Polen":
+            return {id:nombre, particula:"M 12 3 L 20 7 L 22 14 L 17 21 L 8 21 L 2 15 L 4 7 Z M 12 7 L 15 12 L 12 17 L 9 12 Z", vx:[-8, 20], vy:[-37, -17], spin:0.031, sway:4.35,
+                escena:{nombre:nombre, paleta:"25271A 534F33 FDFFD9 F7DE81 A5B875", capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 93 C 18 88 33 98 49 93 C 66 88 79 98 96 92 L 96 96 Z",
+                "-1|4|1|0.6 0 0 4.75 48 64|M 8 96 L 10 87 M 30 96 L 29 86 M 60 96 L 64 86 M 84 96 L 83 86",
+                "3|-1|1|0 0 0 0 0 0|M 10.00 85.20 L 10.47 86.51 L 11.80 87.00 L 10.47 87.49 L 10.00 88.80 L 9.53 87.49 L 8.20 87.00 L 9.53 86.51 Z M 29.00 84.40 L 29.42 85.57 L 30.60 86.00 L 29.42 86.43 L 29.00 87.60 L 28.58 86.43 L 27.40 86.00 L 28.58 85.57 Z M 64.00 84.25 L 64.45 85.53 L 65.75 86.00 L 64.45 86.47 L 64.00 87.75 L 63.55 86.47 L 62.25 86.00 L 63.55 85.53 Z M 83.00 84.20 L 83.47 85.51 L 84.80 86.00 L 83.47 86.49 L 83.00 87.80 L 82.53 86.49 L 81.20 86.00 L 82.53 85.51 Z",
+                "4|-1|1|0 1.8 0 4.5 48 64|M 47.00 87.50 L 47.39 88.59 L 48.50 89.00 L 47.39 89.41 L 47.00 90.50 L 46.61 89.41 L 45.50 89.00 L 46.61 88.59 Z",
+                "4|-1|1|0 1.8 0 3.9 48 64|M 69.00 82.80 L 69.31 83.68 L 70.20 84.00 L 69.31 84.32 L 69.00 85.20 L 68.69 84.32 L 67.80 84.00 L 68.69 83.68 Z"
+                ]}}
         case "Kitsune":
             return {id:nombre, particula:"M 12 1 C 12 8 21 9 21 16 C 21 23 11 25 6 21 C 2 17 6 13 9 10 C 8 15 11 16 13 13 C 15 10 14 6 12 1 Z M 13 17 C 11 18 10 21 13 22", vx:[-16, 11], vy:[-42, -17], spin:0.026, sway:2.4,
                 escena:{nombre:nombre, paleta:"211323 7F3748 E47755 FFC57A FFF0D7", capas:[
