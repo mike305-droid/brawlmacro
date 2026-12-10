@@ -54,7 +54,7 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
 
-global VERSION_ACTUAL := "50.5.3"
+global VERSION_ACTUAL := "50.5.4"
 global VERSION_VISIBLE := "v" Integer(StrSplit(VERSION_ACTUAL, ".")[1])
 
 
@@ -8439,6 +8439,9 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x1F5C2), tit: "MacroSmart v50.5.4",
+      txt: "Las tres galerías se reúnen en un único selector de edición por tema. El grafo incluye la versión del macro y las zonas de detección de píxeles de TCT y SP." },
+
     { ico: Chr(0x2699), tit: "MacroSmart v50.5.3",
       txt: "El engranaje RGB de Premium es un 25 % más pequeño y gira alrededor del mismo centro." },
 
@@ -15434,7 +15437,18 @@ GenerarGrafoLlamadas(rutaAhk, rutaHtml) {
         }
     }
 
-    html := GrafoConstruirHtml(nodesJson, edgesJson, seedsJson)
+    global pasosNormales, pasosPrioridad, VERSION_ACTUAL
+    filas := ""
+    for lista in [pasosPrioridad, pasosNormales] {
+        for paso in lista {
+            if !(paso.HasProp("x1") && paso.HasProp("y1") && paso.HasProp("x2") && paso.HasProp("y2") && paso.HasProp("nombre"))
+                continue
+            perfil := paso.HasProp("tct") && paso.tct ? "TCT" : (paso.HasProp("sp") && paso.sp ? "SP" : "General")
+            etiqueta := StrReplace(StrReplace(StrReplace(paso.nombre, "&", "&amp;"), "<", "&lt;"), ">", "&gt;")
+            filas .= "<tr><td>" perfil "</td><td>" etiqueta "</td><td>" paso.x1 ", " paso.y1 "</td><td>" paso.x2 ", " paso.y2 "</td></tr>"
+        }
+    }
+    html := GrafoConstruirHtml(nodesJson, edgesJson, seedsJson, filas, VERSION_ACTUAL)
     GuardarTextoCompleto(rutaHtml, html)
     return {funciones: nombres.Length, enlaces: aristas.Length}
 }
@@ -15498,12 +15512,13 @@ GrafoCategoria(n) {
 ; desde Iniciar, modo cine, big bang, insights del código, exportar PNG y
 ; calidad automática según los FPS reales de la máquina.
 ; Todo en JS puro con comillas dobles (sin backticks — chocarían con AHK).
-GrafoConstruirHtml(nodesJson, edgesJson, seedsJson) {
+GrafoConstruirHtml(nodesJson, edgesJson, seedsJson, filas, version) {
     h := ''
     h .= '<!DOCTYPE html>`n'
-    h .= '<html><head><meta charset="utf-8"><title>Grafo de llamadas - MacroSmart</title>`n'
+    h .= '<html lang="es"><head><meta charset="utf-8"><title>Grafo de llamadas - MacroSmart</title>`n'
     h .= '<style>`n'
     h .= 'body{margin:0;background:#0b0b13;color:#eee;font:13px "Segoe UI",sans-serif;overflow:hidden}`n'
+    h .= 'summary{cursor:pointer;margin:8px 0}table{border-collapse:collapse;font-size:11px}td,th{text-align:left;padding:3px 4px;white-space:nowrap;border-bottom:1px solid #34344a}`n'
     h .= '#cv{display:block;cursor:grab}`n'
     h .= '#mm{position:fixed;right:12px;bottom:12px;border:1px solid #3a3a55;border-radius:8px;background:rgba(10,10,18,.85);cursor:pointer}`n'
     h .= '#ui{position:fixed;top:10px;left:10px;background:rgba(14,14,26,.92);border:1px solid #34344a;border-radius:12px;padding:10px 12px;width:258px;backdrop-filter:blur(4px);max-height:94vh;overflow:auto}`n'
@@ -15530,13 +15545,14 @@ GrafoConstruirHtml(nodesJson, edgesJson, seedsJson) {
     h .= '</style></head><body>`n'
     h .= '<canvas id="cv"></canvas>`n'
     h .= '<canvas id="mm" width="170" height="120"></canvas>`n'
-    h .= '<div id="ui"><b>' Chr(0x1F578) ' <span id="titulo">Grafo de llamadas</span></b><div class="mut" id="stats"></div>`n'
+    h .= '<div id="ui"><b>' Chr(0x1F578) ' <span id="titulo">Grafo de llamadas</span></b> <span class="mut">v' version '</span><div class="mut" id="stats"></div>`n'
     h .= '<input id="q" type="text" placeholder="Buscar funcion y pulsar Enter">`n'
     h .= '<div style="display:flex;gap:5px;flex-wrap:wrap;margin:4px 0">`n'
     h .= '<button id="bSim">Simular flujo</button><button id="bCine">Modo cine</button><button id="bBang">Big bang</button>`n'
     h .= '<button id="bPng">Guardar PNG</button><button id="bFull">Pantalla completa</button><button id="bFx">FX: Auto</button></div>`n'
     h .= '<label><input id="flujo" type="checkbox"> Solo flujo principal</label>`n'
     h .= '<div id="leyenda"></div>`n'
+    h .= '<details><summary>Zonas de detección de píxeles</summary><div style="overflow:auto;max-height:34vh"><table><thead><tr><th>Perfil</th><th>Paso</th><th>Inicio</th><th>Fin</th></tr></thead><tbody>' filas '</tbody></table></div></details>`n'
     h .= '<div style="margin-top:6px"><b>Top conexiones</b></div><div id="tops"></div>`n'
     h .= '<details><summary>Curiosidades del codigo</summary><div id="insBody" class="mut"></div></details>`n'
     h .= '<div class="mut" style="margin-top:6px">Rueda: zoom - Arrastrar: mover - Clic nodo: detalles - Espacio: big bang - Esc: soltar todo</div></div>`n'
