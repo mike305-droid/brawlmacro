@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.5.3
+
+- El engranaje RGB de Premium es un 25 % más pequeño y gira alrededor del mismo centro.
+
 ## 50.5.2
 
 - Void tiene un agujero negro con disco de acreción rojo y un fondo a juego. Premium recupera el engranaje original del macro con un degradado RGB animado.
