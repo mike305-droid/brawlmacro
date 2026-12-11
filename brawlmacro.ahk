@@ -54,7 +54,7 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
 
-global VERSION_ACTUAL := "50.5.4"
+global VERSION_ACTUAL := "50.5.5"
 global VERSION_VISIBLE := "v" Integer(StrSplit(VERSION_ACTUAL, ".")[1])
 
 
@@ -8439,6 +8439,9 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x2699), tit: "MacroSmart v50.5.5",
+      txt: "El selector agrupa los giros rápidos de la rueda y libera los recursos gráficos de las tarjetas si falla una vista previa." },
+
     { ico: Chr(0x1F5C2), tit: "MacroSmart v50.5.4",
       txt: "Las tres galerías se reúnen en un único selector de edición por tema. El grafo incluye la versión del macro y las zonas de detección de píxeles de TCT y SP." },
 
@@ -8812,7 +8815,8 @@ AbrirPanelTemas(*) {
     temaGui.BackColor := colorFondoPrincipal
     temaGui.SetFont("s9 c" colorTextoPrincipal, "Segoe UI")
     temaCardData := Map()
-    temaPanel := {filas:[], resultados:[], offset:0,
+    temaPanel := {filas:[], resultados:[], offset:0, offsetPendiente:0, maxOffset:0,
+        deltaRueda:0, scrollProgramado:false,
         favoritos:CargarTemasFavoritos(IniRead(configPath, "Tema", "Favoritos", "")), soloFavoritos:false}
 
     barra := temaGui.Add("Text", "x0 y0 w" ancho " h28 +0x201 +0x04000000 Background" colorBarra " c" colorTextoBarra, "Temas")
@@ -8891,6 +8895,8 @@ CerrarPanelTemas(*) {
     OnMessage(0x84, HitTestBarraTemas, 0)
     OnMessage(0xA3, DobleClicBarraTemas, 0)
     OnMessage(0x20A, ManejarScrollTema, 0)
+    SetTimer(AplicarScrollTemas, 0)
+    SetTimer(ActualizarPanelTemas, 0)
     if IsObject(temaGui) {
         try {
             temaGui.GetPos(&x, &y)
@@ -9026,14 +9032,30 @@ AlternarTemaFavorito(entrada) {
 }
 
 ActualizarPanelTemas(reiniciar := false, *) {
-    global temaGuiVisible, temaPanel, temas, temaActual, temaCardData
-    if !temaGuiVisible
-        return
-    panel := temaPanel
-    panel.resultados := ResultadosSelectorTemas(temas, panel.favoritos, panel.soloFavoritos)
+    global temaGuiVisible, temaPanel, temas
+    estadoCritico := Critical("On")
+    try {
+        if !temaGuiVisible
+            return
+        panel := temaPanel
+        panel.resultados := ResultadosSelectorTemas(temas, panel.favoritos, panel.soloFavoritos)
+        panel.maxOffset := Max(0, panel.resultados.Length - panel.filas.Length)
+        if reiniciar {
+            panel.offsetPendiente := 0
+            panel.deltaRueda := 0
+        } else {
+            panel.offsetPendiente := Min(panel.offsetPendiente, panel.maxOffset)
+        }
+        MostrarFilasTemas(panel)
+    } finally {
+        Critical(estadoCritico)
+    }
+}
+
+MostrarFilasTemas(panel) {
+    global temas, temaActual, temaCardData
+    panel.offset := panel.offsetPendiente
     total := panel.resultados.Length
-    maximo := Max(0, total - panel.filas.Length)
-    panel.offset := reiniciar ? 0 : Min(panel.offset, maximo)
     for i, fila in panel.filas {
         indice := panel.offset + i
         if indice > total {
@@ -9041,45 +9063,61 @@ ActualizarPanelTemas(reiniciar := false, *) {
             fila.tarjeta.Visible := false
             continue
         }
-        fila.entrada := panel.resultados[indice]
-        datos := temaCardData[fila.tarjeta.Hwnd]
-        datos.tema := fila.entrada.tema
-        datos.nombre := EtiquetaVisibleTema(fila.entrada.nombre)
-        datos.esActivo := fila.entrada.idx = temaActual
-        datos.favorito := fila.entrada.favorito
+        entrada := panel.resultados[indice]
+        fila.entrada := entrada
+        hwnd := fila.tarjeta.Hwnd
+        datos := temaCardData[hwnd]
+        datos.tema := entrada.tema
+        datos.nombre := EtiquetaVisibleTema(entrada.nombre)
+        datos.esActivo := entrada.idx = temaActual
+        datos.favorito := entrada.favorito
         fila.tarjeta.Visible := true
-        DllCall("InvalidateRect", "Ptr", fila.tarjeta.Hwnd, "Ptr", 0, "Int", 1)
+        DllCall("InvalidateRect", "Ptr", hwnd, "Ptr", 0, "Int", 0)
     }
     panel.vacio.Visible := total = 0
     AplicarTemaAlPanelTemas(total ? panel.resultados[panel.offset + 1].tema : temas[temaActual])
 }
 
-DesplazarPanelTemas(paso, *) {
+AplicarScrollTemas() {
     global temaGuiVisible, temaPanel
+    Critical("On")
     if !temaGuiVisible
         return
-    anterior := temaPanel.offset
-    maximo := Max(0, temaPanel.resultados.Length - temaPanel.filas.Length)
-    temaPanel.offset := Max(0, Min(anterior + paso, maximo))
-    if (anterior != temaPanel.offset)
-        ActualizarPanelTemas()
+    panel := temaPanel
+    panel.scrollProgramado := false
+    if (panel.offsetPendiente != panel.offset)
+        MostrarFilasTemas(panel)
 }
 
 ManejarScrollTema(wParam, lParam, msg, hwnd) {
-    global temaGuiVisible, temaGui
+    global temaGuiVisible, temaGui, temaPanel
     if !temaGuiVisible
         return
     x := lParam & 0xFFFF, y := (lParam >> 16) & 0xFFFF
     x := x >= 0x8000 ? x - 0x10000 : x, y := y >= 0x8000 ? y - 0x10000 : y
     temaGui.GetPos(&gx, &gy, &gw, &gh)
     if (x < gx || x >= gx + gw || y < gy || y >= gy + gh)
-        return
-    DesplazarPanelTemas(wParam & 0x80000000 ? 1 : -1)
+        return  ; La rueda fuera del selector se procesa normalmente.
+
+    panel := temaPanel
+    delta := (wParam >> 16) & 0xFFFF
+    panel.deltaRueda += delta >= 0x8000 ? delta - 0x10000 : delta
+    ; Conserva las fracciones de un paso de las ruedas de alta resolución.
+    pasos := Integer(panel.deltaRueda / 120)
+    panel.deltaRueda -= pasos * 120
+    panel.offsetPendiente := Max(0, Min(panel.offsetPendiente - pasos, panel.maxOffset))
+    ; Agrupa los giros rápidos sin reconstruir el catálogo dentro de WM_MOUSEWHEEL.
+    if (!panel.scrollProgramado && panel.offsetPendiente != panel.offset) {
+        panel.scrollProgramado := true
+        SetTimer(AplicarScrollTemas, -16)
+    }
     return 0
 }
 
 AplicarTemaAlPanelTemas(tema) {
     global temaGui, temaPanel, hoverActual, hoverBreathBase
+    if (temaPanel.HasProp("paleta") && temaPanel.paleta = tema)
+        return
     temaPanel.paleta := tema
     temaGui.BackColor := tema.fondo
     temaPanel.barra.Opt("Background" tema.barra " c" tema.textoBarra)
@@ -9087,7 +9125,8 @@ AplicarTemaAlPanelTemas(tema) {
     estilo := "Background" tema.barra " c" tema.textoBarra
     for boton in [temaPanel.azar, temaPanel.filtro] {
         boton.Opt(estilo)
-        AplicarRegion(boton)
+        AplicarRegion(boton, false)
+        InvalidarEsquinasEnPadre(boton, false)
         if (boton = hoverActual)
             hoverActual := "", hoverBreathBase := ""
     }
@@ -9155,7 +9194,7 @@ ElegirTema(entry) {
     ToolTip("Tema: " (secretoNuevo != "" ? EtiquetaVisibleTema(secretoNuevo) " desbloqueado" : EtiquetaVisibleTema(entry.nombre)))
     SetTimer(() => ToolTip(), -900)
     ; Actualizar el panel 160ms después (asíncrono, no bloquea el hilo)
-    SetTimer(() => ActualizarPanelTemas(), -160)
+    SetTimer(ActualizarPanelTemas, -160)
 }
 
 ComprobarSecretosTemas(nombre) {
@@ -9591,37 +9630,56 @@ TemaCardSubclassProc(hWnd, uMsg, wParam, lParam, idSubclass, refData) {
 }
 
 PintarTemaCard(hdc, w, h, data) {
-    global optLogoGiratorio
-    tema := data.tema
-    fondoHex := tema.fondo
-    if (data.hovered)
-        fondoHex := AclararHex(fondoHex, 0.12)
-
-    memDC  := DllCall("CreateCompatibleDC",     "Ptr", hdc, "Ptr")
-    hbm    := DllCall("CreateCompatibleBitmap", "Ptr", hdc, "Int", w, "Int", h, "Ptr")
-    oldBmp := DllCall("SelectObject",           "Ptr", memDC, "Ptr", hbm, "Ptr")
-
-    ; ── 1. Fondo del tema ──
+    if (w <= 0 || h <= 0)
+        return
+    fondoHex := data.hovered ? AclararHex(data.tema.fondo, 0.12) : data.tema.fondo
     bgr := HexToBGR(fondoHex)
-    brushBg := DllCall("CreateSolidBrush", "UInt", bgr, "Ptr")
     rc := Buffer(16, 0)
-    NumPut("Int", 0, rc, 0)
-    NumPut("Int", 0, rc, 4)
     NumPut("Int", w, rc, 8)
     NumPut("Int", h, rc, 12)
-    DllCall("FillRect", "Ptr", memDC, "Ptr", rc, "Ptr", brushBg)
-    DllCall("DeleteObject", "Ptr", brushBg)
 
-    g := 0
-    DllCall("gdiplus\GdipCreateFromHDC",        "Ptr", memDC, "Ptr*", &g)
-    if (!g) {
-        DllCall("BitBlt", "Ptr", hdc, "Int", 0, "Int", 0, "Int", w, "Int", h, "Ptr", memDC, "Int", 0, "Int", 0, "UInt", 0x00CC0020)
-        DllCall("SelectObject", "Ptr", memDC, "Ptr", oldBmp)
-        DllCall("DeleteObject", "Ptr", hbm)
-        DllCall("DeleteDC", "Ptr", memDC)
+    memDC := DllCall("CreateCompatibleDC", "Ptr", hdc, "Ptr")
+    if !memDC
         return
+    hbm := 0, oldBmp := 0
+    try {
+        hbm := DllCall("CreateCompatibleBitmap", "Ptr", hdc, "Int", w, "Int", h, "Ptr")
+        if !hbm
+            return
+        oldBmp := DllCall("SelectObject", "Ptr", memDC, "Ptr", hbm, "Ptr")
+        if (!oldBmp || oldBmp = -1)
+            return
+        brushBg := DllCall("CreateSolidBrush", "UInt", bgr, "Ptr")
+        if !brushBg
+            return
+        try {
+            DllCall("FillRect", "Ptr", memDC, "Ptr", rc, "Ptr", brushBg)
+        } finally {
+            DllCall("DeleteObject", "Ptr", brushBg)
+        }
+
+        g := 0
+        if !DllCall("gdiplus\GdipCreateFromHDC", "Ptr", memDC, "Ptr*", &g) {
+            try {
+                DibujarContenidoTemaCard(g, w, h, data, fondoHex)
+            } finally {
+                DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
+            }
+        }
+        DllCall("BitBlt", "Ptr", hdc, "Int", 0, "Int", 0, "Int", w, "Int", h, "Ptr", memDC, "Int", 0, "Int", 0, "UInt", 0x00CC0020)
+    } finally {
+        if (oldBmp && oldBmp != -1)
+            DllCall("SelectObject", "Ptr", memDC, "Ptr", oldBmp)
+        if hbm
+            DllCall("DeleteObject", "Ptr", hbm)
+        DllCall("DeleteDC", "Ptr", memDC)
     }
-    DllCall("gdiplus\GdipSetSmoothingMode",     "Ptr", g, "Int", 4)
+}
+
+DibujarContenidoTemaCard(g, w, h, data, fondoHex) {
+    global optLogoGiratorio
+    tema := data.tema
+    DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", g, "Int", 4)
     DllCall("gdiplus\GdipSetTextRenderingHint", "Ptr", g, "Int", 4)
 
     ; ── 2. Stripe de acento a la izquierda (más gruesa si está activo) ──
@@ -9679,24 +9737,37 @@ PintarTemaCard(hdc, w, h, data) {
     }
 
     ; ── 4. Swatches (barra, boton, hover) ──
-    nombreArte := NombreEmblemaTema(tema)
-    if (!data.HasProp("nombreArte") || data.nombreArte != nombreArte) {
-        data.nombreArte := nombreArte
-        data.modeloArte := ModeloEmblema(nombreArte)
-    }
-    if IsObject(data.modeloArte) {
-        paletaArte := PaletaEmblemaTema(tema, data.modeloArte)
-        if (!data.HasProp("arte") || data.arte.clave != (nombreArte "|" paletaArte))
-            data.arte := EmblemaTema(data.modeloArte, paletaArte)
-        estadoArte := 0
-        DllCall("gdiplus\GdipSaveGraphics", "Ptr", g, "UInt*", &estadoArte)
-        try {
-            ladoArte := Min(h-3, totalSw)
-            DllCall("gdiplus\GdipTranslateWorldTransform", "Ptr", g, "Float", swStartX+(totalSw-ladoArte)/2, "Float", -1, "Int", 0)
-            data.arte.Pintar(g, ladoArte, ladoArte, data.hovered && optLogoGiratorio ? A_TickCount / 1000 : 0)
-        } finally {
-            DllCall("gdiplus\GdipRestoreGraphics", "Ptr", g, "UInt", estadoArte)
+    try {
+        nombreArte := NombreEmblemaTema(tema)
+        if (!data.HasProp("nombreArte") || data.nombreArte != nombreArte) {
+            data.nombreArte := nombreArte
+            data.modeloArte := ModeloEmblema(nombreArte)
+            data.arte := 0
+            data.claveArte := ""
         }
+        if IsObject(data.modeloArte) {
+            paletaArte := PaletaEmblemaTema(tema, data.modeloArte)
+            clave := nombreArte "|" paletaArte
+            if (data.claveArte != clave) {
+                data.claveArte := clave
+                data.arte := 0
+                data.arte := EmblemaTema(data.modeloArte, paletaArte)
+            }
+            if IsObject(data.arte) {
+                estadoArte := 0
+                DllCall("gdiplus\GdipSaveGraphics", "Ptr", g, "UInt*", &estadoArte)
+                try {
+                    ladoArte := Min(h-3, totalSw)
+                    DllCall("gdiplus\GdipTranslateWorldTransform", "Ptr", g, "Float", swStartX+(totalSw-ladoArte)/2, "Float", -1, "Int", 0)
+                    data.arte.Pintar(g, ladoArte, ladoArte, data.hovered && optLogoGiratorio ? A_TickCount / 1000 : 0)
+                } finally {
+                    DllCall("gdiplus\GdipRestoreGraphics", "Ptr", g, "UInt", estadoArte)
+                }
+            }
+        }
+    } catch Error as err {
+        data.arte := 0
+        ManejarErrorGlobal(err, "Return")
     }
     for i, swHex in swatches {
         rS := Integer("0x" SubStr(swHex, 1, 2))
@@ -9712,13 +9783,6 @@ PintarTemaCard(hdc, w, h, data) {
 
     ; Estrella discreta arriba y marca del tema activo debajo.
     PintarIndicadoresTarjetaTema(g, h, data, fondoHex, zonaFavorito)
-
-    DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
-
-    DllCall("BitBlt", "Ptr", hdc, "Int", 0, "Int", 0, "Int", w, "Int", h, "Ptr", memDC, "Int", 0, "Int", 0, "UInt", 0x00CC0020)
-    DllCall("SelectObject", "Ptr", memDC, "Ptr", oldBmp)
-    DllCall("DeleteObject", "Ptr", hbm)
-    DllCall("DeleteDC",     "Ptr", memDC)
 }
 
 PintarIndicadoresTarjetaTema(g, h, data, fondoHex, zona) {

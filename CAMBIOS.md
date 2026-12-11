@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.5.5
+
+- El selector agrupa los giros rápidos de la rueda, repinta las tarjetas sin bloquear el desplazamiento y libera los recursos gráficos si falla una vista previa.
+
 ## 50.5.4
 
 - Las tres galerías se reúnen en un único selector de edición por tema. El grafo incluye la versión del macro y las zonas de detección de píxeles de TCT y SP.
