@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.6.2
+
+- Refinados 19 emblemas: siluetas más reconocibles, volumen, degradados, detalles y movimientos coordinados. Incluye los tres secretos de la colección 50.6.
+
 ## 50.6.1
 
 - El selector agrupa los giros de rueda y dibuja las miniaturas fuera del repintado de Windows. La animación al pasar el ratón vuelve al dejar de desplazar la lista. El macro corrige la ruta de los watchdog antiguos.
