@@ -1,8 +1,12 @@
 # Cambios de BrawlMacro
 
-## 50.5.5
+## 50.6.1
 
-- El selector agrupa los giros rápidos de la rueda, repinta las tarjetas sin bloquear el desplazamiento y libera los recursos gráficos si falla una vista previa.
+- El selector agrupa los giros de rueda y dibuja las miniaturas fuera del repintado de Windows. La animación al pasar el ratón vuelve al dejar de desplazar la lista. El macro corrige la ruta de los watchdog antiguos.
+
+## 50.6.0
+
+- La transición de color llega a Estadísticas, Logros, Personalización, sus editores, Webhook, Tutorial, Parches, Actualizador y el modo mini. El selector suaviza el cambio de la cabecera al desplazarse. Llegan 10 temas públicos y 3 secretos con pistas en Logros.
 
 ## 50.5.4
 

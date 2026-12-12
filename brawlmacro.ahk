@@ -54,7 +54,7 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
 
-global VERSION_ACTUAL := "50.5.5"
+global VERSION_ACTUAL := "50.6.1"
 global VERSION_VISIBLE := "v" Integer(StrSplit(VERSION_ACTUAL, ".")[1])
 
 
@@ -274,15 +274,28 @@ temas.Push({nombre:"Nácar",
     logo:"854E51", luzOn:"854E51", luzAccion:"6F4942", luzOff:"F4E0D6", btnTexto:"422C2E",
     histColor1:"422C2E", histColor2:"854E51", histColor3:"6F4942"})
 ; Orden visual del selector. El catálogo conserva sus índices guardados.
+temas.Push({nombre:"Sal Marina",fondo:"F2F9F8",texto:"234950",barra:"D2EBE9",textoBarra:"234950",historial:"F2F9F8",panel:"DFF1EF",cooldown:"4E8B94",afk:"234950",boton:"DFF1EF",hover:"BCD9D9",logo:"4E8B94",luzOn:"4E8B94",luzAccion:"DFF8EF",luzOff:"F2F9F8",btnTexto:"234950",histColor1:"234950",histColor2:"4E8B94",histColor3:"8BD1C9"})
+temas.Push({nombre:"Alba",fondo:"FFF6E7",texto:"623D38",barra:"F5DDC5",textoBarra:"623D38",historial:"FFF6E7",panel:"F9E8D3",cooldown:"AE5C4F",afk:"623D38",boton:"F9E8D3",hover:"E7C6B3",logo:"AE5C4F",luzOn:"AE5C4F",luzAccion:"FFCF8B",luzOff:"FFF6E7",btnTexto:"623D38",histColor1:"623D38",histColor2:"AE5C4F",histColor3:"E69868"})
+temas.Push({nombre:"Caliza",fondo:"F0EEE8",texto:"453E38",barra:"DBD4C4",textoBarra:"453E38",historial:"F0EEE8",panel:"E4DFD3",cooldown:"827367",afk:"453E38",boton:"E4DFD3",hover:"CCC5B9",logo:"827367",luzOn:"827367",luzAccion:"E2D6C1",luzOff:"F0EEE8",btnTexto:"453E38",histColor1:"453E38",histColor2:"827367",histColor3:"B1A296"})
+temas.Push({nombre:"Nenúfar",fondo:"E7F3E2",texto:"324F40",barra:"CBDCCF",textoBarra:"324F40",historial:"E7F3E2",panel:"D7E6D7",cooldown:"43826D",afk:"324F40",boton:"D7E6D7",hover:"B3CEBE",logo:"43826D",luzOn:"43826D",luzAccion:"C3758E",luzOff:"E7F3E2",btnTexto:"324F40",histColor1:"324F40",histColor2:"43826D",histColor3:"87B37C"})
+temas.Push({nombre:"Pizarra",fondo:"536471",texto:"F1F7F9",barra:"354857",textoBarra:"F1F7F9",historial:"536471",panel:"3A4D5C",cooldown:"C0D4D9",afk:"F1F7F9",boton:"3A4D5C",hover:"5A6D7A",logo:"C0D4D9",luzOn:"C0D4D9",luzAccion:"C0D4D9",luzOff:"536471",btnTexto:"F1F7F9",histColor1:"F1F7F9",histColor2:"C0D4D9",histColor3:"8098A5"})
+temas.Push({nombre:"Cobre Verde",fondo:"364342",texto:"EDF7E8",barra:"25322F",textoBarra:"EDF7E8",historial:"364342",panel:"283532",cooldown:"CC8F60",afk:"EDF7E8",boton:"283532",hover:"4F4B3D",logo:"CC8F60",luzOn:"CC8F60",luzAccion:"CC8F60",luzOff:"364342",btnTexto:"EDF7E8",histColor1:"EDF7E8",histColor2:"CC8F60",histColor3:"76BA9B"})
+temas.Push({nombre:"Siroco",fondo:"624039",texto:"FFF1DA",barra:"492820",textoBarra:"FFF1DA",historial:"624039",panel:"4E2C24",cooldown:"EEB982",afk:"FFF1DA",boton:"4E2C24",hover:"744E3B",logo:"EEB982",luzOn:"EEB982",luzAccion:"EEB982",luzOff:"624039",btnTexto:"FFF1DA",histColor1:"FFF1DA",histColor2:"EEB982",histColor3:"CE794E"})
+temas.Push({nombre:"Tinta Azul",fondo:"101B2D",texto:"E8F0FF",barra:"293B65",textoBarra:"E8F0FF",historial:"101B2D",panel:"24355B",cooldown:"A7C0EB",afk:"E8F0FF",boton:"24355B",hover:"43567E",logo:"A7C0EB",luzOn:"A7C0EB",luzAccion:"A7C0EB",luzOff:"101B2D",btnTexto:"E8F0FF",histColor1:"E8F0FF",histColor2:"A7C0EB",histColor3:"6F84BC"})
+temas.Push({nombre:"Ascua",fondo:"210C11",texto:"FFE9D8",barra:"4B2029",textoBarra:"FFE9D8",historial:"210C11",panel:"431C25",cooldown:"F47B44",afk:"FFE9D8",boton:"431C25",hover:"6D332C",logo:"F47B44",luzOn:"F47B44",luzAccion:"F47B44",luzOff:"210C11",btnTexto:"FFE9D8",histColor1:"FFE9D8",histColor2:"F47B44",histColor3:"C6493F"})
+temas.Push({nombre:"Obsidiana",fondo:"15151C",texto:"EFEFF8",barra:"2B2C39",textoBarra:"EFEFF8",historial:"15151C",panel:"272834",cooldown:"91ACCC",afk:"EFEFF8",boton:"272834",hover:"404858",logo:"91ACCC",luzOn:"91ACCC",luzAccion:"91ACCC",luzOff:"15151C",btnTexto:"EFEFF8",histColor1:"EFEFF8",histColor2:"91ACCC",histColor3:"4C6687"})
+temas.Push({nombre:"Sol Negro",secreto:true,unlock:"solNegro",fondo:"180C13",texto:"FFF0D7",barra:"421B25",textoBarra:"FFF0D7",historial:"180C13",panel:"3A1822",cooldown:"EF8849",afk:"FFF0D7",boton:"3A1822",hover:"65332B",logo:"EF8849",luzOn:"EF8849",luzAccion:"EF8849",luzOff:"180C13",btnTexto:"FFF0D7",histColor1:"FFF0D7",histColor2:"EF8849",histColor3:"B33D3D"})
+temas.Push({nombre:"Leviatán",secreto:true,unlock:"leviatan",fondo:"071A25",texto:"DBFFF7",barra:"173647",textoBarra:"DBFFF7",historial:"071A25",panel:"143141",cooldown:"76E5D2",afk:"DBFFF7",boton:"143141",hover:"2C5C64",logo:"76E5D2",luzOn:"76E5D2",luzAccion:"76E5D2",luzOff:"071A25",btnTexto:"DBFFF7",histColor1:"DBFFF7",histColor2:"76E5D2",histColor3:"459A9B"})
+temas.Push({nombre:"Estrella Rota",secreto:true,unlock:"estrellaRota",fondo:"171329",texto:"F5EAFE",barra:"3E2B64",textoBarra:"F5EAFE",historial:"171329",panel:"372759",cooldown:"F39FBD",afk:"F5EAFE",boton:"372759",hover:"644471",logo:"F39FBD",luzOn:"F39FBD",luzAccion:"F39FBD",luzOff:"171329",btnTexto:"F5EAFE",histColor1:"F5EAFE",histColor2:"F39FBD",histColor3:"BA70B3"})
 global ordenVisualTemas := [
-    1, 15, 85, 9, 3, 90, 2, 5, 6, 4, 8, 7,
-    86, 10, 11, 12, 88, 13, 87, 14, 16, 18, 17, 89,
-    19, 20, 21, 78, 74, 75, 70, 27, 28, 29, 80, 77,
-    33, 69, 81, 36, 72, 79, 41, 73, 23, 76, 42, 39,
-    37, 35, 31, 32, 34, 40, 38, 44, 43, 46, 25, 24,
-    26, 30, 45, 22, 67, 47, 48, 49, 50, 51, 52, 53,
-    54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65,
-    66, 68, 71, 82, 83, 84
+    1, 15, 93, 85, 9, 92, 3, 90, 2, 5, 6, 4, 8, 7,
+    86, 10, 11, 12, 88, 94, 13, 91, 87, 14, 16, 18, 17, 89,
+    19, 20, 21, 97, 95, 96, 78, 74, 75, 70, 27, 28, 29, 80,
+    77, 33, 69, 81, 36, 72, 79, 41, 73, 23, 76, 42, 39, 98,
+    37, 35, 31, 32, 34, 40, 38, 44, 43, 46, 25, 99, 24, 26,
+    30, 45, 100, 22, 67, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+    56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 71, 82,
+    83, 84, 101, 102, 103
 ]
 global temaCustomHue := 207, temaCustomOscuridad := 75   ; tono (0-360) y oscuridad (0-100) del tema personalizado
 global temaCustomDeco := "", temaCustomAccion := ""   ; decoración (escena) y efecto de acción elegidos ("" = automático)
@@ -811,21 +824,21 @@ MostrarEstadisticas(*) {
 
     panel := Gui("+AlwaysOnTop -Caption +ToolWindow", "Estadísticas")
     statsGuiActive := panel
-    panel.BackColor := colorFondoPrincipal
+    PanelFondoConTema(panel, colorFondoPrincipal)
     panel.SetFont("s9 c" colorTextoPrincipal, "Segoe UI")
     panel.OnEvent("Escape", CerrarStatsGui)
     panel.OnEvent("Close", CerrarStatsGui)
 
-    barra := panel.Add("Text", "x0 y0 w468 h36 +0x201 Background" colorBarra " c" colorTextoBarra, "   Estadísticas")
+    barra := PanelAgregar(panel, "Text", "x0 y0 w468 h36 +0x201 Background" colorBarra " c" colorTextoBarra, "   Estadísticas")
     barra.SetFont("s11 Bold", "Segoe UI Semibold")
     ConfigurarBarraPanel(barra, CerrarStatsGui)
 
     estiloBoton := " +0x201 Background" colorBotonNormal " c" colorBtnTexto
-    hoy := panel.Add("Text", "x14 y47 w130 h28" estiloBoton, "Sesión actual")
-    total := panel.Add("Text", "x150 y47 w130 h28" estiloBoton, "Total acumulado")
+    hoy := PanelAgregar(panel, "Text", "x14 y47 w130 h28" estiloBoton, "Sesión actual")
+    total := PanelAgregar(panel, "Text", "x150 y47 w130 h28" estiloBoton, "Total acumulado")
     hoy.OnEvent("Click", VistaEstadisticas.Bind(false))
     total.OnEvent("Click", VistaEstadisticas.Bind(true))
-    estado := panel.Add("Text", "x295 y49 w158 h23 Right +0x200")
+    estado := PanelAgregar(panel, "Text", "x295 y49 w158 h23 Right +0x200")
 
     acento := MezclarHex(colorFondoPrincipal, colorBotonNormal, .56)
     tarjetas := []
@@ -833,15 +846,15 @@ MostrarEstadisticas(*) {
         i := A_Index - 1
         x := 14 + Mod(i, 2) * 224
         y := 86 + (i // 2) * 70
-        cuerpo := panel.Add("Text", "x" x " y" y " w216 h62 Background" acento)
-        nombre := panel.Add("Text", "x" (x+12) " y" (y+8) " w192 h16 Background" acento " c" colorTextoPrincipal)
-        valor := panel.Add("Text", "x" (x+12) " y" (y+26) " w192 h30 Background" acento " c" colorTextoPrincipal)
+        cuerpo := PanelAgregar(panel, "Text", "x" x " y" y " w216 h62 Background" acento)
+        nombre := PanelAgregar(panel, "Text", "x" (x+12) " y" (y+8) " w192 h16 Background" acento " c" colorTextoPrincipal)
+        valor := PanelAgregar(panel, "Text", "x" (x+12) " y" (y+26) " w192 h30 Background" acento " c" colorTextoPrincipal)
         valor.SetFont("s16 Bold", "Segoe UI Semibold")
         tarjetas.Push({cuerpo:cuerpo, nombre:nombre, valor:valor})
     }
-    exportar := panel.Add("Text", "x14 y305 w141 h28" estiloBoton, "Exportar sesión")
+    exportar := PanelAgregar(panel, "Text", "x14 y305 w141 h28" estiloBoton, "Exportar sesión")
     exportar.OnEvent("Click", ExportarSesion)
-    ver := panel.Add("Text", "x313 y305 w141 h28" estiloBoton, "Ver logros")
+    ver := PanelAgregar(panel, "Text", "x313 y305 w141 h28" estiloBoton, "Ver logros")
     ver.OnEvent("Click", (*) => (CerrarStatsGui(), AbrirPanelLogros()))
 
     panel._datos := {estado:estado, tarjetas:tarjetas, total:false, sesionBtn:hoy, totalBtn:total}
@@ -1747,15 +1760,6 @@ ActualizarLogoAnimacion() {
     ; En vez de girar, se quedan estáticos. Gojo muestra un punto de luz que
     ; viaja por el infinito (se pinta en DibujarGearEnDC). Seguimos pintando
     ; cada tick para animar ese traveler + el pulso de brillo.
-    global temaGuiVisible, temaCardData
-    static ultimoCuadroSelector := 0
-    if (temaGuiVisible && A_TickCount - ultimoCuadroSelector >= 66) {
-        ultimoCuadroSelector := A_TickCount
-        for hwnd, tarjeta in temaCardData {
-            if tarjeta.hovered
-                DllCall("InvalidateRect", "Ptr", hwnd, "Ptr", 0, "Int", 0)
-        }
-    }
     charLogo := ObtenerCharLogo()
     if (charLogo = Chr(0x221E) || charLogo = Chr(0x26E9)) {
         logoVelObjetivo := 0
@@ -2643,13 +2647,27 @@ EscribirHeartbeat() {
 
 ; Lanza el watchdog externo si no está ya corriendo. El watchdog escribe su PID
 ; en brawlmacro_watchdog.pid al arrancar y lo borra al salir. Comprobamos ambos.
+ActualizarRutaWatchdog(ruta) {
+    try {
+        texto := FileRead(ruta, "UTF-8")
+        antiguo := 'scriptDir "\brawlmacrotct.ahk"'
+        if !InStr(texto, antiguo)
+            return false
+        nuevo := StrReplace(texto, antiguo, 'scriptDir "\brawlmacro.ahk"')
+        GuardarTextoCompleto(ruta, nuevo)
+        return true
+    }
+    return false
+}
+
 LanzarWatchdogSiNoEsta() {
     pidPath := A_ScriptDir "\brawlmacro_watchdog.pid"
     watchdogPath := A_ScriptDir "\brawlmacro_watchdog.ahk"
     if (!FileExist(watchdogPath))
         return  ; no hay archivo del watchdog, no podemos lanzarlo
+    migrado := ActualizarRutaWatchdog(watchdogPath)
     ; ¿Ya está corriendo?
-    if (FileExist(pidPath)) {
+    if (!migrado && FileExist(pidPath)) {
         try {
             pid := Integer(Trim(FileRead(pidPath, "UTF-8")))
             if (pid > 0 && ProcessExist(pid))
@@ -6703,6 +6721,9 @@ LimpiarHoverGui(gui) {
     try hwndGui := gui.Hwnd
     catch
         return
+    paneles := PanelesConTema()
+    if paneles.Has(hwndGui)
+        paneles.Delete(hwndGui)
     ; Todavía existen los HWND: se quitan las referencias antes de destruir el panel.
     if (IsSet(autoCierrePaneles) && autoCierrePaneles.Has(hwndGui))
         autoCierrePaneles.Delete(hwndGui)
@@ -7308,6 +7329,10 @@ CargarEggsBackup() {
         return
     try {
         txt := FileRead(eggsBackupPath, "UTF-8")
+        for ruta in RutasSecretosNuevos() {
+            if RegExMatch(txt, "m)^" ruta.clave "\r?$")
+                SecretosNuevos()[ruta.clave] := true
+        }
         if (InStr(txt, "cosmos"))
             eggDesbloqueado := true
         if (InStr(txt, "void"))
@@ -7398,6 +7423,10 @@ GuardarEggsBackup() {
         txt .= "atlasHundido`n"
     if eggCoronaPolenDesbloqueado
         txt .= "coronaPolen`n"
+    for ruta in RutasSecretosNuevos() {
+        if SecretosNuevos().Get(ruta.clave, false)
+            txt .= ruta.clave "`n"
+    }
     try GuardarTextoCompleto(eggsBackupPath, txt)
     catch Error as err
         ManejarErrorGlobal(err, "Return")
@@ -7414,6 +7443,8 @@ PuedeUsarTema(t) {
         return true
     if (!t.HasProp("unlock"))
         return false
+    if SecretosNuevos().Get(t.unlock, false)
+        return true
     switch t.unlock {
         case "shadow":   return eggShadowDesbloqueado
         case "cosmos":   return eggDesbloqueado
@@ -7465,6 +7496,9 @@ LeerTemaGuardado() {
     eggHotelUmbralDesbloqueado := IniRead(configPath, "EggHotelUmbral", "Desbloqueado", "0") = "1"
     eggAtlasHundidoDesbloqueado := IniRead(configPath, "EggAtlasHundido", "Desbloqueado", "0") = "1"
     eggCoronaPolenDesbloqueado := IniRead(configPath, "EggCoronaPolen", "Desbloqueado", "0") = "1"
+    nuevos := SecretosNuevos()
+    for ruta in RutasSecretosNuevos()
+        nuevos[ruta.clave] := IniRead(configPath, "SecretosTemas", ruta.clave, "0") = "1"
     ; Fallback: si el .ini está corrupto o en UTF-16, leer del backup UTF-8
     CargarEggsBackup()
     ; Re-guardar al backup para mantenerlo sincronizado
@@ -7751,43 +7785,43 @@ AbrirPanelWebhook(*) {
     }
 
     wg := Gui("+AlwaysOnTop -Caption +ToolWindow")
-    wg.BackColor := colorFondoPrincipal
+    PanelFondoConTema(wg, colorFondoPrincipal)
     webhookGuiRef := wg
     W := 360
 
-    barr := wg.Add("Text", "x0 y0 w" W " h28 Background" colorBarra " Center", Chr(0x1F514) " Webhook Discord")
+    barr := PanelAgregar(wg, "Text", "x0 y0 w" W " h28 Background" colorBarra " Center", Chr(0x1F514) " Webhook Discord")
     barr.SetFont("s11 c" colorTextoBarra " Bold", "Segoe UI Semibold")
     cerrar := (*) => (LimpiarHoverGui(wg), wg.Destroy(), webhookGuiRef := "")
     ConfigurarBarraPanel(barr, cerrar)
     wg.OnEvent("Close", cerrar)
     wg.OnEvent("Escape", cerrar)
 
-    wg.Add("Text", "x12 y36 w" (W - 24) " h14 c" colorTextoPrincipal " Background" colorFondoPrincipal, "URL del webhook:").SetFont("s9", "Segoe UI")
+    PanelAgregar(wg, "Text", "x12 y36 w" (W - 24) " h14 c" colorTextoPrincipal " Background" colorFondoPrincipal, "URL del webhook:").SetFont("s9", "Segoe UI")
     urlEdit := wg.Add("Edit", "x12 y54 w" (W - 24) " h22 Background" colorFondoHistorial " c" colorTextoPrincipal " -E0x200", webhookURL)
     urlEdit.SetFont("s9", "Consolas")
 
-    cbEnable := wg.Add("CheckBox", "x12 y84 w" (W - 24) " h20 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEnabled ? 1 : 0), " Activar envío de notificaciones")
+    cbEnable := PanelAgregar(wg, "CheckBox", "x12 y84 w" (W - 24) " h20 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEnabled ? 1 : 0), " Activar envío de notificaciones")
     cbEnable.SetFont("s10 Bold", "Segoe UI")
 
-    wg.Add("Text", "x12 y112 w" (W - 24) " h14 c" colorTextoPrincipal " Background" colorFondoPrincipal, "Eventos a enviar:").SetFont("s9 Bold", "Segoe UI")
+    PanelAgregar(wg, "Text", "x12 y112 w" (W - 24) " h14 c" colorTextoPrincipal " Background" colorFondoPrincipal, "Eventos a enviar:").SetFont("s9 Bold", "Segoe UI")
 
-    cbInic := wg.Add("CheckBox", "x22 y130 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["iniciado"] ? 1 : 0), " " Chr(0x25B6) " Macro iniciado")
-    cbPar  := wg.Add("CheckBox", "x22 y148 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["parado"] ? 1 : 0), " " Chr(0x23F8) " Macro parado")
-    cbDest := wg.Add("CheckBox", "x22 y166 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["destruccion"] ? 1 : 0), " " Chr(0x26A0) " Modo destrucción activado")
-    cbAlt  := wg.Add("CheckBox", "x22 y184 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["altf4"] ? 1 : 0), " " Chr(0x1F480) " Alt+F4 ejecutado")
-    cbMile := wg.Add("CheckBox", "x22 y202 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["milestone"] ? 1 : 0), " " Chr(0x1F3C6) " Hitos de secuencias")
-    cbSeq  := wg.Add("CheckBox", "x22 y220 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["secuencia"] ? 1 : 0), " " Chr(0x2705) " Cada secuencia completada")
-    cbRes  := wg.Add("CheckBox", "x22 y238 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["resumen"] ? 1 : 0), " " Chr(0x1F4CA) " Resumen periódico (cada 30 min)")
-    cbLogro := wg.Add("CheckBox", "x22 y256 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["logro"] ? 1 : 0), "  Logros desbloqueados")
+    cbInic := PanelAgregar(wg, "CheckBox", "x22 y130 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["iniciado"] ? 1 : 0), " " Chr(0x25B6) " Macro iniciado")
+    cbPar  := PanelAgregar(wg, "CheckBox", "x22 y148 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["parado"] ? 1 : 0), " " Chr(0x23F8) " Macro parado")
+    cbDest := PanelAgregar(wg, "CheckBox", "x22 y166 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["destruccion"] ? 1 : 0), " " Chr(0x26A0) " Modo destrucción activado")
+    cbAlt  := PanelAgregar(wg, "CheckBox", "x22 y184 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["altf4"] ? 1 : 0), " " Chr(0x1F480) " Alt+F4 ejecutado")
+    cbMile := PanelAgregar(wg, "CheckBox", "x22 y202 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["milestone"] ? 1 : 0), " " Chr(0x1F3C6) " Hitos de secuencias")
+    cbSeq  := PanelAgregar(wg, "CheckBox", "x22 y220 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["secuencia"] ? 1 : 0), " " Chr(0x2705) " Cada secuencia completada")
+    cbRes  := PanelAgregar(wg, "CheckBox", "x22 y238 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["resumen"] ? 1 : 0), " " Chr(0x1F4CA) " Resumen periódico (cada 30 min)")
+    cbLogro := PanelAgregar(wg, "CheckBox", "x22 y256 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["logro"] ? 1 : 0), "  Logros desbloqueados")
     for cb in [cbInic, cbPar, cbDest, cbAlt, cbMile, cbSeq, cbRes, cbLogro]
         cb.SetFont("s9", "Segoe UI")
 
-    lblStatus := wg.Add("Text", "x12 y281 w" (W - 24) " h16 c" colorTextoPrincipal " Background" colorFondoPrincipal, "")
+    lblStatus := PanelAgregar(wg, "Text", "x12 y281 w" (W - 24) " h16 c" colorTextoPrincipal " Background" colorFondoPrincipal, "")
     lblStatus.SetFont("s9 Italic", "Segoe UI")
 
     btnW := Round((W - 36) / 2)
-    btnTest := wg.Add("Text", "x12 y303 w" btnW " h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", Chr(0x1F9EA) " Probar")
-    btnSave := wg.Add("Text", "x" (24 + btnW) " y303 w" btnW " h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", Chr(0x1F4BE) " Guardar")
+    btnTest := PanelAgregar(wg, "Text", "x12 y303 w" btnW " h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", Chr(0x1F9EA) " Probar")
+    btnSave := PanelAgregar(wg, "Text", "x" (24 + btnW) " y303 w" btnW " h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", Chr(0x1F4BE) " Guardar")
     for b in [btnTest, btnSave]
         b.SetFont("s10 c" colorBtnTexto " Bold", "Segoe UI")
 
@@ -7831,6 +7865,7 @@ EnviarWebhookForce(titulo, mensaje, colorHex) {
 }
 
 ConfigurarBarraPanel(barra, cerrar) {
+    PanelBarraConTema(barra)
     barra.OnEvent("Click", ArrastrarGenerico.Bind(barra.Gui))
     barra.OnEvent("DoubleClick", cerrar)
 }
@@ -7879,11 +7914,11 @@ AbrirPanelParticulas(*) {
     }
 
     partGui := Gui("+AlwaysOnTop -Caption +ToolWindow")
-    partGui.BackColor := colorFondoPrincipal
+    PanelFondoConTema(partGui, colorFondoPrincipal)
     W := 260
 
     ; Barra superior arrastrable con cierre por doble clic
-    barr := partGui.Add("Text", "x0 y0 w" W " h28 Background" colorBarra " Center +0x200",
+    barr := PanelAgregar(partGui, "Text", "x0 y0 w" W " h28 Background" colorBarra " Center +0x200",
                         "  " Chr(0x2728) "  Partículas")
     barr.SetFont("s10 c" colorTextoBarra " Bold", "Segoe UI Semibold")
     ConfigurarBarraPanel(barr, CerrarPanelParticulas)
@@ -7891,7 +7926,7 @@ AbrirPanelParticulas(*) {
     y := 40
 
     ; Toggle activas
-    chk := partGui.Add("CheckBox", "x16 y" y " w" (W - 32) " h22 c" colorTextoPrincipal " Background" colorFondoPrincipal,
+    chk := PanelAgregar(partGui, "CheckBox", "x16 y" y " w" (W - 32) " h22 c" colorTextoPrincipal " Background" colorFondoPrincipal,
                        " Activar partículas")
     chk.SetFont("s10 Bold", "Segoe UI")
     chk.Value := particulasActivas ? 1 : 0
@@ -7899,8 +7934,8 @@ AbrirPanelParticulas(*) {
     y += 32
 
     ; ── Slider: Cantidad ──
-    partGui.Add("Text", "x16 y" y " w120 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal, "Cantidad").SetFont("s9 Bold", "Segoe UI")
-    lblCant := partGui.Add("Text", "x" (W - 60) " y" y " w44 h18 Right c" colorTextoPrincipal " Background" colorFondoPrincipal, particulasCantidad "%")
+    PanelAgregar(partGui, "Text", "x16 y" y " w120 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal, "Cantidad").SetFont("s9 Bold", "Segoe UI")
+    lblCant := PanelAgregar(partGui, "Text", "x" (W - 60) " y" y " w44 h18 Right c" colorTextoPrincipal " Background" colorFondoPrincipal, particulasCantidad "%")
     lblCant.SetFont("s9", "Segoe UI")
     y += 18
     sldCant := partGui.Add("Slider", "x16 y" y " w" (W - 32) " h22 Range0-200 ToolTip", particulasCantidad)
@@ -7908,8 +7943,8 @@ AbrirPanelParticulas(*) {
     y += 30
 
     ; ── Slider: Velocidad ──
-    partGui.Add("Text", "x16 y" y " w120 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal, "Velocidad").SetFont("s9 Bold", "Segoe UI")
-    lblVel := partGui.Add("Text", "x" (W - 60) " y" y " w44 h18 Right c" colorTextoPrincipal " Background" colorFondoPrincipal, particulasVelocidad "%")
+    PanelAgregar(partGui, "Text", "x16 y" y " w120 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal, "Velocidad").SetFont("s9 Bold", "Segoe UI")
+    lblVel := PanelAgregar(partGui, "Text", "x" (W - 60) " y" y " w44 h18 Right c" colorTextoPrincipal " Background" colorFondoPrincipal, particulasVelocidad "%")
     lblVel.SetFont("s9", "Segoe UI")
     y += 18
     sldVel := partGui.Add("Slider", "x16 y" y " w" (W - 32) " h22 Range0-200 ToolTip", particulasVelocidad)
@@ -7917,8 +7952,8 @@ AbrirPanelParticulas(*) {
     y += 30
 
     ; ── Slider: Tamaño ──
-    partGui.Add("Text", "x16 y" y " w120 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal, "Tamaño").SetFont("s9 Bold", "Segoe UI")
-    lblTam := partGui.Add("Text", "x" (W - 60) " y" y " w44 h18 Right c" colorTextoPrincipal " Background" colorFondoPrincipal, particulasTamano "%")
+    PanelAgregar(partGui, "Text", "x16 y" y " w120 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal, "Tamaño").SetFont("s9 Bold", "Segoe UI")
+    lblTam := PanelAgregar(partGui, "Text", "x" (W - 60) " y" y " w44 h18 Right c" colorTextoPrincipal " Background" colorFondoPrincipal, particulasTamano "%")
     lblTam.SetFont("s9", "Segoe UI")
     y += 18
     sldTam := partGui.Add("Slider", "x16 y" y " w" (W - 32) " h22 Range50-200 ToolTip", particulasTamano)
@@ -7926,8 +7961,8 @@ AbrirPanelParticulas(*) {
     y += 30
 
     ; ── Slider: Opacidad ──
-    partGui.Add("Text", "x16 y" y " w120 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal, "Opacidad").SetFont("s9 Bold", "Segoe UI")
-    lblOpa := partGui.Add("Text", "x" (W - 60) " y" y " w44 h18 Right c" colorTextoPrincipal " Background" colorFondoPrincipal, particulasOpacidad "%")
+    PanelAgregar(partGui, "Text", "x16 y" y " w120 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal, "Opacidad").SetFont("s9 Bold", "Segoe UI")
+    lblOpa := PanelAgregar(partGui, "Text", "x" (W - 60) " y" y " w44 h18 Right c" colorTextoPrincipal " Background" colorFondoPrincipal, particulasOpacidad "%")
     lblOpa.SetFont("s9", "Segoe UI")
     y += 18
     sldOpa := partGui.Add("Slider", "x16 y" y " w" (W - 32) " h22 Range25-200 ToolTip", particulasOpacidad)
@@ -7941,13 +7976,13 @@ AbrirPanelParticulas(*) {
     partGui._lblOpa  := lblOpa
 
     ; Botones inferiores
-    btnAplicar := partGui.Add("Text", "x16 y" y " w110 h32 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
+    btnAplicar := PanelAgregar(partGui, "Text", "x16 y" y " w110 h32 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
                               Chr(0x2714) "  Aplicar")
     btnAplicar.SetFont("s10 Bold", "Segoe UI Semibold")
     btnAplicar.OnEvent("Click", PartBtnAplicar)
     RegistrarHover(btnAplicar, () => colorBotonNormal)
 
-    btnDefecto := partGui.Add("Text", "x" (W - 16 - 110) " y" y " w110 h32 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
+    btnDefecto := PanelAgregar(partGui, "Text", "x" (W - 16 - 110) " y" y " w110 h32 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
                               Chr(0x21BB) "  Por defecto")
     btnDefecto.SetFont("s10 Bold", "Segoe UI Semibold")
     btnDefecto.OnEvent("Click", PartBtnDefecto)
@@ -8046,10 +8081,10 @@ AbrirPanelOptimizacion(*) {
     }
 
     optGui := Gui("+AlwaysOnTop -Caption +ToolWindow")
-    optGui.BackColor := colorFondoPrincipal
+    PanelFondoConTema(optGui, colorFondoPrincipal)
     W := 500   ; dos columnas: panel ancho y compacto en vez de torre de 660px
 
-    barr := optGui.Add("Text", "x0 y0 w" W " h28 Background" colorBarra " Center +0x200",
+    barr := PanelAgregar(optGui, "Text", "x0 y0 w" W " h28 Background" colorBarra " Center +0x200",
                        "  " Chr(0x2699) "  Optimización")
     barr.SetFont("s10 c" colorTextoBarra " Bold", "Segoe UI Semibold")
     ConfigurarBarraPanel(barr, CerrarPanelOptimizacion)
@@ -8074,28 +8109,28 @@ AbrirPanelOptimizacion(*) {
         val := OptGetValor(t.var)
         tx := 16 + Mod(i - 1, 2) * 242
         ty := 38 + ((i - 1) // 2) * 42
-        chk := optGui.Add("CheckBox", "x" tx " y" ty " w226 h20 c" colorTextoPrincipal " Background" colorFondoPrincipal,
+        chk := PanelAgregar(optGui, "CheckBox", "x" tx " y" ty " w226 h20 c" colorTextoPrincipal " Background" colorFondoPrincipal,
                           " " t.label)
         chk.SetFont("s9 Bold", "Segoe UI")
         chk.Value := val ? 1 : 0
         varName := t.var
         chk.OnEvent("Click", OptToggleCallback.Bind(varName))
 
-        optGui.Add("Text", "x" (tx + 16) " y" (ty + 20) " w210 h14 c" colorBarra " Background" colorFondoPrincipal, t.desc)
+        PanelAgregar(optGui, "Text", "x" (tx + 16) " y" (ty + 20) " w210 h14 c" colorBarra " Background" colorFondoPrincipal, t.desc)
             .SetFont("s7", "Segoe UI")
     }
     y := 38 + ((toggles.Length + 1) // 2) * 42 + 4
 
-    sep := optGui.Add("Text", "x16 y" y " w" (W - 32) " h1 Background" colorBarra, "")
+    sep := PanelAgregar(optGui, "Text", "x16 y" y " w" (W - 32) " h1 Background" colorBarra, "")
     y += 8
 
-    btnTodoOn := optGui.Add("Text", "x16 y" y " w150 h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
+    btnTodoOn := PanelAgregar(optGui, "Text", "x16 y" y " w150 h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
                             Chr(0x2714) " Todo ON")
     btnTodoOn.SetFont("s9 Bold", "Segoe UI Semibold")
     btnTodoOn.OnEvent("Click", OptTodoOn)
     RegistrarHover(btnTodoOn, () => colorBotonNormal)
 
-    btnTodoOff := optGui.Add("Text", "x" (W - 16 - 150) " y" y " w150 h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
+    btnTodoOff := PanelAgregar(optGui, "Text", "x" (W - 16 - 150) " y" y " w150 h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
                              Chr(0x2716) " Todo OFF")
     btnTodoOff.SetFont("s9 Bold", "Segoe UI Semibold")
     btnTodoOff.OnEvent("Click", OptTodoOff)
@@ -8103,9 +8138,9 @@ AbrirPanelOptimizacion(*) {
     y += 38
 
     ; ── Extra: efectos de acción (movido desde Personalización) ──
-    optGui.Add("Text", "x16 y" y " w" (W - 32) " h1 Background" colorBarra, "")
+    PanelAgregar(optGui, "Text", "x16 y" y " w" (W - 32) " h1 Background" colorBarra, "")
     y += 8
-    btnEfOpt := optGui.Add("Text", "x16 y" y " w" (W-32) " h30 +0x201 Background" (efectosAccionActivos ? colorBarra : colorBotonNormal) " c" colorBtnTexto " Center",
+    btnEfOpt := PanelAgregar(optGui, "Text", "x16 y" y " w" (W-32) " h30 +0x201 Background" (efectosAccionActivos ? colorBarra : colorBotonNormal) " c" colorBtnTexto " Center",
         (efectosAccionActivos ? Chr(0x2714) : Chr(0x2716)) " Efectos de acción")
     btnEfOpt.SetFont("s9 Bold", "Segoe UI Semibold")
     btnEfOpt.OnEvent("Click", (*) => (ToggleEfectosAccion(), SetTimer(() => (CerrarPanelOptimizacion(), AbrirPanelOptimizacion()), -1)))
@@ -8349,43 +8384,43 @@ AbrirTutorial(*) {
     tutPagina := 1
     tutGui := Gui("+AlwaysOnTop -Caption +ToolWindow")
     tutGuiVisible := true   ; marcar YA (antes de cualquier paso que pueda fallar)
-    tutGui.BackColor := colorFondoPrincipal
+    PanelFondoConTema(tutGui, colorFondoPrincipal)
     tutGui.OnEvent("Escape", CerrarTutorial)
     tutGui.OnEvent("Close", CerrarTutorial)
     W := 460
 
     ; Barra superior (arrastrar / cerrar)
-    barr := tutGui.Add("Text", "x0 y0 w" W " h32 Background" colorBarra " Center +0x200",
+    barr := PanelAgregar(tutGui, "Text", "x0 y0 w" W " h32 Background" colorBarra " Center +0x200",
                        "  " Chr(0x1F4D6) "  Tutorial — AFK Smart")
     barr.SetFont("s11 c" colorTextoBarra " Bold", "Segoe UI Semibold")
     ConfigurarBarraPanel(barr, CerrarTutorial)
 
 
     ; Título de página (icono + texto)
-    lblTit := tutGui.Add("Text", "x20 y44 w" (W - 40) " h26 Background" colorFondoPrincipal " c" colorTextoPrincipal)
+    lblTit := PanelAgregar(tutGui, "Text", "x20 y44 w" (W - 40) " h26 Background" colorFondoPrincipal " c" colorTextoPrincipal)
     lblTit.SetFont("s13 Bold", "Segoe UI Semibold")
 
     ; Línea separadora
-    tutGui.Add("Text", "x20 y72 w" (W - 40) " h1 Background" colorBarra, "")
+    PanelAgregar(tutGui, "Text", "x20 y72 w" (W - 40) " h1 Background" colorBarra, "")
 
     ; Cuerpo de la página
-    lblTxt := tutGui.Add("Text", "x20 y82 w" (W - 40) " h268 Background" colorFondoPrincipal " c" colorTextoPrincipal)
+    lblTxt := PanelAgregar(tutGui, "Text", "x20 y82 w" (W - 40) " h268 Background" colorFondoPrincipal " c" colorTextoPrincipal)
     lblTxt.SetFont("s10", "Segoe UI")
 
     ; Separador inferior
-    tutGui.Add("Text", "x20 y356 w" (W - 40) " h1 Background" colorBarra, "")
+    PanelAgregar(tutGui, "Text", "x20 y356 w" (W - 40) " h1 Background" colorBarra, "")
 
     ; Navegación
-    btnPrev := tutGui.Add("Text", "x20 y366 w130 h32 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
+    btnPrev := PanelAgregar(tutGui, "Text", "x20 y366 w130 h32 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
                           Chr(0x25C0) "  Anterior")
     btnPrev.SetFont("s10 Bold", "Segoe UI Semibold")
     btnPrev.OnEvent("Click", (*) => TutorialNav(-1))
     RegistrarHover(btnPrev, () => colorBotonNormal)
 
-    lblCount := tutGui.Add("Text", "x150 y372 w" (W - 300) " h20 +0x201 Background" colorFondoPrincipal " c" colorTextoPrincipal " Center")
+    lblCount := PanelAgregar(tutGui, "Text", "x150 y372 w" (W - 300) " h20 +0x201 Background" colorFondoPrincipal " c" colorTextoPrincipal " Center")
     lblCount.SetFont("s10 Bold", "Segoe UI")
 
-    btnNext := tutGui.Add("Text", "x" (W - 20 - 130) " y366 w130 h32 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
+    btnNext := PanelAgregar(tutGui, "Text", "x" (W - 20 - 130) " y366 w130 h32 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
                           "Siguiente  " Chr(0x25B6))
     btnNext.SetFont("s10 Bold", "Segoe UI Semibold")
     btnNext.OnEvent("Click", (*) => TutorialNav(1))
@@ -8439,8 +8474,11 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
-    { ico: Chr(0x2699), tit: "MacroSmart v50.5.5",
-      txt: "El selector agrupa los giros rápidos de la rueda y libera los recursos gráficos de las tarjetas si falla una vista previa." },
+    { ico: Chr(0x1F6E0), tit: "MacroSmart v50.6.1",
+      txt: "El selector agrupa los giros de rueda y dibuja las miniaturas fuera del repintado de Windows. La animación al pasar el ratón vuelve al dejar de desplazar la lista. El macro corrige la ruta de los watchdog antiguos." },
+
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6",
+      txt: "La transición de color llega a Estadísticas, Logros, Personalización, sus editores, Webhook, Tutorial, Parches, Actualizador y el modo mini. El selector suaviza el cambio de la cabecera al desplazarse. Llegan 10 temas públicos y 3 secretos con pistas en Logros." },
 
     { ico: Chr(0x1F5C2), tit: "MacroSmart v50.5.4",
       txt: "Las tres galerías se reúnen en un único selector de edición por tema. El grafo incluye la versión del macro y las zonas de detección de píxeles de TCT y SP." },
@@ -8724,37 +8762,37 @@ AbrirParches(*) {
     parchesPagina := 1
     parchesGui := Gui("+AlwaysOnTop -Caption +ToolWindow")
     parchesGuiVisible := true
-    parchesGui.BackColor := colorFondoPrincipal
+    PanelFondoConTema(parchesGui, colorFondoPrincipal)
     parchesGui.OnEvent("Escape", CerrarParches)
     parchesGui.OnEvent("Close", CerrarParches)
     W := 400
 
-    barr := parchesGui.Add("Text", "x0 y0 w" W " h32 Background" colorBarra " Center +0x200",
+    barr := PanelAgregar(parchesGui, "Text", "x0 y0 w" W " h32 Background" colorBarra " Center +0x200",
                        "  " Chr(0x1F4CB) "  Parches — MacroSmart")
     barr.SetFont("s11 c" colorTextoBarra " Bold", "Segoe UI Semibold")
     ConfigurarBarraPanel(barr, CerrarParches)
 
 
-    lblTit := parchesGui.Add("Text", "x20 y44 w" (W - 40) " h26 Background" colorFondoPrincipal " c" colorTextoPrincipal)
+    lblTit := PanelAgregar(parchesGui, "Text", "x20 y44 w" (W - 40) " h26 Background" colorFondoPrincipal " c" colorTextoPrincipal)
     lblTit.SetFont("s13 Bold", "Segoe UI Semibold")
 
-    parchesGui.Add("Text", "x20 y72 w" (W - 40) " h1 Background" colorBarra, "")
+    PanelAgregar(parchesGui, "Text", "x20 y72 w" (W - 40) " h1 Background" colorBarra, "")
 
-    lblTxt := parchesGui.Add("Text", "x20 y82 w" (W - 40) " h188 Background" colorFondoPrincipal " c" colorTextoPrincipal)
+    lblTxt := PanelAgregar(parchesGui, "Text", "x20 y82 w" (W - 40) " h188 Background" colorFondoPrincipal " c" colorTextoPrincipal)
     lblTxt.SetFont("s10", "Segoe UI")
 
-    parchesGui.Add("Text", "x20 y276 w" (W - 40) " h1 Background" colorBarra, "")
+    PanelAgregar(parchesGui, "Text", "x20 y276 w" (W - 40) " h1 Background" colorBarra, "")
 
-    btnPrev := parchesGui.Add("Text", "x20 y286 w120 h30 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
+    btnPrev := PanelAgregar(parchesGui, "Text", "x20 y286 w120 h30 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
                           Chr(0x25C0) "  Anterior")
     btnPrev.SetFont("s10 Bold", "Segoe UI Semibold")
     btnPrev.OnEvent("Click", (*) => ParchesNav(-1))
     RegistrarHover(btnPrev, () => colorBotonNormal)
 
-    lblCount := parchesGui.Add("Text", "x140 y292 w" (W - 280) " h20 +0x201 Background" colorFondoPrincipal " c" colorTextoPrincipal " Center")
+    lblCount := PanelAgregar(parchesGui, "Text", "x140 y292 w" (W - 280) " h20 +0x201 Background" colorFondoPrincipal " c" colorTextoPrincipal " Center")
     lblCount.SetFont("s10 Bold", "Segoe UI")
 
-    btnNext := parchesGui.Add("Text", "x" (W - 20 - 120) " y286 w120 h30 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
+    btnNext := PanelAgregar(parchesGui, "Text", "x" (W - 20 - 120) " y286 w120 h30 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
                           "Siguiente  " Chr(0x25B6))
     btnNext.SetFont("s10 Bold", "Segoe UI Semibold")
     btnNext.OnEvent("Click", (*) => ParchesNav(1))
@@ -8815,8 +8853,7 @@ AbrirPanelTemas(*) {
     temaGui.BackColor := colorFondoPrincipal
     temaGui.SetFont("s9 c" colorTextoPrincipal, "Segoe UI")
     temaCardData := Map()
-    temaPanel := {filas:[], resultados:[], offset:0, offsetPendiente:0, maxOffset:0,
-        deltaRueda:0, scrollProgramado:false,
+    temaPanel := {filas:[], resultados:[], offset:0, rueda:0, ultimoScroll:0,
         favoritos:CargarTemasFavoritos(IniRead(configPath, "Tema", "Favoritos", "")), soloFavoritos:false}
 
     barra := temaGui.Add("Text", "x0 y0 w" ancho " h28 +0x201 +0x04000000 Background" colorBarra " c" colorTextoBarra, "Temas")
@@ -8830,13 +8867,12 @@ AbrirPanelTemas(*) {
     temaPanel.azar.OnEvent("Click", AlternarTemaAleatorio)
     ActualizarBotonTemaAleatorio()
 
-    semilla := {tema: temas[temaActual], nombre: temas[temaActual].nombre}
     loop 5 {
         fila := A_Index
         y := 32 + (fila - 1) * 41
-        tarjeta := temaGui.Add("Text", "x7 y" y " w250 h38 +0x201 Hidden", "")
+        tarjeta := temaGui.Add("Picture", "x7 y" y " w250 h38 +0x100 Hidden")
         tarjeta.OnEvent("Click", ElegirFilaTema.Bind(fila))
-        InstalarSubclassTemaCard(tarjeta, semilla, false)
+        temaCardData[tarjeta.Hwnd] := {hbm:0, sucia:true, hovered:false, ultimoDibujo:0}
         temaPanel.filas.Push({tarjeta:tarjeta, entrada:0})
     }
     temaPanel.vacio := temaGui.Add("Text", "x14 y95 w236 h54 +0x200 Center Hidden", "Marca una estrella para guardar un favorito.")
@@ -8860,6 +8896,7 @@ AbrirPanelTemas(*) {
         RedondearControl(boton, 5)
     }
     OnMessage(0x20A, ManejarScrollTema)
+    SetTimer(RefrescarTarjetasTemas, 40)
 }
 
 HitTestBarraTemas(wParam, lParam, msg, hwnd) {
@@ -8890,13 +8927,14 @@ DobleClicBarraTemas(wParam, lParam, msg, hwnd) {
 }
 
 CerrarPanelTemas(*) {
+    Critical("On")
     global temaGui, temaGuiVisible, configPath, temaCardData, temaPanel
     temaGuiVisible := false
+    SetTimer(AnimarColorPanelTemas, 0)
+    SetTimer(RefrescarTarjetasTemas, 0)
     OnMessage(0x84, HitTestBarraTemas, 0)
     OnMessage(0xA3, DobleClicBarraTemas, 0)
     OnMessage(0x20A, ManejarScrollTema, 0)
-    SetTimer(AplicarScrollTemas, 0)
-    SetTimer(ActualizarPanelTemas, 0)
     if IsObject(temaGui) {
         try {
             temaGui.GetPos(&x, &y)
@@ -8905,6 +8943,10 @@ CerrarPanelTemas(*) {
         }
         try LimpiarHoverGui(temaGui)
         temaGui.Destroy()
+    }
+    for hwnd, datos in temaCardData {
+        if datos.hbm
+            DllCall("DeleteObject", "Ptr", datos.hbm)
     }
     temaGui := "", temaCardData := Map(), temaPanel := 0
 }
@@ -8973,7 +9015,8 @@ EtiquetaVisibleTema(nombre) {
         "Atlas Hundido", "🐋 Atlas Hundido",
         "Corona de Polen", "👑 Corona de Polen"
     )
-    return etiquetas.Get(nombre, nombre)
+    static nuevas := Map("Sol Negro", "🌑 Sol Negro", "Leviatán", "🐉 Leviatán", "Estrella Rota", "💫 Estrella Rota")
+    return nuevas.Get(nombre, etiquetas.Get(nombre, nombre))
 }
 
 ResultadosSelectorTemas(catalogo, favoritos, soloFavoritos) {
@@ -8999,7 +9042,9 @@ AlternarFiltroFavoritos(*) {
 }
 
 ElegirFilaTema(numero, tarjeta, *) {
-    global temaPanel
+    global temaPanel, temaGuiVisible, temaCardData
+    if !temaGuiVisible || !IsObject(temaPanel) || temaCardData[tarjeta.Hwnd].sucia
+        return
     entrada := temaPanel.filas[numero].entrada
     if !IsObject(entrada)
         return
@@ -9032,30 +9077,15 @@ AlternarTemaFavorito(entrada) {
 }
 
 ActualizarPanelTemas(reiniciar := false, *) {
-    global temaGuiVisible, temaPanel, temas
-    estadoCritico := Critical("On")
-    try {
-        if !temaGuiVisible
-            return
-        panel := temaPanel
-        panel.resultados := ResultadosSelectorTemas(temas, panel.favoritos, panel.soloFavoritos)
-        panel.maxOffset := Max(0, panel.resultados.Length - panel.filas.Length)
-        if reiniciar {
-            panel.offsetPendiente := 0
-            panel.deltaRueda := 0
-        } else {
-            panel.offsetPendiente := Min(panel.offsetPendiente, panel.maxOffset)
-        }
-        MostrarFilasTemas(panel)
-    } finally {
-        Critical(estadoCritico)
-    }
-}
-
-MostrarFilasTemas(panel) {
-    global temas, temaActual, temaCardData
-    panel.offset := panel.offsetPendiente
+    Critical("On")
+    global temaGuiVisible, temaPanel, temas, temaActual, temaCardData
+    if !temaGuiVisible
+        return
+    panel := temaPanel
+    panel.resultados := ResultadosSelectorTemas(temas, panel.favoritos, panel.soloFavoritos)
     total := panel.resultados.Length
+    maximo := Max(0, total - panel.filas.Length)
+    panel.offset := reiniciar ? 0 : Min(panel.offset, maximo)
     for i, fila in panel.filas {
         indice := panel.offset + i
         if indice > total {
@@ -9063,30 +9093,27 @@ MostrarFilasTemas(panel) {
             fila.tarjeta.Visible := false
             continue
         }
-        entrada := panel.resultados[indice]
-        fila.entrada := entrada
-        hwnd := fila.tarjeta.Hwnd
-        datos := temaCardData[hwnd]
-        datos.tema := entrada.tema
-        datos.nombre := EtiquetaVisibleTema(entrada.nombre)
-        datos.esActivo := entrada.idx = temaActual
-        datos.favorito := entrada.favorito
-        fila.tarjeta.Visible := true
-        DllCall("InvalidateRect", "Ptr", hwnd, "Ptr", 0, "Int", 0)
+        fila.entrada := panel.resultados[indice]
+        datos := temaCardData[fila.tarjeta.Hwnd]
+        datos.tema := fila.entrada.tema
+        datos.nombre := EtiquetaVisibleTema(fila.entrada.nombre)
+        datos.esActivo := fila.entrada.idx = temaActual
+        datos.favorito := fila.entrada.favorito
+        datos.sucia := true
     }
     panel.vacio.Visible := total = 0
     AplicarTemaAlPanelTemas(total ? panel.resultados[panel.offset + 1].tema : temas[temaActual])
 }
 
-AplicarScrollTemas() {
+DesplazarPanelTemas(paso, *) {
     global temaGuiVisible, temaPanel
-    Critical("On")
     if !temaGuiVisible
         return
-    panel := temaPanel
-    panel.scrollProgramado := false
-    if (panel.offsetPendiente != panel.offset)
-        MostrarFilasTemas(panel)
+    anterior := temaPanel.offset
+    maximo := Max(0, temaPanel.resultados.Length - temaPanel.filas.Length)
+    temaPanel.offset := Max(0, Min(anterior + paso, maximo))
+    if (anterior != temaPanel.offset)
+        ActualizarPanelTemas()
 }
 
 ManejarScrollTema(wParam, lParam, msg, hwnd) {
@@ -9097,27 +9124,28 @@ ManejarScrollTema(wParam, lParam, msg, hwnd) {
     x := x >= 0x8000 ? x - 0x10000 : x, y := y >= 0x8000 ? y - 0x10000 : y
     temaGui.GetPos(&gx, &gy, &gw, &gh)
     if (x < gx || x >= gx + gw || y < gy || y >= gy + gh)
-        return  ; La rueda fuera del selector se procesa normalmente.
-
-    panel := temaPanel
+        return
     delta := (wParam >> 16) & 0xFFFF
-    panel.deltaRueda += delta >= 0x8000 ? delta - 0x10000 : delta
-    ; Conserva las fracciones de un paso de las ruedas de alta resolución.
-    pasos := Integer(panel.deltaRueda / 120)
-    panel.deltaRueda -= pasos * 120
-    panel.offsetPendiente := Max(0, Min(panel.offsetPendiente - pasos, panel.maxOffset))
-    ; Agrupa los giros rápidos sin reconstruir el catálogo dentro de WM_MOUSEWHEEL.
-    if (!panel.scrollProgramado && panel.offsetPendiente != panel.offset) {
-        panel.scrollProgramado := true
-        SetTimer(AplicarScrollTemas, -16)
-    }
+    temaPanel.rueda += delta >= 0x8000 ? 0x10000 - delta : -delta
     return 0
 }
 
 AplicarTemaAlPanelTemas(tema) {
-    global temaGui, temaPanel, hoverActual, hoverBreathBase
-    if (temaPanel.HasProp("paleta") && temaPanel.paleta = tema)
+    global temaPanel
+    if !temaPanel.HasProp("paleta") {
+        PintarColorPanelTemas(tema)
         return
+    }
+    if temaPanel.HasProp("transDestino") && temaPanel.transDestino = tema
+        return
+    temaPanel.transOrigen := temaPanel.paleta
+    temaPanel.transDestino := tema
+    temaPanel.transInicio := A_TickCount
+    SetTimer(AnimarColorPanelTemas, 20)
+}
+
+PintarColorPanelTemas(tema) {
+    global temaGui, temaPanel, hoverActual, hoverBreathBase
     temaPanel.paleta := tema
     temaGui.BackColor := tema.fondo
     temaPanel.barra.Opt("Background" tema.barra " c" tema.textoBarra)
@@ -9125,8 +9153,6 @@ AplicarTemaAlPanelTemas(tema) {
     estilo := "Background" tema.barra " c" tema.textoBarra
     for boton in [temaPanel.azar, temaPanel.filtro] {
         boton.Opt(estilo)
-        AplicarRegion(boton, false)
-        InvalidarEsquinasEnPadre(boton, false)
         if (boton = hoverActual)
             hoverActual := "", hoverBreathBase := ""
     }
@@ -9194,7 +9220,21 @@ ElegirTema(entry) {
     ToolTip("Tema: " (secretoNuevo != "" ? EtiquetaVisibleTema(secretoNuevo) " desbloqueado" : EtiquetaVisibleTema(entry.nombre)))
     SetTimer(() => ToolTip(), -900)
     ; Actualizar el panel 160ms después (asíncrono, no bloquea el hilo)
-    SetTimer(ActualizarPanelTemas, -160)
+    SetTimer(() => ActualizarPanelTemas(), -160)
+}
+
+RutasSecretosNuevos() {
+    static rutas := [
+        {nombre:"Sol Negro",clave:"solNegro",primero:"Alba",segundo:"Noche",tercero:"Ascua"},
+        {nombre:"Leviatán",clave:"leviatan",primero:"Sal Marina",segundo:"Océano",tercero:"Submarino"},
+        {nombre:"Estrella Rota",clave:"estrellaRota",primero:"Tinta Azul",segundo:"Noche",tercero:"Obsidiana"}
+    ]
+    return rutas
+}
+
+SecretosNuevos() {
+    static secretos := Map()
+    return secretos
 }
 
 ComprobarSecretosTemas(nombre) {
@@ -9222,6 +9262,17 @@ ComprobarSecretosTemas(nombre) {
         IniWrite(1, configPath, "EggCoronaPolen", "Desbloqueado")
         eggCoronaPolenDesbloqueado := true
         secreto := "Corona de Polen", tinta := "F7DE81"
+    }
+    if secreto = "" {
+        nuevos := SecretosNuevos()
+        for ruta in RutasSecretosNuevos() {
+            if !nuevos.Get(ruta.clave, false) && penultimo = ruta.primero && anterior = ruta.segundo && nombre = ruta.tercero {
+                IniWrite(1, configPath, "SecretosTemas", ruta.clave)
+                nuevos[ruta.clave] := true
+                secreto := ruta.nombre, tinta := "FFD294"
+                break
+            }
+        }
     }
     penultimo := anterior, anterior := nombre
     if (secreto != "") {
@@ -9563,123 +9614,79 @@ global temaCardData := Map()       ; hwnd -> { tema, nombre, esActivo, esSecreto
 ; UN solo callback compartido por todas las cards y todas las aperturas del panel.
 ; Antes se creaba un CallbackCreate por card (~65) en CADA apertura sin liberarlos
 ; nunca → fuga acumulativa que terminaba crasheando el macro al cambiar mucho de tema.
-global temaCardCb := 0
-
-InstalarSubclassTemaCard(btn, entry, esActivo) {
-    global temaCardData, temaCardCb
-    temaCardData[btn.Hwnd] := {
-        tema: entry.tema,
-        nombre: entry.nombre,
-        esActivo: esActivo,
-        favorito: false,
-        hovered: false
-    }
-    if (!temaCardCb)
-        temaCardCb := CallbackCreate(TemaCardSubclassProc, "F", 6)
-    DllCall("Comctl32.dll\SetWindowSubclass", "Ptr", btn.Hwnd, "Ptr", temaCardCb, "Ptr", 14, "Ptr", 0)
-}
-
-TemaCardSubclassProc(hWnd, uMsg, wParam, lParam, idSubclass, refData) {
-    static WM_PAINT := 0x000F, WM_ERASEBKGND := 0x0014
-    static WM_MOUSEMOVE := 0x0200, WM_MOUSELEAVE := 0x02A3
-    if (uMsg = WM_ERASEBKGND)
-        return 1
-    if (uMsg = WM_MOUSEMOVE) {
-        global temaCardData
-        data := temaCardData.Get(hWnd, "")
-        if (IsObject(data) && !data.hovered) {
-            data.hovered := true
-            DllCall("InvalidateRect", "Ptr", hWnd, "Ptr", 0, "Int", 1)
-            tme := Buffer(A_PtrSize = 8 ? 24 : 16, 0)
-            NumPut("UInt", tme.Size, tme, 0)
-            NumPut("UInt", 0x02, tme, 4)
-            NumPut("Ptr", hWnd, tme, 8)
-            DllCall("TrackMouseEvent", "Ptr", tme)
-        }
-    }
-    if (uMsg = WM_MOUSELEAVE) {
-        global temaCardData
-        data := temaCardData.Get(hWnd, "")
-        if (IsObject(data) && data.hovered) {
-            data.hovered := false
-            DllCall("InvalidateRect", "Ptr", hWnd, "Ptr", 0, "Int", 1)
-        }
-    }
-    if (uMsg = WM_PAINT) {
-        global temaCardData
-        ps := Buffer(72, 0)
-        hdc := DllCall("BeginPaint", "Ptr", hWnd, "Ptr", ps, "Ptr")
-        if (hdc) {
-            try {
-                rc := Buffer(16, 0)
-                DllCall("GetClientRect", "Ptr", hWnd, "Ptr", rc)
-                w := NumGet(rc, 8, "Int")
-                h := NumGet(rc, 12, "Int")
-                data := temaCardData.Get(hWnd, "")
-                if (IsObject(data))
-                    PintarTemaCard(hdc, w, h, data)
-            } catch Error as err {
-                ManejarErrorGlobal(err, "Return")
-            } finally {
-                DllCall("EndPaint", "Ptr", hWnd, "Ptr", ps)
-            }
-        }
-        return 0
-    }
-    return DllCall("Comctl32.dll\DefSubclassProc", "Ptr", hWnd, "UInt", uMsg, "Ptr", wParam, "Ptr", lParam, "Ptr")
-}
-
-PintarTemaCard(hdc, w, h, data) {
-    if (w <= 0 || h <= 0)
+RefrescarTarjetasTemas() {
+    Critical("On")
+    global temaGuiVisible, temaPanel, temaCardData, optLogoGiratorio
+    if !temaGuiVisible
         return
-    fondoHex := data.hovered ? AclararHex(data.tema.fondo, 0.12) : data.tema.fondo
-    bgr := HexToBGR(fondoHex)
-    rc := Buffer(16, 0)
-    NumPut("Int", w, rc, 8)
-    NumPut("Int", h, rc, 12)
+    panel := temaPanel
+    ahora := A_TickCount
+    ; Los deltas parciales del trackpad se guardan para el siguiente tick.
+    pasos := (panel.rueda < 0 ? -1 : 1) * (Abs(panel.rueda) // 120)
+    if pasos {
+        panel.rueda -= pasos * 120
+        panel.ultimoScroll := ahora
+        DesplazarPanelTemas(pasos)
+    }
 
-    memDC := DllCall("CreateCompatibleDC", "Ptr", hdc, "Ptr")
-    if !memDC
-        return
-    hbm := 0, oldBmp := 0
-    try {
-        hbm := DllCall("CreateCompatibleBitmap", "Ptr", hdc, "Int", w, "Int", h, "Ptr")
-        if !hbm
-            return
-        oldBmp := DllCall("SelectObject", "Ptr", memDC, "Ptr", hbm, "Ptr")
-        if (!oldBmp || oldBmp = -1)
-            return
-        brushBg := DllCall("CreateSolidBrush", "UInt", bgr, "Ptr")
-        if !brushBg
-            return
+    MouseGetPos(, , , &control, 2)
+    for fila in panel.filas {
+        if !IsObject(fila.entrada)
+            continue
+        tarjeta := fila.tarjeta
+        hwnd := tarjeta.Hwnd
+        datos := temaCardData[hwnd]
+        encima := hwnd = control
+        animar := encima && optLogoGiratorio && ahora - panel.ultimoScroll >= 150
+        if (!datos.sucia && encima = datos.hovered && !(animar && ahora - datos.ultimoDibujo >= 80))
+            continue
+        datos.hovered := encima
+        datos.ultimoDibujo := ahora
+        nuevo := 0
         try {
-            DllCall("FillRect", "Ptr", memDC, "Ptr", rc, "Ptr", brushBg)
-        } finally {
-            DllCall("DeleteObject", "Ptr", brushBg)
+            rect := Buffer(16, 0)
+            if DllCall("GetClientRect", "Ptr", hwnd, "Ptr", rect, "Int")
+                nuevo := BitmapTarjetaTema(NumGet(rect, 8, "Int"), NumGet(rect, 12, "Int"), datos, animar ? ahora / 1000 : 0)
+        } catch Error as err {
+            ManejarErrorGlobal(err, "Return")
         }
-
-        g := 0
-        if !DllCall("gdiplus\GdipCreateFromHDC", "Ptr", memDC, "Ptr*", &g) {
-            try {
-                DibujarContenidoTemaCard(g, w, h, data, fondoHex)
-            } finally {
-                DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
-            }
+        anterior := datos.hbm
+        if EditorTemaCambiarBitmap(tarjeta, nuevo, &anterior) {
+            datos.hbm := anterior
+            tarjeta.Visible := true
+            datos.sucia := false
         }
-        DllCall("BitBlt", "Ptr", hdc, "Int", 0, "Int", 0, "Int", w, "Int", h, "Ptr", memDC, "Int", 0, "Int", 0, "UInt", 0x00CC0020)
-    } finally {
-        if (oldBmp && oldBmp != -1)
-            DllCall("SelectObject", "Ptr", memDC, "Ptr", oldBmp)
-        if hbm
-            DllCall("DeleteObject", "Ptr", hbm)
-        DllCall("DeleteDC", "Ptr", memDC)
     }
 }
 
-DibujarContenidoTemaCard(g, w, h, data, fondoHex) {
-    global optLogoGiratorio
+BitmapTarjetaTema(w, h, data, tiempo) {
+    if (w < 1 || h < 1)
+        return 0
+    fondo := data.hovered ? AclararHex(data.tema.fondo, 0.12) : data.tema.fondo
+    argb := 0xFF000000 | Integer("0x" fondo)
+    bmp := 0, g := 0, hbm := 0
+    if DllCall("gdiplus\GdipCreateBitmapFromScan0", "Int", w, "Int", h, "Int", 0,
+        "Int", 0x26200A, "Ptr", 0, "Ptr*", &bmp)
+        return 0
+    try {
+        if DllCall("gdiplus\GdipGetImageGraphicsContext", "Ptr", bmp, "Ptr*", &g)
+            return 0
+        DllCall("gdiplus\GdipGraphicsClear", "Ptr", g, "UInt", argb)
+        DibujarTarjetaTema(g, w, h, data, fondo, tiempo)
+        DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
+        g := 0
+        DllCall("gdiplus\GdipCreateHBITMAPFromBitmap", "Ptr", bmp, "Ptr*", &hbm, "UInt", argb)
+        return hbm
+    } finally {
+        if g
+            DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
+        DllCall("gdiplus\GdipDisposeImage", "Ptr", bmp)
+    }
+}
+
+DibujarTarjetaTema(g, w, h, data, fondoHex, tiempo) {
     tema := data.tema
-    DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", g, "Int", 4)
+    DllCall("gdiplus\GdipSetSmoothingMode",     "Ptr", g, "Int", 4)
     DllCall("gdiplus\GdipSetTextRenderingHint", "Ptr", g, "Int", 4)
 
     ; ── 2. Stripe de acento a la izquierda (más gruesa si está activo) ──
@@ -9737,37 +9744,30 @@ DibujarContenidoTemaCard(g, w, h, data, fondoHex) {
     }
 
     ; ── 4. Swatches (barra, boton, hover) ──
-    try {
-        nombreArte := NombreEmblemaTema(tema)
-        if (!data.HasProp("nombreArte") || data.nombreArte != nombreArte) {
-            data.nombreArte := nombreArte
-            data.modeloArte := ModeloEmblema(nombreArte)
-            data.arte := 0
-            data.claveArte := ""
-        }
-        if IsObject(data.modeloArte) {
-            paletaArte := PaletaEmblemaTema(tema, data.modeloArte)
-            clave := nombreArte "|" paletaArte
-            if (data.claveArte != clave) {
-                data.claveArte := clave
-                data.arte := 0
-                data.arte := EmblemaTema(data.modeloArte, paletaArte)
-            }
-            if IsObject(data.arte) {
-                estadoArte := 0
-                DllCall("gdiplus\GdipSaveGraphics", "Ptr", g, "UInt*", &estadoArte)
-                try {
-                    ladoArte := Min(h-3, totalSw)
-                    DllCall("gdiplus\GdipTranslateWorldTransform", "Ptr", g, "Float", swStartX+(totalSw-ladoArte)/2, "Float", -1, "Int", 0)
-                    data.arte.Pintar(g, ladoArte, ladoArte, data.hovered && optLogoGiratorio ? A_TickCount / 1000 : 0)
-                } finally {
-                    DllCall("gdiplus\GdipRestoreGraphics", "Ptr", g, "UInt", estadoArte)
-                }
-            }
-        }
-    } catch Error as err {
+    nombreArte := NombreEmblemaTema(tema)
+    if (!data.HasProp("nombreArte") || data.nombreArte != nombreArte) {
+        data.modeloArte := ModeloEmblema(nombreArte)
+        data.nombreArte := nombreArte
         data.arte := 0
-        ManejarErrorGlobal(err, "Return")
+    }
+    if IsObject(data.modeloArte) {
+        paletaArte := PaletaEmblemaTema(tema, data.modeloArte)
+        try {
+            if (!data.HasProp("arte") || !IsObject(data.arte) || data.arte.clave != (nombreArte "|" paletaArte))
+                data.arte := EmblemaTema(data.modeloArte, paletaArte)
+            estadoArte := 0
+            DllCall("gdiplus\GdipSaveGraphics", "Ptr", g, "UInt*", &estadoArte)
+            try {
+                ladoArte := Min(h-3, totalSw)
+                DllCall("gdiplus\GdipTranslateWorldTransform", "Ptr", g, "Float", swStartX+(totalSw-ladoArte)/2, "Float", -1, "Int", 0)
+                data.arte.Pintar(g, ladoArte, ladoArte, tiempo)
+            } finally {
+                DllCall("gdiplus\GdipRestoreGraphics", "Ptr", g, "UInt", estadoArte)
+            }
+        } catch Error as err {
+            data.arte := 0
+            ManejarErrorGlobal(err, "Return")
+        }
     }
     for i, swHex in swatches {
         rS := Integer("0x" SubStr(swHex, 1, 2))
@@ -9855,14 +9855,6 @@ TransicionTema(tema, guardar := true) {
     if (temaEnTransicion)
         return
 
-
-    ; Si estamos en mini mode, aplicar tema al mini sin tocar el macro principal
-    if (modoMini) {
-        AplicarTema(tema, guardar)
-        if (guardar)
-            GuardarTema()
-        return
-    }
 
     temaTransOrigen := {
         fondo:      colorFondoPrincipal,
@@ -9955,156 +9947,149 @@ TransicionPaso() {
     ; WinTitle cada vez y con redraws deshabilitados puede fallar el lookup.
     ; Si el historial está OCULTO no hace falta repintarlo por frame (los Opt()
     ; de colores se aplican igual y el AplicarTema final lo deja perfecto).
-    DllCall("SendMessageW", "Ptr", miGui.Hwnd,        "UInt", WM_SETREDRAW, "Ptr", 0, "Ptr", 0)
-    if (historialVisible)
-        DllCall("SendMessageW", "Ptr", historialGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 0, "Ptr", 0)
+    if !modoMini {
+        DllCall("SendMessageW", "Ptr", miGui.Hwnd,        "UInt", WM_SETREDRAW, "Ptr", 0, "Ptr", 0)
+        if (historialVisible)
+            DllCall("SendMessageW", "Ptr", historialGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 0, "Ptr", 0)
 
-    ; ── PASO 2: aplicar TODOS los cambios via Opt() / BackColor (sin pintar) ──
-    try miGui.BackColor       := cFondo
-    try historialGui.BackColor := cFondo
+        ; ── PASO 2: aplicar TODOS los cambios via Opt() / BackColor (sin pintar) ──
+        try miGui.BackColor       := cFondo
+        try historialGui.BackColor := cFondo
 
-    ; Fondo del RichEdit del historial (EM_SETBKGNDCOLOR)
-    if (IsObject(historialBox)) {
-        DllCall("SendMessageW", "Ptr", historialBox.Hwnd, "UInt", 0x0443, "Ptr", 0, "Ptr", HexToBGR(cFondoHist))
-    }
-
-    ; Botones — fondo + texto (AplicarRegion después de Opt para mantener curvas)
-    for btn in [btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnClose, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnMini, btnPersonalizar] {
-        if (IsObject(btn)) {
-            btn.Opt("Background" cBoton " c" cBtnTexto)
-            AplicarRegion(btn, false)
+        ; Fondo del RichEdit del historial (EM_SETBKGNDCOLOR)
+        if (IsObject(historialBox)) {
+            DllCall("SendMessageW", "Ptr", historialBox.Hwnd, "UInt", 0x0443, "Ptr", 0, "Ptr", HexToBGR(cFondoHist))
         }
-    }
-    if (IsObject(btnPerfil)) {
-        btnPerfil.Opt("Background" cBoton " c" cBtnTexto)
-        AplicarRegion(btnPerfil, false)
-    }
 
-    ; Labels con bg sólido en miGui — fondo + texto
-    for ctrl in [tituloMacro, timerLabel, presetLabel] {
-        if (IsObject(ctrl))
-            ctrl.Opt("Background" cFondo " c" cTexto)
-    }
-
-    ; Labels con bg en la ventana del historial
-    for ctrl in [secuenciasLabel, destruccionesLabel, contadorLabel] {
-        if (IsObject(ctrl))
-            ctrl.Opt("Background" cFondoHist " c" cTexto)
-    }
-    if (IsObject(cooldownText))
-        cooldownText.Opt("Background" cFondoHist " c" cCooldown)
-    if (IsObject(afkText))
-        afkText.Opt("Background" cFondoHist " c" cAFK)
-
-    ; Luces (controles Text) — AplicarRegion tras Opt para conservar la forma redondeada.
-    if (activo) {
-        if (IsObject(luzActiva)) {
-            luzActiva.Opt("Background" cLuzOn)
-            AplicarRegion(luzActiva, false)
-        }
-        if (IsObject(luzAccion)) {
-            luzAccion.Opt("Background" cBoton)
-            AplicarRegion(luzAccion, false)
-        }
-        if (IsObject(luzApagado)) {
-            luzApagado.Opt("Background" cBoton)
-            AplicarRegion(luzApagado, false)
-        }
-    } else {
-        if (IsObject(luzActiva)) {
-            luzActiva.Opt("Background" cBoton)
-            AplicarRegion(luzActiva, false)
-        }
-        if (IsObject(luzAccion)) {
-            luzAccion.Opt("Background" cBoton)
-            AplicarRegion(luzAccion, false)
-        }
-        if (IsObject(luzApagado)) {
-            luzApagado.Opt("Background" cLuzOff)
-            AplicarRegion(luzApagado, false)
-        }
-    }
-
-    ; Separadores + polish visual (no parpadea porque va dentro del WM_SETREDRAW)
-    if (IsObject(separadorHistorial)) {
-        separadorHistorial.Opt("Background" MezclarHex(cBarra, cFondo, 0.45))
-    }
-    if (IsObject(glowTitulo)) {
-        _cG := AclararHex(cBarra, 0.35)
-        glowTitulo.Opt("Background" _cG)
-        if (IsObject(glowTituloL))
-            glowTituloL.Opt("Background" MezclarHex(_cG, cFondo, 0.8))
-        if (IsObject(glowTituloR))
-            glowTituloR.Opt("Background" MezclarHex(_cG, cFondo, 0.8))
-    }
-    if (IsObject(sepEstado)) {
-        _cS := MezclarHex(cBarra, cFondo, 0.55)
-        sepEstado.Opt("Background" _cS)
-        if (IsObject(sepEstadoL))
-            sepEstadoL.Opt("Background" MezclarHex(cBarra, cFondo, 0.11))
-        if (IsObject(sepEstadoR))
-            sepEstadoR.Opt("Background" MezclarHex(cBarra, cFondo, 0.11))
-    }
-    if (IsObject(sepAccion)) {
-        _cA := MezclarHex(cBarra, cFondo, 0.55)
-        sepAccion.Opt("Background" _cA)
-        if (IsObject(sepAccionL))
-            sepAccionL.Opt("Background" MezclarHex(cBarra, cFondo, 0.11))
-        if (IsObject(sepAccionR))
-            sepAccionR.Opt("Background" MezclarHex(cBarra, cFondo, 0.11))
-    }
-
-    ; Scrollbar personalizado
-
-    ; Controles que antes NO transicionaban (saltaban de golpe al final)
-    if (IsObject(btnTutorial)) {
-        btnTutorial.Opt("Background" cBarra " c" cBtnTexto)
-        AplicarRegion(btnTutorial, false)
-    }
-    if (IsObject(btnParches)) {
-        btnParches.Opt("Background" cBarra " c" cBtnTexto)
-        AplicarRegion(btnParches, false)
-    }
-    if (IsObject(cicloLabel)) {
-        cicloLabel.Opt("Background" cFondo " c" cTexto)
-    }
-    for acc in [bordeInferiorMacro, hoverAccentHist, hoverAccentBotHist, hoverAccentRightHist] {
-        if (IsObject(acc))
-            acc.Opt("Background" cBarra)
-    }
-
-    ; ── PASO 3: re-habilitar repaints ──
-    DllCall("SendMessageW", "Ptr", miGui.Hwnd,        "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
-    if (historialVisible)
-        DllCall("SendMessageW", "Ptr", historialGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
-
-    ; ── PASO 4: UN solo repaint sincronico de TODO (ventana + hijos) ──
-    TestTrace("TP4")
-    DllCall("RedrawWindow", "Ptr", miGui.Hwnd,        "Ptr", 0, "Ptr", 0, "UInt", RDW_FLAGS)
-    if (historialVisible)
-        DllCall("RedrawWindow", "Ptr", historialGui.Hwnd, "Ptr", 0, "Ptr", 0, "UInt", RDW_FLAGS)
-    TestTrace("TP4 ok")
-
-    ; ── Mini mode: lerp también (antes el mini saltaba de golpe al final) ──
-    if (modoMini && IsObject(miniGui)) {
-        DllCall("SendMessageW", "Ptr", miniGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 0, "Ptr", 0)
-        try miniGui.BackColor := cFondo
-        for b in [btnMiniIniciar, btnMiniParar] {
-            if (IsObject(b)) {
-                b.Opt("Background" cBoton " c" cBtnTexto)
-                AplicarRegion(b)
+        ; Botones — fondo + texto (AplicarRegion después de Opt para mantener curvas)
+        for btn in [btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnClose, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnMini, btnPersonalizar] {
+            if (IsObject(btn)) {
+                btn.Opt("Background" cBoton " c" cBtnTexto)
+                AplicarRegion(btn, false)
             }
         }
-        if (IsObject(logoMacroMini))
-            logoMacroMini.Opt("c" colorLogoEnTransicion)
-        DllCall("SendMessageW", "Ptr", miniGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
-        DllCall("RedrawWindow", "Ptr", miniGui.Hwnd, "Ptr", 0, "Ptr", 0, "UInt", RDW_FLAGS)
+        if (IsObject(btnPerfil)) {
+            btnPerfil.Opt("Background" cBoton " c" cBtnTexto)
+            AplicarRegion(btnPerfil, false)
+        }
+
+        ; Labels con bg sólido en miGui — fondo + texto
+        for ctrl in [tituloMacro, timerLabel, presetLabel] {
+            if (IsObject(ctrl))
+                ctrl.Opt("Background" cFondo " c" cTexto)
+        }
+
+        ; Labels con bg en la ventana del historial
+        for ctrl in [secuenciasLabel, destruccionesLabel, contadorLabel] {
+            if (IsObject(ctrl))
+                ctrl.Opt("Background" cFondoHist " c" cTexto)
+        }
+        if (IsObject(cooldownText))
+            cooldownText.Opt("Background" cFondoHist " c" cCooldown)
+        if (IsObject(afkText))
+            afkText.Opt("Background" cFondoHist " c" cAFK)
+
+        ; Luces (controles Text) — AplicarRegion tras Opt para conservar la forma redondeada.
+        if (activo) {
+            if (IsObject(luzActiva)) {
+                luzActiva.Opt("Background" cLuzOn)
+                AplicarRegion(luzActiva, false)
+            }
+            if (IsObject(luzAccion)) {
+                luzAccion.Opt("Background" cBoton)
+                AplicarRegion(luzAccion, false)
+            }
+            if (IsObject(luzApagado)) {
+                luzApagado.Opt("Background" cBoton)
+                AplicarRegion(luzApagado, false)
+            }
+        } else {
+            if (IsObject(luzActiva)) {
+                luzActiva.Opt("Background" cBoton)
+                AplicarRegion(luzActiva, false)
+            }
+            if (IsObject(luzAccion)) {
+                luzAccion.Opt("Background" cBoton)
+                AplicarRegion(luzAccion, false)
+            }
+            if (IsObject(luzApagado)) {
+                luzApagado.Opt("Background" cLuzOff)
+                AplicarRegion(luzApagado, false)
+            }
+        }
+
+        ; Separadores + polish visual (no parpadea porque va dentro del WM_SETREDRAW)
+        if (IsObject(separadorHistorial)) {
+            separadorHistorial.Opt("Background" MezclarHex(cBarra, cFondo, 0.45))
+        }
+        if (IsObject(glowTitulo)) {
+            _cG := AclararHex(cBarra, 0.35)
+            glowTitulo.Opt("Background" _cG)
+            if (IsObject(glowTituloL))
+                glowTituloL.Opt("Background" MezclarHex(_cG, cFondo, 0.8))
+            if (IsObject(glowTituloR))
+                glowTituloR.Opt("Background" MezclarHex(_cG, cFondo, 0.8))
+        }
+        if (IsObject(sepEstado)) {
+            _cS := MezclarHex(cBarra, cFondo, 0.55)
+            sepEstado.Opt("Background" _cS)
+            if (IsObject(sepEstadoL))
+                sepEstadoL.Opt("Background" MezclarHex(cBarra, cFondo, 0.11))
+            if (IsObject(sepEstadoR))
+                sepEstadoR.Opt("Background" MezclarHex(cBarra, cFondo, 0.11))
+        }
+        if (IsObject(sepAccion)) {
+            _cA := MezclarHex(cBarra, cFondo, 0.55)
+            sepAccion.Opt("Background" _cA)
+            if (IsObject(sepAccionL))
+                sepAccionL.Opt("Background" MezclarHex(cBarra, cFondo, 0.11))
+            if (IsObject(sepAccionR))
+                sepAccionR.Opt("Background" MezclarHex(cBarra, cFondo, 0.11))
+        }
+
+        ; Scrollbar personalizado
+
+        ; Controles que antes NO transicionaban (saltaban de golpe al final)
+        if (IsObject(btnTutorial)) {
+            btnTutorial.Opt("Background" cBarra " c" cBtnTexto)
+            AplicarRegion(btnTutorial, false)
+        }
+        if (IsObject(btnParches)) {
+            btnParches.Opt("Background" cBarra " c" cBtnTexto)
+            AplicarRegion(btnParches, false)
+        }
+        if (IsObject(cicloLabel)) {
+            cicloLabel.Opt("Background" cFondo " c" cTexto)
+        }
+        for acc in [bordeInferiorMacro, hoverAccentHist, hoverAccentBotHist, hoverAccentRightHist] {
+            if (IsObject(acc))
+                acc.Opt("Background" cBarra)
+        }
+
+        ; ── PASO 3: re-habilitar repaints ──
+        DllCall("SendMessageW", "Ptr", miGui.Hwnd,        "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
+        if (historialVisible)
+            DllCall("SendMessageW", "Ptr", historialGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
+
+        ; ── PASO 4: UN solo repaint sincronico de TODO (ventana + hijos) ──
+        TestTrace("TP4")
+        DllCall("RedrawWindow", "Ptr", miGui.Hwnd,        "Ptr", 0, "Ptr", 0, "UInt", RDW_FLAGS)
+        if (historialVisible)
+            DllCall("RedrawWindow", "Ptr", historialGui.Hwnd, "Ptr", 0, "Ptr", 0, "UInt", RDW_FLAGS)
+        TestTrace("TP4 ok")
+
+        ; ── Mini mode: lerp también (antes el mini saltaba de golpe al final) ──
     }
+    paleta := {fondo:cFondo, texto:cTexto, barra:cBarra, textoBarra:cTextoBarra, boton:cBoton,
+        btnTexto:cBtnTexto, hover:cHover, logo:colorLogoEnTransicion, historial:cFondoHist}
+    if modoMini
+        AplicarTemaAlMini(paleta)
+    RepintarPanelesConTema(paleta)
 
     if (t >= 1.0) {
         TestTrace("TPfin>")
         colorBarraOverride := ""
-        AplicarTema(temaTransTema, temaTransGuardar, true)
+        AplicarTema(temaTransTema, temaTransGuardar, !modoMini)
         TestTrace("TPfin AT ok")
         SetTimer(TransicionPaso, 0)
         temaEnTransicion := false
@@ -10125,13 +10110,124 @@ TransicionPaso() {
         SetTimer(TransicionPaso, 0)
         temaEnTransicion := false
         colorBarraOverride := ""
-        try DllCall("SendMessageW", "Ptr", miGui.Hwnd,        "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
-        try DllCall("SendMessageW", "Ptr", historialGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
+        if !modoMini
+            try DllCall("SendMessageW", "Ptr", miGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
+        if historialVisible
+            try DllCall("SendMessageW", "Ptr", historialGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
         if (modoMini && IsObject(miniGui))
             try DllCall("SendMessageW", "Ptr", miniGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
         try AplicarTema(temaTransTema, temaTransGuardar)
+        try RepintarPanelesConTema(temaTransTema)
         try DllCall("RedrawWindow", "Ptr", miGui.Hwnd,        "Ptr", 0, "Ptr", 0, "UInt", RDW_FLAGS)
         try DllCall("RedrawWindow", "Ptr", historialGui.Hwnd, "Ptr", 0, "Ptr", 0, "UInt", RDW_FLAGS)
+    }
+}
+
+PanelesConTema() {
+    static paneles := Map()
+    return paneles
+}
+
+PanelFondoConTema(gui, color) {
+    gui.BackColor := color
+    paneles := PanelesConTema()
+    for hwnd in paneles.Clone() {
+        if !GuiFromHwnd(hwnd)
+            paneles.Delete(hwnd)
+    }
+    paneles[gui.Hwnd] := {gui:gui, controles:Map()}
+}
+
+PanelAgregar(gui, tipo, opciones := "", valores*) {
+    ctrl := gui.Add(tipo, opciones, valores*)
+    panel := PanelesConTema().Get(gui.Hwnd, 0)
+    if !IsObject(panel) || !InStr("|Text|CheckBox|Radio|Progress|", "|" tipo "|")
+        return ctrl
+    fondo := RegExMatch(opciones, "i)(?:^|\s)Background([0-9A-F]{6})(?=\s|$)", &bg) ? bg[1] : ""
+    texto := RegExMatch(opciones, "i)(?:^|\s)c([0-9A-F]{6})(?=\s|$)", &fg) ? fg[1] : ""
+    panel.controles[ctrl.Hwnd] := {ctrl:ctrl, fondo:RolColorPanel(fondo), tinta:RolColorPanel(texto, fondo, true)}
+    return ctrl
+}
+
+RolColorPanel(color, fondo := "", esTexto := false) {
+    global colorFondoPrincipal, colorBarra, colorTextoPrincipal, colorTextoBarra, colorBotonNormal, colorBtnTexto
+    global colorBotonHover, colorLogoMacro, colorVentanaHistorial
+    if color = ""
+        return esTexto ? "texto" : ""
+    if esTexto {
+        if (fondo = colorBarra && color = colorTextoBarra)
+            return "textoBarra"
+        if (fondo = colorBotonNormal && color = colorBtnTexto)
+            return "btnTexto"
+    }
+    for entrada in [[colorFondoPrincipal, "fondo"], [colorBarra, "barra"], [colorBotonNormal, "boton"],
+        [colorTextoPrincipal, "texto"], [colorTextoBarra, "textoBarra"], [colorBtnTexto, "btnTexto"],
+        [colorBotonHover, "hover"], [colorLogoMacro, "logo"], [colorVentanaHistorial, "historial"]] {
+        if color = entrada[1]
+            return entrada[2]
+    }
+    if color = MezclarHex(colorBarra, colorFondoPrincipal, 0.55)
+        return "separador"
+    return ""
+}
+
+PanelBarraConTema(ctrl) {
+    panel := PanelesConTema().Get(ctrl.Gui.Hwnd, 0)
+    if IsObject(panel) && panel.controles.Has(ctrl.Hwnd) {
+        panel.controles[ctrl.Hwnd].fondo := "barra"
+        panel.controles[ctrl.Hwnd].tinta := "textoBarra"
+    }
+}
+
+RepintarPanelesConTema(paleta) {
+    paleta.separador := MezclarHex(paleta.barra, paleta.fondo, 0.55)
+    paneles := PanelesConTema()
+    for hwnd, panel in paneles.Clone() {
+        if (GuiFromHwnd(hwnd) != panel.gui) {
+            paneles.Delete(hwnd)
+            continue
+        }
+        if !DllCall("IsWindowVisible", "Ptr", hwnd)
+            continue
+        DllCall("SendMessageW", "Ptr", hwnd, "UInt", 0xB, "Ptr", 0, "Ptr", 0)
+        try {
+            panel.gui.BackColor := paleta.fondo
+            for controlHwnd, estilo in panel.controles {
+                if !DllCall("IsWindow", "Ptr", controlHwnd)
+                    continue
+                fondo := estilo.fondo
+                tinta := estilo.tinta
+                opt := (fondo != "" ? "Background" paleta.%fondo% : "") (tinta != "" ? " c" paleta.%tinta% : "")
+                if opt != "" {
+                    try estilo.ctrl.Opt(Trim(opt))
+                }
+            }
+        } finally {
+            DllCall("SendMessageW", "Ptr", hwnd, "UInt", 0xB, "Ptr", 1, "Ptr", 0)
+            DllCall("RedrawWindow", "Ptr", hwnd, "Ptr", 0, "Ptr", 0, "UInt", 0x85)
+        }
+    }
+}
+
+AnimarColorPanelTemas() {
+    Critical("On")
+    global temaGuiVisible, temaPanel
+    if !temaGuiVisible || !temaPanel.HasProp("transDestino") {
+        SetTimer(AnimarColorPanelTemas, 0)
+        return
+    }
+    t := Min((A_TickCount - temaPanel.transInicio) / 210, 1)
+    avance := 1 - (1 - t)**3
+    origen := temaPanel.transOrigen
+    destino := temaPanel.transDestino
+    color := {}
+    for clave in ["fondo", "barra", "textoBarra", "texto"]
+        color.%clave% := LerpHex(origen.%clave%, destino.%clave%, avance)
+    PintarColorPanelTemas(color)
+    if t >= 1 {
+        SetTimer(AnimarColorPanelTemas, 0)
+        for boton in [temaPanel.azar, temaPanel.filtro]
+            AplicarRegion(boton, false)
     }
 }
 
@@ -10709,9 +10805,9 @@ RedondearControl(ctrl, radio := 10) {
 MostrarAviso(*) {
     global avisoGui, colorFondoPrincipal, colorTextoPrincipal
     avisoGui := Gui("+AlwaysOnTop -Caption +ToolWindow")
-    avisoGui.BackColor := colorFondoPrincipal
+    PanelFondoConTema(avisoGui, colorFondoPrincipal)
     avisoGui.SetFont("s12 c" colorTextoPrincipal " Bold", "Segoe UI")
-    avisoGui.Add("Text", "Center w260 h60", "PON EL MACRO EN ABAJO A LA IZQUIERDA")
+    PanelAgregar(avisoGui, "Text", "Center w260 h60", "PON EL MACRO EN ABAJO A LA IZQUIERDA")
     avisoGui.Show("AutoSize Center")
     RedondearVentana(avisoGui.Hwnd, 14)
     SetTimer(() => avisoGui.Destroy(), -3000)
@@ -13397,6 +13493,9 @@ DefinirLogros() {
         { id:"themeHotelUmbral", nombre:"La última llave", desc:"En Temas, un tren une dos luces. Una guía barcos y la otra atraviesa un vitral.", icono:Chr(0x1F5DD), desbloqueado:false, pagina:0 },
         { id:"themeAtlasHundido", nombre:"Carta sin costa", desc:"En Temas, una aguja marca el rumbo. Hay un tramo turquesa antes de llegar al puerto.", icono:Chr(0x1F30A), desbloqueado:false, pagina:0 },
         { id:"themeCoronaPolen", nombre:"Jardín encendido", desc:"En Temas, algo brilla de camino entre el invernadero y un fruto cítrico.", icono:Chr(0x1F33C), desbloqueado:false, pagina:0 },
+        {id:"solNegro", nombre:"Corona del eclipse", desc:"En Temas, busca un amanecer y una brasa. ¿Qué los separa en el cielo?", icono:"🌑", desbloqueado:false, pagina:0},
+        {id:"leviatan", nombre:"El guardián de la fosa", desc:"En Temas, parte de la sal y cruza el océano. Busca cómo bajar a la fosa.", icono:"🐉", desbloqueado:false, pagina:0},
+        {id:"estrellaRota", nombre:"La última esquirla", desc:"En Temas, la tinta abre la ruta. Cruza la noche y termina en vidrio negro.", icono:"💫", desbloqueado:false, pagina:0},
         { id:"archivoSecreto", nombre:"Archivo oculto", desc:"Descubre cinco secretos de temas.", icono:Chr(0x1F5DD), desbloqueado:false, pagina:0 },
         { id: "gamerpack",    nombre: "Pack Gamer",            desc: "En el Historial, hasta una secuencia terminada puede responder a tus toques.",     icono: Chr(0x1F3AE), desbloqueado: false, pagina: 0 },
         { id: "leyendaspack", nombre: "Pack Leyendas",         desc: "El rayo del rendimiento vuelve al nivel de partida. ¿Qué pasa si das otra vuelta?", icono: Chr(0x1F4FA), desbloqueado: false, pagina: 0 },
@@ -13460,11 +13559,16 @@ VerificarLogros() {
         eggBlancoDesbloqueado, eggPremiumDesbloqueado, eggGamerDesbloqueado, eggLeyendasDesbloqueado,
         eggGojoDesbloqueado, eggSukunaDesbloqueado, eggKitsuneDesbloqueado, eggTintaLunarDesbloqueado,
         eggHotelUmbralDesbloqueado, eggAtlasHundidoDesbloqueado, eggCoronaPolenDesbloqueado]
+    for ruta in RutasSecretosNuevos()
+        secretos.Push(SecretosNuevos().Get(ruta.clave, false))
     eggsCount := 0
     for desbloqueado in secretos
         eggsCount += desbloqueado ? 1 : 0
     favoritos := CargarTemasFavoritos(IniRead(configPath, "Tema", "Favoritos", "")).Count
     cumplidos := Map(
+        "solNegro", SecretosNuevos().Get("solNegro", false),
+        "leviatan", SecretosNuevos().Get("leviatan", false),
+        "estrellaRota", SecretosNuevos().Get("estrellaRota", false),
         "themeKitsune", eggKitsuneDesbloqueado,
         "themeTintaLunar", eggTintaLunarDesbloqueado,
         "themeHotelUmbral", eggHotelUmbralDesbloqueado,
@@ -13634,21 +13738,21 @@ MostrarPaginaLogrosGrid(pagina) {
     padding := 6
 
     logrosGui := Gui("+AlwaysOnTop -Caption +ToolWindow")
-    logrosGui.BackColor := colorFondoPrincipal
+    PanelFondoConTema(logrosGui, colorFondoPrincipal)
 
     desbloqueadosCount := 0
     for l in logrosEnPagina
         if (l.desbloqueado)
             desbloqueadosCount += 1
 
-    barr := logrosGui.Add("Text", "x0 y0 w" W " h32 Background" colorBarra " Center +0x200", Chr(0x1F3C5) "  " nombrePagina "  " Chr(0x2022) "  " desbloqueadosCount "/" logrosEnPagina.Length)
+    barr := PanelAgregar(logrosGui, "Text", "x0 y0 w" W " h32 Background" colorBarra " Center +0x200", Chr(0x1F3C5) "  " nombrePagina "  " Chr(0x2022) "  " desbloqueadosCount "/" logrosEnPagina.Length)
     barr.SetFont("s10 c" colorTextoBarra " Bold", "Segoe UI Semibold")
     cerrar := (*) => (LimpiarHoverGui(logrosGui), logrosGui.Destroy(), logrosGuiVisible := false)
     ConfigurarBarraPanel(barr, cerrar)
     logrosGui.OnEvent("Close", cerrar)
 
     ; Layout en grid 3×N — cabe en altura fija
-    progreso := logrosGui.Add("Progress", "x8 y38 w468 h5 Range0-100 c" colorBarra,
+    progreso := PanelAgregar(logrosGui, "Progress", "x8 y38 w468 h5 Range0-100 c" colorBarra,
         Round(desbloqueadosCount * 100 / Max(1, logrosEnPagina.Length)))
     startY := 49
     contentH := H - 32 - padding - 46  ; altura disponible para logros
@@ -13672,29 +13776,29 @@ MostrarPaginaLogrosGrid(pagina) {
             cFg := "888888"
             iconC := "666666"
         }
-        cell := logrosGui.Add("Text", "x" cx " y" cy " w" cellW " h" cellH " Background" cBg, "")
+        cell := PanelAgregar(logrosGui, "Text", "x" cx " y" cy " w" cellW " h" cellH " Background" cBg, "")
         aCeldas.Push(cell)
-        lblIcon := logrosGui.Add("Text", "x" (cx + 4) " y" (cy + 2) " w26 h20 Center Background" cBg " c" iconC, l.icono)
+        lblIcon := PanelAgregar(logrosGui, "Text", "x" (cx + 4) " y" (cy + 2) " w26 h20 Center Background" cBg " c" iconC, l.icono)
         lblIcon.SetFont("s14", "Segoe UI Emoji")
-        lblName := logrosGui.Add("Text", "x" (cx + 34) " y" (cy + 5) " w" (cellW - 38) " h15 Background" cBg " c" cFg, l.nombre)
+        lblName := PanelAgregar(logrosGui, "Text", "x" (cx + 34) " y" (cy + 5) " w" (cellW - 38) " h15 Background" cBg " c" cFg, l.nombre)
         lblName.SetFont("s9 Bold", "Segoe UI Semibold")
         colorPista := l.desbloqueado ? cFg : "A6A6A6"
-        lblDesc := logrosGui.Add("Text", "x" (cx + 6) " y" (cy + 22) " w" (cellW - 12) " h35 Background" cBg " c" colorPista, l.desc)
+        lblDesc := PanelAgregar(logrosGui, "Text", "x" (cx + 6) " y" (cy + 22) " w" (cellW - 12) " h35 Background" cBg " c" colorPista, l.desc)
         lblDesc.SetFont("s7", "Segoe UI")
     }
 
     ; Botones de navegación (como el libro de parches)
-    btnPrev := logrosGui.Add("Text", "x20 y" (H - 42) " w130 h32 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
+    btnPrev := PanelAgregar(logrosGui, "Text", "x20 y" (H - 42) " w130 h32 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
                           Chr(0x25C0) "  Anterior")
     btnPrev.SetFont("s10 Bold", "Segoe UI Semibold")
     btnPrev.OnEvent("Click", (*) => CambiarPaginaLogrosGrid(pagina - 1))
     RegistrarHover(btnPrev, () => colorBotonNormal)
 
-    lblCount := logrosGui.Add("Text", "x150 y" (H - 36) " w" (W - 300) " h20 +0x201 Background" colorFondoPrincipal " c" colorTextoPrincipal " Center")
+    lblCount := PanelAgregar(logrosGui, "Text", "x150 y" (H - 36) " w" (W - 300) " h20 +0x201 Background" colorFondoPrincipal " c" colorTextoPrincipal " Center")
     lblCount.SetFont("s10 Bold", "Segoe UI")
     lblCount.Value := (pagina + 1) " / " paginas.Length
 
-    btnNext := logrosGui.Add("Text", "x" (W - 20 - 130) " y" (H - 42) " w130 h32 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
+    btnNext := PanelAgregar(logrosGui, "Text", "x" (W - 20 - 130) " y" (H - 42) " w130 h32 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
                           "Siguiente  " Chr(0x25B6))
     btnNext.SetFont("s10 Bold", "Segoe UI Semibold")
     btnNext.OnEvent("Click", (*) => CambiarPaginaLogrosGrid(pagina + 1))
@@ -14188,11 +14292,11 @@ AbrirVentanaActualizacion(*) {
     }
 
     updateGui := Gui("+AlwaysOnTop -Caption +ToolWindow")
-    updateGui.BackColor := colorFondoPrincipal
+    PanelFondoConTema(updateGui, colorFondoPrincipal)
     W := 340
 
     ; ── Barra superior (doble clic para cerrar) ──
-    barrUpd := updateGui.Add("Text", "x0 y0 w" W " h30 Background" colorBarra " Center +0x200", "  " Chr(0x1F504) "  Actualizador AFK Macro")
+    barrUpd := PanelAgregar(updateGui, "Text", "x0 y0 w" W " h30 Background" colorBarra " Center +0x200", "  " Chr(0x1F504) "  Actualizador AFK Macro")
     barrUpd.SetFont("s11 c" colorTextoBarra " Bold", "Segoe UI Semibold")
     cerrar := (*) => (LimpiarHoverGui(updateGui), updateGui.Destroy(), updateGuiVisible := false)
     ConfigurarBarraPanel(barrUpd, cerrar)
@@ -14207,38 +14311,38 @@ AbrirVentanaActualizacion(*) {
     startX := Round((W - (cardW * 2 + gap)) / 2)
 
     ; Card 1: INSTALADA
-    updateGui.Add("Text", "x" startX " y" cardY " w" cardW " h" cardH " Background" colorBotonNormal, "")
-    updateGui.Add("Text", "x" startX " y" (cardY + 6) " w" cardW " h14 Center Background" colorBotonNormal " c" colorBtnTexto, "INSTALADA").SetFont("s8 Bold", "Segoe UI")
-    lblVerActual := updateGui.Add("Text", "x" startX " y" (cardY + 24) " w" cardW " h32 Center Background" colorBotonNormal " c" colorBtnTexto, "v" VERSION_ACTUAL)
+    PanelAgregar(updateGui, "Text", "x" startX " y" cardY " w" cardW " h" cardH " Background" colorBotonNormal, "")
+    PanelAgregar(updateGui, "Text", "x" startX " y" (cardY + 6) " w" cardW " h14 Center Background" colorBotonNormal " c" colorBtnTexto, "INSTALADA").SetFont("s8 Bold", "Segoe UI")
+    lblVerActual := PanelAgregar(updateGui, "Text", "x" startX " y" (cardY + 24) " w" cardW " h32 Center Background" colorBotonNormal " c" colorBtnTexto, "v" VERSION_ACTUAL)
     lblVerActual.SetFont("s16 Bold", "Segoe UI Semibold")
 
     ; Flecha entre cards
     arrowX := startX + cardW
-    lblFlecha := updateGui.Add("Text", "x" arrowX " y" (cardY + Round(cardH / 2) - 14) " w" gap " h28 Center Background" colorFondoPrincipal " c" colorTextoPrincipal, Chr(0x2192))
+    lblFlecha := PanelAgregar(updateGui, "Text", "x" arrowX " y" (cardY + Round(cardH / 2) - 14) " w" gap " h28 Center Background" colorFondoPrincipal " c" colorTextoPrincipal, Chr(0x2192))
     lblFlecha.SetFont("s18", "Segoe UI Semibold")
 
     ; Card 2: DISPONIBLE
     card2X := startX + cardW + gap
-    updateGui.Add("Text", "x" card2X " y" cardY " w" cardW " h" cardH " Background" colorBotonNormal, "")
-    updateGui.Add("Text", "x" card2X " y" (cardY + 6) " w" cardW " h14 Center Background" colorBotonNormal " c" colorBtnTexto, "DISPONIBLE").SetFont("s8 Bold", "Segoe UI")
-    lblVerRemota := updateGui.Add("Text", "x" card2X " y" (cardY + 24) " w" cardW " h32 Center Background" colorBotonNormal " c" colorBtnTexto, "...")
+    PanelAgregar(updateGui, "Text", "x" card2X " y" cardY " w" cardW " h" cardH " Background" colorBotonNormal, "")
+    PanelAgregar(updateGui, "Text", "x" card2X " y" (cardY + 6) " w" cardW " h14 Center Background" colorBotonNormal " c" colorBtnTexto, "DISPONIBLE").SetFont("s8 Bold", "Segoe UI")
+    lblVerRemota := PanelAgregar(updateGui, "Text", "x" card2X " y" (cardY + 24) " w" cardW " h32 Center Background" colorBotonNormal " c" colorBtnTexto, "...")
     lblVerRemota.SetFont("s16 Bold", "Segoe UI Semibold")
 
     ; ── Línea de estado con icono ──
     estadoY := cardY + cardH + 16
-    lblEstado := updateGui.Add("Text", "x16 y" estadoY " w" (W - 32) " h36 Center Background" colorFondoPrincipal " c" colorTextoPrincipal, Chr(0x23F3) "  Comprobando versión en GitHub...")
+    lblEstado := PanelAgregar(updateGui, "Text", "x16 y" estadoY " w" (W - 32) " h36 Center Background" colorFondoPrincipal " c" colorTextoPrincipal, Chr(0x23F3) "  Comprobando versión en GitHub...")
     lblEstado.SetFont("s10", "Segoe UI")
 
     ; ── Botón actualizar (deshabilitado por defecto) ──
     btnY := estadoY + 44
-    btnActualizar := updateGui.Add("Text", "x16 y" btnY " w" (W - 32) " h38 +0x201 Background" colorBotonNormal " c555555 Center", Chr(0x2B07) "   Descargar e instalar")
+    btnActualizar := PanelAgregar(updateGui, "Text", "x16 y" btnY " w" (W - 32) " h38 +0x201 Background" colorBotonNormal " c555555 Center", Chr(0x2B07) "   Descargar e instalar")
     btnActualizar.SetFont("s11 c555555 Bold", "Segoe UI Semibold")
     btnActualizar._habilitado := false
     RegistrarHover(btnActualizar, () => colorBotonNormal)
 
     ; ── Link al repo de GitHub (para instalación directa por amigos) ──
     linkY := btnY + 38 + 12
-    lblRepo := updateGui.Add("Text", "x16 y" linkY " w" (W - 32) " h16 Center Background" colorFondoPrincipal " c" colorTextoPrincipal, Chr(0x1F517) "  Repo: github.com/mike305-droid/brawlmacro")
+    lblRepo := PanelAgregar(updateGui, "Text", "x16 y" linkY " w" (W - 32) " h16 Center Background" colorFondoPrincipal " c" colorTextoPrincipal, Chr(0x1F517) "  Repo: github.com/mike305-droid/brawlmacro")
     lblRepo.SetFont("s9 Underline", "Segoe UI")
     lblRepo.OnEvent("Click", (*) => Run("https://github.com/mike305-droid/brawlmacro"))
 
@@ -15189,11 +15293,11 @@ AbrirCentroPersonalizacion(*) {
     sep := MezclarHex(colorBarra, colorFondoPrincipal, 0.55)
 
     centroPersGui := Gui("+AlwaysOnTop -Caption +ToolWindow")
-    centroPersGui.BackColor := colorFondoPrincipal
+    PanelFondoConTema(centroPersGui, colorFondoPrincipal)
     g := centroPersGui
     aRedondear := []   ; controles a redondear DESPUÉS del Show
 
-    barr := g.Add("Text", "x0 y0 w" W " h32 Background" colorBarra " Center +0x200", "  " Chr(0x1F39B) "  Centro de Personalización")
+    barr := PanelAgregar(g, "Text", "x0 y0 w" W " h32 Background" colorBarra " Center +0x200", "  " Chr(0x1F39B) "  Centro de Personalización")
     barr.SetFont("s10 c" colorTextoBarra " Bold", "Segoe UI Semibold")
     ConfigurarBarraPanel(barr, CerrarCentroPersonalizacion)
 
@@ -15208,7 +15312,7 @@ AbrirCentroPersonalizacion(*) {
     ySb := 44
     for i, c in cats {
         selCat := (i = centroPersCat)
-        b := g.Add("Text", "x10 y" ySb " w" (SBW - 20) " h48 +0x200 Background" (selCat ? colorBarra : colorFondoPrincipal)
+        b := PanelAgregar(g, "Text", "x10 y" ySb " w" (SBW - 20) " h48 +0x200 Background" (selCat ? colorBarra : colorFondoPrincipal)
             " c" (selCat ? colorTextoBarra : colorTextoPrincipal), "   " c.ico "  " c.nom)
         b.SetFont("s10 Bold", "Segoe UI Semibold")
         b.OnEvent("Click", CentroPersSeleccionar.Bind(i))
@@ -15217,18 +15321,18 @@ AbrirCentroPersonalizacion(*) {
         aRedondear.Push({c: b, r: 12})
         ySb += 54
     }
-    lblVer := g.Add("Text", "x10 y" (H - 24) " w" (SBW - 20) " h16 Center BackgroundTrans c" sep, "MacroSmart " VERSION_VISIBLE)
+    lblVer := PanelAgregar(g, "Text", "x10 y" (H - 24) " w" (SBW - 20) " h16 Center BackgroundTrans c" sep, "MacroSmart " VERSION_VISIBLE)
     lblVer.SetFont("s7", "Segoe UI")
 
     ; separador vertical sidebar/contenido
-    g.Add("Text", "x" SBW " y44 w1 h" (H - 56) " Background" sep, "")
+    PanelAgregar(g, "Text", "x" SBW " y44 w1 h" (H - 56) " Background" sep, "")
 
     ; ── Panel de contenido de la categoría activa ──
     CX := SBW + 18, CW := W - CX - 18
     cat := cats[centroPersCat]
-    hdr := g.Add("Text", "x" CX " y44 w" CW " h24 BackgroundTrans c" colorTextoPrincipal, cat.ico "  " cat.nom)
+    hdr := PanelAgregar(g, "Text", "x" CX " y44 w" CW " h24 BackgroundTrans c" colorTextoPrincipal, cat.ico "  " cat.nom)
     hdr.SetFont("s12 Bold", "Segoe UI Semibold")
-    g.Add("Text", "x" CX " y74 w" CW " h1 Background" sep, "")
+    PanelAgregar(g, "Text", "x" CX " y74 w" CW " h1 Background" sep, "")
 
     yI := 84
     switch centroPersCat {
@@ -15290,12 +15394,12 @@ CentroPersFila(g, x, y, w, ico, titulo, chipTxt := "", chipOn := false, chipW :=
     global colorBotonNormal, colorBtnTexto, colorBarra, colorTextoBarra, colorFondoPrincipal
     tieneChip := (chipTxt != "")
     rw := tieneChip ? (w - chipW - 8) : w
-    row := g.Add("Text", "x" x " y" y " w" rw " h38 +0x200 Background" colorBotonNormal " c" colorBtnTexto, "   " ico "   " titulo)
+    row := PanelAgregar(g, "Text", "x" x " y" y " w" rw " h38 +0x200 Background" colorBotonNormal " c" colorBtnTexto, "   " ico "   " titulo)
     row.SetFont("s10 Bold", "Segoe UI Semibold")
     RegistrarHover(row, () => colorBotonNormal)
     chip := ""
     if (tieneChip) {
-        chip := g.Add("Text", "x" (x + w - chipW) " y" (y + 7) " w" chipW " h24 +0x201 Center Background"
+        chip := PanelAgregar(g, "Text", "x" (x + w - chipW) " y" (y + 7) " w" chipW " h24 +0x201 Center Background"
             (chipOn ? colorBarra : MezclarHex(colorBotonNormal, colorFondoPrincipal, 0.5))
             " c" (chipOn ? colorTextoBarra : colorBtnTexto), chipTxt)
         chip.SetFont("s8 Bold", "Segoe UI Semibold")
@@ -15918,29 +16022,29 @@ AbrirEditorHotkeys(*) {
         return
     }
     hotkeysGui := Gui("+AlwaysOnTop -Caption +ToolWindow")
-    hotkeysGui.BackColor := colorFondoPrincipal
+    PanelFondoConTema(hotkeysGui, colorFondoPrincipal)
     W := 320
-    barr := hotkeysGui.Add("Text", "x0 y0 w" W " h28 Background" colorBarra " Center +0x200", "  " Chr(0x2328) "  Atajos de teclado")
+    barr := PanelAgregar(hotkeysGui, "Text", "x0 y0 w" W " h28 Background" colorBarra " Center +0x200", "  " Chr(0x2328) "  Atajos de teclado")
     barr.SetFont("s10 c" colorTextoBarra " Bold", "Segoe UI Semibold")
     ConfigurarBarraPanel(barr, CerrarEditorHotkeys)
 
     acciones := ["Iniciar", "Parar", "Mini"]
     y := 38
     for accion in acciones {
-        hotkeysGui.Add("Text", "x14 y" (y+4) " w150 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal, NombreAccionHotkey(accion)).SetFont("s9 Bold", "Segoe UI")
-        lblKey := hotkeysGui.Add("Text", "x168 y" (y+4) " w64 h18 +0x201 Center c" colorCooldown " Background" colorFondoPrincipal, MostrarTeclaHotkey(accion))
+        PanelAgregar(hotkeysGui, "Text", "x14 y" (y+4) " w150 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal, NombreAccionHotkey(accion)).SetFont("s9 Bold", "Segoe UI")
+        lblKey := PanelAgregar(hotkeysGui, "Text", "x168 y" (y+4) " w64 h18 +0x201 Center c" colorCooldown " Background" colorFondoPrincipal, MostrarTeclaHotkey(accion))
         lblKey.SetFont("s9 Bold", "Consolas")
-        bCambiar := hotkeysGui.Add("Text", "x236 y" y " w50 h24 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", "Cambiar")
+        bCambiar := PanelAgregar(hotkeysGui, "Text", "x236 y" y " w50 h24 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", "Cambiar")
         bCambiar.SetFont("s8 Bold", "Segoe UI")
         bCambiar.OnEvent("Click", CambiarHotkeyAccion.Bind(accion))
         RegistrarHover(bCambiar, () => colorBotonNormal)
-        bQuitar := hotkeysGui.Add("Text", "x290 y" y " w20 h24 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", Chr(0x2716))
+        bQuitar := PanelAgregar(hotkeysGui, "Text", "x290 y" y " w20 h24 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", Chr(0x2716))
         bQuitar.SetFont("s8 Bold", "Segoe UI")
         bQuitar.OnEvent("Click", QuitarHotkeyAccion.Bind(accion))
         RegistrarHover(bQuitar, () => colorBotonNormal, () => "C42B1C")
         y += 30
     }
-    hotkeysGui.Add("Text", "x14 y" (y+2) " w" (W-28) " h30 c" MezclarHex(colorTextoPrincipal, colorFondoPrincipal, 0.4) " Background" colorFondoPrincipal,
+    PanelAgregar(hotkeysGui, "Text", "x14 y" (y+2) " w" (W-28) " h30 c" MezclarHex(colorTextoPrincipal, colorFondoPrincipal, 0.4) " Background" colorFondoPrincipal,
         "Pulsa 'Cambiar' y luego la tecla nueva (ej. L). Se guarda automáticamente.").SetFont("s7", "Segoe UI")
     hTot := y + 38
     hotkeysGui.Show("w" W " h" hTot " Center")
@@ -16199,8 +16303,8 @@ AplicarTransparenciaGuardada() {
 ; Crea las 2 muestras (marco negro + relleno blanco) que marcan la posición
 ; actual sobre una tira de gradiente. Devuelve {outer, inner} para moverlas.
 CrearMarcadorSlider(gui, y, h) {
-    outer := gui.Add("Text", "x12 y" y " w4 h" h " Background000000", "")
-    inner := gui.Add("Text", "x13 y" (y+1) " w2 h" (h-2) " BackgroundFFFFFF", "")
+    outer := PanelAgregar(gui, "Text", "x12 y" y " w4 h" h " Background000000", "")
+    inner := PanelAgregar(gui, "Text", "x13 y" (y+1) " w2 h" (h-2) " BackgroundFFFFFF", "")
     return {outer: outer, inner: inner}
 }
 
@@ -16219,20 +16323,20 @@ AbrirEditorTema(*) {
         return
     }
     editorTemaGui := Gui("+AlwaysOnTop -Caption +ToolWindow")
-    editorTemaGui.BackColor := colorFondoPrincipal
+    PanelFondoConTema(editorTemaGui, colorFondoPrincipal)
     editorTemaGui.SetFont("s9 c" colorTextoPrincipal, "Segoe UI")
     editorTemaCampos := Map()
     W := 400
     cSep := MezclarHex(colorBarra, colorFondoPrincipal, 0.55)   ; color de los separadores
-    barr := editorTemaGui.Add("Text", "x0 y0 w" W " h30 Background" colorBarra " Center +0x200", "  " Chr(0x1F3A8) "  Editor de tema personalizado")
+    barr := PanelAgregar(editorTemaGui, "Text", "x0 y0 w" W " h30 Background" colorBarra " Center +0x200", "  " Chr(0x1F3A8) "  Editor de tema personalizado")
     barr.SetFont("s10 c" colorTextoBarra " Bold", "Segoe UI Semibold")
     ConfigurarBarraPanel(barr, CerrarEditorTema)
 
     editorTemaGui.OnEvent("Escape", CerrarEditorTema)
     editorTemaGui.OnEvent("Close", CerrarEditorTema)
-    editorTemaGui.Add("Text", "x14 y40 w372 h20", "Paleta y contraste").SetFont("s11 Bold", "Segoe UI")
+    PanelAgregar(editorTemaGui, "Text", "x14 y40 w372 h20", "Paleta y contraste").SetFont("s11 Bold", "Segoe UI")
     yT := 67
-    lblHue := editorTemaGui.Add("Text", "x14 y" yT " w372 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal,
+    lblHue := PanelAgregar(editorTemaGui, "Text", "x14 y" yT " w372 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal,
         "Tono  " temaCustomHue "°")
     lblHue.SetFont("s9 Bold", "Segoe UI")
     yT += 18
@@ -16243,7 +16347,7 @@ AbrirEditorTema(*) {
     sHue := editorTemaGui.Add("Slider", "x12 y" yT " w376 h22 NoTicks Line1 Page8 Range0-360", temaCustomHue)
     yT += 28
 
-    lblOsc := editorTemaGui.Add("Text", "x14 y" yT " w372 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal,
+    lblOsc := PanelAgregar(editorTemaGui, "Text", "x14 y" yT " w372 h18 c" colorTextoPrincipal " Background" colorFondoPrincipal,
         "Oscuridad  " temaCustomOscuridad "%")
     lblOsc.SetFont("s9 Bold", "Segoe UI")
     yT += 18
@@ -16268,7 +16372,7 @@ AbrirEditorTema(*) {
     sOsc.OnEvent("Change", EditorTemaSliderChange)
 
     c := editorTemaCampos
-    editorTemaGui.Add("Text", "x12 y" yT " w376 h1 Background" cSep, "")
+    PanelAgregar(editorTemaGui, "Text", "x12 y" yT " w376 h1 Background" cSep, "")
     yT += 11
     c["decoraciones"] := TemaCustomDecoOpciones()
     c["acciones"] := TemaCustomAccionOpciones()
@@ -16286,14 +16390,14 @@ AbrirEditorTema(*) {
         c["alfas"].Push(alpha)
         opacidades.Push(Round(alpha * 100 / 255) "%")
     }
-    editorTemaGui.Add("Text", "x14 y" (yT+4) " w112 h20", "Opacidad").SetFont("s9 Bold", "Segoe UI")
+    PanelAgregar(editorTemaGui, "Text", "x14 y" (yT+4) " w112 h20", "Opacidad").SetFont("s9 Bold", "Segoe UI")
     c["opacidad"] := editorTemaGui.Add("DropDownList", "x136 y" yT " w252 R5 Background" colorFondoPrincipal " c" colorTextoPrincipal, opacidades)
     EditorTemaElegir(c["opacidad"], c["alfas"], alpha)
     c["opacidad"].OnEvent("Change", EditorTemaSliderChange)
     yT += 30
-    editorTemaGui.Add("Text", "x14 y" (yT+3) " w112 h20", "Al aleatorizar").SetFont("s9 Bold", "Segoe UI")
-    c["conservarLogo"] := editorTemaGui.Add("CheckBox", "x136 y" yT " w112 h22", "Conservar logo")
-    c["conservarDeco"] := editorTemaGui.Add("CheckBox", "x253 y" yT " w135 h22", "Conservar decoración")
+    PanelAgregar(editorTemaGui, "Text", "x14 y" (yT+3) " w112 h20", "Al aleatorizar").SetFont("s9 Bold", "Segoe UI")
+    c["conservarLogo"] := PanelAgregar(editorTemaGui, "CheckBox", "x136 y" yT " w112 h22", "Conservar logo")
+    c["conservarDeco"] := PanelAgregar(editorTemaGui, "CheckBox", "x253 y" yT " w135 h22", "Conservar decoración")
     c["conservarLogo"].Value := temaCustomConservarLogo
     c["conservarDeco"].Value := temaCustomConservarDeco
     c["conservarLogo"].OnEvent("Click", EditorTemaSliderChange)
@@ -16302,18 +16406,18 @@ AbrirEditorTema(*) {
 
     muestra := {}
     GenerarTemaPersonalizado(muestra, temaCustomHue, temaCustomOscuridad)
-    c["mHeader"] := editorTemaGui.Add("Text", "x12 y" yT " w376 h23 Center Background" muestra.barra " c" muestra.textoBarra, "Vista previa")
+    c["mHeader"] := PanelAgregar(editorTemaGui, "Text", "x12 y" yT " w376 h23 Center Background" muestra.barra " c" muestra.textoBarra, "Vista previa")
     c["mHeader"].SetFont("s9 Bold", "Segoe UI")
     yT += 23
-    c["mBody"] := editorTemaGui.Add("Text", "x12 y" yT " w376 h76 Background" muestra.fondo)
-    c["mTxt"] := editorTemaGui.Add("Text", "x24 y" (yT+10) " w170 h20 Background" muestra.fondo " c" muestra.texto, "BrawlMacro")
+    c["mBody"] := PanelAgregar(editorTemaGui, "Text", "x12 y" yT " w376 h76 Background" muestra.fondo)
+    c["mTxt"] := PanelAgregar(editorTemaGui, "Text", "x24 y" (yT+10) " w170 h20 Background" muestra.fondo " c" muestra.texto, "BrawlMacro")
     c["mTxt"].SetFont("s10 Bold", "Segoe UI")
-    c["mBtn"] := editorTemaGui.Add("Text", "x24 y" (yT+37) " w90 h24 Center Background" muestra.boton " c" muestra.btnTexto, "Iniciar")
-    c["hex"] := editorTemaGui.Add("Text", "x124 y" (yT+42) " w82 h18 Background" muestra.fondo " c" muestra.texto)
+    c["mBtn"] := PanelAgregar(editorTemaGui, "Text", "x24 y" (yT+37) " w90 h24 Center Background" muestra.boton " c" muestra.btnTexto, "Iniciar")
+    c["hex"] := PanelAgregar(editorTemaGui, "Text", "x124 y" (yT+42) " w82 h18 Background" muestra.fondo " c" muestra.texto)
     c["escena"] := editorTemaGui.Add("Picture", "x224 y" yT " w164 h76")
     c["hbmVista"] := 0
     yT += 84
-    c["estado"] := editorTemaGui.Add("Text", "x14 y" yT " w374 h20", "Tema guardado")
+    c["estado"] := PanelAgregar(editorTemaGui, "Text", "x14 y" yT " w374 h20", "Tema guardado")
     c["estado"].SetFont("s9", "Segoe UI")
     yT += 23
 
@@ -16322,7 +16426,7 @@ AbrirEditorTema(*) {
                  {x:232,w:156,txt:"Guardar y activar",f:EditorTemaAplicar,destacado:true}] {
         fondo := item.destacado ? colorBarra : colorBotonNormal
         texto := item.destacado ? colorTextoBarra : colorBtnTexto
-        boton := editorTemaGui.Add("Text", "x" item.x " y" yT " w" item.w " h30 +0x201 Center Background" fondo " c" texto, item.txt)
+        boton := PanelAgregar(editorTemaGui, "Text", "x" item.x " y" yT " w" item.w " h30 +0x201 Center Background" fondo " c" texto, item.txt)
         boton.SetFont("s9 Bold", "Segoe UI")
         boton.OnEvent("Click", item.f)
         RegistrarHover(boton, MakeColorFn(fondo))
@@ -16442,7 +16546,7 @@ TemaCustomLogoOpciones() {
 
 EditorTemaLista(gui, y, etiqueta, opciones, actual, paraLogo := false) {
     global colorFondoPrincipal, colorTextoPrincipal
-    gui.Add("Text", "x14 y" (y+4) " w112 h20", etiqueta).SetFont("s9 Bold", "Segoe UI")
+    PanelAgregar(gui, "Text", "x14 y" (y+4) " w112 h20", etiqueta).SetFont("s9 Bold", "Segoe UI")
     nombres := []
     for valor in opciones
         nombres.Push(paraLogo ? (valor = "" ? "Automático" : EtiquetaVisibleTema(valor)) : EtiquetaEstilo(valor))
@@ -16802,6 +16906,112 @@ PintarEmblemaTema(g, w, h) {
 
 ModeloEmblema(nombre) {
     switch nombre {
+        case "Sal Marina":
+            return {nombre:nombre, paleta:"244955 4E8B94 8BD1C9 DFF8EF BFF0DD", capas:[
+                "1|0|1.3|0 0 0 0 0 0|M 9 63 C 26 64 32 42 46 28 C 61 12 82 22 87 36 C 78 30 68 32 62 40 C 57 47 62 58 76 58 C 60 79 32 85 10 73 Z|1",
+                "2|1|1|0 0 0 0 0 0|M 16 66 C 36 62 39 40 56 33 C 51 41 50 51 55 60 C 44 71 30 75 17 70 Z|1",
+                "-1|3|1.55|0 0 0 0 0 0|M 46 28 C 63 13 83 22 87 36 M 72 27 C 64 27 57 32 53 39 M 13 72 C 24 79 37 78 51 72",
+                "3|1|0.7|0 0 5 3.8 73 43|M 78.00 45.00 C 78.00 46.10 77.10 47.00 76.00 47.00 C 74.90 47.00 74.00 46.10 74.00 45.00 C 74.00 43.90 74.90 43.00 76.00 43.00 C 77.10 43.00 78.00 43.90 78.00 45.00 Z M 87.80 47.00 C 87.80 47.99 86.99 48.80 86.00 48.80 C 85.01 48.80 84.20 47.99 84.20 47.00 C 84.20 46.01 85.01 45.20 86.00 45.20 C 86.99 45.20 87.80 46.01 87.80 47.00 Z M 68.30 50.00 C 68.30 50.72 67.72 51.30 67.00 51.30 C 66.28 51.30 65.70 50.72 65.70 50.00 C 65.70 49.28 66.28 48.70 67.00 48.70 C 67.72 48.70 68.30 49.28 68.30 50.00 Z|1"
+            ]}
+        case "Alba":
+            return {nombre:nombre, paleta:"693F4A AE5C4F E69868 FFCF8B FFEFC4", capas:[
+                "2|1|1.3|0 0 0 0 0 0|M 74.00 45.00 C 74.00 58.81 62.81 70.00 49.00 70.00 C 35.19 70.00 24.00 58.81 24.00 45.00 C 24.00 31.19 35.19 20.00 49.00 20.00 C 62.81 20.00 74.00 31.19 74.00 45.00 Z|1",
+                "3|-1|1|0 0 0 0 0 0|M 69.00 43.00 C 69.00 54.05 60.05 63.00 49.00 63.00 C 37.95 63.00 29.00 54.05 29.00 43.00 C 29.00 31.95 37.95 23.00 49.00 23.00 C 60.05 23.00 69.00 31.95 69.00 43.00 Z|1",
+                "-1|2|1.5|0 0 8 6 48 44|M 48 9 L 48 14 M 19 25 L 24 29 M 73 25 L 78 20 M 12 44 L 17 44 M 82 44 L 88 44",
+                "0|1|1.3|0 0 0 0 0 0|M 6 72 L 25 52 L 43 68 L 61 49 L 90 76 L 90 83 L 6 83 Z|1",
+                "1|2|0.94|0 0 0 0 0 0|M 7 72 L 25 53 L 33 65 L 25 62 Z M 58 54 L 61 49 L 85 72 L 73 67 L 63 60 Z|1",
+                "-1|4|1.2|0 0 0 0 0 0|M 35 48 L 63 48 M 29 55 L 68 55"
+            ]}
+        case "Caliza":
+            return {nombre:nombre, paleta:"463C39 827367 B1A296 E2D6C1 F8EEDF", capas:[
+                "1|0|1.35|0 0 0 0 0 0|M 9 75 L 24 34 L 37 22 L 68 19 L 85 40 L 77 76 L 64 83 L 23 82 Z|1",
+                "3|1|1|0 0 0 0 0 0|M 12 74 L 26 37 L 39 26 L 63 24 L 52 42 L 44 78 L 23 81 Z|1",
+                "2|1|1|0 0 0 0 0 0|M 63 24 L 79 42 L 73 73 L 62 79 L 44 78 L 52 42 Z|1",
+                "-1|0|1.25|0 0 0 0 0 0|M 18 59 L 36 46 L 55 47 L 72 39 M 15 69 L 31 60 L 49 58 L 69 55 L 75 51 M 43 77 L 60 70 L 73 66",
+                "4|1|1.1|0 0 4 4.8 55 34|M 36 37 L 43 33 L 53 34 L 57 29 L 69 28 L 65 34 L 54 38 L 48 45 Z|1"
+            ]}
+        case "Nenúfar":
+            return {nombre:nombre, paleta:"1F4D48 43826D 87B37C C3758E FFE0DA", capas:[
+                "1|0|1.3|0 0 0 0 0 0|M 50 66 L 33 70 C 19 70 9 64 9 56 C 12 43 36 39 51 45 C 62 38 83 45 87 56 C 89 65 66 77 50 66 Z|1",
+                "2|-1|1|0 0 0 0 0 0|M 9 56 C 25 46 42 49 50 55 C 65 46 84 47 87 56 C 80 66 62 65 50 60 C 33 65 15 64 9 56 Z|1",
+                "3|0|1.05|0 0 -4 5 48 60|M 48 59 C 29 52 23 40 23 28 C 36 30 42 37 48 47 C 50 32 60 23 72 20 C 72 36 63 50 48 59 Z|1",
+                "4|3|1.15|0 0 -4 5 48 60|M 48 59 C 37 53 36 41 40 34 C 44 41 48 41 48 50 C 52 41 57 37 63 34 C 65 46 57 54 48 59 Z|1",
+                "-1|2|1.5|0 0 2 5.5 50 75|M 8 73 C 22 79 40 79 52 75 M 43 82 C 61 84 75 78 85 74"
+            ]}
+        case "Pizarra":
+            return {nombre:nombre, paleta:"283A4D 51677F 8098A5 C0D4D9 F1F5E9", capas:[
+                "0|2|1.7|0 0 0 0 0 0|M 12 27 L 77 18 L 83 69 L 17 79 Z|1",
+                "1|3|1.1|0 0 0 0 0 0|M 19 32 L 71 26 L 76 64 L 24 72 Z|1",
+                "-1|4|1.6|0 0 0 0 0 0|M 28 57 L 38 42 L 51 53 L 62 35 M 29 61 L 60 58 M 46 40 L 52 35",
+                "4|0|1.1|0 0 6 3.9 57 76|M 55 74 L 77 50 L 81 53 L 61 77 L 53 80 Z|1",
+                "-1|2|1.4|0 0 0 0 0 0|M 10 85 L 34 85 M 39 85 L 61 83"
+            ]}
+        case "Cobre Verde":
+            return {nombre:nombre, paleta:"214741 4B8F77 76BA9B CC8F60 F2C585", capas:[
+                "0|2|1.4|0 0 0 0 0 0|M 12 70 C 9 55 15 37 30 28 C 41 21 59 19 71 24 L 85 45 C 73 43 68 50 63 65 C 56 82 27 86 12 70 Z|1",
+                "1|2|1|0 0 0 0 0 0|M 15 62 C 21 41 40 33 58 28 L 68 27 L 77 40 C 60 39 52 51 42 60 C 35 67 26 69 15 62 Z|1",
+                "3|1|1.1|0 0 0 0 0 0|M 28 59 C 38 52 42 41 53 37 C 63 33 73 34 81 36 L 84 42 C 70 42 64 42 57 49 C 46 60 37 64 28 63 Z|1",
+                "-1|4|1.5|0 0 0 0 0 0|M 17 70 C 29 76 46 75 55 67 M 59 62 C 63 52 70 48 79 49",
+                "4|-1|1|0 0 9 4.6 75 22|M 75.00 18.00 L 76.04 20.92 L 79.00 22.00 L 76.04 23.08 L 75.00 26.00 L 73.96 23.08 L 71.00 22.00 L 73.96 20.92 Z"
+            ]}
+        case "Siroco":
+            return {nombre:nombre, paleta:"48251F 925147 CE794E EEB982 FFE4B0", capas:[
+                "1|3|1.4|0 0 0 0 0 0|M 8 72 C 21 62 28 48 43 48 C 58 48 71 60 89 60 L 91 80 L 8 80 Z|1",
+                "2|0|1.3|0 0 0 0 0 0|M 8 73 C 25 75 34 65 46 62 C 61 57 73 68 90 59 L 92 80 L 8 82 Z|1",
+                "3|-1|1|0 0 0 0 0 0|M 13 74 C 27 74 35 64 47 62 C 62 59 74 67 89 61 C 74 70 63 62 50 65 C 35 66 30 77 13 74 Z|1",
+                "-1|4|1.5|0 0 6 4.3 50 36|M 16 42 C 37 47 45 28 65 31 C 74 33 75 37 84 36 M 25 34 C 40 35 43 25 55 24",
+                "4|3|0.85|0 0 0 0 0 0|M 73.00 27.00 C 73.00 30.31 70.31 33.00 67.00 33.00 C 63.69 33.00 61.00 30.31 61.00 27.00 C 61.00 23.69 63.69 21.00 67.00 21.00 C 70.31 21.00 73.00 23.69 73.00 27.00 Z"
+            ]}
+        case "Tinta Azul":
+            return {nombre:nombre, paleta:"151B36 3D4F89 6F84BC A7C0EB E6F1FB", capas:[
+                "1|2|1.4|0 0 0 0 0 0|M 16 63 L 23 40 L 39 35 L 65 35 L 75 44 L 80 72 L 68 82 L 26 81 Z|1",
+                "2|3|1.1|0 0 0 0 0 0|M 37 32 L 39 25 L 65 25 L 66 34 L 60 39 L 41 39 Z|1",
+                "0|3|0.9|0 0 0 0 0 0|M 29 59 L 68 57 L 70 73 L 25 73 Z",
+                "3|4|1.3|0 0 -5 4.6 50 60|M 48 57 L 62 24 L 82 11 L 88 18 L 78 37 L 56 57 L 50 62 Z|1",
+                "-1|0|1|0 0 -5 4.6 50 60|M 51 57 L 78 24 L 83 16 M 67 40 L 73 40",
+                "-1|3|1.3|0 0 0 0 0 0|M 34 65 C 39 61 51 61 58 66"
+            ]}
+        case "Ascua":
+            return {nombre:nombre, paleta:"300D17 8A2830 C6493F F47B44 FFC877", capas:[
+                "0|2|1.4|0 0 0 0 0 0|M 13 62 L 33 36 L 61 34 L 86 55 L 78 75 L 56 83 L 28 81 Z|1",
+                "1|2|1|0 0 0 0 0 0|M 14 62 L 34 38 L 57 35 L 51 57 L 34 71 Z|1",
+                "2|4|0.95|0 0 0 0 0 0|M 33 72 L 40 61 L 51 55 L 49 46 L 58 37 L 55 54 L 64 58 L 56 67 L 72 74 L 58 74 L 46 69 L 36 77 Z|1",
+                "3|4|0.8|0 0 8 3.2 49 41|M 40 34 C 38 26 47 17 49 12 C 54 18 59 25 51 35 Z M 69 40 C 68 34 74 29 78 26 C 82 32 75 39 69 40 Z|1"
+            ]}
+        case "Obsidiana":
+            return {nombre:nombre, paleta:"141626 26354D 4C6687 91ACCC D5EEFE", capas:[
+                "0|3|1.2|0 0 0 0 0 0|M 10 68 L 21 36 L 39 15 L 47 29 L 64 12 L 84 35 L 88 68 L 64 83 L 31 83 Z|1",
+                "2|1|1|0 0 0 0 0 0|M 22 37 L 39 16 L 38 52 L 29 73 L 13 65 Z M 48 29 L 64 13 L 59 49 L 43 72 L 39 54 Z|1",
+                "1|2|1.3|0 0 0 0 0 0|M 64 15 L 82 37 L 86 66 L 66 80 L 58 64 L 59 49 Z|1",
+                "-1|4|1.4|0 0 0 0 0 0|M 28 69 L 39 53 L 39 21 M 47 70 L 61 48 L 64 18 M 73 25 L 80 37",
+                "3|-1|1|0 0 6 4.4 49 47|M 26.00 28.00 L 26.78 30.19 L 29.00 31.00 L 26.78 31.81 L 26.00 34.00 L 25.22 31.81 L 23.00 31.00 L 25.22 30.19 Z M 73.00 61.00 L 74.04 63.92 L 77.00 65.00 L 74.04 66.08 L 73.00 69.00 L 71.96 66.08 L 69.00 65.00 L 71.96 63.92 Z|1"
+            ]}
+        case "Sol Negro":
+            return {nombre:nombre, paleta:"130C13 5B2031 B33D3D EF8849 FFDE93", capas:[
+                "2|1|1.4|0 0 0 0 0 0|M 74.00 46.00 C 74.00 60.36 62.36 72.00 48.00 72.00 C 33.64 72.00 22.00 60.36 22.00 46.00 C 22.00 31.64 33.64 20.00 48.00 20.00 C 62.36 20.00 74.00 31.64 74.00 46.00 Z|1",
+                "4|-1|1|0 0 0 0 0 0|M 70.00 46.00 C 70.00 58.15 60.15 68.00 48.00 68.00 C 35.85 68.00 26.00 58.15 26.00 46.00 C 26.00 33.85 35.85 24.00 48.00 24.00 C 60.15 24.00 70.00 33.85 70.00 46.00 Z",
+                "0|3|1.5|0 0 0 0 0 0|M 67.00 44.00 C 67.00 55.05 58.05 64.00 47.00 64.00 C 35.95 64.00 27.00 55.05 27.00 44.00 C 27.00 32.95 35.95 24.00 47.00 24.00 C 58.05 24.00 67.00 32.95 67.00 44.00 Z|1",
+                "3|2|1.25|0 0 17 5 48 46|M 47 22 C 60 16 70 7 74 6 C 71 21 73 23 83 31 L 72 40 C 66 29 57 25 47 22 Z M 25 54 L 12 47 L 24 36 L 27 24 L 35 29 C 25 37 22 46 25 54 Z|1",
+                "1|3|1.35|0 0 0 0 0 0|M 7 79 L 14 57 L 22 67 L 38 85 L 58 85 L 75 67 L 82 57 L 90 79 L 77 85 L 70 91 L 25 91 Z|1",
+                "-1|4|1.5|0 0 0 0 0 0|M 23 79 L 33 88 L 62 88 L 73 79"
+            ]}
+        case "Leviatán":
+            return {nombre:nombre, paleta:"09273A 1C626D 459A9B 76E5D2 CFFFF6", capas:[
+                "1|3|1.55|0 0 0 0 0 0|M 23 69 C 7 57 10 33 25 23 C 37 16 54 16 61 28 C 66 36 61 43 58 49 C 52 60 61 66 73 61 C 77 56 81 54 88 56 C 83 75 69 83 53 78 C 40 75 35 61 44 48 C 54 32 41 27 29 36 C 19 45 21 62 34 68 L 37 77 Z|1",
+                "0|3|1.5|0 0 4 4.8 25 40|M 21 40 L 16 33 L 15 19 L 23 25 L 30 16 L 33 21 L 41 21 L 48 27 L 42 40 L 32 46 L 22 46 Z|1",
+                "-1|4|1.4|0 0 4 4.8 25 40|M 22 39 L 27 34 L 32 35 M 36 35 L 41 32 M 32 43 L 37 41",
+                "2|3|1.15|0 0 0 0 0 0|M 45 54 C 37 47 38 41 40 37 C 49 39 52 45 54 50 Z M 54 65 C 58 61 64 58 69 59 C 68 67 61 71 55 70 Z|1",
+                "-1|2|1.15|0 0 0 0 0 0|M 26 55 L 30 58 L 28 63 M 57 71 L 61 75 L 67 73 M 47 29 L 52 27 L 55 31",
+                "4|-1|1|0 0 13 5.9 72 31|M 69.00 21.00 L 70.30 24.65 L 74.00 26.00 L 70.30 27.35 L 69.00 31.00 L 67.70 27.35 L 64.00 26.00 L 67.70 24.65 Z M 75.00 33.00 L 75.78 35.19 L 78.00 36.00 L 75.78 36.81 L 75.00 39.00 L 74.22 36.81 L 72.00 36.00 L 74.22 35.19 Z M 13.00 68.00 L 13.78 70.19 L 16.00 71.00 L 13.78 71.81 L 13.00 74.00 L 12.22 71.81 L 10.00 71.00 L 12.22 70.19 Z"
+            ]}
+        case "Estrella Rota":
+            return {nombre:nombre, paleta:"231837 654283 BA70B3 F39FBD FFE3B7", capas:[
+                "1|2|1.4|0 0 0 0 0 0|M 12 69 L 8 53 L 24 38 L 28 56 L 38 66 L 31 77 Z M 62 68 L 70 52 L 88 48 L 87 66 L 77 79 Z|1",
+                "2|4|1.3|0 0 0 0 0 0|M 49 8 L 56 27 L 76 23 L 66 43 L 76 57 L 58 56 L 54 75 L 42 60 L 25 71 L 28 50 L 11 39 L 35 35 Z|1",
+                "1|3|1.1|0 0 0 0 0 0|M 49 9 L 46 41 L 35 35 Z M 47 43 L 76 23 L 66 43 Z M 46 43 L 28 50 L 25 71 L 42 60 Z M 47 42 L 58 56 L 54 75 Z|1",
+                "0|3|1.05|0 0 0 0 0 0|M 49 21 L 42 42 L 52 39 L 45 60 L 60 34 L 49 37 L 54 26 Z|1",
+                "4|-1|1|0 0 9 3.8 47 49|M 36.00 76.00 L 37.04 78.92 L 40.00 80.00 L 37.04 81.08 L 36.00 84.00 L 34.96 81.08 L 32.00 80.00 L 34.96 78.92 Z M 79.00 31.75 L 79.84 34.12 L 82.25 35.00 L 79.84 35.88 L 79.00 38.25 L 78.16 35.88 L 75.75 35.00 L 78.16 34.12 Z M 14.00 28.50 L 14.91 31.05 L 17.50 32.00 L 14.91 32.95 L 14.00 35.50 L 13.09 32.95 L 10.50 32.00 L 13.09 31.05 Z"
+            ]}
         case "Pergamino":
             return {nombre:nombre, paleta:"F9ECCF B89A71 AF6347 74513B 44352C", capas:[
                 "1|3|1.3|0 0 0 0 0 0|M 9 31 L 24 21 L 42 21 L 49 25 L 63 18 L 87 21 L 88 71 L 67 70 L 50 82 L 30 75 L 9 78 Z|1",
@@ -18551,6 +18761,105 @@ DatosVisualesTema(nombre) {
 
 GenerarDatosVisualesTema(nombre) {
     switch nombre {
+        case "Sal Marina":
+            return {id:nombre, particula:"M 12 2 C 8 8 3 12 5 17 C 8 24 19 24 20 17 C 22 12 16 8 12 2 Z M 8 16 C 8 19 10 20 12 20", vx:[-11, 9], vy:[-18, 3], spin:0.018, sway:1.25,
+                escena:{nombre:nombre, paleta:"244955 4E8B94 8BD1C9 DFF8EF BFF0DD", opacidades:[144, 157, 166, 179, 187], capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 93 C 20 84 26 98 43 90 C 58 84 68 95 96 87 L 96 96 Z|1",
+                "-1|2|0.75|0 0 2.3 4.7 48 96|M 0 94 C 18 88 30 98 47 92 C 65 86 77 94 96 90",
+                "3|-1|1|0 0 5 3.8 51 93|M 25.00 85.80 L 25.31 86.68 L 26.20 87.00 L 25.31 87.32 L 25.00 88.20 L 24.69 87.32 L 23.80 87.00 L 24.69 86.68 Z M 71.00 85.40 L 71.42 86.57 L 72.60 87.00 L 71.42 87.43 L 71.00 88.60 L 70.58 87.43 L 69.40 87.00 L 70.58 86.57 Z"
+                ]}}
+        case "Alba":
+            return {id:nombre, particula:"M 3 18 L 10 3 L 20 6 L 15 21 Z M 8 17 L 14 8", vx:[-9, 13], vy:[-10, 8], spin:0.022, sway:1.48,
+                escena:{nombre:nombre, paleta:"693F4A AE5C4F E69868 FFCF8B FFEFC4", opacidades:[144, 157, 166, 179, 187], capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 93 L 22 87 L 38 92 L 64 85 L 96 94 L 96 96 Z|1",
+                "-1|2|0.75|0 0 2.3 4.86 48 96|M 0 93 L 22 88 L 38 94 L 64 86 L 96 94",
+                "3|-1|1|0 0 5 4.15 51 93|M 32.00 84.80 L 32.31 85.68 L 33.20 86.00 L 32.31 86.32 L 32.00 87.20 L 31.69 86.32 L 30.80 86.00 L 31.69 85.68 Z M 74.00 85.40 L 74.42 86.57 L 75.60 87.00 L 74.42 87.43 L 74.00 88.60 L 73.58 87.43 L 72.40 87.00 L 73.58 86.57 Z"
+                ]}}
+        case "Caliza":
+            return {id:nombre, particula:"M 2 17 L 10 4 L 21 5 L 23 10 L 15 20 L 6 21 Z M 6 16 L 14 11 L 22 10", vx:[-7, 17], vy:[-2, 13], spin:0.026, sway:1.71,
+                escena:{nombre:nombre, paleta:"463C39 827367 B1A296 E2D6C1 F8EEDF", opacidades:[144, 157, 166, 179, 187], capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 92 L 26 88 L 44 92 L 67 86 L 96 90 L 96 96 Z|1",
+                "-1|2|0.75|0 0 2.3 5.02 48 96|M 0 94 L 26 90 L 44 94 L 67 89 L 96 92",
+                "3|-1|1|0 0 5 4.5 51 93|M 39.00 83.80 L 39.31 84.68 L 40.20 85.00 L 39.31 85.32 L 39.00 86.20 L 38.69 85.32 L 37.80 85.00 L 38.69 84.68 Z M 77.00 85.40 L 77.42 86.57 L 78.60 87.00 L 77.42 87.43 L 77.00 88.60 L 76.58 87.43 L 75.40 87.00 L 76.58 86.57 Z"
+                ]}}
+        case "Nenúfar":
+            return {id:nombre, particula:"M 12 22 C 1 17 2 7 12 2 C 21 9 22 17 12 22 Z M 12 19 L 12 9", vx:[-5, 21], vy:[6, 18], spin:0.03, sway:1.94,
+                escena:{nombre:nombre, paleta:"1F4D48 43826D 87B37C C3758E FFE0DA", opacidades:[144, 157, 166, 179, 187], capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 92 C 18 90 32 96 56 91 C 75 86 89 94 96 91 L 96 96 Z|1",
+                "-1|2|0.75|0 0 2.3 5.18 48 96|M 0 94 C 20 91 33 97 55 94 C 70 91 87 95 96 94",
+                "3|-1|1|0 0 5 4.85 51 93|M 46.00 85.80 L 46.31 86.68 L 47.20 87.00 L 46.31 87.32 L 46.00 88.20 L 45.69 87.32 L 44.80 87.00 L 45.69 86.68 Z M 80.00 85.40 L 80.42 86.57 L 81.60 87.00 L 80.42 87.43 L 80.00 88.60 L 79.58 87.43 L 78.40 87.00 L 79.58 86.57 Z"
+                ]}}
+        case "Pizarra":
+            return {id:nombre, particula:"M 2 20 L 5 16 L 17 4 L 20 7 L 8 19 Z M 13 6 L 17 9", vx:[-3, 9], vy:[-18, 23], spin:0.034, sway:2.17,
+                escena:{nombre:nombre, paleta:"283A4D 51677F 8098A5 C0D4D9 F1F5E9", opacidades:[144, 157, 166, 179, 187], capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 91 L 22 86 L 45 91 L 68 87 L 96 91 L 96 96 Z|1",
+                "-1|2|0.75|0 0 2.3 5.34 48 96|M 0 94 L 24 88 L 45 94 L 70 90 L 96 93",
+                "3|-1|1|0 0 5 5.2 51 93|M 53.00 84.80 L 53.31 85.68 L 54.20 86.00 L 53.31 86.32 L 53.00 87.20 L 52.69 86.32 L 51.80 86.00 L 52.69 85.68 Z M 71.00 85.40 L 71.42 86.57 L 72.60 87.00 L 71.42 87.43 L 71.00 88.60 L 70.58 87.43 L 69.40 87.00 L 70.58 86.57 Z"
+                ]}}
+        case "Cobre Verde":
+            return {id:nombre, particula:"M 12 2 L 23 10 L 14 22 L 3 17 L 4 7 Z M 12 2 L 14 22 M 4 7 L 20 11", vx:[-1, 13], vy:[-10, 3], spin:0.038, sway:2.4,
+                escena:{nombre:nombre, paleta:"214741 4B8F77 76BA9B CC8F60 F2C585", opacidades:[144, 157, 166, 179, 187], capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 91 C 18 86 29 91 43 89 C 63 86 82 91 96 88 L 96 96 Z|1",
+                "-1|2|0.75|0 0 2.3 5.5 48 96|M 1 94 C 20 88 35 94 49 91 C 70 90 83 94 96 92",
+                "3|-1|1|0 0 5 5.55 51 93|M 25.00 83.80 L 25.31 84.68 L 26.20 85.00 L 25.31 85.32 L 25.00 86.20 L 24.69 85.32 L 23.80 85.00 L 24.69 84.68 Z M 74.00 85.40 L 74.42 86.57 L 75.60 87.00 L 74.42 87.43 L 74.00 88.60 L 73.58 87.43 L 72.40 87.00 L 73.58 86.57 Z"
+                ]}}
+        case "Siroco":
+            return {id:nombre, particula:"M 2 15 C 9 18 16 7 22 7 C 20 14 11 22 2 19 Z M 6 12 L 14 7", vx:[-11, 17], vy:[-2, 8], spin:0.042, sway:2.63,
+                escena:{nombre:nombre, paleta:"48251F 925147 CE794E EEB982 FFE4B0", opacidades:[144, 157, 166, 179, 187], capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 93 C 16 95 22 84 42 87 C 64 92 72 83 96 91 L 96 96 Z|1",
+                "-1|2|0.75|0 0 2.3 5.66 48 96|M 0 95 C 18 96 27 88 43 90 C 67 94 74 87 96 92",
+                "3|-1|1|0 0 5 5.9 51 93|M 32.00 85.80 L 32.31 86.68 L 33.20 87.00 L 32.31 87.32 L 32.00 88.20 L 31.69 87.32 L 30.80 87.00 L 31.69 86.68 Z M 77.00 85.40 L 77.42 86.57 L 78.60 87.00 L 77.42 87.43 L 77.00 88.60 L 76.58 87.43 L 75.40 87.00 L 76.58 86.57 Z"
+                ]}}
+        case "Tinta Azul":
+            return {id:nombre, particula:"M 12 2 C 17 10 23 13 19 19 C 17 24 6 24 4 18 C 4 13 8 10 12 2 Z M 7 16 L 9 20", vx:[-9, 21], vy:[6, 13], spin:0.046, sway:2.86,
+                escena:{nombre:nombre, paleta:"151B36 3D4F89 6F84BC A7C0EB E6F1FB", opacidades:[144, 157, 166, 179, 187], capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 93 C 22 90 37 96 52 91 C 67 87 85 92 96 87 L 96 96 Z|1",
+                "-1|2|0.75|0 0 2.3 5.82 48 96|M 0 94 C 26 90 32 98 55 93 C 72 90 85 93 96 90",
+                "3|-1|1|0 0 5 6.25 51 93|M 39.00 84.80 L 39.31 85.68 L 40.20 86.00 L 39.31 86.32 L 39.00 87.20 L 38.69 86.32 L 37.80 86.00 L 38.69 85.68 Z M 80.00 85.40 L 80.42 86.57 L 81.60 87.00 L 80.42 87.43 L 80.00 88.60 L 79.58 87.43 L 78.40 87.00 L 79.58 86.57 Z"
+                ]}}
+        case "Ascua":
+            return {id:nombre, particula:"M 12 1 L 16 10 L 21 13 L 16 22 L 8 21 L 3 15 L 7 10 Z", vx:[-7, 9], vy:[-18, 18], spin:0.05, sway:3.09,
+                escena:{nombre:nombre, paleta:"300D17 8A2830 C6493F F47B44 FFC877", opacidades:[144, 157, 166, 179, 187], capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 93 L 15 88 L 30 91 L 47 86 L 64 92 L 81 85 L 96 93 L 96 96 Z|1",
+                "-1|2|0.75|0 0 2.3 5.98 48 96|M 3 95 L 18 89 L 31 93 L 47 88 L 65 94 L 81 87 L 94 94",
+                "3|-1|1|0 0 5 6.6 51 93|M 46.00 83.80 L 46.31 84.68 L 47.20 85.00 L 46.31 85.32 L 46.00 86.20 L 45.69 85.32 L 44.80 85.00 L 45.69 84.68 Z M 71.00 85.40 L 71.42 86.57 L 72.60 87.00 L 71.42 87.43 L 71.00 88.60 L 70.58 87.43 L 69.40 87.00 L 70.58 86.57 Z"
+                ]}}
+        case "Obsidiana":
+            return {id:nombre, particula:"M 12 2 L 22 10 L 16 23 L 5 17 L 3 10 Z M 12 2 L 12 14 L 22 10", vx:[-5, 13], vy:[-10, 23], spin:0.054, sway:3.32,
+                escena:{nombre:nombre, paleta:"141626 26354D 4C6687 91ACCC D5EEFE", opacidades:[144, 157, 166, 179, 187], capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 94 L 11 84 L 18 91 L 33 83 L 42 92 L 57 88 L 65 93 L 78 84 L 96 91 L 96 96 Z|1",
+                "-1|2|0.75|0 0 2.3 6.14 48 96|M 0 96 L 11 86 L 18 94 L 33 85 L 42 95 L 57 90 L 65 95 L 78 86 L 96 93",
+                "3|-1|1|0 0 5 6.95 51 93|M 53.00 85.80 L 53.31 86.68 L 54.20 87.00 L 53.31 87.32 L 53.00 88.20 L 52.69 87.32 L 51.80 87.00 L 52.69 86.68 Z M 74.00 85.40 L 74.42 86.57 L 75.60 87.00 L 74.42 87.43 L 74.00 88.60 L 73.58 87.43 L 72.40 87.00 L 73.58 86.57 Z"
+                ]}}
+        case "Sol Negro":
+            return {id:nombre, particula:"M 3 13 C 4 5 11 2 19 6 C 14 5 9 10 9 15 C 10 19 14 21 18 20 C 11 24 3 20 3 13 Z", vx:[-3, 17], vy:[-2, 3], spin:0.058, sway:3.55,
+                escena:{nombre:nombre, paleta:"130C13 5B2031 B33D3D EF8849 FFDE93", opacidades:[144, 157, 166, 179, 187], capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 5 85 L 16 88 L 24 80 L 40 93 L 56 93 L 72 80 L 82 87 L 91 85 L 96 96 Z|1",
+                "-1|2|0.75|0 0 2.3 6.3 48 96|M 3 95 L 10 87 L 17 91 L 24 83 L 40 95 L 55 95 L 72 83 L 83 90 L 91 87 L 96 95",
+                "3|-1|1|0 0 5 7.3 51 93|M 25.00 84.80 L 25.31 85.68 L 26.20 86.00 L 25.31 86.32 L 25.00 87.20 L 24.69 86.32 L 23.80 86.00 L 24.69 85.68 Z M 77.00 85.40 L 77.42 86.57 L 78.60 87.00 L 77.42 87.43 L 77.00 88.60 L 76.58 87.43 L 75.40 87.00 L 76.58 86.57 Z",
+                "1|2|0.8|0 0 0 0 0 0|M 3 96 L 3 87 L 11 84 L 18 88 L 18 96 Z M 78 96 L 78 88 L 87 83 L 94 87 L 94 96 Z",
+                "-1|3|0.9|0 0 0 0 0 0|M 8 95 L 8 89 L 14 88 M 82 96 L 82 90 L 90 87 M 32 92 L 39 88 L 47 80 L 57 87 L 64 92",
+                "4|-1|1|0.15 -1.2 0 4.7 48 82|M 47 83 L 48 78 L 50 83 L 48 86 Z"
+                ]}}
+        case "Leviatán":
+            return {id:nombre, particula:"M 4 18 C 4 10 13 7 22 4 C 20 13 14 20 6 22 Z M 6 20 L 17 9", vx:[-1, 21], vy:[6, 8], spin:0.062, sway:3.78,
+                escena:{nombre:nombre, paleta:"09273A 1C626D 459A9B 76E5D2 CFFFF6", opacidades:[144, 157, 166, 179, 187], capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 91 L 16 84 L 29 92 L 41 87 L 57 91 L 77 82 L 96 90 L 96 96 Z|1",
+                "-1|2|0.75|0 0 2.3 6.46 48 96|M 0 95 C 25 78 26 100 48 93 C 65 84 79 91 96 86",
+                "3|-1|1|0 0 5 7.65 51 93|M 32.00 83.80 L 32.31 84.68 L 33.20 85.00 L 32.31 85.32 L 32.00 86.20 L 31.69 85.32 L 30.80 85.00 L 31.69 84.68 Z M 80.00 85.40 L 80.42 86.57 L 81.60 87.00 L 80.42 87.43 L 80.00 88.60 L 79.58 87.43 L 78.40 87.00 L 79.58 86.57 Z",
+                "0|2|0.75|1.4 0.4 0 7 48 96|M 2 96 L 2 92 C 18 85 23 95 39 94 C 59 92 70 82 95 86 L 96 96 Z",
+                "-1|3|0.85|0 0 3.8 5.4 48 96|M 6 94 C 8 91 8 87 9 83 M 6 94 C 5 88 1 88 1 86 M 86 96 C 84 90 86 85 91 81 M 86 96 C 88 91 93 91 96 89",
+                "-1|2|0.95|-1.4 -0.45 0 6.6 48 88|M 30 88 C 34 85 37 85 40 86 L 44 84 L 44 88 L 40 87 C 36 90 33 90 30 88 Z M 59 83 C 62 81 66 81 68 82 L 71 81 L 71 84 L 68 83 C 64 85 61 85 59 83 Z"
+                ]}}
+        case "Estrella Rota":
+            return {id:nombre, particula:"M 12 1 L 15 7 L 22 9 L 17 14 L 19 22 L 12 18 L 5 22 L 7 14 L 2 9 L 9 7 Z", vx:[-11, 9], vy:[-18, 13], spin:0.066, sway:4.01,
+                escena:{nombre:nombre, paleta:"231837 654283 BA70B3 F39FBD FFE3B7", opacidades:[144, 157, 166, 179, 187], capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 90 L 16 94 L 29 86 L 44 92 L 50 85 L 61 92 L 72 84 L 81 91 L 96 89 L 96 96 Z|1",
+                "-1|2|0.75|0 0 2.3 6.62 48 96|M 0 94 L 16 95 L 30 87 L 43 94 L 51 87 L 62 94 L 73 86 L 83 94 L 96 92",
+                "3|-1|1|0 0 5 8 51 93|M 39.00 85.80 L 39.31 86.68 L 40.20 87.00 L 39.31 87.32 L 39.00 88.20 L 38.69 87.32 L 37.80 87.00 L 38.69 86.68 Z M 71.00 85.40 L 71.42 86.57 L 72.60 87.00 L 71.42 87.43 L 71.00 88.60 L 70.58 87.43 L 69.40 87.00 L 70.58 86.57 Z",
+                "-1|2|0.6|0 0 1.3 6.2 48 89|M 7 87 L 21 80 L 33 85 L 45 77 M 58 79 L 66 85 L 79 82 L 92 89",
+                "3|-1|1|0 0 1.3 6.2 48 89|M 21 78 L 22 80 L 24 81 L 21 82 L 19 84 L 19 81 Z M 45 74 L 46 77 L 49 78 L 45 79 L 44 82 L 43 78 Z M 79 80 L 81 82 L 83 82 L 80 84 L 79 86 L 77 83 Z"
+                ]}}
         case "Pergamino":
             return {id:nombre, particula:"M 3 6 L 15 3 L 21 9 L 21 18 L 9 22 L 3 17 Z M 15 3 L 15 10 L 21 9 M 3 17 L 11 14", vx:[-12, 9], vy:[17, 34], spin:0.043, sway:2.1,
                 escena:{nombre:nombre, paleta:"F9ECCF B89A71 AF6347 74513B 44352C", opacidades:[112, 146, 146, 162, 165], capas:[
