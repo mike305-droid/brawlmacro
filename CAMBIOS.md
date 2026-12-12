@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.6.3
+
+- DSTV: círculo 20 píxeles más arriba. Cada cuadrado de 3×3 envía Espacio al detectar cuatro blancos, sin cooldown y con rearme al desaparecer la detección.
+
 ## 50.6.2
 
 - Refinados 19 emblemas: siluetas más reconocibles, volumen, degradados, detalles y movimientos coordinados. Incluye los tres secretos de la colección 50.6.
