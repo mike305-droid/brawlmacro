@@ -54,7 +54,7 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
 
-global VERSION_ACTUAL := "50.6.3"
+global VERSION_ACTUAL := "50.6.4"
 global VERSION_VISIBLE := "v" Integer(StrSplit(VERSION_ACTUAL, ".")[1])
 
 
@@ -287,6 +287,8 @@ temas.Push({nombre:"Obsidiana",fondo:"15151C",texto:"EFEFF8",barra:"2B2C39",text
 temas.Push({nombre:"Sol Negro",secreto:true,unlock:"solNegro",fondo:"180C13",texto:"FFF0D7",barra:"421B25",textoBarra:"FFF0D7",historial:"180C13",panel:"3A1822",cooldown:"EF8849",afk:"FFF0D7",boton:"3A1822",hover:"65332B",logo:"EF8849",luzOn:"EF8849",luzAccion:"EF8849",luzOff:"180C13",btnTexto:"FFF0D7",histColor1:"FFF0D7",histColor2:"EF8849",histColor3:"B33D3D"})
 temas.Push({nombre:"Leviatán",secreto:true,unlock:"leviatan",fondo:"071A25",texto:"DBFFF7",barra:"173647",textoBarra:"DBFFF7",historial:"071A25",panel:"143141",cooldown:"76E5D2",afk:"DBFFF7",boton:"143141",hover:"2C5C64",logo:"76E5D2",luzOn:"76E5D2",luzAccion:"76E5D2",luzOff:"071A25",btnTexto:"DBFFF7",histColor1:"DBFFF7",histColor2:"76E5D2",histColor3:"459A9B"})
 temas.Push({nombre:"Estrella Rota",secreto:true,unlock:"estrellaRota",fondo:"171329",texto:"F5EAFE",barra:"3E2B64",textoBarra:"F5EAFE",historial:"171329",panel:"372759",cooldown:"F39FBD",afk:"F5EAFE",boton:"372759",hover:"644471",logo:"F39FBD",luzOn:"F39FBD",luzAccion:"F39FBD",luzOff:"171329",btnTexto:"F5EAFE",histColor1:"F5EAFE",histColor2:"F39FBD",histColor3:"BA70B3"})
+temas.Push({nombre:"Plantas vs Zombis",secreto:true,unlock:"plantasZombis",fondo:"182B21",texto:"EDF4D3",barra:"355940",textoBarra:"EDF4D3",historial:"15251D",panel:"294B32",boton:"294B32",hover:"4D7548",logo:"F4BE55",btnTexto:"EDF4D3",cooldown:"F4BE55",afk:"B2B2A2",luzOn:"9BC86A",luzAccion:"FFF1AB",luzOff:"182B21",histColor1:"EDF4D3",histColor2:"F4BE55",histColor3:"9BC86A"})
+temas.Push({nombre:"TikTok",secreto:true,unlock:"tiktok",fondo:"11121D",texto:"F2F1F8",barra:"27213A",textoBarra:"F2F1F8",historial:"0D0E16",panel:"212538",boton:"242539",hover:"43304C",logo:"23D6D1",btnTexto:"F2F1F8",cooldown:"23D6D1",afk:"FF476F",luzOn:"23D6D1",luzAccion:"FF476F",luzOff:"11121D",histColor1:"F2F1F8",histColor2:"23D6D1",histColor3:"FF476F"})
 global ordenVisualTemas := [
     1, 15, 93, 85, 9, 92, 3, 90, 2, 5, 6, 4, 8, 7,
     86, 10, 11, 12, 88, 94, 13, 91, 87, 14, 16, 18, 17, 89,
@@ -295,7 +297,7 @@ global ordenVisualTemas := [
     37, 35, 31, 32, 34, 40, 38, 44, 43, 46, 25, 99, 24, 26,
     30, 45, 100, 22, 67, 47, 48, 49, 50, 51, 52, 53, 54, 55,
     56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 71, 82,
-    83, 84, 101, 102, 103
+    83, 84, 101, 102, 103, 104, 105
 ]
 global temaCustomHue := 207, temaCustomOscuridad := 75   ; tono (0-360) y oscuridad (0-100) del tema personalizado
 global temaCustomDeco := "", temaCustomAccion := ""   ; decoración (escena) y efecto de acción elegidos ("" = automático)
@@ -459,6 +461,7 @@ global ultimoScrollManual := 0   ; última vez que el usuario movió la rueda en
 ; Ajustable en el config, sección [Estimador].
 global estXpPartida := 280, estOroPartida := 70, estMinReal := 9, estMinMacro := 3
 global temaTransTema := "", temaTransGuardar := true, temaEnTransicion := false
+global logoTemaAplicado := 0, logoTemaOrigen := 0, logoTemaDestino := 0, logoFundidoT := 0.0
 global temaGuiVisible := false, temaGui := "", temaPanel := 0
 global temaBarraGui := "", temaBarraInfGui := ""
 global scaleX, scaleY
@@ -1036,10 +1039,15 @@ LiberarCacheGear() {
 ; - Tema Gojo → ∞ (Limitless)
 ; - Tema Sukuna → ⛩ (Malevolent Shrine)
 ; - Cualquier otro → ⚙ (engranaje por defecto)
-ObtenerCharLogo() {
-    global temas, temaActual
-    if (temas[temaActual].HasProp("logoChar"))
-        return temas[temaActual].logoChar
+TemaDelLogo(tema := 0) {
+    global temas, temaActual, logoTemaAplicado
+    return IsObject(tema) ? tema : (IsObject(logoTemaAplicado) ? logoTemaAplicado : temas[temaActual])
+}
+
+ObtenerCharLogo(tema := 0) {
+    tema := TemaDelLogo(tema)
+    if tema.HasProp("logoChar")
+        return tema.logoChar
     return Chr(9881)
 }
 
@@ -1176,9 +1184,12 @@ ConstruirCacheGear(colorHex, w, h) {
 
 ; Pinta el engranaje rotado directamente sobre el HDC dado, usando GDI para el fondo y GDI+ para
 ; el texto rotado. No crea bitmap intermedio. Lo invoca ManejarLogoOwnerDraw en respuesta a WM_DRAWITEM.
-DibujarGearEnDC(hdc, w, h, angulo, colorHex, fondoHex) {
+DibujarGearEnDC(hdc, w, h, angulo, colorHex, fondoHex, temaDibujo := 0) {
     static gearCX := "", gearCY := "", lastChar := ""
-    charLogo := ObtenerCharLogo()
+    charLogo := ObtenerCharLogo(temaDibujo)
+    noRota := (charLogo = Chr(0x221E) || charLogo = Chr(0x26E9))
+    if noRota
+        angulo := 0
     ; Si cambio el char (cambio de tema), invalidar el cache estatico del centro
     if (charLogo != lastChar) {
         gearCX := ""
@@ -1202,6 +1213,7 @@ DibujarGearEnDC(hdc, w, h, angulo, colorHex, fondoHex) {
     if (!g)
         return
 
+    try {
     DllCall("gdiplus\GdipSetSmoothingMode",     "Ptr", g, "Int", 4)
     DllCall("gdiplus\GdipSetTextRenderingHint", "Ptr", g, "Int", 4)
 
@@ -1233,10 +1245,8 @@ DibujarGearEnDC(hdc, w, h, angulo, colorHex, fondoHex) {
         }
     }
 
-    if (charLogo != Chr(0x221E) && PintarEmblemaTema(g, w, h)) {
-        DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
+    if (charLogo != Chr(0x221E) && PintarEmblemaTema(g, w, h, temaDibujo))
         return
-    }
 
     if (charLogo = Chr(0x221E))
         PintarBrilloInfinito(g, w, h)
@@ -1292,7 +1302,7 @@ DibujarGearEnDC(hdc, w, h, angulo, colorHex, fondoHex) {
             NumPut("Float", gearCY * 2.0 + 20.0, drawRect, 12)
 
             ; ── Motion blur trail (dos copias desvanecidas en ángulos anteriores) ──
-            if (!glitching && Abs(logoVelActual) > 1.5) {
+            if (!noRota && !glitching && Abs(logoVelActual) > 1.5) {
                 trailAngles := [logoTrailAngulos[1], logoTrailAngulos[2]]
                 trailAlphas := [0x28, 0x55]
                 loop 2 {
@@ -1353,7 +1363,6 @@ DibujarGearEnDC(hdc, w, h, angulo, colorHex, fondoHex) {
             ;  - temaEnTransicion → colorLogoEnTransicion lerpea cada frame
             ;  - noRota → ∞/⛩ no giran nunca, no tiene sentido cachear 128/256
             ;    bitmaps que nunca se usan: se dibuja directo (1 GdipDrawString/frame).
-            noRota := (charLogo = Chr(0x221E) || charLogo = Chr(0x26E9))
             puedeCachear := !temaPremiumActivo && !glitching && !temaEnTransicion && !noRota
 
             ; Cuando activo, ignorar el pulso de color y cachear con el color base estable.
@@ -1419,7 +1428,9 @@ DibujarGearEnDC(hdc, w, h, angulo, colorHex, fondoHex) {
     if (charLogo = Chr(0x221E))
         PintarInfinityTraveler(g, w, h)
 
-    DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
+    } finally {
+        DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
+    }
 }
 
 ; Punto de luz (con estela) que recorre la lemniscata ∞ de Gerono, escalada
@@ -1469,14 +1480,12 @@ PintarInfinityTraveler(g, w, h) {
 }
 
 ; Calcula el color final del engranaje para el frame actual (base + pulso + flash + transición).
-ColorActualLogo() {
+ColorActualLogo(baseColor := "") {
     global colorLogoMacro, activo, logoFlashUntil
     global colorLogoEnTransicion, temaEnTransicion, logosPulsoT
 
-    if (temaEnTransicion && colorLogoEnTransicion != "")
-        baseColor := colorLogoEnTransicion
-    else
-        baseColor := colorLogoMacro
+    if baseColor = ""
+        baseColor := (temaEnTransicion && colorLogoEnTransicion != "") ? colorLogoEnTransicion : colorLogoMacro
 
     color := baseColor
     if (activo) {
@@ -1500,8 +1509,46 @@ FondoActualLogo() {
 }
 
 ; Pinta el engranaje sobre un HDC con double buffering (memDC + BitBlt) — sin flicker visible.
+PintarFundidoLogo(hdc, lado, angulo, fondo, origen, destino, avance) {
+    ; Los dos dibujos son opacos y comparten exactamente el fondo interpolado.
+    ; AlphaBlend mezcla los píxeles del dibujo, no cambia el fondo ni el tamaño.
+    alfa := Round(Min(1.0, Max(0.0, avance)) * 255)
+    if alfa = 255 {
+        DibujarGearEnDC(hdc, lado, lado, angulo, ColorActualLogo(destino.logo), fondo, destino)
+        return
+    }
+    DibujarGearEnDC(hdc, lado, lado, angulo, ColorActualLogo(origen.logo), fondo, origen)
+    if alfa = 0
+        return
+    dcNuevo := DllCall("CreateCompatibleDC", "Ptr", hdc, "Ptr")
+    if !dcNuevo
+        return
+    bmpNuevo := 0, anterior := 0
+    try {
+        bmpNuevo := DllCall("CreateCompatibleBitmap", "Ptr", hdc, "Int", lado, "Int", lado, "Ptr")
+        if !bmpNuevo
+            return
+        anterior := DllCall("SelectObject", "Ptr", dcNuevo, "Ptr", bmpNuevo, "Ptr")
+        if (!anterior || anterior = -1)
+            return
+        DibujarGearEnDC(dcNuevo, lado, lado, angulo, ColorActualLogo(destino.logo), fondo, destino)
+        mezclado := DllCall("Msimg32\AlphaBlend", "Ptr", hdc, "Int", 0, "Int", 0,
+            "Int", lado, "Int", lado, "Ptr", dcNuevo, "Int", 0, "Int", 0,
+            "Int", lado, "Int", lado, "UInt", alfa << 16, "Int")
+        if (!mezclado && alfa >= 128)
+            DllCall("BitBlt", "Ptr", hdc, "Int", 0, "Int", 0, "Int", lado, "Int", lado,
+                "Ptr", dcNuevo, "Int", 0, "Int", 0, "UInt", 0x00CC0020)
+    } finally {
+        if (anterior && anterior != -1)
+            DllCall("SelectObject", "Ptr", dcNuevo, "Ptr", anterior)
+        DllCall("DeleteDC", "Ptr", dcNuevo)
+        if bmpNuevo
+            DllCall("DeleteObject", "Ptr", bmpNuevo)
+    }
+}
+
 PintarLogoEnDC(hdcDest, lado := 95) {
-    global logoAngulo
+    global logoAngulo, temaEnTransicion, logoTemaOrigen, logoTemaDestino, logoFundidoT
     memDC := DllCall("CreateCompatibleDC", "Ptr", hdcDest, "Ptr")
     if !memDC
         return
@@ -1511,13 +1558,17 @@ PintarLogoEnDC(hdcDest, lado := 95) {
         if !hbm
             return
         anterior := DllCall("SelectObject", "Ptr", memDC, "Ptr", hbm, "Ptr")
-        if !anterior
+        if (!anterior || anterior = -1)
             return
-        DibujarGearEnDC(memDC, lado, lado, logoAngulo, ColorActualLogo(), FondoActualLogo())
+        fondo := FondoActualLogo()
+        if (temaEnTransicion && IsObject(logoTemaOrigen) && IsObject(logoTemaDestino))
+            PintarFundidoLogo(memDC, lado, logoAngulo, fondo, logoTemaOrigen, logoTemaDestino, logoFundidoT)
+        else
+            DibujarGearEnDC(memDC, lado, lado, logoAngulo, ColorActualLogo(), fondo)
         DllCall("BitBlt", "Ptr", hdcDest, "Int", 0, "Int", 0, "Int", lado, "Int", lado, "Ptr", memDC,
             "Int", 0, "Int", 0, "UInt", 0x00CC0020)
     } finally {
-        if anterior
+        if (anterior && anterior != -1)
             DllCall("SelectObject", "Ptr", memDC, "Ptr", anterior)
         DllCall("DeleteDC", "Ptr", memDC)
         if hbm
@@ -2096,6 +2147,8 @@ EfectoDeTema(t) {
             case "blanco":  return "chispas"    ; Nika
             case "shadow":  return "estrellas"  ; Eclipse
             case "premium": return "chispas"
+            case "plantasZombis": return "hojas"
+            case "tiktok": return "chispas"
         }
     }
     n := t.nombre
@@ -8474,6 +8527,9 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.4",
+      txt: "Fundido suave de los emblemas sincronizado con la transición cromática, también en modo mini y tema personalizado. Dos temas secretos con emblemas propios, partículas y pistas en Logros." },
+
     { ico: Chr(0x26A1), tit: "MacroSmart v50.6.3",
       txt: "DSTV: círculo 20 píxeles más arriba. Cada cuadrado de 3×3 envía Espacio al detectar cuatro blancos, sin cooldown y con rearme al desaparecer la detección." },
 
@@ -9021,7 +9077,7 @@ EtiquetaVisibleTema(nombre) {
         "Atlas Hundido", "🐋 Atlas Hundido",
         "Corona de Polen", "👑 Corona de Polen"
     )
-    static nuevas := Map("Sol Negro", "🌑 Sol Negro", "Leviatán", "🐉 Leviatán", "Estrella Rota", "💫 Estrella Rota")
+    static nuevas := Map("Sol Negro", "🌑 Sol Negro", "Leviatán", "🐉 Leviatán", "Estrella Rota", "💫 Estrella Rota", "Plantas vs Zombis", "🌻🧟 Plantas vs Zombis", "TikTok", "🎵 TikTok")
     return nuevas.Get(nombre, etiquetas.Get(nombre, nombre))
 }
 
@@ -9219,8 +9275,10 @@ ElegirTema(entry) {
     }
 
     temaAnteriorNombre := entry.tema.nombre  ; guardar nombre del tema anterior ANTES de cambiar
-    temaActual := entry.idx
-    TransicionTema(entry.tema)
+    if !temaEnTransicion {
+        temaActual := entry.idx
+        TransicionTema(entry.tema)
+    }
     GuardarTema()
     secretoNuevo := ComprobarSecretosTemas(entry.nombre)
     ToolTip("Tema: " (secretoNuevo != "" ? EtiquetaVisibleTema(secretoNuevo) " desbloqueado" : EtiquetaVisibleTema(entry.nombre)))
@@ -9233,7 +9291,9 @@ RutasSecretosNuevos() {
     static rutas := [
         {nombre:"Sol Negro",clave:"solNegro",primero:"Alba",segundo:"Noche",tercero:"Ascua"},
         {nombre:"Leviatán",clave:"leviatan",primero:"Sal Marina",segundo:"Océano",tercero:"Submarino"},
-        {nombre:"Estrella Rota",clave:"estrellaRota",primero:"Tinta Azul",segundo:"Noche",tercero:"Obsidiana"}
+        {nombre:"Estrella Rota",clave:"estrellaRota",primero:"Tinta Azul",segundo:"Noche",tercero:"Obsidiana"},
+        {nombre:"Plantas vs Zombis",clave:"plantasZombis",primero:"Jardín de Jade",segundo:"Noche",tercero:"Alba"},
+        {nombre:"TikTok",clave:"tiktok",primero:"Agua",segundo:"Chicle",tercero:"Noche"}
     ]
     return rutas
 }
@@ -9852,6 +9912,8 @@ global TRANSICION_MS   := 1200    ; duracion total transicion (ms)
 TransicionTema(tema, guardar := true) {
     global temaTransInicio, temaTransTema, temaTransGuardar, temaEnTransicion
     global temaTransOrigen, modoMini
+    global logoTemaAplicado, logoTemaOrigen, logoTemaDestino, logoFundidoT
+    global colorLogoEnTransicion, colorFondoEnTransicion
     global colorFondoPrincipal, colorTextoPrincipal, colorBarra, colorTextoBarra
     global colorBotonNormal, colorBotonHover, colorLogoMacro, colorBtnTexto
     global colorFondoHistorial, colorCooldown, colorAFK
@@ -9887,9 +9949,14 @@ TransicionTema(tema, guardar := true) {
     ; poner temaEnTransicion para capturar la variante saliente.
     ParticulasTransSalida()
 
+    logoTemaOrigen := IsObject(logoTemaAplicado) ? logoTemaAplicado : tema.Clone()
+    logoTemaDestino := tema.Clone()
+    logoFundidoT := 0.0
+    colorLogoEnTransicion := colorLogoMacro
+    colorFondoEnTransicion := colorFondoPrincipal
     temaEnTransicion := true
     temaTransInicio  := A_TickCount
-    temaTransTema    := tema
+    temaTransTema    := logoTemaDestino
     temaTransGuardar := guardar
 
     ; ~30fps: para un fundido de color de 1.2s es visualmente idéntico a 60fps,
@@ -9914,6 +9981,7 @@ TransicionPaso() {
     global hoverAccentHist, hoverAccentBotHist, hoverAccentRightHist
     global modoMini, miniGui, btnMiniIniciar, btnMiniParar, logoMacroMini
     global historialVisible
+    global logoTemaOrigen, logoTemaDestino, logoFundidoT
 
     static WM_SETREDRAW := 0x000B
     static RDW_FLAGS    := 0x0001 | 0x0004 | 0x0080 | 0x0100   ; INVALIDATE | ERASE | ALLCHILDREN | UPDATENOW
@@ -9945,6 +10013,7 @@ TransicionPaso() {
     cLuzOff     := LerpHex(temaTransOrigen.luzOff,     temaTransTema.luzOff,     t2)
     colorLogoEnTransicion  := LerpHex(temaTransOrigen.logo, temaTransTema.logo, t2)
     colorFondoEnTransicion := cFondo
+    logoFundidoT           := t2
     colorBarraOverride     := cBarra
     colorTextoBarra        := cTextoBarra  ; para que el titulo de la barra lerpee
 
@@ -10091,6 +10160,7 @@ TransicionPaso() {
     if modoMini
         AplicarTemaAlMini(paleta)
     RepintarPanelesConTema(paleta)
+    PintarLogo()
 
     if (t >= 1.0) {
         TestTrace("TPfin>")
@@ -10099,6 +10169,8 @@ TransicionPaso() {
         TestTrace("TPfin AT ok")
         SetTimer(TransicionPaso, 0)
         temaEnTransicion := false
+        logoTemaOrigen := 0, logoTemaDestino := 0, logoFundidoT := 0.0
+        PintarLogo()
         ; Tras el cambio de tema, re-redondear TODO con la secuencia probada
         ; (los Opt() de la transición dejan los controles cuadrados). Dos pasadas
         ; escalonadas: la de -40ms a veces corre antes de que el RedrawWindow final
@@ -10115,6 +10187,7 @@ TransicionPaso() {
         TestTrace("TPcatch: " e.Message " @" e.Line)
         SetTimer(TransicionPaso, 0)
         temaEnTransicion := false
+        logoTemaOrigen := 0, logoTemaDestino := 0, logoFundidoT := 0.0
         colorBarraOverride := ""
         if !modoMini
             try DllCall("SendMessageW", "Ptr", miGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
@@ -10123,6 +10196,7 @@ TransicionPaso() {
         if (modoMini && IsObject(miniGui))
             try DllCall("SendMessageW", "Ptr", miniGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
         try AplicarTema(temaTransTema, temaTransGuardar)
+        try PintarLogo()
         try RepintarPanelesConTema(temaTransTema)
         try DllCall("RedrawWindow", "Ptr", miGui.Hwnd,        "Ptr", 0, "Ptr", 0, "UInt", RDW_FLAGS)
         try DllCall("RedrawWindow", "Ptr", historialGui.Hwnd, "Ptr", 0, "Ptr", 0, "UInt", RDW_FLAGS)
@@ -10247,6 +10321,8 @@ LerpHex(hexA, hexB, t) {
 }
 
 AplicarTema(tema, guardar := true, fromTrans := false) {
+    global logoTemaAplicado
+    logoTemaAplicado := tema.Clone()
     TestTrace("AT> " tema.nombre)
     global miGui, historialGui, historialBox, barra, barraHistorial, logoMacro, tituloMacro, timerLabel
     global cooldownText, afkText, secuenciasLabel, destruccionesLabel, luzActiva, luzAccion, luzApagado
@@ -13428,6 +13504,8 @@ DefinirLogros() {
         {id:"solNegro", nombre:"Corona del eclipse", desc:"En Temas, busca un amanecer y una brasa. ¿Qué los separa en el cielo?", icono:"🌑", desbloqueado:false, pagina:0},
         {id:"leviatan", nombre:"El guardián de la fosa", desc:"En Temas, parte de la sal y cruza el océano. Busca cómo bajar a la fosa.", icono:"🐉", desbloqueado:false, pagina:0},
         {id:"estrellaRota", nombre:"La última esquirla", desc:"En Temas, la tinta abre la ruta. Cruza la noche y termina en vidrio negro.", icono:"💫", desbloqueado:false, pagina:0},
+        {id:"plantasZombis", nombre:"Defiende el jardín", desc:"En Temas, cultiva un jardín de jade, resiste la noche y espera que amanezca.", icono:"🌻", desbloqueado:false, pagina:0},
+        {id:"tiktok", nombre:"Ritmo infinito", desc:"En Temas, mezcla el turquesa del agua con el rosa del chicle. Deja la pista a oscuras al final.", icono:"🎵", desbloqueado:false, pagina:0},
         { id:"archivoSecreto", nombre:"Archivo oculto", desc:"Descubre cinco secretos de temas.", icono:Chr(0x1F5DD), desbloqueado:false, pagina:0 },
         { id: "gamerpack",    nombre: "Pack Gamer",            desc: "En el Historial, hasta una secuencia terminada puede responder a tus toques.",     icono: Chr(0x1F3AE), desbloqueado: false, pagina: 0 },
         { id: "leyendaspack", nombre: "Pack Leyendas",         desc: "El rayo del rendimiento vuelve al nivel de partida. ¿Qué pasa si das otra vuelta?", icono: Chr(0x1F4FA), desbloqueado: false, pagina: 0 },
@@ -13501,6 +13579,8 @@ VerificarLogros() {
         "solNegro", SecretosNuevos().Get("solNegro", false),
         "leviatan", SecretosNuevos().Get("leviatan", false),
         "estrellaRota", SecretosNuevos().Get("estrellaRota", false),
+        "plantasZombis", SecretosNuevos().Get("plantasZombis", false),
+        "tiktok", SecretosNuevos().Get("tiktok", false),
         "themeKitsune", eggKitsuneDesbloqueado,
         "themeTintaLunar", eggTintaLunarDesbloqueado,
         "themeHotelUmbral", eggHotelUmbralDesbloqueado,
@@ -16556,7 +16636,8 @@ EditorTemaAplicar(*) {
     global editorTemaCampos, editorTemaVisible, configPath, temas, temaCustomIdx, temaActual
     global temaCustomHue, temaCustomOscuridad, temaCustomDeco, temaCustomAccion
     global temaCustomLogo, temaCustomConservarLogo, temaCustomConservarDeco
-    if !editorTemaVisible
+    global temaEnTransicion
+    if (!editorTemaVisible || temaEnTransicion)
         return
     estado := EditorTemaEstado()
     temaCustomHue := estado.tono
@@ -16570,7 +16651,7 @@ EditorTemaAplicar(*) {
     GuardarTemaCustom()
     IniWrite(estado.alpha, configPath, "TemaCustom", "Alpha")
     temaActual := temaCustomIdx
-    AplicarTema(temas[temaCustomIdx], false)
+    TransicionTema(temas[temaCustomIdx], false)
     AplicarTransparencia(estado.alpha)
     GuardarTema()
     editorTemaCampos["guardado"] := estado
@@ -16806,21 +16887,32 @@ class EmblemaTema {
     }
 }
 
-PintarEmblemaTema(g, w, h) {
-    global temas, temaActual, optLogoGiratorio
-    static anterior := "", modelo := 0, cache := 0
-    tema := temas[temaActual]
+PintarEmblemaTema(g, w, h, tema := 0) {
+    global optLogoGiratorio
+    ; Dos emblemas nativos como máximo: no reconstruirlos en cada frame del fundido.
+    static modelos := Map(), cacheA := 0, cacheB := 0
+    tema := TemaDelLogo(tema)
     nombre := NombreEmblemaTema(tema)
-    if (anterior != nombre || !IsObject(modelo)) {
-        modelo := ModeloEmblema(nombre)
-        anterior := nombre
-    }
+    if !modelos.Has(nombre)
+        modelos[nombre] := ModeloEmblema(nombre)
+    modelo := modelos[nombre]
     if !IsObject(modelo)
         return false
     paleta := PaletaEmblemaTema(tema, modelo)
-    if (!IsObject(cache) || cache.clave != (nombre "|" paleta))
-        cache := EmblemaTema(modelo, paleta)
-    cache.Pintar(g, w, h, optLogoGiratorio ? A_TickCount / 1000 : 0)
+    clave := nombre "|" paleta
+    if (!IsObject(cacheA) || cacheA.clave != clave) {
+        if (IsObject(cacheB) && cacheB.clave = clave) {
+            arte := cacheB
+            cacheB := cacheA
+            cacheA := arte
+        } else {
+            arte := EmblemaTema(modelo, paleta)
+            cacheB := cacheA
+            cacheA := arte
+        }
+    }
+    arte := cacheA
+    arte.Pintar(g, w, h, optLogoGiratorio ? A_TickCount / 1000 : 0)
     return true
 }
 
@@ -16828,6 +16920,54 @@ PintarEmblemaTema(g, w, h) {
 
 ModeloEmblema(nombre) {
     switch nombre {
+        case "Plantas vs Zombis":
+            return {nombre:nombre, paleta:"173A2B 41794A 9BC86A F4BE55 FFF1AB 736D81 B2B2A2", capas:[
+                "0|1|1.4|0 0 0 0 0 0|M 6 72 L 34 60 L 70 61 L 91 75 L 49 91 L 7 84 Z|1",
+                "1|0|1.2|0 0 0 0 0 0|M 6 72 L 34 60 L 70 61 L 91 75 L 49 86 Z|1",
+                "2|1|1.05|0 0 0 0 0 0|M 12 72 L 35 64 L 60 65 L 84 75 L 49 84 Z|1",
+                "-1|0|1.15|0 0 0 0 0 0|M 20 69 L 61 81 M 31 65 L 72 77 M 21 78 L 49 69 M 38 83 L 71 72",
+                "5|0|1.5|0 0 0 0 0 0|M 53 68 L 53 42 C 53 29 64 21 73 26 C 82 27 86 36 86 45 L 86 76 L 74 81 L 58 76 Z|1",
+                "6|5|1.15|0 0 0 0 0 0|M 53 68 L 53 42 C 53 29 64 21 73 26 C 80 29 80 39 80 45 L 80 73 L 66 77 Z|1",
+                "5|0|1.05|0 0 0 0 0 0|M 60 66 L 60 44 C 60 36 66 33 70 35 C 75 36 77 41 77 45 L 77 70 L 66 73 Z|1",
+                "-1|6|1.45|0 0 0 0 0 0|M 62 48 L 72 47 M 66 43 L 66 56 M 61 61 L 73 63",
+                "0|1|1.25|0 0 0 0 0 0|M 69 79 C 71 71 73 67 78 66 C 80 65 80 61 79 57 L 82 51 L 85 57 L 84 62 L 87 60 L 88 63 L 86 69 L 83 75 L 82 82 Z|1",
+                "2|0|1.1|0 0 0 0 0 0|M 72 76 C 74 68 78 69 80 65 L 80 58 L 82 55 L 83 61 L 82 66 L 85 63 L 86 66 L 83 74 L 81 79 Z|1",
+                "1|0|1.25|0.5 -0.3 3 4.4 31 73|M 28 79 C 22 61 29 42 30 31 L 36 31 C 31 48 28 62 34 78 Z|1",
+                "2|0|1.2|0.5 -0.3 3 4.4 31 73|M 31 64 C 19 64 13 56 11 45 C 23 45 31 52 31 64 Z M 31 55 C 37 43 47 43 54 44 C 48 56 41 59 31 55 Z|1",
+                "-1|1|1.2|0.5 -0.3 3 4.4 31 73|M 14 48 L 28 60 M 35 53 L 49 46",
+                "3|0|0.85|0.5 -0.3 3 4.4 31 73|M 28.62 20.29 C 22.85 15.08 25.76 7.61 31 6 C 36.24 7.61 39.15 15.08 33.38 20.29 Z|1",
+                "3|0|0.85|0.5 -0.3 3 4.4 31 73|M 34.79 20.74 C 33.18 13.14 39.92 8.8 45.11 10.58 C 48.41 14.96 46.36 22.72 38.63 23.54 Z|1",
+                "3|0|0.85|0.5 -0.3 3 4.4 31 73|M 39.5 24.74 C 42.67 17.64 50.68 18.09 53.83 22.58 C 53.92 28.07 47.71 33.14 40.97 29.26 Z|1",
+                "3|0|0.85|0.5 -0.3 3 4.4 31 73|M 40.97 30.74 C 47.71 26.86 53.92 31.93 53.83 37.42 C 50.68 41.91 42.67 42.36 39.5 35.26 Z|1",
+                "3|0|0.85|0.5 -0.3 3 4.4 31 73|M 38.63 36.46 C 46.36 37.28 48.41 45.04 45.11 49.42 C 39.92 51.2 33.18 46.86 34.79 39.26 Z|1",
+                "3|0|0.85|0.5 -0.3 3 4.4 31 73|M 33.38 39.71 C 39.15 44.92 36.24 52.39 31 54 C 25.76 52.39 22.85 44.92 28.62 39.71 Z|1",
+                "3|0|0.85|0.5 -0.3 3 4.4 31 73|M 27.21 39.26 C 28.82 46.86 22.08 51.2 16.89 49.42 C 13.59 45.04 15.64 37.28 23.37 36.46 Z|1",
+                "3|0|0.85|0.5 -0.3 3 4.4 31 73|M 22.5 35.26 C 19.33 42.36 11.32 41.91 8.17 37.42 C 8.08 31.93 14.29 26.86 21.03 30.74 Z|1",
+                "3|0|0.85|0.5 -0.3 3 4.4 31 73|M 21.03 29.26 C 14.29 33.14 8.08 28.07 8.17 22.58 C 11.32 18.09 19.33 17.64 22.5 24.74 Z|1",
+                "3|0|0.85|0.5 -0.3 3 4.4 31 73|M 23.37 23.54 C 15.64 22.72 13.59 14.96 16.89 10.58 C 22.08 8.8 28.82 13.14 27.21 20.74 Z|1",
+                "4|3|1.05|0.5 -0.3 3 4.4 31 73|M 43.2 30 C 43.2 36.74 37.74 42.2 31 42.2 C 24.26 42.2 18.8 36.74 18.8 30 C 18.8 23.26 24.26 17.8 31 17.8 C 37.74 17.8 43.2 23.26 43.2 30 Z|1",
+                "3|1|1|0.5 -0.3 3 4.4 31 73|M 40 30 C 40 34.97 35.97 39 31 39 C 26.03 39 22 34.97 22 30 C 22 25.03 26.03 21 31 21 C 35.97 21 40 25.03 40 30 Z|1",
+                "-1|0|1.1|0.5 -0.3 3 4.4 31 73|M 26 27 L 27 27 M 33 25 L 34 25 M 30 31 L 31 31 M 35 33 L 36 33 M 25 34 L 26 34",
+                "-1|4|1.35|0.5 -0.3 3 4.4 31 73|M 24 25 C 27 22 31 21 34 23",
+                "4|-1|1|0.4 -0.5 5 4.8 54 10|M 54 6.4 L 54.9 9.1 L 57.6 10 L 54.9 10.9 L 54 13.6 L 53.1 10.9 L 50.4 10 L 53.1 9.1 Z M 14 7.9 L 14.53 9.48 L 16.1 10 L 14.53 10.53 L 14 12.1 L 13.48 10.53 L 11.9 10 L 13.48 9.48 Z"
+            ]}
+        case "TikTok":
+            return {nombre:nombre, paleta:"171626 2B324F 23D6D1 FF476F F4F4FC 845BD4 9FA8C8", capas:[
+                "0|5|1.5|0 0 0 0 0 0|M 48 6 L 88 28 L 90 67 L 48 91 L 7 67 L 6 30 Z|1",
+                "1|2|1.1|0 0 0 0 0 0|M 48 12 L 81 30 L 82 63 L 48 83 L 15 64 L 14 33 Z|1",
+                "0|5|1.05|0 0 0 0 0 0|M 48 19 L 74 34 L 75 59 L 48 75 L 22 60 L 21 37 Z|1",
+                "-1|3|1.25|0 0 0 0 0 0|M 12 38 L 12 64 L 35 78 M 62 17 L 82 29 L 83 48",
+                "-1|2|1.3|0 0 0 0 0 0|M 12 32 L 34 19 M 82 65 L 62 77",
+                "3|0|1|0 -0.45 2.1 3.6 48 48 0.018 0.018|M 56 16 L 72 23 L 72 45 L 61 40 L 61 64 C 60 77 41 82 35 72 C 31 63 38 54 50 54 L 56 55 Z|1",
+                "2|0|1|0 -0.45 2.1 3.6 48 48 0.018 0.018|M 45 17 L 61 23 L 62 46 L 51 40 L 51 64 C 49 76 31 82 25 72 C 21 63 29 54 40 54 L 45 55 Z|1",
+                "4|0|1.3|0 -0.45 2.1 3.6 48 48 0.018 0.018|M 50 13 L 67 21 L 67 42 L 56 37 L 56 60 C 56 72 41 79 33 73 C 23 67 31 53 42 53 C 45 53 48 54 50 55 Z|1",
+                "6|1|0.95|0 -0.45 2.1 3.6 48 48 0.018 0.018|M 50 13 L 67 21 L 67 27 L 50 19 Z M 56 37 L 56 60 C 56 72 44 77 37 75 C 49 70 51 67 51 59 L 51 36 Z|1",
+                "-1|4|1.4|0 0 0 0 0 0|M 22 37 L 29 37 L 33 30 L 39 45 L 44 38 M 63 50 L 69 50 L 73 44 L 78 50",
+                "3|-1|1|1 0 0 2.8 48 44|M 10 46 L 18 46 L 18 48 L 10 48 Z M 77 35 L 87 35 L 87 37 L 77 37 Z",
+                "2|-1|1|-1 0 0 2.8 48 44|M 10 51 L 18 51 L 18 53 L 10 53 Z M 77 40 L 87 40 L 87 42 L 77 42 Z",
+                "2|0|0.85|0 0.3 7 3.9 48 48|M 29 11.7 L 29.83 14.18 L 32.3 15 L 29.83 15.83 L 29 18.3 L 28.18 15.83 L 25.7 15 L 28.18 14.18 Z M 78 69.8 L 78.8 72.2 L 81.2 73 L 78.8 73.8 L 78 76.2 L 77.2 73.8 L 74.8 73 L 77.2 72.2 Z",
+                "3|0|0.85|0 -0.3 -7 4.1 48 48|M 17 69.3 L 17.68 71.33 L 19.7 72 L 17.68 72.68 L 17 74.7 L 16.33 72.68 L 14.3 72 L 16.33 71.33 Z M 81 12.7 L 81.58 14.43 L 83.3 15 L 81.58 15.58 L 81 17.3 L 80.43 15.58 L 78.7 15 L 80.43 14.43 Z"
+            ]}
         case "Sal Marina":
             return {nombre:nombre, paleta:"244955 4E8B94 8BD1C9 DFF8EF BFF0DD", capas:[
                 "0|1|1.25|0 0 0 0 0 0|M 7 62 C 22 69 28 60 36 48 C 44 29 55 16 72 17 C 83 19 91 29 91 39 C 82 34 73 33 67 40 C 57 51 66 57 80 55 C 70 78 42 88 13 80 Z|1",
@@ -18814,6 +18954,29 @@ DatosVisualesTema(nombre) {
 
 GenerarDatosVisualesTema(nombre) {
     switch nombre {
+        case "Plantas vs Zombis":
+            return {id:nombre, particula:"M 12 2 C 17 5 20 10 14 15 L 12 22 L 10 15 C 4 10 7 5 12 2 Z M 12 7 L 12 16 M 3 15 L 5 13 L 7 15 L 5 17 Z", vx:[-10,10], vy:[-14,5], spin:0.031, sway:2.2,
+                escena:{nombre:nombre, paleta:"173A2B 41794A 9BC86A F4BE55 FFF1AB 736D81 B2B2A2", opacidades:[112,128,142,164,182,120,145], capas:[
+                "0|-1|1|0 0 0 0 0 0|M 0 96 L 0 86 L 20 80 L 46 86 L 76 79 L 96 87 L 96 96 Z|1",
+                "1|-1|1|0 0 0 0 0 0|M 0 91 L 20 86 L 46 92 L 76 86 L 96 91 L 96 96 Z|1",
+                "-1|2|0.75|0 0 0 0 0 0|M 0 92 L 20 88 L 46 94 L 76 88 L 96 93",
+                "5|0|0.7|0 0 0 0 0 0|M 71 84 L 71 72 C 71 66 77 64 81 68 C 83 69 84 73 84 76 L 84 87 Z|1",
+                "-1|6|0.85|0 0 0 0 0 0|M 75 73 L 81 74 M 78 70 L 78 79",
+                "1|-1|1|0 0 5 5 17 86|M 17 87 L 16 77 L 18 76 L 20 87 Z M 17 80 C 9 79 9 74 9 74 C 17 73 19 77 17 80 Z M 17 82 C 20 75 27 75 27 75 C 26 82 22 83 17 82 Z|1",
+                "3|1|0.75|0 0 5 5 17 86|M 20.1 73 C 20.1 74.71 18.71 76.1 17 76.1 C 15.29 76.1 13.9 74.71 13.9 73 C 13.9 71.29 15.29 69.9 17 69.9 C 18.71 69.9 20.1 71.29 20.1 73 Z|1",
+                "4|-1|1|0.3 -0.2 3 5.5 48 88|M 7 86.7 L 7.33 87.68 L 8.3 88 L 7.33 88.33 L 7 89.3 L 6.68 88.33 L 5.7 88 L 6.68 87.68 Z M 54 85.5 L 54.38 86.63 L 55.5 87 L 54.38 87.38 L 54 88.5 L 53.63 87.38 L 52.5 87 L 53.63 86.63 Z"
+                ]}}
+        case "TikTok":
+            return {id:nombre, particula:"M 3 13 L 7 13 L 10 5 L 14 19 L 17 12 L 21 12 M 6 6 L 9 3 M 16 21 L 20 18", vx:[-16,16], vy:[-8,12], spin:0.045, sway:2.8,
+                escena:{nombre:nombre, paleta:"171626 2B324F 23D6D1 FF476F F4F4FC 845BD4 9FA8C8", opacidades:[105,122,162,158,180,127,147], capas:[
+                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 91 L 13 86 L 33 91 L 62 85 L 96 89 L 96 96 Z|1",
+                "-1|2|0.8|0 0 0 0 0 0|M 0 91 L 14 86 L 32 91 L 63 85 L 96 89",
+                "-1|3|0.75|0 0 0 0 0 0|M 0 94 L 22 91 L 44 94 L 73 88 L 96 92",
+                "-1|2|0.9|0.3 -0.2 0 3.2 48 78|M 4 79 L 8 79 L 11 73 L 14 83 L 18 76 L 24 76 M 74 77 L 80 77 L 84 70 L 88 82 L 91 76 L 96 76",
+                "3|-1|1|0 -0.4 3 3.2 48 86|M 8 87 L 12 85 L 13 89 L 9 90 Z M 86 85 L 90 83 L 91 87 L 87 88 Z",
+                "5|-1|1|0 0 0 0 0 0|M 5 96 L 8 94 L 34 94 L 36 96 Z M 61 96 L 63 94 L 89 94 L 92 96 Z|1",
+                "4|-1|1|0 -0.5 2 3.6 48 88|M 16 86.6 L 16.35 87.65 L 17.4 88 L 16.35 88.35 L 16 89.4 L 15.65 88.35 L 14.6 88 L 15.65 87.65 Z M 81 88.5 L 81.38 89.63 L 82.5 90 L 81.38 90.38 L 81 91.5 L 80.63 90.38 L 79.5 90 L 80.63 89.63 Z"
+                ]}}
         case "Sal Marina":
             return {id:nombre, particula:"M 12 2 C 8 8 3 12 5 17 C 8 24 19 24 20 17 C 22 12 16 8 12 2 Z M 8 16 C 8 19 10 20 12 20", vx:[-11, 9], vy:[-18, 3], spin:0.018, sway:1.25,
                 escena:{nombre:nombre, paleta:"244955 4E8B94 8BD1C9 DFF8EF BFF0DD", opacidades:[144, 157, 166, 179, 187], capas:[

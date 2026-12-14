@@ -1,5 +1,10 @@
 # Cambios de BrawlMacro
 
+## 50.6.4
+
+- Fundido suave de los emblemas sincronizado con la transición cromática, también en modo mini y tema personalizado. Dos temas secretos con emblemas propios, partículas y pistas en Logros.
+- Nuevos secretos: Plantas vs Zombis y TikTok. Total: 105 temas.
+
 ## 50.6.3
 
 - DSTV: círculo 20 píxeles más arriba. Cada cuadrado de 3×3 envía Espacio al detectar cuatro blancos, sin cooldown y con rearme al desaparecer la detección.
