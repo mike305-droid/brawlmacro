@@ -31,3 +31,143 @@ jobs:
           $actual = Test-AhkScript 'brawlmacro.ahk'
           if ($actual -ne 0) { throw "AutoHotkey rechazó la versión $version" }
           Write-Host "AutoHotkey v2.0.27 validó la versión $version"
+      - name: Probar el lector anterior y la descarga de respaldo en Windows
+        shell: pwsh
+        run: |
+          @'
+          #Requires AutoHotkey v2.0
+          global VERSION_ACTUAL := "50.6.6"
+          baseURL := "https://raw.githubusercontent.com/mike305-droid/brawlmacro/"
+          global GITHUB_SCRIPT_URL := baseURL "746312e4491d1b19eb16205373452eeef5138b8f/brawlmacro.ahk"
+          global GITHUB_SCRIPT_API := "https://api.github.com/repos/mike305-droid/brawlmacro/contents/brawlmacro.ahk?ref=746312e4491d1b19eb16205373452eeef5138b8f"
+          Aviso(txt) {
+              FileAppend(txt "`r`n", "resultado.txt", "UTF-8")
+          }
+          LeerAntigua(rutaTemp) {
+                  verDescargada := ""
+                  try {
+                      contTemp := FileRead(rutaTemp, "UTF-8")
+                      if RegExMatch(contTemp, 'm)^\s*global\s+VERSION_ACTUAL\s*:=\s*"([\d.]+)"', &mV)
+                          verDescargada := mV[1]
+                  }
+              return verDescargada
+          }
+          try {
+              Aviso("v50.6.6 lee el archivo anterior como: " LeerAntigua("version-anterior.ahk"))
+              rutaTemp := A_ScriptDir "\prueba.descarga.ahk"
+              Download(GITHUB_SCRIPT_URL "?t=" A_TickCount, rutaTemp)
+              encontrada := LeerAntigua(rutaTemp)
+              Aviso("Download + lector v50.6.6: " encontrada " (" FileGetSize(rutaTemp) " bytes)")
+              if (encontrada != "50.6.8")
+                  throw Error("Fallo en el lector antiguo")
+              estado := {Value:""}
+              version := ObtenerActualizacionMacro(rutaTemp, "50.6.8", estado)
+              Aviso("Descarga normal en Windows: " version ", " estado.Value)
+              if (version != "50.6.8")
+                  throw Error("Descarga incorrecta")
+              GITHUB_SCRIPT_URL := baseURL "03295b51fa5e918c66434260ec0301c154f3c4b8/brawlmacro.ahk"
+              estado.Value := ""
+              version := ObtenerActualizacionMacro(rutaTemp, "50.6.8", estado)
+              Aviso("Primera descarga antigua: " estado.Value " -> " version)
+              if (version != "50.6.8" || estado.Value = "")
+                  throw Error("Fallo al recuperar desde la API")
+              for texto in ["<html>404</html>", SubStr(FileRead(rutaTemp,"UTF-8"),1,2000), FileRead("version-anterior.ahk","UTF-8")] {
+                  try {
+                      ComprobarScriptMacro(texto, "50.6.8", "50.6.6")
+                  } catch Error as rechazado {
+                      Aviso("Rechazado: " rechazado.Message)
+                      continue
+                  }
+                  throw Error("Contenido incorrecto aceptado")
+              }
+              ExitApp(0)
+          } catch Error as e {
+              Aviso("Fallo en linea " e.Line ": " e.Message)
+              ExitApp(1)
+          }
+          LeerNumeroVersion(texto) {
+              cabecera := Trim(StrSplit(texto, "`n", , 2)[1], " `t`r" Chr(0xFEFF))
+              return RegExMatch(cabecera, "^\d{1,5}\.\d{1,5}\.\d{1,5}$") ? cabecera : ""
+          }
+          
+          VersionMayor(nueva, actual) {
+              nueva := LeerNumeroVersion(nueva)
+              actual := LeerNumeroVersion(actual)
+              if (nueva = "" || actual = "")
+                  throw Error("Número de versión inválido.")
+              n := StrSplit(nueva, ".")
+              a := StrSplit(actual, ".")
+              loop 3 {
+                  nv := Integer(n[A_Index])
+                  av := Integer(a[A_Index])
+                  if (nv != av)
+                      return nv > av
+              }
+              return false
+          }
+          
+          ComprobarScriptMacro(texto, anunciada, instalada) {
+              cabecera := LTrim(SubStr(texto, 1, 16384), Chr(0xFEFF))
+              if !RegExMatch(cabecera, '(?:^|[\r\n])[ \t]*global[ \t]+VERSION_ACTUAL[ \t]*:=[ \t]*"(\d{1,5}\.\d{1,5}\.\d{1,5})"[ \t]*(?:;[^\r\n]*)?(?:[\r\n]|$)', &dato)
+                  throw Error("El archivo no contiene una versión válida.")
+              recibida := dato[1]
+              if VersionMayor(anunciada, recibida) || !VersionMayor(recibida, instalada)
+                  throw Error("Llegó la v" recibida ". Se esperaba la v" anunciada ".")
+              if !RegExMatch(cabecera, '(?:^|[\r\n])#Requires[ \t]+AutoHotkey[ \t]+v2\b')
+                  throw Error("El archivo recibido no es el macro.")
+              if !RegExMatch(SubStr(texto, -128), '[\r\n]; FIN BRAWLMACRO[\r\n]*\z')
+                  throw Error("La descarga de la v" recibida " está incompleta.")
+              return recibida
+          }
+          
+          ; La API entrega los mismos bytes del repositorio por una ruta distinta de raw.
+          DescargarMacroPorAPI(ruta) {
+              global GITHUB_SCRIPT_API
+              peticion := ComObject("WinHttp.WinHttpRequest.5.1")
+              peticion.SetTimeouts(5000, 5000, 5000, 20000)
+              peticion.Open("GET", GITHUB_SCRIPT_API, false)
+              peticion.SetRequestHeader("User-Agent", "MacroSmart-Updater")
+              peticion.SetRequestHeader("Accept", "application/vnd.github.raw+json")
+              peticion.SetRequestHeader("Cache-Control", "no-cache")
+              peticion.Send()
+              if (peticion.Status != 200)
+                  throw Error("GitHub respondió HTTP " peticion.Status ".")
+              flujo := ComObject("ADODB.Stream")
+              flujo.Type := 1
+              flujo.Open()
+              try {
+                  flujo.Write(peticion.ResponseBody)
+                  flujo.SaveToFile(ruta, 2)
+              } finally {
+                  flujo.Close()
+              }
+          }
+          
+          ObtenerActualizacionMacro(ruta, anunciada, lblEstado) {
+              global GITHUB_SCRIPT_URL, VERSION_ACTUAL
+              loop 2 {
+                  origen := A_Index = 1 ? "raw" : "API"
+                  try {
+                      if FileExist(ruta)
+                          FileDelete(ruta)
+                      if (origen = "raw") {
+                          Download(GITHUB_SCRIPT_URL "?v=" anunciada "&t=" A_NowUTC "-" A_TickCount, ruta)
+                      } else {
+                          try lblEstado.Value := "Reintentando desde la API de GitHub..."
+                          DescargarMacroPorAPI(ruta)
+                      }
+                      return ComprobarScriptMacro(FileRead(ruta, "UTF-8"), anunciada, VERSION_ACTUAL)
+                  } catch Error as fallo {
+                      try FileAppend(FormatTime(, "yyyy-MM-dd HH:mm:ss") " Actualización v" anunciada " (" origen ") " fallo.Message "`r`n", A_ScriptDir "\brawlmacro_errores.log", "UTF-8")
+                      if (origen = "API")
+                          throw fallo
+                  }
+              }
+          }
+          '@ | Set-Content -LiteralPath prueba.ahk -Encoding utf8BOM
+          $p = Start-Process -FilePath .\ahk\AutoHotkey64.exe -ArgumentList @('/ErrorStdOut=UTF-8','prueba.ahk') -Wait -PassThru -WindowStyle Hidden -RedirectStandardError test-error.txt -RedirectStandardOutput test-out.txt
+          foreach ($ruta in 'test-error.txt','test-out.txt','resultado.txt','brawlmacro_errores.log') {
+            if (Test-Path -LiteralPath $ruta) { Get-Content -LiteralPath $ruta -Encoding UTF8 }
+          }
+          if ($p.ExitCode -ne 0) { throw 'Fallo en el lector o la descarga de respaldo' }
+          if ((Get-FileHash prueba.descarga.ahk).Hash -ne (Get-FileHash brawlmacro.ahk).Hash) { throw 'El archivo recuperado es distinto' }
