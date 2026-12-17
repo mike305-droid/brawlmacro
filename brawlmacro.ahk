@@ -54,7 +54,7 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
 
-global VERSION_ACTUAL := "50.6.5"
+global VERSION_ACTUAL := "50.6.6"
 global VERSION_VISIBLE := "v" Integer(StrSplit(VERSION_ACTUAL, ".")[1])
 
 
@@ -370,8 +370,8 @@ pasosNormales.Push({ tipo:"pimg", nombre:"dragonpurple",		   color:0x8B52FF, cat
 ; ─── FASE 2: NAVEGACION ENTRE PANTALLAS ────────────────────
 pasosNormales.Push({ tipo:"pimg", nombre:"enteringsp1",   color:0x15171A, categoria:3, hold:200, tolerancia:1, delayClick:500, delayTecla:500, cooldown:500, sp:true, lastUsed:0, x1:465, y1:471, x2:466, y2:476 })
 pasosNormales.Push({ tipo:"pimg", nombre:"enteringsp2",   color:0x9EA9BB, categoria:3, hold:200, tolerancia:1, delayClick:500, delayTecla:500, cooldown:500, sp:true, lastUsed:0, x1:734, y1:427, x2:738, y2:429 })
-pasosNormales.Push({ tipo:"pimg", nombre:"enteringroom1", color:0xCC6EA6, categoria:3, hold:400, tolerancia:1, delayClick:30,  delayTecla:80,  cooldown:500, tct:true, lastUsed:0, x1:1329, y1:557, x2:1329, y2:557 })
-pasosNormales.Push({ tipo:"pimg", nombre:"enteringroom2", color:0xFF89D0, categoria:3, hold:400, tolerancia:1, delayClick:30,  delayTecla:80,  cooldown:500, tct:true, lastUsed:0, x1:1329, y1:557, x2:1329, y2:557 })
+pasosNormales.Push({ tipo:"pimg", nombre:"enteringroom1", color:0xCC6EA6, categoria:3, hold:400, tolerancia:1, delayClick:30,  delayTecla:80,  cooldown:500, tct:true, lastUsed:0, x1:1606, y1:566, x2:1606, y2:566 })
+pasosNormales.Push({ tipo:"pimg", nombre:"enteringroom2", color:0xFF89D0, categoria:3, hold:400, tolerancia:1, delayClick:30,  delayTecla:80,  cooldown:500, tct:true, lastUsed:0, x1:1606, y1:566, x2:1606, y2:566 })
 
 ; ─── FASE 3: SETUP DEL LOBBY / BOTS ────────────────────────
 pasosNormales.Push({ tipo:"pimg", nombre:"addrobot",      color:0x70C9D3, categoria:6, hold:200, tolerancia:1, delayClick:500, delayTecla:500, cooldown:500, sp:true, lastUsed:0, x1:31,  y1:256, x2:34,  y2:256 })
@@ -7843,7 +7843,7 @@ AbrirPanelWebhook(*) {
     webhookGuiRef := wg
     W := 360
 
-    barr := PanelAgregar(wg, "Text", "x0 y0 w" W " h28 Background" colorBarra " Center", Chr(0x1F514) " Webhook Discord")
+    barr := PanelAgregar(wg, "Text", "x0 y0 w" W " h28 Background" colorBarra " Center", "Webhook Discord")
     barr.SetFont("s11 c" colorTextoBarra " Bold", "Segoe UI Semibold")
     cerrar := (*) => (LimpiarHoverGui(wg), wg.Destroy(), webhookGuiRef := "")
     ConfigurarBarraPanel(barr, cerrar)
@@ -7859,14 +7859,14 @@ AbrirPanelWebhook(*) {
 
     PanelAgregar(wg, "Text", "x12 y112 w" (W - 24) " h14 c" colorTextoPrincipal " Background" colorFondoPrincipal, "Eventos a enviar:").SetFont("s9 Bold", "Segoe UI")
 
-    cbInic := PanelAgregar(wg, "CheckBox", "x22 y130 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["iniciado"] ? 1 : 0), " " Chr(0x25B6) " Macro iniciado")
-    cbPar  := PanelAgregar(wg, "CheckBox", "x22 y148 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["parado"] ? 1 : 0), " " Chr(0x23F8) " Macro parado")
-    cbDest := PanelAgregar(wg, "CheckBox", "x22 y166 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["destruccion"] ? 1 : 0), " " Chr(0x26A0) " Modo destrucción activado")
-    cbAlt  := PanelAgregar(wg, "CheckBox", "x22 y184 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["altf4"] ? 1 : 0), " " Chr(0x1F480) " Alt+F4 ejecutado")
-    cbMile := PanelAgregar(wg, "CheckBox", "x22 y202 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["milestone"] ? 1 : 0), " " Chr(0x1F3C6) " Hitos de secuencias")
-    cbSeq  := PanelAgregar(wg, "CheckBox", "x22 y220 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["secuencia"] ? 1 : 0), " " Chr(0x2705) " Cada secuencia completada")
-    cbRes  := PanelAgregar(wg, "CheckBox", "x22 y238 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["resumen"] ? 1 : 0), " " Chr(0x1F4CA) " Resumen periódico (cada 30 min)")
-    cbLogro := PanelAgregar(wg, "CheckBox", "x22 y256 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["logro"] ? 1 : 0), "  Logros desbloqueados")
+    cbInic := PanelAgregar(wg, "CheckBox", "x22 y130 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["iniciado"] ? 1 : 0), " Macro iniciado")
+    cbPar  := PanelAgregar(wg, "CheckBox", "x22 y148 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["parado"] ? 1 : 0), " Macro parado")
+    cbDest := PanelAgregar(wg, "CheckBox", "x22 y166 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["destruccion"] ? 1 : 0), " Modo destrucción activado")
+    cbAlt  := PanelAgregar(wg, "CheckBox", "x22 y184 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["altf4"] ? 1 : 0), " Alt+F4 ejecutado")
+    cbMile := PanelAgregar(wg, "CheckBox", "x22 y202 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["milestone"] ? 1 : 0), " Hitos de secuencias")
+    cbSeq  := PanelAgregar(wg, "CheckBox", "x22 y220 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["secuencia"] ? 1 : 0), " Cada secuencia completada")
+    cbRes  := PanelAgregar(wg, "CheckBox", "x22 y238 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["resumen"] ? 1 : 0), " Resumen periódico (cada 30 min)")
+    cbLogro := PanelAgregar(wg, "CheckBox", "x22 y256 w" (W - 34) " h18 c" colorTextoPrincipal " Background" colorFondoPrincipal " Checked" (webhookEventos["logro"] ? 1 : 0), " Logros desbloqueados")
     for cb in [cbInic, cbPar, cbDest, cbAlt, cbMile, cbSeq, cbRes, cbLogro]
         cb.SetFont("s9", "Segoe UI")
 
@@ -7874,8 +7874,8 @@ AbrirPanelWebhook(*) {
     lblStatus.SetFont("s9 Italic", "Segoe UI")
 
     btnW := Round((W - 36) / 2)
-    btnTest := PanelAgregar(wg, "Text", "x12 y303 w" btnW " h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", Chr(0x1F9EA) " Probar")
-    btnSave := PanelAgregar(wg, "Text", "x" (24 + btnW) " y303 w" btnW " h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", Chr(0x1F4BE) " Guardar")
+    btnTest := PanelAgregar(wg, "Text", "x12 y303 w" btnW " h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", "Probar")
+    btnSave := PanelAgregar(wg, "Text", "x" (24 + btnW) " y303 w" btnW " h28 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center", "Guardar")
     for b in [btnTest, btnSave]
         b.SetFont("s10 c" colorBtnTexto " Bold", "Segoe UI")
 
@@ -8528,6 +8528,9 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x1F527), tit: "MacroSmart v50.6.6",
+      txt: "TCT: enteringroom1 y enteringroom2 detectan en (1606, 566). El panel de Webhook muestra el título, los eventos y los botones sin emojis." },
+
     { ico: Chr(0x1F3C5), tit: "MacroSmart v50.6.5",
       txt: "20 logos redibujados, paletas revisadas en los 30 temas secretos y 8 públicos. Nueve logros en Rachas y días, con progreso y récords guardados." },
 

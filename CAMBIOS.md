@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.6.6
+
+- TCT: enteringroom1 y enteringroom2 detectan en (1606, 566). El panel de Webhook muestra el título, los eventos y los botones sin emojis.
+
 ## 50.6.5
 
 - 20 logos redibujados, paletas revisadas en los 30 temas secretos y 8 públicos. Nueve logros en Rachas y días, con progreso y récords guardados.
