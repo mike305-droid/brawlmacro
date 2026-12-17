@@ -20,6 +20,14 @@ jobs:
           Invoke-WebRequest "$raiz/parches.txt" -OutFile parches.txt
           $version = (Get-Content -LiteralPath parches.txt -TotalCount 1).Trim()
           if ((Get-Content -LiteralPath brawlmacro.ahk -TotalCount 1) -ne ('global VERSION_ACTUAL := "' + $version + '"')) { throw 'La versión no coincide' }
-          & .\ahk\AutoHotkey64.exe /ErrorStdOut /Validate .\brawlmacro.ahk
-          if ($LASTEXITCODE -ne 0) { throw "AutoHotkey no validó la versión $version" }
+          function Test-AhkScript([string]$archivo) {
+            $p = Start-Process -FilePath .\ahk\AutoHotkey64.exe -ArgumentList @('/ErrorStdOut=UTF-8','/Validate',$archivo) -Wait -PassThru -WindowStyle Hidden -RedirectStandardError ahk-error.txt -RedirectStandardOutput ahk-out.txt
+            Write-Host "$archivo validation exit code $($p.ExitCode)"
+            foreach ($ruta in 'ahk-error.txt','ahk-out.txt') { Get-Content -LiteralPath $ruta -Encoding UTF8 | ForEach-Object { Write-Host $_.Substring(0,[Math]::Min(300,$_.Length)) } }
+            return $p.ExitCode
+          }
+          Invoke-WebRequest 'https://raw.githubusercontent.com/mike305-droid/brawlmacro/03295b51fa5e918c66434260ec0301c154f3c4b8/brawlmacro.ahk' -OutFile version-anterior.ahk
+          $previo = Test-AhkScript 'version-anterior.ahk'
+          $actual = Test-AhkScript 'brawlmacro.ahk'
+          if ($actual -ne 0) { throw "AutoHotkey rechazó la versión $version" }
           Write-Host "AutoHotkey v2.0.27 validó la versión $version"
