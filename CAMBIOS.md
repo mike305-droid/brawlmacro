@@ -1,5 +1,12 @@
 # Cambios de BrawlMacro
 
+## 50.6.5
+
+- 20 logos redibujados, paletas revisadas en los 30 temas secretos y 8 públicos. Nueve logros en Rachas y días, con progreso y récords guardados.
+- Las rachas cuentan secuencias completas. Parar, cambiar de perfil, quedar AFK o entrar en descanso corta la racha. El récord se conserva.
+- Cada fecha local con el macro activo suma un día. Al saltar un día solo se reinicia la racha diaria. El recuento empieza con esta versión.
+- La galería conserva las ediciones anteriores y permite comparar con 50.6.4.
+
 ## 50.6.4
 
 - Fundido suave de los emblemas sincronizado con la transición cromática, también en modo mini y tema personalizado. Dos temas secretos con emblemas propios, partículas y pistas en Logros.
