@@ -1,0 +1,25 @@
+name: Validar actualización 50.6.8
+on:
+  push:
+    branches: ['checks/actualizador-50.6.8']
+permissions: {}
+jobs:
+  validar:
+    runs-on: windows-latest
+    timeout-minutes: 4
+    steps:
+      - name: Validar la sintaxis sin ejecutar el macro
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-WebRequest 'https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.27/AutoHotkey_2.0.27.zip' -OutFile ahk.zip
+          if ((Get-FileHash ahk.zip -Algorithm SHA256).Hash -ne 'f72cad4b98a7b5aa050b35d6deaa0b0e3949929b2aaff7d0d69858f1f380b3ef') { throw 'El ZIP de AutoHotkey no coincide' }
+          Expand-Archive -LiteralPath ahk.zip -DestinationPath ahk
+          $raiz = "https://raw.githubusercontent.com/mike305-droid/brawlmacro/$env:GITHUB_SHA"
+          Invoke-WebRequest "$raiz/brawlmacro.ahk" -OutFile brawlmacro.ahk
+          Invoke-WebRequest "$raiz/parches.txt" -OutFile parches.txt
+          $version = (Get-Content -LiteralPath parches.txt -TotalCount 1).Trim()
+          if ((Get-Content -LiteralPath brawlmacro.ahk -TotalCount 1) -ne ('global VERSION_ACTUAL := "' + $version + '"')) { throw 'La versión no coincide' }
+          & .\ahk\AutoHotkey64.exe /ErrorStdOut /Validate .\brawlmacro.ahk
+          if ($LASTEXITCODE -ne 0) { throw "AutoHotkey no validó la versión $version" }
+          Write-Host "AutoHotkey v2.0.27 validó la versión $version"
