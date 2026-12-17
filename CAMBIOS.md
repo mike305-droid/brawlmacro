@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.6.8
+
+- El actualizador reintenta la descarga desde la API de GitHub, comprueba que el archivo esté completo y distingue una versión anterior de una descarga ilegible.
+
 ## 50.6.7
 
 - Separador de AFK Smart más corto, decoraciones recortadas al contorno de la ventana y fundido de escenas sincronizado con el logo, con o sin partículas.

@@ -1,4 +1,5 @@
-﻿#Requires AutoHotkey v2.0
+﻿global VERSION_ACTUAL := "50.6.8"
+#Requires AutoHotkey v2.0
 #SingleInstance Force
 CoordMode("Pixel", "Screen")
 CoordMode("Mouse", "Screen")
@@ -54,7 +55,6 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
 
-global VERSION_ACTUAL := "50.6.7"
 global VERSION_VISIBLE := "v" Integer(StrSplit(VERSION_ACTUAL, ".")[1])
 
 
@@ -690,6 +690,7 @@ global statsGuiActive := ""
 ; ===== ACTUALIZADOR =====
 global GITHUB_VERSION_URL := "https://raw.githubusercontent.com/mike305-droid/brawlmacro/main/parches.txt"
 global GITHUB_SCRIPT_URL  := "https://raw.githubusercontent.com/mike305-droid/brawlmacro/main/brawlmacro.ahk"
+global GITHUB_SCRIPT_API := "https://api.github.com/repos/mike305-droid/brawlmacro/contents/brawlmacro.ahk?ref=main"
 global GITHUB_PIXELFINDER_URL := "https://raw.githubusercontent.com/mike305-droid/brawlmacro/main/PixelFinder.exe"
 global updateGui := "", updateGuiVisible := false
 
@@ -8629,7 +8630,10 @@ CerrarTutorial(*) {
 ; Una página por versión, resumen en puntos sin explicar mucho.
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
-    return [
+    paginas := [
+    { ico: Chr(0x1F527), tit: "MacroSmart v50.6.8",
+      txt: "El actualizador reintenta la descarga desde la API de GitHub, comprueba que el archivo esté completo y distingue una versión anterior de una descarga ilegible." },
+
     { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.7",
       txt: "Separador de AFK Smart más corto, decoraciones recortadas al contorno de la ventana y fundido de escenas sincronizado con el logo, con o sin partículas." },
 
@@ -8649,8 +8653,9 @@ ParchesPaginas() {
       txt: "Refinados 19 emblemas: siluetas más reconocibles, volumen, degradados, detalles y movimientos coordinados. Incluye los tres secretos de la colección 50.6." },
 
     { ico: Chr(0x1F6E0), tit: "MacroSmart v50.6.1",
-      txt: "El selector agrupa los giros de rueda y dibuja las miniaturas fuera del repintado de Windows. La animación al pasar el ratón vuelve al dejar de desplazar la lista. El macro corrige la ruta de los watchdog antiguos." },
-
+      txt: "El selector agrupa los giros de rueda y dibuja las miniaturas fuera del repintado de Windows. La animación al pasar el ratón vuelve al dejar de desplazar la lista. El macro corrige la ruta de los watchdog antiguos." }
+    ]
+    paginas.Push(
     { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6",
       txt: "La transición de color llega a Estadísticas, Logros, Personalización, sus editores, Webhook, Tutorial, Parches, Actualizador y el modo mini. El selector suaviza el cambio de la cabecera al desplazarse. Llegan 10 temas públicos y 3 secretos con pistas en Logros." },
 
@@ -8920,7 +8925,8 @@ ParchesPaginas() {
          . "· Decoración independiente del preset de partículas`n"
          . "· Fix del botón Tutorial tapado por el hover`n"
          . "· Bugs arreglados" }
-    ]
+    )
+    return paginas
 }
 
 AbrirParches(*) {
@@ -14703,7 +14709,7 @@ AbrirVentanaActualizacion(*) {
     updateGui.Show("w" W " h" H " Center")
     RedondearVentana(updateGui.Hwnd, 14)
     updateGuiVisible := true
-    RegistrarAutoCierre(updateGui, cerrar)
+    RegistrarAutoCierre(updateGui, cerrar, 45)
 
     ; Comprobar versión en segundo plano
     SetTimer(() => ComprobarVersionRemota(lblVerRemota, lblEstado, btnActualizar), -100)
@@ -14727,8 +14733,9 @@ ComprobarVersionRemota(lblVer, lblEstado, btnAct) {
     try {
         whr := ComObject("WinHttp.WinHttpRequest.5.1")
         whr.SetTimeouts(5000, 5000, 5000, 5000)
-        urlConTimestamp := GITHUB_VERSION_URL "?t=" A_TickCount
+        urlConTimestamp := GITHUB_VERSION_URL "?t=" A_NowUTC "-" A_TickCount
         whr.Open("GET", urlConTimestamp, false)
+        whr.SetRequestHeader("Cache-Control", "no-cache")
         whr.Send()
 
         if (!UIviva())
@@ -14808,12 +14815,74 @@ ColorEsClaro(ctrl) {
     return ((r * 299 + g * 587 + b * 114) / 1000) > 128
 }
 
+; La versión se publica en la primera línea para los actualizadores antiguos.
+; Acepta BOM y saltos LF, CRLF o CR sin depender del modo multilínea de PCRE.
+ComprobarScriptMacro(texto, anunciada, instalada) {
+    cabecera := LTrim(SubStr(texto, 1, 16384), Chr(0xFEFF))
+    if !RegExMatch(cabecera, '(?:^|[\r\n])[ \t]*global[ \t]+VERSION_ACTUAL[ \t]*:=[ \t]*"(\d{1,5}\.\d{1,5}\.\d{1,5})"[ \t]*(?:;[^\r\n]*)?(?:[\r\n]|$)', &dato)
+        throw Error("El archivo no contiene una versión válida.")
+    recibida := dato[1]
+    if VersionMayor(anunciada, recibida) || !VersionMayor(recibida, instalada)
+        throw Error("Llegó la v" recibida ". Se esperaba la v" anunciada ".")
+    if !RegExMatch(cabecera, '(?:^|[\r\n])#Requires[ \t]+AutoHotkey[ \t]+v2\b')
+        throw Error("El archivo recibido no es el macro.")
+    if !RegExMatch(SubStr(texto, -128), '[\r\n]; FIN BRAWLMACRO[\r\n]*\z')
+        throw Error("La descarga de la v" recibida " está incompleta.")
+    return recibida
+}
+
+; La API entrega los mismos bytes del repositorio por una ruta distinta de raw.
+DescargarMacroPorAPI(ruta) {
+    global GITHUB_SCRIPT_API
+    peticion := ComObject("WinHttp.WinHttpRequest.5.1")
+    peticion.SetTimeouts(5000, 5000, 5000, 20000)
+    peticion.Open("GET", GITHUB_SCRIPT_API, false)
+    peticion.SetRequestHeader("User-Agent", "MacroSmart-Updater")
+    peticion.SetRequestHeader("Accept", "application/vnd.github.raw+json")
+    peticion.SetRequestHeader("Cache-Control", "no-cache")
+    peticion.Send()
+    if (peticion.Status != 200)
+        throw Error("GitHub respondió HTTP " peticion.Status ".")
+    flujo := ComObject("ADODB.Stream")
+    flujo.Type := 1
+    flujo.Open()
+    try {
+        flujo.Write(peticion.ResponseBody)
+        flujo.SaveToFile(ruta, 2)
+    } finally {
+        flujo.Close()
+    }
+}
+
+ObtenerActualizacionMacro(ruta, anunciada, lblEstado) {
+    global GITHUB_SCRIPT_URL, VERSION_ACTUAL
+    loop 2 {
+        origen := A_Index = 1 ? "raw" : "API"
+        try {
+            if FileExist(ruta)
+                FileDelete(ruta)
+            if (origen = "raw") {
+                Download(GITHUB_SCRIPT_URL "?v=" anunciada "&t=" A_NowUTC "-" A_TickCount, ruta)
+            } else {
+                try lblEstado.Value := "Reintentando desde la API de GitHub..."
+                DescargarMacroPorAPI(ruta)
+            }
+            return ComprobarScriptMacro(FileRead(ruta, "UTF-8"), anunciada, VERSION_ACTUAL)
+        } catch Error as fallo {
+            try FileAppend(FormatTime(, "yyyy-MM-dd HH:mm:ss") " Actualización v" anunciada " (" origen ") " fallo.Message "`r`n", A_ScriptDir "\brawlmacro_errores.log", "UTF-8")
+            if (origen = "API")
+                throw fallo
+        }
+    }
+}
+
 DescargarYActualizar(verRemota, lblEstado, btnAct) {
-    global GITHUB_SCRIPT_URL, updateGui, updateGuiVisible, configPath, perfilActivo, historialVisible
+    global updateGui, updateGuiVisible, configPath, perfilActivo, historialVisible
     global colorBotonNormal, colorBtnTexto
 
     if !btnAct._habilitado
         return
+    ventana := updateGui
     lblEstado.Value := Chr(0x2B07) "  Descargando v" verRemota " desde GitHub..."
     lblEstado.Opt("cFFAA00")
     btnAct.Opt("Background" colorBotonNormal " c555555")
@@ -14836,41 +14905,14 @@ DescargarYActualizar(verRemota, lblEstado, btnAct) {
 
         rutaTemp := rutaScript "." ProcessExist() ".descarga.ahk"
 
-        try FileDelete(rutaTemp)
-
-        Download(GITHUB_SCRIPT_URL "?t=" A_TickCount, rutaTemp)
-
-        if (!FileExist(rutaTemp)) {
-            lblEstado.Value := "Error: no se pudo escribir el archivo temporal."
-            lblEstado.Opt("cFF5555")
-            btnAct.Opt("Background" colorBotonNormal " c" colorBtnTexto)
-            btnAct.SetFont("s10 c" colorBtnTexto " Bold", "Segoe UI Semibold")
-            btnAct._habilitado := true
+        verDescargada := ObtenerActualizacionMacro(rutaTemp, verRemota, lblEstado)
+        if (!updateGuiVisible || updateGui != ventana)
             return
-        }
-
-        ; ── Guardia anti-caché: raw.githubusercontent puede servir una copia VIEJA
-        ; durante unos minutos tras un push. Si la versión del archivo descargado
-        ; es menor que la anunciada en parches.txt, NO instalar (antes esto podía
-        ; hacer downgrade silencioso del macro y perder mejoras).
-        verDescargada := ""
-        try {
-            contTemp := FileRead(rutaTemp, "UTF-8")
-            if RegExMatch(contTemp, 'm)^\s*global\s+VERSION_ACTUAL\s*:=\s*"([\d.]+)"', &mV)
-                verDescargada := mV[1]
-        }
-        if (verDescargada = "" || VersionMayor(verRemota, verDescargada)) {
-            try FileDelete(rutaTemp)
-            lblEstado.Value := Chr(0x23F3) " GitHub aún sirve la versión vieja (caché). Prueba en 2-3 min."
-            lblEstado.Opt("cFFAA00")
-            btnAct.Opt("Background" colorBotonNormal " c" colorBtnTexto)
-            btnAct.SetFont("s10 c" colorBtnTexto " Bold", "Segoe UI Semibold")
-            btnAct._habilitado := true
-            return
-        }
-
+        lblEstado.Value := "Validando v" verDescargada " con AutoHotkey..."
         if (RunWait('"' A_AhkPath '" /ErrorStdOut /Validate "' rutaTemp '"', A_ScriptDir, "Hide") != 0)
-            throw Error("AutoHotkey no pudo validar la descarga. Se conserva el script actual.")
+            throw Error("AutoHotkey rechazó la v" verDescargada ".")
+        if (!updateGuiVisible || updateGui != ventana)
+            return
 
         ; Guardar estado antes de reiniciar (perfil, stats, posiciones, etc.)
         GuardarStats()
@@ -14882,12 +14924,9 @@ DescargarYActualizar(verRemota, lblEstado, btnAct) {
         if !DllCall("MoveFileExW", "Str", rutaTemp, "Str", rutaScript, "UInt", 0x9)
             throw OSError(A_LastError, , rutaScript)
 
-        lblEstado.Value := Chr(0x2728) "  Actualizado a v" verRemota " — reiniciando..."
-        lblEstado.Opt("c00DD66")
-        Sleep 1500
-        try LimpiarHoverGui(updateGui)
-        try updateGui.Destroy()
-        updateGuiVisible := false
+        try lblEstado.Value := Chr(0x2728) "  Actualizado a v" verDescargada " — reiniciando..."
+        try lblEstado.Opt("c00DD66")
+        Sleep 800
         Reload()
     } catch Error as e {
         try {
@@ -21022,3 +21061,5 @@ PintarBrilloInfinito(g, w, h) {
     EscenaAnillo(g, 0x254E729A, centro - 31*paso, nivel - 31*paso, 62*paso, .85*paso)
     EscenaAnillo(g, 0x426986AA, centro - 35*paso, nivel - 35*paso, 70*paso, .62*paso)
 }
+
+; FIN BRAWLMACRO
