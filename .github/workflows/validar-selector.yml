@@ -1,0 +1,97 @@
+name: Validar selector de temas
+on:
+  push:
+    branches: ['checks/selector-temas']
+permissions: {}
+jobs:
+  validar:
+    runs-on: windows-latest
+    timeout-minutes: 4
+    steps:
+      - name: Validar la sintaxis sin ejecutar el macro
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-WebRequest 'https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.27/AutoHotkey_2.0.27.zip' -OutFile ahk.zip
+          if ((Get-FileHash ahk.zip -Algorithm SHA256).Hash -ne 'f72cad4b98a7b5aa050b35d6deaa0b0e3949929b2aaff7d0d69858f1f380b3ef') { throw 'El ZIP de AutoHotkey no coincide' }
+          Expand-Archive -LiteralPath ahk.zip -DestinationPath ahk
+          $raiz = "https://raw.githubusercontent.com/mike305-droid/brawlmacro/$env:GITHUB_SHA"
+          Invoke-WebRequest "$raiz/brawlmacro.ahk" -OutFile brawlmacro.ahk
+          Invoke-WebRequest "$raiz/parches.txt" -OutFile parches.txt
+          $version = (Get-Content -LiteralPath parches.txt -TotalCount 1).Trim()
+          if ((Get-Content -LiteralPath brawlmacro.ahk -TotalCount 1) -ne ('global VERSION_ACTUAL := "' + $version + '"')) { throw 'La versión no coincide' }
+          function Test-AhkScript([string]$archivo) {
+            $p = Start-Process -FilePath .\ahk\AutoHotkey64.exe -ArgumentList @('/ErrorStdOut=UTF-8','/Validate',$archivo) -Wait -PassThru -WindowStyle Hidden -RedirectStandardError ahk-error.txt -RedirectStandardOutput ahk-out.txt
+            Write-Host "$archivo validation exit code $($p.ExitCode)"
+            foreach ($ruta in 'ahk-error.txt','ahk-out.txt') { Get-Content -LiteralPath $ruta -Encoding UTF8 | ForEach-Object { Write-Host $_.Substring(0,[Math]::Min(300,$_.Length)) } }
+            return $p.ExitCode
+          }
+          $actual = Test-AhkScript 'brawlmacro.ahk'
+          if ($actual -ne 0) { throw "AutoHotkey rechazó la versión $version" }
+          Write-Host "AutoHotkey v2.0.27 validó la versión $version"
+      - name: Probar el orden del selector y el filtro de favoritos de forma aislada
+        shell: pwsh
+        run: |
+          $code = Get-Content -LiteralPath brawlmacro.ahk -Raw -Encoding UTF8
+          function Get-Section([string]$inicio, [string]$final) {
+            $a = $code.IndexOf($inicio, [StringComparison]::Ordinal)
+            $b = $code.IndexOf($final, $a, [StringComparison]::Ordinal)
+            if ($a -lt 0 -or $b -le $a) { throw 'Falta un bloque del selector' }
+            return $code.Substring($a,$b-$a)
+          }
+          $catalogo = Get-Section 'temas := [' 'global temaCustomHue'
+          $selector = Get-Section 'ResultadosSelectorTemas(catalogo, favoritos, soloFavoritos) {' 'AlternarFiltroFavoritos(*) {'
+          $casos = @'
+          #Requires AutoHotkey v2.0
+          global disponibles := Map()
+          PuedeUsarTema(t) {
+              global disponibles
+              return !t.HasProp("secreto") || disponibles.Has(t.nombre)
+          }
+          Comprobar(filas, cuantos, ultimo) {
+              if filas.Length != cuantos
+                  throw Error("Tamaño incorrecto " filas.Length)
+              if cuantos && filas[cuantos].idx != ultimo
+                  throw Error("Último índice " filas[cuantos].idx)
+              vistos := Map()
+              for fila in filas {
+                  if vistos.Has(fila.idx)
+                      throw Error("Tema duplicado " fila.nombre)
+                  vistos[fila.idx] := true
+              }
+          }
+          try {
+              favoritos := Map()
+              Comprobar(ResultadosSelectorTemas(temas, favoritos, false), 75, temaCustomIdx)
+              Comprobar(ResultadosSelectorTemas(temas, favoritos, true), 0, 0)
+              favoritos[temas[temaCustomIdx].nombre] := true
+              favoritos[temas[47].nombre] := true
+              favoritos[temas[2].nombre] := true
+              Comprobar(ResultadosSelectorTemas(temas, favoritos, true), 2, temaCustomIdx)
+              for id in [47, 49, 102, 105]
+                  disponibles[temas[id].nombre] := true
+              Comprobar(ResultadosSelectorTemas(temas, favoritos, false), 79, temaCustomIdx)
+              Comprobar(ResultadosSelectorTemas(temas, favoritos, true), 3, temaCustomIdx)
+              favoritos.Delete(temas[temaCustomIdx].nombre)
+              Comprobar(ResultadosSelectorTemas(temas, favoritos, true), 2, 47)
+              for t in temas
+                  disponibles[t.nombre] := true
+              filas := ResultadosSelectorTemas(temas, favoritos, false)
+              Comprobar(filas, 105, temaCustomIdx)
+              for n, fila in filas {
+                  if (fila.tema.HasProp("secreto") != (n >= 75 && n <= 104))
+                      throw Error("Grupo incorrecto " fila.nombre)
+              }
+              FileAppend("OK: 74 públicos, 30 secretos, Personalizado en el puesto 105. Filtros parciales y favoritos correctos.", "resultado.txt", "UTF-8")
+              ExitApp(0)
+          } catch Error as err {
+              FileAppend("Error " err.Line " " err.Message, "resultado.txt", "UTF-8")
+              ExitApp(1)
+          }
+          '@
+          @($catalogo,$selector,$casos) | Set-Content -LiteralPath selector.ahk -Encoding utf8BOM
+          $p = Start-Process -FilePath .\ahk\AutoHotkey64.exe -ArgumentList @('/ErrorStdOut=UTF-8','selector.ahk') -Wait -PassThru -WindowStyle Hidden -RedirectStandardError test-error.txt -RedirectStandardOutput test-out.txt
+          foreach ($ruta in 'test-error.txt','test-out.txt','resultado.txt') {
+            if (Test-Path -LiteralPath $ruta) { Get-Content -LiteralPath $ruta -Encoding UTF8 }
+          }
+          if ($p.ExitCode -ne 0 -or !(Test-Path -LiteralPath resultado.txt)) { throw 'Fallaron los casos del selector' }
