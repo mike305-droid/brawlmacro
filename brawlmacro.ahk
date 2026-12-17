@@ -54,7 +54,7 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
 
-global VERSION_ACTUAL := "50.6.6"
+global VERSION_ACTUAL := "50.6.7"
 global VERSION_VISIBLE := "v" Integer(StrSplit(VERSION_ACTUAL, ".")[1])
 
 
@@ -642,6 +642,7 @@ global efAccionOverlay := "", efAccionSubCb := 0, efAccionCx := 0, efAccionCy :=
 ; del tema anterior se van barridas por el viento mientras se desvanecen) y
 ; después nace la "entrada" (las nuevas brotan con fade-in + crecimiento).
 global partVar := ""          ; variante activa (objeto) — la fija InicializarParticulas/AplicarTema
+global escenasFundido := 0  ; variantes y lienzos temporales del cambio de tema
 global partVarVieja := ""     ; variante saliente, solo viva durante la fase "salida"
 global partVarKey := ""       ; clave del tema cuyas partículas están inicializadas
 global partTransFase := ""    ; "" | "salida" | "entrada"
@@ -1773,22 +1774,25 @@ CrearMiniGui(posX, posY) {
 
     ; Se conserva mientras exista el mini, incluso si se alternan los efectos.
     try WinSetStyle("+0x02000000", "ahk_id " miniGui.Hwnd)
-    overlayPartMini := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x80020")
+    overlayPartMini := Gui("+AlwaysOnTop -Caption +ToolWindow -DPIScale +E0x80020")
     overlayPartMini.Opt("+Owner" miniGui.Hwnd)
-    overlayPartMini.Show("x" posX " y" (posY + BAR_H) " w" MINI_W " h" MINI_OVL_H " Hide")
+    overlayPartMini.Show("w" MINI_W " h" MINI_OVL_H " Hide")
+    EncajarCapaTema(overlayPartMini, miniGui, barraMini, 14, true)
     InicializarParticulas(particulasMini, MINI_W, MINI_OVL_H, 15)
     RefrescarTimersVisuales()
 
     ; ── Overlay de decoraciones (Sukuna slashes / Gojo aura) para mini ──
-    overlayDecoMini := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x80020")
+    overlayDecoMini := Gui("+AlwaysOnTop -Caption +ToolWindow -DPIScale +E0x80020")
     overlayDecoMini.Opt("+Owner" miniGui.Hwnd)
     overlayDecoMini.BackColor := DECO_COLORKEY_HEX
-    overlayDecoMini.Show("x" posX " y" (posY + BAR_H) " w" MINI_W " h" MINI_OVL_H " NoActivate")
+    overlayDecoMini.Show("w" MINI_W " h" MINI_OVL_H " Hide")
+    EncajarCapaTema(overlayDecoMini, miniGui, barraMini, 14, true)
     DllCall("SetLayeredWindowAttributes", "Ptr", overlayDecoMini.Hwnd, "UInt", DECO_COLORKEY_BGR, "UChar", 255, "UInt", 1)
     ; Callback único reutilizado entre recreaciones (antes fugaba uno por cambio de tema)
     if (!overlayDecoMiniSubCb)
         overlayDecoMiniSubCb := CallbackCreate(DecoOverlaySubclassProc, "F", 6)
     DllCall("Comctl32.dll\SetWindowSubclass", "Ptr", overlayDecoMini.Hwnd, "Ptr", overlayDecoMiniSubCb, "Ptr", 27, "Ptr", 0)
+    overlayDecoMini.Show("NoActivate")
 }
 
 ArrastrarMiniVentana(*) {
@@ -2461,23 +2465,14 @@ AplicarConfigParticulas() {
 ; Pinta SOLO la escena/decoración del tema en el overlay principal, sin partículas.
 ; Se usa cuando las partículas están apagadas (preset Eco o toggle de partículas off)
 ; pero el usuario quiere mantener la decoración (toggle "Decoración del tema").
-ActualizarEscenaSola() {
-    global miGui, overlayPartMain, temaEnTransicion, optEscena
-    global modoMini
-    global temas, temaActual
-    static BAR_H := 25
-    if (temaEnTransicion || !optEscena || modoMini)
+ActualizarEscenaSola(desdeCambio := false) {
+    global miGui, overlayPartMain, temaEnTransicion, optEscena, modoMini, barra, partVar
+    if (!optEscena || modoMini || ParticulasDeFondoActivas() || (temaEnTransicion && !desdeCambio))
         return
-    if ParticulasDeFondoActivas()
-        return  ; las partículas ya están pintando la escena, no duplicar
-    try if (IsObject(miGui) && IsObject(overlayPartMain) && !DllCall("IsIconic", "Ptr", miGui.Hwnd, "Int")) {
-        miGui.GetPos(&mx, &my, &mw, &mh)
-        overlayPartMain.GetPos(&ox, &oy, &ow, &oh)
-        targetY := my + BAR_H
-        targetH := mh - BAR_H
-        if (mx != ox || targetY != oy || mw != ow || targetH != oh)
-            overlayPartMain.Move(mx, targetY, mw, targetH)
-        PintarOverlayParticulas(overlayPartMain, mw, targetH, [], "", true, VarianteDeTema(temas[temaActual]))
+    try {
+        area := EncajarCapaTema(overlayPartMain, miGui, barra, 20)
+        if area
+            PintarOverlayParticulas(overlayPartMain, area.w, area.h, [], "", true, partVar)
     }
 }
 
@@ -2507,7 +2502,7 @@ RefrescarTimersVisuales() {
         try ActualizarEscenaSola()
 }
 
-ActualizarParticulas() {
+ActualizarParticulas(desdeCambio := false) {
     global particulasMain, particulasHist, miGui, historialGui, historialVisible, particulasInited
     global overlayPartMain, overlayPartHist
     global temaEnTransicion
@@ -2515,14 +2510,10 @@ ActualizarParticulas() {
     global partTransFase, partTransT0, partVar, partVarVieja, partVarKey
     if (!particulasInited || !ParticulasDeFondoActivas())
         return
-    ; Durante la transición de tema SÍ seguimos pintando si hay coreografía de
-    ; salida/entrada en marcha; si no la hay (p. ej. mini mode), congelar como antes.
-    if (temaEnTransicion && partTransFase = "")
+    ; Durante el cambio hay un único reloj para fondo, logo y decoración.
+    if (temaEnTransicion && !desdeCambio)
         return
-
-    static BAR_H := 25  ; alto de la barra de título excluida del overlay
-    static MINI_OVL_H := 85  ; alto del overlay mini (deja hueco a los 3 botones de abajo)
-
+    static BAR_H := 25
     static ultimoFrame := 0
     ahora := A_TickCount
     avance := ultimoFrame ? Min(2.0, Max(0, ahora - ultimoFrame) / 33.0) : 1.0
@@ -2533,6 +2524,7 @@ ActualizarParticulas() {
         salEl := A_TickCount - partTransT0
         if ((!temaEnTransicion && salEl > 80) || salEl > 640) {
             ParticulasTransEntrada()   ; el barrido terminó → nacen las del tema nuevo
+            partVarVieja := ""
         } else {
             for arr in [particulasMain, particulasHist, particulasMini] {
                 if !IsObject(arr)
@@ -2579,89 +2571,35 @@ ActualizarParticulas() {
 
     ; Variante con la que se pinta este frame: la vieja durante la salida.
     vPaint := (partTransFase = "salida" && IsObject(partVarVieja)) ? partVarVieja : partVar
-    ; Sincronizar overlay con la ventana padre (sigue el drag) y repintar.
-    ; Saltar actualización si el padre está minimizado — GetPos devolvería coords
-    ; basura del estado minimizado y las partículas se apiñarían ahí.
-    ; Todo dentro de try/catch porque durante minimize/restore Windows puede dejar
-    ; las ventanas en estados transitorios donde GetPos/Move tiran excepciones.
-    try if (!modoMini && IsObject(miGui) && IsObject(overlayPartMain) && !DllCall("IsIconic", "Ptr", miGui.Hwnd, "Int")) {
-        miGui.GetPos(&mx, &my, &mw, &mh)
-        overlayPartMain.GetPos(&ox, &oy, &ow, &oh)
-        targetY := my + BAR_H
-        targetH := mh - BAR_H
-        if (mx != ox || targetY != oy || mw != ow || targetH != oh)
-            overlayPartMain.Move(mx, targetY, mw, targetH)
-        for p in particulasMain {
-            p.x += p.vx * avance
-            p.y += p.vy * avance
-            if (p.x < -8)
-                p.x := mw + 8
-            else if (p.x > mw + 8)
-                p.x := -8
-            if (p.y < -8)
-                p.y := targetH + 8
-            else if (p.y > targetH + 8)
-                p.y := -8
-        }
-        PintarOverlayParticulas(overlayPartMain, mw, targetH, particulasMain, "", true, vPaint)
+    ; La escena y las partículas comparten exactamente la región del padre.
+    global miniGui, overlayPartMini, overlayDecoMini, barra, barraHistorial, barraMini
+    if modoMini {
+        try MoverYPintarParticulasTema(overlayPartMini, miniGui, barraMini, 14, particulasMini, vPaint, avance, true)
+        try EncajarCapaTema(overlayDecoMini, miniGui, barraMini, 14, true)
+        return
     }
-    try if (!modoMini && IsObject(historialGui) && IsObject(overlayPartHist) && historialVisible
-        && !DllCall("IsIconic", "Ptr", historialGui.Hwnd, "Int")) {
-        historialGui.GetPos(&hx, &hy, &hw, &hh)
-        overlayPartHist.GetPos(&ox, &oy, &ow, &oh)
-        targetY := hy + BAR_H
-        targetH := hh - BAR_H
-        if (hx != ox || targetY != oy || hw != ow || targetH != oh)
-            overlayPartHist.Move(hx, targetY, hw, targetH)
-        for p in particulasHist {
-            p.x += p.vx * avance
-            p.y += p.vy * avance
-            if (p.x < -8)
-                p.x := hw + 8
-            else if (p.x > hw + 8)
-                p.x := -8
-            if (p.y < -8)
-                p.y := targetH + 8
-            else if (p.y > targetH + 8)
-                p.y := -8
-        }
-        ; conEscena=true: el historial también lleva la decoración del tema.
-        ; (Sin excludeRect: el scrollbar custom se quitó y ya no hay nada que esquivar.)
-        PintarOverlayParticulas(overlayPartHist, hw, targetH, particulasHist, "", true, vPaint)
-    }
+    try MoverYPintarParticulasTema(overlayPartMain, miGui, barra, 20, particulasMain, vPaint, avance)
+    if historialVisible
+        try MoverYPintarParticulasTema(overlayPartHist, historialGui, barraHistorial, 14, particulasHist, vPaint, avance)
+}
 
-    ; ── Partículas + decoraciones del mini mode ──
-    global modoMini, miniGui, overlayPartMini, particulasMini, overlayDecoMini
-    try if (modoMini && IsObject(miniGui) && IsObject(overlayPartMini)) {
-        miniGui.GetPos(&mnx, &mny, &mnw, &mnh)
-        overlayPartMini.GetPos(&opx, &opy, &opw, &oph)
-        tgtY := mny + BAR_H
-        tgtH := MINI_OVL_H
-        if (mnx != opx || tgtY != opy || mnw != opw || tgtH != oph)
-            overlayPartMini.Move(mnx, tgtY, mnw, tgtH)
-        for p in particulasMini {
-            p.x += p.vx * avance
-            p.y += p.vy * avance
-            if (p.x < -8)
-                p.x := mnw + 8
-            else if (p.x > mnw + 8)
-                p.x := -8
-            if (p.y < -8)
-                p.y := tgtH + 8
-            else if (p.y > tgtH + 8)
-                p.y := -8
-        }
-        PintarOverlayParticulas(overlayPartMini, mnw, tgtH, particulasMini, "", true, vPaint)
+MoverYPintarParticulasTema(capa, padre, cabecera, diametro, particulas, variante, avance, mini := false) {
+    area := EncajarCapaTema(capa, padre, cabecera, diametro, mini)
+    if !area
+        return
+    for p in particulas {
+        p.x += p.vx * avance
+        p.y += p.vy * avance
+        if (p.x < -8)
+            p.x := area.w + 8
+        else if (p.x > area.w + 8)
+            p.x := -8
+        if (p.y < -8)
+            p.y := area.h + 8
+        else if (p.y > area.h + 8)
+            p.y := -8
     }
-    ; Reposicionar overlay deco mini
-    try if (modoMini && IsObject(miniGui) && IsObject(overlayDecoMini)) {
-        miniGui.GetPos(&mnx2, &mny2, &mnw2, &mnh2)
-        overlayDecoMini.GetPos(&odx, &ody, &odw, &odh)
-        tgtY2 := mny2 + BAR_H
-        tgtH2 := MINI_OVL_H
-        if (mnx2 != odx || tgtY2 != ody || mnw2 != odw || tgtH2 != odh)
-            overlayDecoMini.Move(mnx2, tgtY2, mnw2, tgtH2)
-    }
+    PintarOverlayParticulas(capa, area.w, area.h, particulas, "", true, variante)
 }
 
 ; ===== WATCHDOG AFK =====
@@ -2734,7 +2672,89 @@ LanzarWatchdogSiNoEsta() {
 
 ; Cada ventana reutiliza su DIB. Las partículas usan alfa premultiplicado;
 ; el rastro pinta con GDI y conserva su color de transparencia.
+; Superpone sólo la zona del cuerpo. Las coordenadas de la cabecera y el
+; contorno proceden de las ventanas reales, en píxeles, también con DPI alto.
+RecorteCapaTema(hwndPadre, ancho, alto, altoPadre, margen, diametro) {
+    region := DllCall("CreateRectRgn", "Int", 0, "Int", 0, "Int", 0, "Int", 0, "Ptr")
+    if !region
+        return 0
+    limite := 0
+    try {
+        if DllCall("GetWindowRgn", "Ptr", hwndPadre, "Ptr", region, "Int") <= 1 {
+            ; Durante la restauración Windows puede no haber repuesto la región.
+            DllCall("DeleteObject", "Ptr", region)
+            region := DllCall("CreateRoundRectRgn", "Int", 0, "Int", 0, "Int", ancho + 1,
+                "Int", altoPadre + 1, "Int", diametro, "Int", diametro, "Ptr")
+            if !region
+                return 0
+        }
+        if !DllCall("OffsetRgn", "Ptr", region, "Int", 0, "Int", -margen)
+            return 0
+        limite := DllCall("CreateRectRgn", "Int", 0, "Int", 0, "Int", ancho, "Int", alto, "Ptr")
+        if !limite || DllCall("CombineRgn", "Ptr", region, "Ptr", region, "Ptr", limite, "Int", 1) <= 1
+            return 0
+        lista := region
+        region := 0
+        return lista
+    } finally {
+        if limite
+            DllCall("DeleteObject", "Ptr", limite)
+        if region
+            DllCall("DeleteObject", "Ptr", region)
+    }
+}
+
+EncajarCapaTema(capa, padre, cabecera, diametro, mini := false) {
+    if !IsObject(capa) || !IsObject(padre) || !IsObject(cabecera)
+        return false
+    hwnd := padre.Hwnd
+    if DllCall("IsIconic", "Ptr", hwnd)
+        return false
+    rc := Buffer(16)
+    if !DllCall("GetWindowRect", "Ptr", hwnd, "Ptr", rc)
+        return false
+    x := NumGet(rc, 0, "Int"), y := NumGet(rc, 4, "Int")
+    ancho := NumGet(rc, 8, "Int") - x
+    altoPadre := NumGet(rc, 12, "Int") - y
+    if !DllCall("GetWindowRect", "Ptr", cabecera.Hwnd, "Ptr", rc)
+        return false
+    margen := NumGet(rc, 12, "Int") - y
+    alto := altoPadre - margen
+    if mini
+        alto := Min(alto, Round(margen * 85 / 25))
+    if (ancho <= 0 || alto <= 0 || margen <= 0)
+        return false
+
+    ; Un arrastre cambia la posición, nunca vuelve a construir la máscara.
+    anterior := capa.HasOwnProp("_cuerpoTema") ? capa._cuerpoTema : 0
+    redimensionar := !IsObject(anterior) || anterior.w != ancho || anterior.h != alto
+        || anterior.margen != margen || anterior.altoPadre != altoPadre
+    if !DllCall("GetWindowRect", "Ptr", capa.Hwnd, "Ptr", rc)
+        return false
+    if (redimensionar || NumGet(rc, 0, "Int") != x || NumGet(rc, 4, "Int") != y + margen
+        || NumGet(rc, 8, "Int") != x + ancho || NumGet(rc, 12, "Int") != y + margen + alto) {
+        if !DllCall("SetWindowPos", "Ptr", capa.Hwnd, "Ptr", 0, "Int", x, "Int", y + margen,
+            "Int", ancho, "Int", alto, "UInt", 0x214)
+            return false
+    }
+    if redimensionar {
+        region := RecorteCapaTema(hwnd, ancho, alto, altoPadre, margen, diametro)
+        if !region
+            return false
+        if !DllCall("SetWindowRgn", "Ptr", capa.Hwnd, "Ptr", region, "Int", 1) {
+            DllCall("DeleteObject", "Ptr", region)
+            return false
+        }
+        ; SetWindowRgn ha adquirido la región. El lienzo conserva una copia aparte.
+        anterior := {w:ancho, h:alto, margen:margen, altoPadre:altoPadre}
+        capa._cuerpoTema := anterior
+    }
+    return anterior
+}
+
 class LienzoOverlay {
+    regionTema := 0
+    areaTema := 0
     hdc := 0
     hbm := 0
     anterior := 0
@@ -2774,6 +2794,8 @@ class LienzoOverlay {
     }
 
     __Delete() {
+        if this.regionTema
+            DllCall("DeleteObject", "Ptr", this.regionTema)
         if this.g
             DllCall("gdiplus\GdipDeleteGraphics", "Ptr", this.g)
         if this.imagen
@@ -2803,6 +2825,96 @@ ObtenerLienzoOverlay(overlay, w, h, conAlfa) {
     return lienzo
 }
 
+; Capa PARGB reutilizable. Se aplica el alfa a una escena completa para que
+; sus rellenos, degradados y contornos se desvanezcan juntos.
+class MezclaEscenasTema {
+    atributos := 0
+    __New(w, h) {
+        this.lienzo := LienzoOverlay(w, h, true)
+        this.matriz := Buffer(100, 0)
+        for i in [0, 6, 12, 18, 24]
+            NumPut("Float", 1.0, this.matriz, i * 4)
+        atributos := 0
+        if !DllCall("gdiplus\GdipCreateImageAttributes", "Ptr*", &atributos)
+            this.atributos := atributos
+    }
+
+    Pintar(g, variante, opacidad) {
+        if (opacidad <= 0)
+            return true
+        aux := this.lienzo
+        if (!aux.g || !this.atributos)
+            return false
+        w := aux.w, h := aux.h
+        DllCall("gdiplus\GdipResetWorldTransform", "Ptr", aux.g)
+        DllCall("gdiplus\GdipResetClip", "Ptr", aux.g)
+        DllCall("gdiplus\GdipGraphicsClear", "Ptr", aux.g, "UInt", 0)
+        PintarEscenaVariante(aux.g, w, h, variante)
+        DllCall("gdiplus\GdipFlush", "Ptr", aux.g, "Int", 1)
+        NumPut("Float", opacidad, this.matriz, 72)
+        if DllCall("gdiplus\GdipSetImageAttributesColorMatrix", "Ptr", this.atributos, "Int", 1,
+            "Int", 1, "Ptr", this.matriz, "Ptr", 0, "Int", 0)
+            return false
+        return !DllCall("gdiplus\GdipDrawImageRectRectI", "Ptr", g, "Ptr", aux.imagen,
+            "Int", 0, "Int", 0, "Int", w, "Int", h, "Int", 0, "Int", 0, "Int", w, "Int", h,
+            "Int", 2, "Ptr", this.atributos, "Ptr", 0, "Ptr", 0, "Int")
+    }
+
+    __Delete() {
+        if this.atributos
+            DllCall("gdiplus\GdipDisposeImageAttributes", "Ptr", this.atributos)
+    }
+}
+
+PintarEscenaVariante(g, w, h, v) {
+    global decoEscala
+    tinte := v.tinteEscena
+    r := Integer("0x" SubStr(tinte, 1, 2))
+    verde := Integer("0x" SubStr(tinte, 3, 2))
+    b := Integer("0x" SubStr(tinte, 5, 2))
+    if v.fondoClaro {
+        r := (r + 255) // 2
+        verde := (verde + 255) // 2
+        b := (b + 255) // 2
+    }
+    escala := v.firma.id != "" && !v.decoManual ? 1.0 : decoEscala
+    estado := 0
+    if DllCall("gdiplus\GdipSaveGraphics", "Ptr", g, "UInt*", &estado)
+        return
+    try {
+        if (escala > 1.01)
+            DllCall("gdiplus\GdipScaleWorldTransform", "Ptr", g, "Float", escala, "Float", escala, "Int", 0)
+        PintarDecoracionTema(g, w / escala, h / escala, v.dec, r, verde, b, v.fondoClaro, v)
+    } finally {
+        DllCall("gdiplus\GdipRestoreGraphics", "Ptr", g, "UInt", estado)
+    }
+}
+
+PintarEscenaConFundido(lienzo, v) {
+    global temaEnTransicion, escenasFundido, logoFundidoT
+    g := lienzo.g, w := lienzo.w, h := lienzo.h
+    par := escenasFundido
+    if (!temaEnTransicion || !IsObject(par)) {
+        PintarEscenaVariante(g, w, h, v)
+        return
+    }
+    t := Min(1.0, Max(0.0, logoFundidoT))
+    if (t <= 0 || t >= 1) {
+        PintarEscenaVariante(g, w, h, t >= 1 ? par.destino : par.origen)
+        return
+    }
+    ; Se conserva un auxiliar por ventana hasta el final de la transición.
+    mezcla := par.capas.Get(lienzo.hdc, 0)
+    if (!IsObject(mezcla) || mezcla.lienzo.w != w || mezcla.lienzo.h != h) {
+        mezcla := MezclaEscenasTema(w, h)
+        par.capas[lienzo.hdc] := mezcla
+    }
+    if (!mezcla.Pintar(g, par.origen, 1.0 - t) || !mezcla.Pintar(g, par.destino, t)) {
+        DllCall("gdiplus\GdipGraphicsClear", "Ptr", g, "UInt", 0)
+        PintarEscenaVariante(g, w, h, t < 0.5 ? par.origen : par.destino)
+    }
+}
+
 PintarOverlayParticulas(overlay, w, h, particulas, excludeRect := "", conEscena := false, variante := "") {
     static origen := Buffer(8, 0)
     lienzo := ObtenerLienzoOverlay(overlay, w, h, true)
@@ -2814,7 +2926,18 @@ PintarOverlayParticulas(overlay, w, h, particulas, excludeRect := "", conEscena 
         DllCall("gdiplus\GdipResetWorldTransform", "Ptr", g)
         DllCall("gdiplus\GdipResetClip", "Ptr", g)
         DllCall("gdiplus\GdipGraphicsClear", "Ptr", g, "UInt", 0)
-        DibujarFotogramaParticulas(g, w, h, particulas, excludeRect, conEscena, variante)
+        ; El DIB también queda transparente fuera de la curva. La copia de la
+        ; región se renueva sólo si cambió el tamaño o el alto de la cabecera.
+        if (!lienzo.regionTema || lienzo.areaTema != overlay._cuerpoTema) {
+            if !lienzo.regionTema
+                lienzo.regionTema := DllCall("CreateRectRgn", "Int", 0, "Int", 0, "Int", 0, "Int", 0, "Ptr")
+            if (!lienzo.regionTema || DllCall("GetWindowRgn", "Ptr", overlay.Hwnd, "Ptr", lienzo.regionTema) <= 1)
+                return
+            lienzo.areaTema := overlay._cuerpoTema
+        }
+        if DllCall("gdiplus\GdipSetClipHrgn", "Ptr", g, "Ptr", lienzo.regionTema, "Int", 0)
+            return
+        DibujarFotogramaParticulas(lienzo, w, h, particulas, excludeRect, conEscena, variante)
         DllCall("gdiplus\GdipFlush", "Ptr", g, "Int", 1)
         DllCall("UpdateLayeredWindow", "Ptr", overlay.Hwnd, "Ptr", 0, "Ptr", 0, "Ptr", lienzo.tam,
             "Ptr", lienzo.hdc, "Ptr", origen, "UInt", 0, "Ptr", lienzo.blend, "UInt", 2)
@@ -2823,9 +2946,9 @@ PintarOverlayParticulas(overlay, w, h, particulas, excludeRect := "", conEscena 
     }
 }
 
-DibujarFotogramaParticulas(g, w, h, particulas, excludeRect, conEscena, variante) {
-    global colorLogoMacro, colorFondoPrincipal, temaPremiumActivo
-    global temas, temaActual, optEscena, partVar, decoEscala
+DibujarFotogramaParticulas(lienzo, w, h, particulas, excludeRect, conEscena, variante) {
+    global temas, temaActual, optEscena, partVar
+    g := lienzo.g
 
     ; Excluir del clip una zona (p. ej. la del scrollbar) para que las partículas no pinten ahí
     if (IsObject(excludeRect)) {
@@ -2833,23 +2956,6 @@ DibujarFotogramaParticulas(g, w, h, particulas, excludeRect, conEscena, variante
             "Int", excludeRect.x, "Int", excludeRect.y,
             "Int", excludeRect.w, "Int", excludeRect.h,
             "Int", 4)   ; CombineModeExclude
-    }
-
-    tint := colorLogoMacro
-    rC := Integer("0x" SubStr(tint, 1, 2))
-    gC := Integer("0x" SubStr(tint, 3, 2))
-    bC := Integer("0x" SubStr(tint, 5, 2))
-
-    ; Si el tema es CLARO (fondo con luminancia alta), aclarar el tinte mezclando con blanco.
-    ; Si no, sobre fondo claro se ven puntos oscuros sucios. Sobre tema oscuro no se toca.
-    rF := Integer("0x" SubStr(colorFondoPrincipal, 1, 2))
-    gF := Integer("0x" SubStr(colorFondoPrincipal, 3, 2))
-    bF := Integer("0x" SubStr(colorFondoPrincipal, 5, 2))
-    fondoClaro := ((rF * 299 + gF * 587 + bF * 114) / 1000 > 180)  ; ≈ tema claro
-    if (fondoClaro) {
-        rC := (rC + 255) // 2
-        gC := (gC + 255) // 2
-        bC := (bC + 255) // 2
     }
 
     ; Variante del tema con la que pintar (premium ignora la variante: arcoíris).
@@ -2861,18 +2967,11 @@ DibujarFotogramaParticulas(g, w, h, particulas, excludeRect, conEscena, variante
     }
     tNow := A_TickCount
 
-    ; Escena temática en el borde inferior (solo ventana principal). Se pinta
-    ; ANTES que las partículas para que estas floten por delante. La decoración
-    ; es ESPECÍFICA por tema (bambú→cañas, miel→panal...), no por categoría.
-    if (conEscena && optEscena) {
-        deco := v.HasProp("dec") ? v.dec : DecoDeTema(temas[temaActual])
-        escala := v.firma.id != "" && !v.decoManual ? 1.0 : decoEscala
-        if (escala > 1.01)
-            DllCall("gdiplus\GdipScaleWorldTransform", "Ptr", g, "Float", escala, "Float", escala, "Int", 0)
-        PintarDecoracionTema(g, w / escala, h / escala, deco, rC, gC, bC, fondoClaro, v)
-        if (escala > 1.01)
-            DllCall("gdiplus\GdipResetWorldTransform", "Ptr", g)
-    }
+    ; La escena se mezcla en su propia capa. Las partículas mantienen su trayectoria.
+    if (conEscena && optEscena)
+        PintarEscenaConFundido(lienzo, v)
+    if !particulas.Length
+        return
 
     ; ── Paleta y modificadores de la variante, precalculados una vez ──
     cols := []
@@ -2880,8 +2979,10 @@ DibujarFotogramaParticulas(g, w, h, particulas, excludeRect, conEscena, variante
         for cHex in v.col
             cols.Push([Integer("0x" SubStr(cHex, 1, 2)), Integer("0x" SubStr(cHex, 3, 2)), Integer("0x" SubStr(cHex, 5, 2))])
     }
-    if (cols.Length = 0)
-        cols.Push([rC, gC, bC])
+    if (cols.Length = 0) {
+        tinte := v.tinteEscena
+        cols.Push([Integer("0x" SubStr(tinte, 1, 2)), Integer("0x" SubStr(tinte, 3, 2)), Integer("0x" SubStr(tinte, 5, 2))])
+    }
     mixC := "", mixForma := ""
     if (v.HasProp("mix")) {
         mh := v.mix.col
@@ -2900,13 +3001,13 @@ DibujarFotogramaParticulas(g, w, h, particulas, excludeRect, conEscena, variante
     for i, p in particulas {
         ph := p.HasProp("ph") ? p.ph : 0.0
         esc := p.HasProp("esc") ? p.esc : 1.0
-        if (temaPremiumActivo) {
+        if v.esPremium {
             huePart := Mod(MatizPremium() * 3 + i * 25, 360)
             cHex := HSVaHex(huePart, 1.0, 1.0)
             pr := Integer("0x" SubStr(cHex, 1, 2))
             pg := Integer("0x" SubStr(cHex, 3, 2))
             pb := Integer("0x" SubStr(cHex, 5, 2))
-            a  := Min(255, Round((p.alpha + 50) * (esc < 1.0 ? esc : 1.0)))
+            a := Min(255, Round((p.alpha + 50 * Min(1.0, p.alpha / Max(1, p.alF))) * Min(1.0, esc)))
             if (a < 4)
                 continue
             argb := (a << 24) | (pr << 16) | (pg << 8) | pb
@@ -5328,7 +5429,7 @@ PintarEscenaTema(g, w, h, ef, rC, gC, bC, fondoClaro) {
 }
 
 InstalarSubclassParticulas() {
-    global miGui, historialGui
+    global miGui, historialGui, barra, barraHistorial
     global overlayPartMain, overlayPartHist
     global particulasMain, particulasHist, particulasInited, historialVisible
 
@@ -5345,18 +5446,19 @@ InstalarSubclassParticulas() {
         ; en la capa normal y el padre topmost la oculta entera (las partículas no se ven).
         ; Sin WinSetTransColor: la transparencia se gestiona con UpdateLayeredWindow (alpha por píxel)
         ; → sin halo en los bordes ni mezcla contra fondo negro.
-        overlayPartMain := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x80020")  ; WS_EX_LAYERED | WS_EX_TRANSPARENT
+        overlayPartMain := Gui("+AlwaysOnTop -Caption +ToolWindow -DPIScale +E0x80020")  ; WS_EX_LAYERED | WS_EX_TRANSPARENT
         overlayPartMain.Opt("+Owner" miGui.Hwnd)
-        overlayPartMain.Show("x" mx " y" (my + BAR_H) " w" mw " h" (mh - BAR_H) " NoActivate")
+        overlayPartMain.Show("w" mw " h" (mh - BAR_H) " Hide")
+        EncajarCapaTema(overlayPartMain, miGui, barra, 20)
         InicializarParticulas(particulasMain, mw, mh - BAR_H, 32)
     }
     if (IsObject(historialGui) && !IsObject(overlayPartHist)) {
         try WinSetStyle("+0x02000000", "ahk_id " historialGui.Hwnd)
         historialGui.GetPos(&hx, &hy, &hw, &hh)
-        overlayPartHist := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x80020")
+        overlayPartHist := Gui("+AlwaysOnTop -Caption +ToolWindow -DPIScale +E0x80020")
         overlayPartHist.Opt("+Owner" historialGui.Hwnd)
-        if (historialVisible)
-            overlayPartHist.Show("x" hx " y" (hy + BAR_H) " w" hw " h" (hh - BAR_H) " NoActivate")
+        overlayPartHist.Show("w" hw " h" (hh - BAR_H) " Hide")
+        EncajarCapaTema(overlayPartHist, historialGui, barraHistorial, 14)
         InicializarParticulas(particulasHist, hw, hh - BAR_H, 40)
     }
     particulasInited := true
@@ -6543,13 +6645,13 @@ cicloLabel.SetFont("s8", "Segoe UI")
 ; en temas de barra saturada (Glitch magenta, Chicle, etc.)
 ; Líneas decorativas dimensionadas para coincidir con los elementos del UI:
 ;   glowTitulo: ancho completo (x0-x400)              — debajo de la barra de título
-;   sepEstado:  de logo (x19) a btnMini (x366)        — debajo del área AFK/timer
+;   sepEstado:  del título (x120) al final de btnMini (x366), a 6 px del logo
 ;   sepAccion:  de btnIniciar (x40) a fin de btnParar (x360) — encima de Iniciar/Parar
 glowTituloL := miGui.Add("Text", "x0 y25 w0 h0", "")   ; placeholders (AplicarTema los recolorea)
 glowTitulo  := miGui.Add("Text", "x0  y25 w400 h2 Background" AclararHex(colorBarra, 0.35), "")
 glowTituloR := miGui.Add("Text", "x0 y25 w0 h0", "")
 sepEstadoL  := miGui.Add("Text", "x0 y98 w0 h0", "")
-sepEstado   := miGui.Add("Text", "x19  y98 w347 h1 Background" MezclarHex(colorBarra, colorFondoPrincipal, 0.55), "")
+sepEstado   := miGui.Add("Text", "x120 y98 w246 h1 Background" MezclarHex(colorBarra, colorFondoPrincipal, 0.55), "")
 sepEstadoR  := miGui.Add("Text", "x0 y98 w0 h0", "")
 sepAccionL  := miGui.Add("Text", "x0 y170 w0 h0", "")
 sepAccion   := miGui.Add("Text", "x40  y170 w320 h1 Background" MezclarHex(colorBarra, colorFondoPrincipal, 0.55), "")
@@ -8528,6 +8630,9 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     return [
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.7",
+      txt: "Separador de AFK Smart más corto, decoraciones recortadas al contorno de la ventana y fundido de escenas sincronizado con el logo, con o sin partículas." },
+
     { ico: Chr(0x1F527), tit: "MacroSmart v50.6.6",
       txt: "TCT: enteringroom1 y enteringroom2 detectan en (1606, 566). El panel de Webhook muestra el título, los eventos y los botones sin emojis." },
 
@@ -9916,7 +10021,59 @@ global temaOverlayM := "", temaOverlayH := ""
 global temaTransInicio := 0
 global TRANSICION_MS   := 1200    ; duracion total transicion (ms)
 
+; El overlay de auras y símbolos usa una clave de color (no el DIB de la escena).
+; Si hay dos auras distintas, su relevo se hace en el punto de opacidad cero.
+EfectoFijoTema(tema) {
+    if tema.HasProp("unlock") && (tema.unlock = "gojo" || tema.unlock = "sukuna")
+        return tema.unlock
+    if tema.HasProp("deco") && (tema.deco = "azul" || tema.deco = "rojo")
+        return tema.deco
+    return ""
+}
+
+TemaDeDecoracionFija() {
+    global temaEnTransicion, escenasFundido, logoTemaOrigen, logoTemaDestino, logoFundidoT
+    global temas, temaActual
+    par := escenasFundido
+    if (!temaEnTransicion || !IsObject(par))
+        return temas[temaActual]
+    if (par.fijoA = "" || logoFundidoT >= 1.0)
+        return logoTemaDestino
+    if (par.fijoB = "" || logoFundidoT < 0.5)
+        return logoTemaOrigen
+    return logoTemaDestino
+}
+
+ActualizarCapaFijaTema(restaurar := false) {
+    global escenasFundido, logoFundidoT, overlayDecoraciones, overlayDecoMini, modoMini, DECO_COLORKEY_BGR
+    par := escenasFundido
+    if !IsObject(par) || (par.fijoA = "" && par.fijoB = "")
+        return
+    t := Min(1.0, Max(0.0, logoFundidoT))
+    peso := 1.0
+    if !restaurar && par.fijoA != par.fijoB {
+        if par.fijoA = ""
+            peso := t
+        else if par.fijoB = ""
+            peso := 1.0 - t
+        else
+            peso := (2.0 * t - 1.0) ** 2
+    }
+    for capa in [overlayDecoraciones, overlayDecoMini] {
+        if !IsObject(capa) || (!restaurar && capa != (modoMini ? overlayDecoMini : overlayDecoraciones))
+            continue
+        try {
+            if restaurar
+                DllCall("RedrawWindow", "Ptr", capa.Hwnd, "Ptr", 0, "Ptr", 0, "UInt", 0x101)
+            DllCall("SetLayeredWindowAttributes", "Ptr", capa.Hwnd, "UInt", DECO_COLORKEY_BGR,
+                "UChar", Round(255 * peso), "UInt", 3)
+            DllCall("InvalidateRect", "Ptr", capa.Hwnd, "Ptr", 0, "Int", 0)
+        }
+    }
+}
+
 TransicionTema(tema, guardar := true) {
+    global escenasFundido
     global temaTransInicio, temaTransTema, temaTransGuardar, temaEnTransicion
     global temaTransOrigen, modoMini
     global logoTemaAplicado, logoTemaOrigen, logoTemaDestino, logoFundidoT
@@ -9958,6 +10115,8 @@ TransicionTema(tema, guardar := true) {
 
     logoTemaOrigen := IsObject(logoTemaAplicado) ? logoTemaAplicado : tema.Clone()
     logoTemaDestino := tema.Clone()
+    escenasFundido := {origen:VarianteDeTema(logoTemaOrigen), destino:VarianteDeTema(logoTemaDestino),
+        fijoA:EfectoFijoTema(logoTemaOrigen), fijoB:EfectoFijoTema(logoTemaDestino), capas:Map()}
     logoFundidoT := 0.0
     colorLogoEnTransicion := colorLogoMacro
     colorFondoEnTransicion := colorFondoPrincipal
@@ -9973,6 +10132,7 @@ TransicionTema(tema, guardar := true) {
 }
 
 TransicionPaso() {
+    global escenasFundido
     global temaTransInicio, temaTransTema, temaTransGuardar, temaEnTransicion
     global temaTransOrigen, miGui, historialGui, TRANSICION_MS
     global barra, barraHistorial, colorBarraOverride
@@ -10168,6 +10328,12 @@ TransicionPaso() {
         AplicarTemaAlMini(paleta)
     RepintarPanelesConTema(paleta)
     PintarLogo()
+    if ParticulasDeFondoActivas() {
+        try ActualizarParticulas(true)
+    } else {
+        try ActualizarEscenaSola(true)
+    }
+    try ActualizarCapaFijaTema()
 
     if (t >= 1.0) {
         TestTrace("TPfin>")
@@ -10176,6 +10342,8 @@ TransicionPaso() {
         TestTrace("TPfin AT ok")
         SetTimer(TransicionPaso, 0)
         temaEnTransicion := false
+        try ActualizarCapaFijaTema(true)
+        escenasFundido := 0
         logoTemaOrigen := 0, logoTemaDestino := 0, logoFundidoT := 0.0
         PintarLogo()
         ; Tras el cambio de tema, re-redondear TODO con la secuencia probada
@@ -10194,6 +10362,8 @@ TransicionPaso() {
         TestTrace("TPcatch: " e.Message " @" e.Line)
         SetTimer(TransicionPaso, 0)
         temaEnTransicion := false
+        try ActualizarCapaFijaTema(true)
+        escenasFundido := 0
         logoTemaOrigen := 0, logoTemaDestino := 0, logoFundidoT := 0.0
         colorBarraOverride := ""
         if !modoMini
@@ -10485,12 +10655,10 @@ AplicarTema(tema, guardar := true, fromTrans := false) {
     ; Repintar YA el overlay de partículas/escena (overlayPartMain) con el tema NUEVO:
     ; si no, se queda con el último frame pintado del tema ANTERIOR hasta el próximo
     ; tick del timer (visible como decoración "pegada" del tema viejo al cambiar).
-    if (!modoMini) {
-        if ParticulasDeFondoActivas() {
-            try ActualizarParticulas()
-        } else if (optEscena) {
-            try ActualizarEscenaSola()
-        }
+    if ParticulasDeFondoActivas() {
+        try ActualizarParticulas()
+    } else {
+        try ActualizarEscenaSola()
     }
     ActualizarPanelTemas()
     TestTrace("AT ok")
@@ -10700,7 +10868,7 @@ CambiarPerfil(*) {
 }
 
 ToggleHistorial(*) {
-    global historialGui, historialVisible, configPath, overlayPartHist
+    global historialGui, historialVisible, configPath, overlayPartHist, barraHistorial
     hwnd := historialGui.Hwnd
     if historialVisible {
         historialGui.Hide()
@@ -10710,8 +10878,8 @@ ToggleHistorial(*) {
     } else {
         historialGui.Show("NoActivate")
         if (IsObject(overlayPartHist) && ParticulasDeFondoActivas() && !modoMini) {
-            historialGui.GetPos(&_hgx, &_hgy, &_hgw, &_hgh)
-            try overlayPartHist.Show("x" _hgx " y" (_hgy + 25) " w" _hgw " h" (_hgh - 25) " NoActivate")
+            try EncajarCapaTema(overlayPartHist, historialGui, barraHistorial, 14)
+            try overlayPartHist.Show("NoActivate")
         }
         ; Forzar repintado completo: necesario porque WS_CLIPCHILDREN (de partículas)
         ; puede impedir que los hijos se invaliden al reaparecer la ventana
@@ -11052,21 +11220,24 @@ InterpolarHex(hexA, hexB, t) {
 ; (Las globals se declaran en el auto-execute al inicio del script)
 ; ════════════════════════════════════════════════════════════════════════
 CrearOverlayDecoraciones() {
+    global barra
     global miGui, overlayDecoraciones, overlayDecoSubclassCb, DECO_COLORKEY_HEX, DECO_COLORKEY_BGR
     static BAR_H := 25
     if (IsObject(overlayDecoraciones))
         return
     ; +E0x80020 = WS_EX_LAYERED | WS_EX_TRANSPARENT (clicks pasan a través)
-    overlayDecoraciones := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x80020")
+    overlayDecoraciones := Gui("+AlwaysOnTop -Caption +ToolWindow -DPIScale +E0x80020")
     overlayDecoraciones.Opt("+Owner" miGui.Hwnd)
     overlayDecoraciones.BackColor := DECO_COLORKEY_HEX
     miGui.GetPos(&mx, &my, &mw, &mh)
-    overlayDecoraciones.Show("x" mx " y" (my + BAR_H) " w" mw " h" (mh - BAR_H) " NoActivate")
+    overlayDecoraciones.Show("w" mw " h" (mh - BAR_H) " Hide")
+    EncajarCapaTema(overlayDecoraciones, miGui, barra, 20)
     ; Color key transparente
     DllCall("SetLayeredWindowAttributes", "Ptr", overlayDecoraciones.Hwnd, "UInt", DECO_COLORKEY_BGR, "UChar", 255, "UInt", 1)
     ; Subclase para WM_PAINT — pinta el contenido decorativo
     overlayDecoSubclassCb := CallbackCreate(DecoOverlaySubclassProc, "F", 6)
     DllCall("Comctl32.dll\SetWindowSubclass", "Ptr", overlayDecoraciones.Hwnd, "Ptr", overlayDecoSubclassCb, "Ptr", 27, "Ptr", 0)
+    overlayDecoraciones.Show("NoActivate")
 }
 
 DecoOverlaySubclassProc(hWnd, uMsg, wParam, lParam, idSubclass, refData) {
@@ -11104,14 +11275,11 @@ DecoOverlaySubclassProc(hWnd, uMsg, wParam, lParam, idSubclass, refData) {
 }
 
 PintarDecoracionesEnHDC(hdc, w, h, esMini := false) {
-    global temas, temaActual, sukunaSlashFrame, gojoAuraFrame, efAccionFrame, efAccionMaxFrame, gojoDominioFrame
+    global sukunaSlashFrame, gojoAuraFrame, efAccionFrame, efAccionMaxFrame, gojoDominioFrame
 
-    unlock := ""
-    decoTema := ""
-    if (temas[temaActual].HasProp("unlock"))
-        unlock := temas[temaActual].unlock
-    if (temas[temaActual].HasProp("deco"))
-        decoTema := temas[temaActual].deco
+    tema := TemaDeDecoracionFija()
+    unlock := tema.HasProp("unlock") ? tema.unlock : ""
+    decoTema := tema.HasProp("deco") ? tema.deco : ""
 
     ; Centro del logo EN COORDENADAS DEL OVERLAY (resta BAR_H=25 a la y del logo):
     ;   Principal: logo x19 y31 w95 h95 en miGui → centro (66, 78) → overlay (66, 53)
@@ -11682,30 +11850,27 @@ AnimarDominioGojo() {
 }
 
 ReposicionarOverlayDeco() {
-    global miGui, overlayDecoraciones
-    static BAR_H := 25
-    if (!IsObject(overlayDecoraciones))
-        return
-    miGui.GetPos(&mx, &my, &mw, &mh)
-    overlayDecoraciones.GetPos(&ox, &oy, &ow, &oh)
-    if (ox != mx || oy != my + BAR_H || ow != mw || oh != mh - BAR_H)
-        overlayDecoraciones.Move(mx, my + BAR_H, mw, mh - BAR_H)
+    global miGui, barra, overlayDecoraciones, modoMini, miniGui, barraMini, overlayDecoMini
+    if modoMini
+        EncajarCapaTema(overlayDecoMini, miniGui, barraMini, 14, true)
+    else
+        EncajarCapaTema(overlayDecoraciones, miGui, barra, 20)
 }
 
-; WM_MOVE de la ventana principal → pegar los overlays (decoración + partículas)
-; a la nueva posición EN VIVO, incluso durante el arrastre (el bucle modal de
-; arrastre suspende los timers, así que sin esto los overlays se "congelan").
+; Seguir también el arrastre durante el bucle modal de Windows.
 OnMiGuiMove(wParam, lParam, msg, hwnd) {
-    global miGui, overlayDecoraciones, overlayPartMain, modoMini
-    static BAR_H := 25
-    if (modoMini || !IsObject(miGui) || hwnd != miGui.Hwnd)
-        return
+    global miGui, historialGui, miniGui, barra, barraHistorial, barraMini, modoMini
+    global overlayDecoraciones, overlayPartMain, overlayPartHist, overlayDecoMini, overlayPartMini
     try {
-        miGui.GetPos(&mx, &my, &mw, &mh)
-        if (IsObject(overlayDecoraciones))
-            overlayDecoraciones.Move(mx, my + BAR_H, mw, mh - BAR_H)
-        if (IsObject(overlayPartMain))
-            overlayPartMain.Move(mx, my + BAR_H, mw, mh - BAR_H)
+        if (modoMini && IsObject(miniGui) && hwnd = miniGui.Hwnd) {
+            EncajarCapaTema(overlayPartMini, miniGui, barraMini, 14, true)
+            EncajarCapaTema(overlayDecoMini, miniGui, barraMini, 14, true)
+        } else if (!modoMini && IsObject(miGui) && hwnd = miGui.Hwnd) {
+            EncajarCapaTema(overlayDecoraciones, miGui, barra, 20)
+            EncajarCapaTema(overlayPartMain, miGui, barra, 20)
+        } else if (!modoMini && IsObject(historialGui) && hwnd = historialGui.Hwnd) {
+            EncajarCapaTema(overlayPartHist, historialGui, barraHistorial, 14)
+        }
     }
 }
 
@@ -19195,6 +19360,9 @@ PaletaEmblemaTema(tema, modelo) {
 VarianteDeTema(t) {
     v := VarianteDeTemaBase(t).Clone()
     v.firma := FirmaVisualTema(t)
+    v.tinteEscena := t.logo
+    v.fondoClaro := LuminanciaHex(t.fondo) > 180
+    v.esPremium := InStr(t.nombre, "P R E M I U M") > 0
     if (t.HasProp("secreto") && t.secreto) || InStr("|Nube|Agua|Escarcha|Aurora|Abismo|Profundo|Invernadero|Luciérnaga|", "|" t.nombre "|")
         v.col := [t.histColor2, t.histColor3, t.logo]
     v.decoManual := t.HasProp("custom") && t.HasProp("deco") && t.deco != ""
@@ -20801,10 +20969,18 @@ PintarDecoracionTema(g, w, h, ef, r, verde, b, claro, variante) {
 }
 
 PintarEscenaEnCapas(g, w, h, modelo, paleta) {
-    static cache := 0
-    if !IsObject(cache) || cache.clave != (modelo.nombre "|" paleta)
-        cache := EmblemaTema(modelo, paleta, modelo.HasProp("opacidades") ? modelo.opacidades : [118,130,133,165,182])
-    cache.Pintar(g, w, h, A_TickCount / 1000)
+    static reciente := 0, previa := 0
+    clave := modelo.nombre "|" paleta
+    if (!IsObject(reciente) || reciente.clave != clave) {
+        if (IsObject(previa) && previa.clave = clave)
+            nueva := previa
+        else
+            nueva := EmblemaTema(modelo, paleta, modelo.HasProp("opacidades") ? modelo.opacidades : [118,130,133,165,182])
+        previa := reciente
+        reciente := nueva
+    }
+    arte := reciente
+    arte.Pintar(g, w, h, A_TickCount / 1000)
 }
 
 PintarParticulaPropia(g, firma, x, y, radio, giro, color) {

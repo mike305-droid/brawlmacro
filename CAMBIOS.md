@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.6.7
+
+- Separador de AFK Smart más corto, decoraciones recortadas al contorno de la ventana y fundido de escenas sincronizado con el logo, con o sin partículas.
+
 ## 50.6.6
 
 - TCT: enteringroom1 y enteringroom2 detectan en (1606, 566). El panel de Webhook muestra el título, los eventos y los botones sin emojis.
