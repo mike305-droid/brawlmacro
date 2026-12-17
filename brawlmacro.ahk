@@ -1,4 +1,4 @@
-﻿global VERSION_ACTUAL := "50.6.8"
+﻿global VERSION_ACTUAL := "50.6.9"
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 CoordMode("Pixel", "Screen")
@@ -108,7 +108,7 @@ temas := [
     { nombre:"Electrico",  efecto:"multi", fondo:"0A0A1A", texto:"E040FB", barra:"4A148C", textoBarra:"EA80FC", historial:"080812", panel:"0D0D22", cooldown:"FF1744", afk:"7B1FA2", boton:"4A148C", hover:"6A1EB0", logo:"E040FB", luzOn:"AA00FF", luzAccion:"E040FB", luzOff:"1A0030",  btnTexto:"EA80FC", histColor1:"E040FB", histColor2:"AA00FF", histColor3:"CE93D8" },
     { nombre:"Abismo",     fondo:"100B22", texto:"F0E9FF", barra:"322250", textoBarra:"EFE3FF", historial:"0D091D", panel:"201538", cooldown:"CCB5FF", afk:"B19AF3", boton:"281A44", hover:"493262", logo:"CCB5FF", luzOn:"B19AF3", luzAccion:"CCB5FF", luzOff:"1B1331",  btnTexto:"F0E9FF", histColor1:"F0E9FF", histColor2:"CCB5FF", histColor3:"B19AF3" },
     { nombre:"Vino",       fondo:"180510", texto:"E8B7CC", barra:"5D0A2A", textoBarra:"F5D5DE", historial:"100308", panel:"260818", cooldown:"FF1744", afk:"D81B60", boton:"5D0A2A", hover:"7E1040", logo:"E8B7CC", luzOn:"AD1457", luzAccion:"E8B7CC", luzOff:"180510",  btnTexto:"F5D5DE", histColor1:"E8B7CC", histColor2:"AD1457", histColor3:"5D0A2A" },
-    ; ─────────── SECRETOS (ordenados por color de boton) ───────────
+    ; ─────────── SECRETOS (índices guardados) ───────────
     { nombre:"⚡ V O I D ⚡",      secreto:true, unlock:"void",    efecto:"cross", fondo:"030102", texto:"FFECEC", barra:"28080D", textoBarra:"FF9993", historial:"030102", panel:"120507", cooldown:"FF6059", afk:"FF8D7D", boton:"19070A", hover:"461016", logo:"FF6059", luzOn:"FF8D7D", luzAccion:"FF6059", luzOff:"0F0306",  btnTexto:"FFECEC", histColor1:"FFECEC", histColor2:"FF6059", histColor3:"FF8D7D" },
     { nombre:"♪ Spotify",    secreto:true, unlock:"gamer", fondo:"0C1613", texto:"E5F6ED", barra:"13633D", textoBarra:"F0FFF7", historial:"0A1210", panel:"142E23", cooldown:"48E487", afk:"9CEFBD", boton:"183B2B", hover:"23553B", logo:"48E487", luzOn:"9CEFBD", luzAccion:"48E487", luzOff:"0E2F21",  btnTexto:"E5F6ED", histColor1:"E5F6ED", histColor2:"48E487", histColor3:"9CEFBD" },
     { nombre:"☆ Sky",         secreto:true, unlock:"leyendas", fondo:"E6F5FF", texto:"154E72", barra:"BDE1F7", textoBarra:"144466", historial:"EAF7FF", panel:"D6EEFD", cooldown:"13618A", afk:"934462", boton:"CDEBFC", hover:"A6D8F3", logo:"13618A", luzOn:"934462", luzAccion:"13618A", luzOff:"D8EEFC",  btnTexto:"154E72", histColor1:"154E72", histColor2:"13618A", histColor3:"934462" },
@@ -148,7 +148,7 @@ temas := [
 ]
 
 ; ── TEMA PERSONALIZABLE (v31.2): editable por el usuario y guardado en [TemaCustom] ──
-; Se añade al final del array (no desplaza índices existentes). Los valores por
+; Conserva su índice original y se muestra al final de ordenVisualTemas. Los valores por
 ; defecto son una base neutra; el editor de tema los sobrescribe y CargarTemaCustom()
 ; restaura los guardados antes de aplicar el tema inicial.
 temas.Push({ nombre:Chr(0x270E) " Personalizado", custom:true,
@@ -289,15 +289,20 @@ temas.Push({nombre:"Leviatán",secreto:true,unlock:"leviatan",fondo:"041923",tex
 temas.Push({nombre:"Estrella Rota",secreto:true,unlock:"estrellaRota",fondo:"160F2C",texto:"F8ECFF",barra:"442969",textoBarra:"FFEBFF",historial:"120D25",panel:"2A1A44",cooldown:"FFA4DA",afk:"C5ACFF",boton:"342050",hover:"543475",logo:"FFA4DA",luzOn:"C5ACFF",luzAccion:"FFA4DA",luzOff:"251840",btnTexto:"F8ECFF",histColor1:"F8ECFF",histColor2:"FFA4DA",histColor3:"C5ACFF"})
 temas.Push({nombre:"Plantas vs Zombis",secreto:true,unlock:"plantasZombis",fondo:"13271E",texto:"EDF6D5",barra:"325337",textoBarra:"F9FFDB",historial:"102119",panel:"1E3B27",boton:"24452B",hover:"3C6038",logo:"FFD367",btnTexto:"EDF6D5",cooldown:"FFD367",afk:"A8D877",luzOn:"A8D877",luzAccion:"FFD367",luzOff:"1D3626",histColor1:"EDF6D5",histColor2:"FFD367",histColor3:"A8D877"})
 temas.Push({nombre:"TikTok",secreto:true,unlock:"tiktok",fondo:"090B13",texto:"F4F4F9",barra:"202439",textoBarra:"C5FEFC",historial:"080910",panel:"181927",boton:"202032",hover:"37354C",logo:"31E7EB",btnTexto:"F4F4F9",cooldown:"31E7EB",afk:"FF7393",luzOn:"FF7393",luzAccion:"31E7EB",luzOff:"111320",histColor1:"F4F4F9",histColor2:"31E7EB",histColor3:"FF7393"})
+; Solo presentación. Públicos, secretos por color y Personalizado al final.
 global ordenVisualTemas := [
     1, 15, 93, 85, 9, 92, 3, 90, 2, 5, 6, 4, 8, 7,
     86, 10, 11, 12, 88, 94, 13, 91, 87, 14, 16, 18, 17, 89,
     19, 20, 21, 97, 95, 96, 78, 74, 75, 70, 27, 28, 29, 80,
     77, 33, 69, 81, 36, 72, 79, 41, 73, 23, 76, 42, 39, 98,
     37, 35, 31, 32, 34, 40, 38, 44, 43, 46, 25, 99, 24, 26,
-    30, 45, 100, 22, 67, 47, 48, 49, 50, 51, 52, 53, 54, 55,
-    56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 71, 82,
-    83, 84, 101, 102, 103, 104, 105
+    30, 45, 100, 22,
+    49, 50, 51, 54,
+    53, 84, 55, 104, 48, 56,
+    102, 83, 52, 58, 59, 71,
+    105, 62, 66, 61, 103, 63, 64, 60,
+    82, 68, 57, 101, 65, 47,
+    67
 ]
 global temaCustomHue := 207, temaCustomOscuridad := 75   ; tono (0-360) y oscuridad (0-100) del tema personalizado
 global temaCustomDeco := "", temaCustomAccion := ""   ; decoración (escena) y efecto de acción elegidos ("" = automático)
@@ -8631,6 +8636,9 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     paginas := [
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.9",
+      txt: "Los 30 temas secretos se agrupan por color. Personalizado queda al final del selector, de Favoritos y de la galería." },
+
     { ico: Chr(0x1F527), tit: "MacroSmart v50.6.8",
       txt: "El actualizador reintenta la descarga desde la API de GitHub, comprueba que el archivo esté completo y distingue una versión anterior de una descarga ilegible." },
 

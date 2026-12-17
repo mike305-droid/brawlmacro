@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.6.9
+
+- Los 30 temas secretos se agrupan por color. Personalizado queda al final del selector, de Favoritos y de la galería.
+
 ## 50.6.8
 
 - El actualizador reintenta la descarga desde la API de GitHub, comprueba que el archivo esté completo y distingue una versión anterior de una descarga ilegible.
