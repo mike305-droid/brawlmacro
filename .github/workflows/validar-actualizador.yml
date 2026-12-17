@@ -38,8 +38,8 @@ jobs:
           #Requires AutoHotkey v2.0
           global VERSION_ACTUAL := "50.6.6"
           baseURL := "https://raw.githubusercontent.com/mike305-droid/brawlmacro/"
-          global GITHUB_SCRIPT_URL := baseURL "746312e4491d1b19eb16205373452eeef5138b8f/brawlmacro.ahk"
-          global GITHUB_SCRIPT_API := "https://api.github.com/repos/mike305-droid/brawlmacro/contents/brawlmacro.ahk?ref=746312e4491d1b19eb16205373452eeef5138b8f"
+          global GITHUB_SCRIPT_URL := baseURL "main/brawlmacro.ahk"
+          global GITHUB_SCRIPT_API := "https://api.github.com/repos/mike305-droid/brawlmacro/contents/brawlmacro.ahk?ref=main"
           Aviso(txt) {
               FileAppend(txt "`r`n", "resultado.txt", "UTF-8")
           }
@@ -55,6 +55,14 @@ jobs:
           try {
               Aviso("v50.6.6 lee el archivo anterior como: " LeerAntigua("version-anterior.ahk"))
               rutaTemp := A_ScriptDir "\prueba.descarga.ahk"
+              consulta := ComObject("WinHttp.WinHttpRequest.5.1")
+              consulta.SetTimeouts(5000,5000,5000,5000)
+              consulta.Open("GET", baseURL "main/parches.txt?t=" A_TickCount, false)
+              consulta.Send()
+              anunciada := LeerNumeroVersion(consulta.ResponseText)
+              Aviso("Version publicada por main: " anunciada)
+              if (anunciada != "50.6.8" || !VersionMayor(anunciada, VERSION_ACTUAL))
+                  throw Error("El número de versión de main no coincide")
               Download(GITHUB_SCRIPT_URL "?t=" A_TickCount, rutaTemp)
               encontrada := LeerAntigua(rutaTemp)
               Aviso("Download + lector v50.6.6: " encontrada " (" FileGetSize(rutaTemp) " bytes)")
