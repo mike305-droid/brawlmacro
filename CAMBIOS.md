@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.6.10
+
+- Historial con rueda sin barra visible y lectura estable. 36 emblemas renovados, nuevos fondos para Sky, Naruto y Premium y botones integrados en el degradado RGB del historial.
+
 ## 50.6.9
 
 - Los 30 temas secretos se agrupan por color. Personalizado queda al final del selector, de Favoritos y de la galería.
