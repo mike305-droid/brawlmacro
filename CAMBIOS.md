@@ -1,5 +1,11 @@
 # Cambios de BrawlMacro
 
+## 50.6.13
+
+- 18 temas con emblemas y fondos nuevos. Gojo estrena un iris de hielo, Matrix tiene lluvia de código y Retrowave recupera el sol entre montañas con una carretera de neón en movimiento.
+- También se han retocado Océano, Electrico, Glitch, Vino, Magma, Atlas Hundido, Cyberpunk, Hotel Umbral, Vainilla, Desierto, Lila, Arcilla Rosa, Jungla, Laca Turquesa y Estrella Rota.
+- La galería incluye las 18 comparativas con la versión 50.6.12. Se mantienen los 105 temas y sus rutas de desbloqueo.
+
 ## 50.6.12
 
 - El brillo recorre las barras y sus botones sin cortes. Al pasar el ratón, el icono se eleva y la luz se desvanece en el fondo. El barrido mantiene el ritmo en todos los modos de rendimiento.
