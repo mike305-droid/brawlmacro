@@ -296,6 +296,7 @@ temas.Push({nombre:"Plantas vs Zombis",secreto:true,unlock:"plantasZombis",fondo
 temas.Push({nombre:"TikTok",secreto:true,unlock:"tiktok",fondo:"090B13",texto:"F4F4F9",barra:"202439",textoBarra:"C5FEFC",historial:"080910",panel:"181927",boton:"202032",hover:"37354C",logo:"31E7EB",btnTexto:"F4F4F9",cooldown:"31E7EB",afk:"FF7393",luzOn:"FF7393",luzAccion:"31E7EB",luzOff:"111320",histColor1:"F4F4F9",histColor2:"31E7EB",histColor3:"FF7393"})
 ; Solo presentación. Públicos, secretos por color y Personalizado al final.
 
+global optPulsoBarra := false, presetPulsoBar := 33, barraOndaOffset := 0
 global optHoverBreath := false, temaPanel := 0
 global gdipInited := false, temaPremiumActivo := true, temaEnTransicion := false, logoTemaOrigen := 0, logoTemaDestino := 0, logoFundidoT := 0
 global hoverActual := "", faseEspectro := .21, barraGradPhase := 0, colorBarra := "241B3B", colorTextoBarra := "FFF5DB", barraExtraBrillo := 0, colorBarraOverride := ""
@@ -415,7 +416,11 @@ Loop 40 {
     for boton in cicloTmp.mandos
         ControlarRecorte(cicloTmp,boton,muestra)
     filtroTmp.Text := "Fav."
+    if !cicloTmp.sucia
+        throw Error("El cambio de filtro no ha actualizado el lienzo")
     cicloTmp.Preparar()
+    for boton in cicloTmp.mandos
+        ControlarRecorte(cicloTmp,boton,muestra)
     panelTmp.Destroy()
     cicloTmp := 0
     if BarraIluminada.vivas.Count != nInicial
@@ -423,6 +428,36 @@ Loop 40 {
 }
 gdiFin := DllCall("GetGuiResources","Ptr",procesogdi,"UInt",0)
 Comprobar(gdiFin-gdiInicio<10,"40 aperturas de Temas, variación GDI " (gdiFin-gdiInicio))
+
+optShimmerBarra := false
+optHoverBreath := false
+colorBarra := "27364B"
+colorBarraOverride := "A2BCF8"
+temaEnTransicion := true
+logoTemaOrigen := 0, logoTemaDestino := 0
+for clase in ["principal", "mini", "panel"] {
+    ventanaAux := Gui("-Caption +ToolWindow")
+    tituloAux := ventanaAux.Add("Text","x0 y0 w230 h26 Center","Prueba")
+    BarraIluminada.Instalar(tituloAux, clase)
+    ventanaAux.Show("w230 h40 Hide")
+    aux := BarraIluminada.vivas[tituloAux.Hwnd]
+    aux.Preparar()
+    if PruebaPixel(aux.lienzo.hdc,4,8) != HexToBGR(colorBarraOverride)
+        throw Error("Color intermedio incorrecto en " clase)
+    ventanaAux.Destroy()
+    aux := 0
+}
+Comprobar(BarraIluminada.vivas.Count=nInicial,"transición compartida por el macro, el mini y los paneles")
+temaEnTransicion := false
+colorBarraOverride := ""
+activo := true
+optPulsoBarra := true
+presetPulsoBar := 0
+barraExtraBrillo := 45
+barraOndaOffset := 25
+AnimarBarras()
+Comprobar(!barraExtraBrillo && !barraOndaOffset,"sin pulso congelado al activar Eco")
+activo := false
 DllCall("SelectObject","Ptr",muestra,"Ptr",anteriorPrueba)
 DllCall("DeleteObject","Ptr",mapaPrueba)
 DllCall("DeleteDC","Ptr",muestra)
@@ -799,7 +834,8 @@ RotuloBarra(dc, hwnd, rc, tinta, peso, esTitulo, luz := 0) {
             tinta := LerpHex(tinta, clara ? "FFFFFF" : "071020", luz)
             rcTexto := Buffer(16)
             DllCall("CopyRect", "Ptr", rcTexto, "Ptr", rc)
-            alza := Round(luz*(NumGet(rc,12,"Int")-NumGet(rc,4,"Int"))/19)
+            ; El pulso solo varía la luz cuando el icono ya está arriba.
+            alza := Round(Min(1, luz/.76)*(NumGet(rc,12,"Int")-NumGet(rc,4,"Int"))/19)
             DllCall("OffsetRect", "Ptr", rcTexto, "Int", 0, "Int", -alza)
             rc := rcTexto
             if (clara && peso > 0) {
@@ -878,7 +914,7 @@ class BarraIluminada {
 
     Preparar() {
         global colorBarraOverride, colorBarra, colorTextoBarra, barraGradPhase, barraExtraBrillo
-        global optShimmerBarra, temaPanel, gdipInited
+        global optShimmerBarra, temaPanel, gdipInited, temaEnTransicion
         rc := Buffer(16, 0)
         if !DllCall("GetClientRect", "Ptr", this.hwnd, "Ptr", rc)
             return false
@@ -896,7 +932,8 @@ class BarraIluminada {
             return true
         propia := this.tipo = "temas" && IsObject(temaPanel) && temaPanel.HasProp("paleta")
         principal := this.tipo != "temas" && this.tipo != "panel"
-        fondo := propia ? temaPanel.paleta.barra : (principal && colorBarraOverride != "" ? colorBarraOverride : colorBarra)
+        cambiar := (principal || temaEnTransicion) && colorBarraOverride != ""
+        fondo := propia ? temaPanel.paleta.barra : (cambiar ? colorBarraOverride : colorBarra)
         tinta := propia ? temaPanel.paleta.textoBarra : colorTextoBarra
         peso := principal && gdipInited ? PesoRGBBarra() : 0
         dc := this.lienzo.hdc
@@ -953,8 +990,13 @@ BarraSubclassProc(hWnd, uMsg, wParam, lParam, idSubclass, refData) {
             }
             return 0
         }
-        if (uMsg = 0x0C || uMsg = 0x30 || uMsg = 0x47 || uMsg = 0x02E3)
-            registro[refData].Invalidar() ; texto, fuente, posición o DPI
+        if (uMsg = 0x0C || uMsg = 0x30 || uMsg = 0x47 || uMsg = 0x02E3) {
+            ; Leer el texto, la fuente y el tamaño solo tras el cambio nativo.
+            res := DllCall("Comctl32.dll\DefSubclassProc", "Ptr", hWnd, "UInt", uMsg, "Ptr", wParam, "Ptr", lParam, "Ptr")
+            if registro.Has(refData)
+                registro[refData].Invalidar()
+            return res
+        }
     }
     return DllCall("Comctl32.dll\DefSubclassProc", "Ptr", hWnd, "UInt", uMsg, "Ptr", wParam, "Ptr", lParam, "Ptr")
 }
@@ -972,7 +1014,7 @@ RepintarBarras() {
 
 AnimarBarras() {
     global barraGradPhase, activo, temaPremiumActivo, faseEspectro, optShimmerBarra
-    global barraExtraBrillo, colorBarraOverride
+    global barraExtraBrillo, colorBarraOverride, barraOndaOffset, optPulsoBarra, presetPulsoBar
     static ultimo := 0, brilloPrevio := 0, colorPrevio := "", anterior := false
     ahora := A_TickCount
     dt := ultimo ? Min(150, Max(0, ahora - ultimo)) : 16
@@ -988,6 +1030,8 @@ AnimarBarras() {
         barraGradPhase := Mod(barraGradPhase + dt / (activo ? 3200 : 4700), 1.0)
     if temaPremiumActivo
         faseEspectro := Mod(ahora, 16000) / 16000
+    if (!activo || !optPulsoBarra || !presetPulsoBar)
+        barraOndaOffset := barraExtraBrillo := 0
     cambio := brilloPrevio != barraExtraBrillo || colorPrevio != colorBarraOverride
     brilloPrevio := barraExtraBrillo, colorPrevio := colorBarraOverride
     barrido := optShimmerBarra || anterior
