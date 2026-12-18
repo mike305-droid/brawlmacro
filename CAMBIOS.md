@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.6.11
+
+- Leviatán estrena una cabeza más definida, escamas curvas, aletas de dos tonos y un movimiento suave del cuerpo y la cola.
+
 ## 50.6.10
 
 - Historial con rueda sin barra visible y lectura estable. 36 emblemas renovados, nuevos fondos para Sky, Naruto y Premium y botones integrados en el degradado RGB del historial.
