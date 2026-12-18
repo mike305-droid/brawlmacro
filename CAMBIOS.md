@@ -1,5 +1,10 @@
 # Cambios de BrawlMacro
 
+## 50.6.15
+
+- Nueve emblemas renovados y nuevos aros de luz en Azul y Rojo. El planeador y la cometa quedan dentro de las órbitas durante la transición.
+- Alba, Tropical, Miel, Mostaza, Azul, Aurora, Rojo, Sangre, Dorado, Abismo, ✦ N I K A ✦.
+
 ## 50.6.14
 
 - Once emblemas refinados con luces, curvas y detalles nuevos desde la miniatura hasta el modo principal. Puedes compararlos en la galería.
