@@ -1,5 +1,10 @@
 # Cambios de BrawlMacro
 
+## 50.6.14
+
+- Once emblemas refinados con luces, curvas y detalles nuevos desde la miniatura hasta el modo principal. Puedes compararlos en la galería.
+- Verde, Hielo, Lavanda, Sakura, Chicle, Tundra, Submarino, Noche, ◓ Pokémon, ⌖ Valorant, Sol Negro.
+
 ## 50.6.13
 
 - 18 temas con emblemas y fondos nuevos. Gojo estrena un iris de hielo, Matrix tiene lluvia de código y Retrowave recupera el sol entre montañas con una carretera de neón en movimiento.
