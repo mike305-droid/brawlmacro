@@ -1,5 +1,9 @@
 # Cambios de BrawlMacro
 
+## 50.6.12
+
+- El brillo recorre las barras y sus botones sin cortes. Al pasar el ratón, el icono se eleva y la luz se desvanece en el fondo. El barrido mantiene el ritmo en todos los modos de rendimiento.
+
 ## 50.6.11
 
 - Leviatán estrena una cabeza más definida, escamas curvas, aletas de dos tonos y un movimiento suave del cuerpo y la cola.

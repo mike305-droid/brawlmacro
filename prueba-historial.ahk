@@ -64,6 +64,239 @@ Comprobar(MensajeHistorial(hRich,0x00CE)>130 && !(WinGetStyle(historialBox) & 0x
 ScrollHistorial(-9000)
 Comprobar(MensajeHistorial(hRich,0x00CE)=0, "volver al comienzo")
 
+temas := [
+    ; ─────────── CLAROS (ordenados por color de boton) ───────────
+    { nombre:"Monocromo",  fondo:"F0F0F0", texto:"1A1A1A", barra:"808080", textoBarra:"FFFFFF", historial:"F5F5F5", panel:"E0E0E0", cooldown:"404040", afk:"606060", boton:"808080", hover:"A0A0A0", logo:"1A1A1A", luzOn:"606060", luzAccion:"808080", luzOff:"1A1A1A",  btnTexto:"FFFFFF", histColor1:"1A1A1A", histColor2:"606060", histColor3:"808080" },
+    { nombre:"Atardecer",  fondo:"FFE5D4", texto:"6B2F4A", barra:"E0735C", textoBarra:"FFF5EE", historial:"FFF2E8", panel:"F8C9A3", cooldown:"B91744", afk:"D4326B", boton:"E0735C", hover:"F08A6F", logo:"6B2F4A", luzOn:"A03A6E", luzAccion:"D4326B", luzOff:"6B2F4A",  btnTexto:"FFF5EE", histColor1:"6B2F4A", histColor2:"D4326B", histColor3:"F08A6F" },
+    { nombre:"Melocotón",  fondo:"FFF5EC", texto:"7A2E2E", barra:"FFAB91", textoBarra:"FFFFFF", historial:"FFFAF3", panel:"FFD7BD", cooldown:"E63946", afk:"D86E3C", boton:"FFAB91", hover:"FFBFA8", logo:"7A2E2E", luzOn:"D86E3C", luzAccion:"FFAB91", luzOff:"7A2E2E",  btnTexto:"FFFFFF", histColor1:"7A2E2E", histColor2:"D86E3C", histColor3:"FFAB91" },
+    { nombre:"Desierto",   fondo:"F5E6CB", texto:"4A2E0E", barra:"D2691E", textoBarra:"FFF8E1", historial:"F9F0DC", panel:"EDD5A8", cooldown:"B22222", afk:"8B4513", boton:"D2691E", hover:"E07E2A", logo:"6B3410", luzOn:"A0522D", luzAccion:"CD853F", luzOff:"6B3410",  btnTexto:"FFF8E1", histColor1:"4A2E0E", histColor2:"A0522D", histColor3:"CD853F" },
+    { nombre:"Tropical",   fondo:"E0F7FA", texto:"006064", barra:"FF6F00", textoBarra:"FFFFFF", historial:"E8FAFC", panel:"B2EBF2", cooldown:"D81B60", afk:"00897B", boton:"FF6F00", hover:"FF9100", logo:"006064", luzOn:"00ACC1", luzAccion:"FF6F00", luzOff:"006064",  btnTexto:"FFFFFF", histColor1:"006064", histColor2:"FF6F00", histColor3:"00ACC1" },
+    { nombre:"Naranja",    fondo:"FFE7CC", texto:"7A3B00", barra:"F28C28", textoBarra:"FFFFFF", historial:"FFF2E6", panel:"FFD9AD", cooldown:"CC3333", afk:"1D5BD7", boton:"F28C28", hover:"FFAA4D", logo:"4A2100", luzOn:"7A3600", luzAccion:"994700", luzOff:"4A2100",  btnTexto:"FFFFFF", histColor1:"7A3B00", histColor2:"994700", histColor3:"CC6600" },
+    { nombre:"Mostaza",    fondo:"FFFDE7", texto:"5D4037", barra:"D4A017", textoBarra:"2C1810", historial:"FFFEF3", panel:"FFF59D", cooldown:"BF360C", afk:"6D4C41", boton:"D4A017", hover:"E5B82C", logo:"5D4037", luzOn:"795548", luzAccion:"D4A017", luzOff:"5D4037",  btnTexto:"2C1810", histColor1:"5D4037", histColor2:"795548", histColor3:"D4A017" },
+    { nombre:"Miel",       fondo:"FFF8E7", texto:"6B4D10", barra:"F0C040", textoBarra:"4A3500", historial:"FFFCF0", panel:"FFEEBB", cooldown:"D04030", afk:"C08520", boton:"F0C040", hover:"F5D060", logo:"6B4D10", luzOn:"C08520", luzAccion:"F0C040", luzOff:"6B4D10",  btnTexto:"4A3500", histColor1:"6B4D10", histColor2:"C08520", histColor3:"F0C040" },
+    { nombre:"Vainilla",   fondo:"FFFCF2", texto:"6B5435", barra:"F4E1A6", textoBarra:"4A3A20", historial:"FFFEF7", panel:"F8EDC8", cooldown:"D87333", afk:"B89464", boton:"F4E1A6", hover:"F8E9BD", logo:"6B5435", luzOn:"B89464", luzAccion:"D8B470", luzOff:"6B5435",  btnTexto:"4A3A20", histColor1:"6B5435", histColor2:"B89464", histColor3:"D8B470" },
+    { nombre:"Bambú",      fondo:"F5F5E8", texto:"3D4A2C", barra:"98C46A", textoBarra:"FFFFFF", historial:"F8F8F0", panel:"E8ECD8", cooldown:"D05040", afk:"6D9840", boton:"98C46A", hover:"AAD080", logo:"3D4A2C", luzOn:"6D9840", luzAccion:"98C46A", luzOff:"3D4A2C",  btnTexto:"FFFFFF", histColor1:"3D4A2C", histColor2:"6D9840", histColor3:"98C46A" },
+    { nombre:"Verde",      fondo:"F0FFF4", texto:"1B5E20", barra:"66BB6A", textoBarra:"FFFFFF", historial:"E8F5E9", panel:"C8E6C9", cooldown:"E53935", afk:"2E7D32", boton:"66BB6A", hover:"81C784", logo:"1B5E20", luzOn:"388E3C", luzAccion:"66BB6A", luzOff:"1B5E20",  btnTexto:"FFFFFF", histColor1:"1B5E20", histColor2:"388E3C", histColor3:"66BB6A" },
+    { nombre:"Menta",      fondo:"FAF8F2", texto:"2C4A3E", barra:"A8E6CF", textoBarra:"1B3A2E", historial:"FEFDF8", panel:"D4F1E0", cooldown:"E07A5F", afk:"81B29A", boton:"A8E6CF", hover:"BBEFD9", logo:"2C4A3E", luzOn:"81B29A", luzAccion:"A8E6CF", luzOff:"2C4A3E",  btnTexto:"1B3A2E", histColor1:"2C4A3E", histColor2:"81B29A", histColor3:"A8E6CF" },
+    { nombre:"Agua",       fondo:"DDF8F6", texto:"133F4B", barra:"8DDAD8", textoBarra:"0A3544", historial:"E2F9F7", panel:"BBEDEC", cooldown:"006479", afk:"176681", boton:"AAE8E7", hover:"87D7D5", logo:"006479", luzOn:"176681", luzAccion:"006479", luzOff:"C3EEEC",  btnTexto:"133F4B", histColor1:"133F4B", histColor2:"006479", histColor3:"176681" },
+    { nombre:"Polar",      fondo:"F0F8FF", texto:"0B2545", barra:"8ECAE6", textoBarra:"0B2545", historial:"F8FCFF", panel:"D1E5F2", cooldown:"E63946", afk:"219EBC", boton:"8ECAE6", hover:"ADD8E6", logo:"0B2545", luzOn:"219EBC", luzAccion:"95D5B2", luzOff:"5E8AAE",  btnTexto:"0B2545", histColor1:"0B2545", histColor2:"219EBC", histColor3:"95D5B2" },
+    { nombre:"Nube",       fondo:"EEF6FF", texto:"203C5B", barra:"B8D6F0", textoBarra:"1B3855", historial:"F1F7FF", panel:"DFEDFD", cooldown:"245984", afk:"855514", boton:"D8E9FC", hover:"BCD9F2", logo:"245984", luzOn:"855514", luzAccion:"245984", luzOff:"DCEBFA",  btnTexto:"203C5B", histColor1:"203C5B", histColor2:"245984", histColor3:"855514" },
+    { nombre:"Hielo",      fondo:"E8F4FD", texto:"1A5276", barra:"85C1E9", textoBarra:"FFFFFF", historial:"F0F9FF", panel:"D6EAF8", cooldown:"E74C3C", afk:"2980B9", boton:"85C1E9", hover:"AED6F1", logo:"1A5276", luzOn:"2471A3", luzAccion:"2E86C1", luzOff:"1A5276",  btnTexto:"FFFFFF", histColor1:"1A5276", histColor2:"2E86C1", histColor3:"85C1E9" },
+    { nombre:"Lila",       fondo:"EFE6FF", texto:"4A2C7A", barra:"7B61C9", textoBarra:"FFFFFF", historial:"F7F1FF", panel:"E1D3FF", cooldown:"D94A6A", afk:"3D5AFE", boton:"7B61C9", hover:"9279DC", logo:"271052", luzOn:"3B1D78", luzAccion:"4E279E", luzOff:"271052",  btnTexto:"FFFFFF", histColor1:"4A2C7A", histColor2:"4E279E", histColor3:"7B61C9" },
+    { nombre:"Lavanda",    fondo:"F8F4FF", texto:"5E3A8C", barra:"C8B6E2", textoBarra:"FFFFFF", historial:"FCFAFF", panel:"E8DEFC", cooldown:"D87093", afk:"9370DB", boton:"C8B6E2", hover:"D4C5E8", logo:"5E3A8C", luzOn:"9370DB", luzAccion:"BA9CDB", luzOff:"5E3A8C",  btnTexto:"FFFFFF", histColor1:"5E3A8C", histColor2:"9370DB", histColor3:"BA9CDB" },
+    { nombre:"Sakura",     fondo:"FFF5F8", texto:"8B2252", barra:"F48FB1", textoBarra:"5D0030", historial:"FFF0F5", panel:"FCDDE8", cooldown:"C0392B", afk:"AD1457", boton:"F8BBD9", hover:"F48FB1", logo:"8B2252", luzOn:"C2185B", luzAccion:"E91E8C", luzOff:"8B2252",  btnTexto:"5D0030", histColor1:"8B2252", histColor2:"C2185B", histColor3:"F06292" },
+    { nombre:"Rosa",       fondo:"FFE8F0", texto:"7A1040", barra:"E8528A", textoBarra:"FFFFFF", historial:"FFF0F5", panel:"FFDCEA", cooldown:"CC2244", afk:"D42070", boton:"E8528A", hover:"F07AAA", logo:"5A0028", luzOn:"C03060", luzAccion:"E04080", luzOff:"5A0028",  btnTexto:"FFFFFF", histColor1:"7A1040", histColor2:"E04080", histColor3:"CC3366" },
+    { nombre:"Chicle",     fondo:"FFE0F5", texto:"4B0046", barra:"E91E63", textoBarra:"FFFFFF", historial:"FFEEF8", panel:"FFC1E0", cooldown:"00BFA5", afk:"7B1FA2", boton:"E91E63", hover:"F06292", logo:"4B0046", luzOn:"AD1457", luzAccion:"00BFA5", luzOff:"4B0046",  btnTexto:"FFFFFF", histColor1:"4B0046", histColor2:"00BFA5", histColor3:"E91E63" },
+    ; ─────────── OSCUROS (ordenados por color de boton) ───────────
+    { nombre:"Noche",      fondo:"0D0D0D", texto:"E8E8E8", barra:"222222", textoBarra:"FFFFFF", historial:"111111", panel:"1A1A1A", cooldown:"FF5555", afk:"7EB8FF", boton:"1E1E1E", hover:"2E2E2E", logo:"FFFFFF", luzOn:"AAAAAA", luzAccion:"FFFFFF", luzOff:"333333",  btnTexto:"CCCCCC", histColor1:"E8E8E8", histColor2:"AAAAAA", histColor3:"FFFFFF" },
+    { nombre:"Ceniza",     fondo:"2C2C2C", texto:"BDBDBD", barra:"424242", textoBarra:"EEEEEE", historial:"242424", panel:"333333", cooldown:"EF5350", afk:"90A4AE", boton:"424242", hover:"555555", logo:"EEEEEE", luzOn:"9E9E9E", luzAccion:"BDBDBD", luzOff:"212121",  btnTexto:"EEEEEE", histColor1:"BDBDBD", histColor2:"9E9E9E", histColor3:"EEEEEE" },
+    { nombre:"Sangre",     fondo:"0A0000", texto:"F5DDD0", barra:"2A0000", textoBarra:"FFD0C0", historial:"060000", panel:"160000", cooldown:"FF0000", afk:"FF6644", boton:"1A0000", hover:"3A0000", logo:"FF2222", luzOn:"CC0000", luzAccion:"FF3322", luzOff:"0A0000",  btnTexto:"FFD0C0", histColor1:"F5DDD0", histColor2:"CC0000", histColor3:"FF3322" },
+    { nombre:"Rojo",       fondo:"2A0000", texto:"FFFFFF", barra:"DD0000", textoBarra:"FFFFFF", historial:"1A0000", panel:"3A0000", cooldown:"FF8888", afk:"FF4444", boton:"DD0000", hover:"FF2222", logo:"FF4444", luzOn:"FF4444", luzAccion:"FF4444", luzOff:"1A0000",  btnTexto:"FFFFFF", histColor1:"FFFFFF", histColor2:"FF4444", histColor3:"DD0000", deco:"rojo" },
+    { nombre:"Magma",      fondo:"0E0400", texto:"FF6B35", barra:"1E0800", textoBarra:"FF9A5C", historial:"080200", panel:"180600", cooldown:"FF1744", afk:"FF6B35", boton:"1E0800", hover:"330D00", logo:"FF9A5C", luzOn:"FF4500", luzAccion:"FF6B35", luzOff:"1E0800",  btnTexto:"FF9A5C", histColor1:"FF6B35", histColor2:"FF4500", histColor3:"FF9A5C" },
+    { nombre:"Cobre",      fondo:"180F0A", texto:"D97849", barra:"4A2818", textoBarra:"F2A878", historial:"100A08", panel:"261810", cooldown:"FFD700", afk:"B85C2E", boton:"4A2818", hover:"6B3A22", logo:"D97849", luzOn:"B85C2E", luzAccion:"FFD700", luzOff:"180F0A",  btnTexto:"F2A878", histColor1:"D97849", histColor2:"B85C2E", histColor3:"FFD700" },
+    { nombre:"Cafe",       fondo:"1A1008", texto:"DEB887", barra:"3D2010", textoBarra:"F5D5A0", historial:"120B04", panel:"251508", cooldown:"FF5533", afk:"C8963C", boton:"3D2010", hover:"5A3018", logo:"F5D5A0", luzOn:"C8963C", luzAccion:"F5D5A0", luzOff:"3D2010",  btnTexto:"F5D5A0", histColor1:"DEB887", histColor2:"C8963C", histColor3:"F5D5A0" },
+    { nombre:"Bosque",     fondo:"1C1208", texto:"C8A96E", barra:"2D1E0A", textoBarra:"E8C97A", historial:"140E06", panel:"231508", cooldown:"FF5533", afk:"8BC34A", boton:"3B2610", hover:"5A3D18", logo:"8BC34A", luzOn:"6D9B2A", luzAccion:"C8A96E", luzOff:"1C1208",  btnTexto:"E8C97A", histColor1:"C8A96E", histColor2:"8BC34A", histColor3:"D4944A" },
+    { nombre:"Dorado",     fondo:"0A0800", texto:"FFD700", barra:"1E0F00", textoBarra:"FFE55C", historial:"070500", panel:"140C00", cooldown:"FF4422", afk:"FFA500", boton:"1A0F00", hover:"2E1A00", logo:"FFD700", luzOn:"CC8800", luzAccion:"FF6600", luzOff:"0A0800",  btnTexto:"FFE55C", histColor1:"FFD700", histColor2:"FF6600", histColor3:"FFA500" },
+    { nombre:"Veneno",     fondo:"0A1208", texto:"C8FF00", barra:"2A4505", textoBarra:"E5FF7A", historial:"060A04", panel:"131F0A", cooldown:"FF1493", afk:"00FF7F", boton:"2A4505", hover:"3D6010", logo:"C8FF00", luzOn:"7FFF00", luzAccion:"C8FF00", luzOff:"0A1208",  btnTexto:"E5FF7A", histColor1:"C8FF00", histColor2:"7FFF00", histColor3:"00FF7F" },
+    { nombre:"Neon",       efecto:"multi", fondo:"050F03", texto:"39FF14", barra:"0A1F06", textoBarra:"39FF14", historial:"030A02", panel:"081A04", cooldown:"FF003C", afk:"CCFF00", boton:"0A1F06", hover:"133D0A", logo:"39FF14", luzOn:"39FF14", luzAccion:"CCFF00", luzOff:"0A1F06",  btnTexto:"39FF14", histColor1:"39FF14", histColor2:"CCFF00", histColor3:"00FF66" },
+    { nombre:"Jungla",     fondo:"0F1E0F", texto:"B4E197", barra:"1F4D2F", textoBarra:"E0FFCB", historial:"081108", panel:"152618", cooldown:"FF7043", afk:"FFB300", boton:"1F4D2F", hover:"2E6B3F", logo:"F4C430", luzOn:"4CAF50", luzAccion:"FFB300", luzOff:"0F1E0F",  btnTexto:"E0FFCB", histColor1:"B4E197", histColor2:"F4C430", histColor3:"4CAF50" },
+    { nombre:"Cyber",      efecto:"multi", fondo:"030D06", texto:"00FF88", barra:"001A0D", textoBarra:"00FF88", historial:"020B05", panel:"041208", cooldown:"FF3355", afk:"00FFCC", boton:"002211", hover:"004422", logo:"00FF88", luzOn:"00CC66", luzAccion:"00FF88", luzOff:"001A0D",  btnTexto:"00FF88", histColor1:"00FF88", histColor2:"00CC66", histColor3:"00FFCC" },
+    { nombre:"Esmeralda",  fondo:"010F08", texto:"A8FFD0", barra:"003320", textoBarra:"C8FFE8", historial:"000A05", panel:"001A0F", cooldown:"FF4444", afk:"00FF88", boton:"002218", hover:"004430", logo:"FFD700", luzOn:"00CC66", luzAccion:"FFD700", luzOff:"010F08",  btnTexto:"C8FFE8", histColor1:"00FF88", histColor2:"FFD700", histColor3:"00CC66" },
+    { nombre:"Tundra",     fondo:"0C1A22", texto:"AED9E0", barra:"4F8A8B", textoBarra:"E0F4F5", historial:"081218", panel:"152A35", cooldown:"FF6B6B", afk:"79EAD0", boton:"4F8A8B", hover:"6BA8A9", logo:"FBD46D", luzOn:"79EAD0", luzAccion:"FBD46D", luzOff:"0C1A22",  btnTexto:"E0F4F5", histColor1:"AED9E0", histColor2:"FBD46D", histColor3:"79EAD0" },
+    { nombre:"Submarino",  fondo:"001A26", texto:"7DE2D1", barra:"023E5C", textoBarra:"B3F0E8", historial:"00121A", panel:"002838", cooldown:"FF6B35", afk:"FFA600", boton:"023E5C", hover:"045A82", logo:"FFA600", luzOn:"00BCD4", luzAccion:"FFA600", luzOff:"001A26",  btnTexto:"B3F0E8", histColor1:"7DE2D1", histColor2:"FFA600", histColor3:"00BCD4" },
+    { nombre:"Profundo",   fondo:"051327", texto:"DBF3FF", barra:"103453", textoBarra:"CAFBFF", historial:"041021", panel:"0B223C", cooldown:"6BEBD8", afk:"A6BCFC", boton:"0E2A47", hover:"184965", logo:"6BEBD8", luzOn:"A6BCFC", luzAccion:"6BEBD8", luzOff:"091E36",  btnTexto:"DBF3FF", histColor1:"DBF3FF", histColor2:"6BEBD8", histColor3:"A6BCFC" },
+    { nombre:"Océano",     fondo:"0A1929", texto:"9CDCEB", barra:"1B4D6B", textoBarra:"E0F7FF", historial:"050D1A", panel:"0F2438", cooldown:"FF6B6B", afk:"FFB347", boton:"1B4D6B", hover:"2C6E92", logo:"5EE5D6", luzOn:"00B4D8", luzAccion:"90E0EF", luzOff:"03455A",  btnTexto:"E0F7FF", histColor1:"9CDCEB", histColor2:"5EE5D6", histColor3:"00B4D8" },
+    { nombre:"Aurora",     fondo:"0D162C", texto:"E0EEFD", barra:"253858", textoBarra:"E5FFF9", historial:"0B1225", panel:"1A2844", cooldown:"79F2C2", afk:"C8B2FF", boton:"203250", hover:"334B6C", logo:"79F2C2", luzOn:"C8B2FF", luzAccion:"79F2C2", luzOff:"15213B",  btnTexto:"E0EEFD", histColor1:"E0EEFD", histColor2:"79F2C2", histColor3:"C8B2FF" },
+    { nombre:"Grafito",    fondo:"26313D", texto:"EAF2FC", barra:"3E78B2", textoBarra:"FFFFFF", historial:"1E2730", panel:"303D4A", cooldown:"FF6B6B", afk:"73A7FF", boton:"3E78B2", hover:"5591CC", logo:"FFFFFF", luzOn:"9DD2FF", luzAccion:"C7E6FF", luzOff:"FFFFFF",  btnTexto:"FFFFFF", histColor1:"EAF2FC", histColor2:"9DD2FF", histColor3:"5591CC" },
+    { nombre:"Azul",       fondo:"000A2E", texto:"FFFFFF", barra:"0050D5", textoBarra:"FFFFFF", historial:"000510", panel:"001A4D", cooldown:"FF6B6B", afk:"00BFFF", boton:"0050D5", hover:"1976D2", logo:"00BFFF", luzOn:"00BFFF", luzAccion:"00BFFF", luzOff:"000A2E",  btnTexto:"FFFFFF", histColor1:"FFFFFF", histColor2:"00BFFF", histColor3:"0050D5", deco:"azul" },
+    { nombre:"Glitch",     efecto:"multi", fondo:"050510", texto:"00FFFF", barra:"FF00FF", textoBarra:"00FFFF", historial:"030308", panel:"0A0A18", cooldown:"FFFF00", afk:"00FFFF", boton:"1A1A2A", hover:"FF00FF", logo:"00FFFF", luzOn:"FF00FF", luzAccion:"00FFFF", luzOff:"0A0A18",  btnTexto:"00FFFF", histColor1:"00FFFF", histColor2:"FF00FF", histColor3:"FFFF00" },
+    { nombre:"Electrico",  efecto:"multi", fondo:"0A0A1A", texto:"E040FB", barra:"4A148C", textoBarra:"EA80FC", historial:"080812", panel:"0D0D22", cooldown:"FF1744", afk:"7B1FA2", boton:"4A148C", hover:"6A1EB0", logo:"E040FB", luzOn:"AA00FF", luzAccion:"E040FB", luzOff:"1A0030",  btnTexto:"EA80FC", histColor1:"E040FB", histColor2:"AA00FF", histColor3:"CE93D8" },
+    { nombre:"Abismo",     fondo:"100B22", texto:"F0E9FF", barra:"322250", textoBarra:"EFE3FF", historial:"0D091D", panel:"201538", cooldown:"CCB5FF", afk:"B19AF3", boton:"281A44", hover:"493262", logo:"CCB5FF", luzOn:"B19AF3", luzAccion:"CCB5FF", luzOff:"1B1331",  btnTexto:"F0E9FF", histColor1:"F0E9FF", histColor2:"CCB5FF", histColor3:"B19AF3" },
+    { nombre:"Vino",       fondo:"180510", texto:"E8B7CC", barra:"5D0A2A", textoBarra:"F5D5DE", historial:"100308", panel:"260818", cooldown:"FF1744", afk:"D81B60", boton:"5D0A2A", hover:"7E1040", logo:"E8B7CC", luzOn:"AD1457", luzAccion:"E8B7CC", luzOff:"180510",  btnTexto:"F5D5DE", histColor1:"E8B7CC", histColor2:"AD1457", histColor3:"5D0A2A" },
+    ; ─────────── SECRETOS (índices guardados) ───────────
+    { nombre:"⚡ V O I D ⚡",      secreto:true, unlock:"void",    efecto:"cross", fondo:"030102", texto:"FFECEC", barra:"28080D", textoBarra:"FF9993", historial:"030102", panel:"120507", cooldown:"FF6059", afk:"FF8D7D", boton:"19070A", hover:"461016", logo:"FF6059", luzOn:"FF8D7D", luzAccion:"FF6059", luzOff:"0F0306",  btnTexto:"FFECEC", histColor1:"FFECEC", histColor2:"FF6059", histColor3:"FF8D7D" },
+    { nombre:"♪ Spotify",    secreto:true, unlock:"gamer", fondo:"0C1613", texto:"E5F6ED", barra:"13633D", textoBarra:"F0FFF7", historial:"0A1210", panel:"142E23", cooldown:"48E487", afk:"9CEFBD", boton:"183B2B", hover:"23553B", logo:"48E487", luzOn:"9CEFBD", luzAccion:"48E487", luzOff:"0E2F21",  btnTexto:"E5F6ED", histColor1:"E5F6ED", histColor2:"48E487", histColor3:"9CEFBD" },
+    { nombre:"☆ Sky",         secreto:true, unlock:"leyendas", fondo:"E6F5FF", texto:"154E72", barra:"BDE1F7", textoBarra:"144466", historial:"EAF7FF", panel:"D6EEFD", cooldown:"13618A", afk:"934462", boton:"CDEBFC", hover:"A6D8F3", logo:"13618A", luzOn:"934462", luzAccion:"13618A", luzOff:"D8EEFC",  btnTexto:"154E72", histColor1:"154E72", histColor2:"13618A", histColor3:"934462" },
+    { nombre:"✦ N I K A ✦",       secreto:true, unlock:"blanco",  fondo:"FFFCF5", texto:"772A22", barra:"A82924", textoBarra:"FFFFFF", historial:"FFFCF7", panel:"FCEDDE", cooldown:"AA3024", afk:"875017", boton:"FAE5D2", hover:"F7CEB1", logo:"AA3024", luzOn:"875017", luzAccion:"AA3024", luzOff:"E2B6B0",  btnTexto:"772A22", histColor1:"772A22", histColor2:"AA3024", histColor3:"875017" },
+    { nombre:"◓ Pokémon",     secreto:true, unlock:"leyendas", fondo:"FFFAEB", texto:"23395D", barra:"B52838", textoBarra:"FFFFFF", historial:"FFFBEE", panel:"FAEDCC", cooldown:"A33529", afk:"284D94", boton:"F7E6BC", hover:"F2D289", logo:"A33529", luzOn:"284D94", luzAccion:"A33529", luzOff:"E7B5B0",  btnTexto:"23395D", histColor1:"23395D", histColor2:"A33529", histColor3:"284D94" },
+    { nombre:"⚓ One Piece",   secreto:true, unlock:"leyendas", fondo:"09233D", texto:"FFF0CB", barra:"254969", textoBarra:"FFE4A3", historial:"081D33", panel:"12324C", cooldown:"FFD06B", afk:"F5A174", boton:"173953", hover:"285370", logo:"FFD06B", luzOn:"F5A174", luzAccion:"FFD06B", luzOff:"12304C",  btnTexto:"FFF0CB", histColor1:"FFF0CB", histColor2:"FFD06B", histColor3:"F5A174" },
+    { nombre:"➰ Naruto",      secreto:true, unlock:"leyendas", efecto:"multi", fondo:"21191D", texto:"FFEDD8", barra:"723717", textoBarra:"FFE9D3", historial:"1C1518", panel:"37251F", cooldown:"FFA34F", afk:"90BEFF", boton:"432B20", hover:"65422B", logo:"FFA34F", luzOn:"90BEFF", luzAccion:"FFA34F", luzOff:"3C231B",  btnTexto:"FFEDD8", histColor1:"FFEDD8", histColor2:"FFA34F", histColor3:"90BEFF" },
+    { nombre:"☀ F E N I X ☀",   secreto:true, unlock:"solar",   fondo:"FFF3DC", texto:"692C22", barra:"F4AD62", textoBarra:"501B15", historial:"FFF5E2", panel:"FCE2B9", cooldown:"A6361C", afk:"833922", boton:"FAD9A7", hover:"F6BE82", logo:"A6361C", luzOn:"833922", luzAccion:"A6361C", luzOff:"FBDCB4",  btnTexto:"692C22", histColor1:"692C22", histColor2:"A6361C", histColor3:"833922" },
+    { nombre:"⛏ Minecraft",   secreto:true, unlock:"gamer", fondo:"1C251A", texto:"E3F6CF", barra:"365731", textoBarra:"F1FFDB", historial:"181F16", panel:"2C3B27", cooldown:"B8E783", afk:"E4BD8A", boton:"34462E", hover:"4D643C", logo:"B8E783", luzOn:"E4BD8A", luzAccion:"B8E783", luzOff:"253622",  btnTexto:"E3F6CF", histColor1:"E3F6CF", histColor2:"B8E783", histColor3:"E4BD8A" },
+    { nombre:"▣ Matrix",      secreto:true, unlock:"leyendas", efecto:"scan", fondo:"030E0B", texto:"CBFFDA", barra:"093326", textoBarra:"A0FFBD", historial:"030C09", panel:"082018", cooldown:"57FB97", afk:"9CE5BC", boton:"0B291E", hover:"124633", logo:"57FB97", luzOn:"9CE5BC", luzAccion:"57FB97", luzOff:"051A14",  btnTexto:"CBFFDA", histColor1:"CBFFDA", histColor2:"57FB97", histColor3:"9CE5BC" },
+    { nombre:"⌖ Valorant",    secreto:true, unlock:"gamer", fondo:"101B28", texto:"F5F1EC", barra:"932D45", textoBarra:"FFF5F0", historial:"0D1722", panel:"1B2B3C", cooldown:"FF7A86", afk:"8FDECC", boton:"203346", hover:"364B61", logo:"FF7A86", luzOn:"8FDECC", luzAccion:"FF7A86", luzOff:"3B2132",  btnTexto:"F5F1EC", histColor1:"F5F1EC", histColor2:"FF7A86", histColor3:"8FDECC" },
+    { nombre:"★ Brawl",       secreto:true, unlock:"gamer", fondo:"0C1834", texto:"FCF2DA", barra:"2152A0", textoBarra:"FFF7DC", historial:"0A142C", panel:"152E57", cooldown:"FFCD5D", afk:"88D9FC", boton:"193969", hover:"2C528A", logo:"FFCD5D", luzOn:"88D9FC", luzAccion:"FFCD5D", luzOff:"132B58",  btnTexto:"FCF2DA", histColor1:"FCF2DA", histColor2:"FFCD5D", histColor3:"88D9FC" },
+    { nombre:"✦ Discord",    secreto:true, unlock:"gamer", fondo:"20243A", texto:"F1F2FF", barra:"464EAA", textoBarra:"FFFFFF", historial:"1B1E31", panel:"2D3353", cooldown:"A8B5FF", afk:"78E5BF", boton:"343A60", hover:"4B5286", logo:"A8B5FF", luzOn:"78E5BF", luzAccion:"A8B5FF", luzOff:"2D325F",  btnTexto:"F1F2FF", histColor1:"F1F2FF", histColor2:"A8B5FF", histColor3:"78E5BF" },
+    { nombre:"✦ E C L I P S E ✦", secreto:true, unlock:"shadow",  efecto:"nova", fondo:"0D0C1A", texto:"FFF0D7", barra:"382943", textoBarra:"FFE4AB", historial:"0B0A16", panel:"1F1B2D", cooldown:"FFB35F", afk:"E5C1F8", boton:"292237", hover:"45384E", logo:"FFB35F", luzOn:"E5C1F8", luzAccion:"FFB35F", luzOff:"1B1628",  btnTexto:"FFF0D7", histColor1:"FFF0D7", histColor2:"FFB35F", histColor3:"E5C1F8" },
+    { nombre:"✦ C O S M O S ✦",   secreto:true, unlock:"cosmos",  efecto:"pulse", fondo:"0E0A25", texto:"ECE6FF", barra:"36235D", textoBarra:"F3D9FF", historial:"0C081F", panel:"1F173E", cooldown:"DAB0FF", afk:"8BE5FC", boton:"281D4B", hover:"48316D", logo:"DAB0FF", luzOn:"8BE5FC", luzAccion:"DAB0FF", luzOff:"1B1237",  btnTexto:"ECE6FF", histColor1:"ECE6FF", histColor2:"DAB0FF", histColor3:"8BE5FC" },
+    { nombre:"♦ P R E M I U M ♦", secreto:true, unlock:"premium", fondo:"080811", texto:"F4F2FF", barra:"241B3B", textoBarra:"FFF5DB", historial:"07070E", panel:"191528", cooldown:"FFA2DE", afk:"8EEBEE", boton:"211C34", hover:"413251", logo:"FFFFFF", luzOn:"8EEBEE", luzAccion:"FFFFFF", luzOff:"110E1F",  btnTexto:"F4F2FF", histColor1:"F4F2FF", histColor2:"FFA2DE", histColor3:"8EEBEE" },
+    { nombre:"☀ Retrowave",   secreto:true, unlock:"gamer", efecto:"nova", fondo:"190E32", texto:"FFE6F7", barra:"58235F", textoBarra:"FFDCF6", historial:"150C2A", panel:"2E1A45", cooldown:"FF94BB", afk:"77EEFA", boton:"39204F", hover:"622D70", logo:"FF94BB", luzOn:"77EEFA", luzAccion:"FF94BB", luzOff:"2E1541",  btnTexto:"FFE6F7", histColor1:"FFE6F7", histColor2:"FF94BB", histColor3:"77EEFA" },
+    { nombre:"◆ Cyberpunk",   secreto:true, unlock:"gamer", efecto:"multi", fondo:"100F25", texto:"EEF7FF", barra:"522552", textoBarra:"FFEA72", historial:"0D0D1F", panel:"1F1C37", cooldown:"FBE95E", afk:"54EDF2", boton:"272340", hover:"49325D", logo:"FBE95E", luzOn:"54EDF2", luzAccion:"FBE95E", luzOff:"261634",  btnTexto:"EEF7FF", histColor1:"EEF7FF", histColor2:"FBE95E", histColor3:"54EDF2" },
+    ; ── GOJO y SUKUNA fijos al final de los secretos (no por color): son los
+    ;    unlocks más especiales, así que van siempre los últimos antes del custom.
+    ; ── SUKUNA: Rey de las Maldiciones. Negro + rojos + gris rojizo + blanco hueso ──
+    ; Acentos en BLANCO (los huesos visibles del Rey). Paleta de alto contraste.
+    { nombre:"⛩ King of Curses", secreto:true, unlock:"sukuna", logoChar:Chr(0x26E9), efecto:"cross",
+      fondo:"11080D", texto:"FBE8DF", barra:"4A101B", textoBarra:"FFECE3",
+      historial:"0E070B", panel:"270F16", cooldown:"FF6C70", afk:"E5AAA4",
+      boton:"33121B", hover:"551D29", logo:"FF6C70",
+      luzOn:"E5AAA4", luzAccion:"FF6C70", luzOff:"240B12",
+      btnTexto:"FBE8DF", histColor1:"FBE8DF", histColor2:"FF6C70", histColor3:"E5AAA4" },
+    ; ── GOJO: el más fuerte. Uniforme negro + pelo blanco + Limitless beige + Six Eyes azul + Hollow Purple ──
+    ; Logo: ∞ (Limitless). Negro azulado del uniforme, blanco del pelo, beige del Infinito, azul cielo, morado Hollow Purple.
+    { nombre:"♾ The Honored One", secreto:true, unlock:"gojo", logoChar:Chr(0x221E), efecto:"pulse",
+      fondo:"090E20", texto:"EDEEFF", barra:"432764", textoBarra:"F4F1FF",
+      historial:"080C1B", panel:"141D36", cooldown:"FFFFFF", afk:"85D7FF",
+      boton:"1A2541", hover:"34365C", logo:"FFFFFF",
+      luzOn:"85D7FF", luzAccion:"FFFFFF", luzOff:"1C1636",
+      btnTexto:"EDEEFF", histColor1:"EDEEFF", histColor2:"FFFFFF", histColor3:"85D7FF" },
+]
+
+; ── TEMA PERSONALIZABLE (v31.2): editable por el usuario y guardado en [TemaCustom] ──
+; Conserva su índice original y se muestra al final de ordenVisualTemas. Los valores por
+; defecto son una base neutra; el editor de tema los sobrescribe y CargarTemaCustom()
+; restaura los guardados antes de aplicar el tema inicial.
+temas.Push({ nombre:Chr(0x270E) " Personalizado", custom:true,
+    fondo:"161A24", texto:"E6E6E6", barra:"3D7EBE", textoBarra:"FFFFFF",
+    historial:"10131B", panel:"222838", cooldown:"FF6B6B", afk:"6FB0E0",
+    boton:"2A3142", hover:"3A4459", logo:"FFFFFF",
+    luzOn:"6FB0E0", luzAccion:"3D7EBE", luzOff:"161A24",
+    btnTexto:"FFFFFF", histColor1:"E6E6E6", histColor2:"6FB0E0", histColor3:"3D7EBE" })
+global temaCustomIdx := temas.Length
+temas.Push({nombre:"Kitsune", secreto:true, unlock:"kitsune",
+    fondo:"211025", texto:"FFF1DA", barra:"752637", textoBarra:"FFF1DA", historial:"1C0D1F",
+    panel:"3B1D32", cooldown:"FFBD71", afk:"E1ADFF", boton:"482339", hover:"6A3244",
+    logo:"FFBD71", luzOn:"E1ADFF", luzAccion:"FFBD71", luzOff:"3D172B", btnTexto:"FFF1DA",
+    histColor1:"FFF1DA", histColor2:"FFBD71", histColor3:"E1ADFF"})
+temas.Push({nombre:"Jardín de Jade",
+    fondo:"10241F", texto:"E4FFEC", barra:"215143", textoBarra:"E4FFEC", historial:"10241F",
+    panel:"265348", cooldown:"92E4AF", afk:"92E4AF", boton:"265348", hover:"215143",
+    logo:"92E4AF", luzOn:"92E4AF", luzAccion:"E4FFEC", luzOff:"10241F", btnTexto:"E4FFEC",
+    histColor1:"E4FFEC", histColor2:"92E4AF", histColor3:"93E9AE"})
+temas.Push({nombre:"Cobre Orbital",
+    fondo:"21171B", texto:"FFE4CF", barra:"593831", textoBarra:"FFE4CF", historial:"21171B",
+    panel:"6B4135", cooldown:"F1A975", afk:"F1A975", boton:"6B4135", hover:"593831",
+    logo:"F1A975", luzOn:"F1A975", luzAccion:"FFE4CF", luzOff:"21171B", btnTexto:"FFE4CF",
+    histColor1:"FFE4CF", histColor2:"F1A975", histColor3:"EF9C6A"})
+temas.Push({nombre:"Tinta Lunar", secreto:true, unlock:"tintaLunar",
+    fondo:"101529", texto:"E7EDFF", barra:"2E3962", textoBarra:"F3ECFF", historial:"0D1222",
+    panel:"1B2543", cooldown:"B7D6FF", afk:"D8B8FF", boton:"202D51", hover:"364675",
+    logo:"B7D6FF", luzOn:"D8B8FF", luzAccion:"B7D6FF", luzOff:"1A213C", btnTexto:"E7EDFF",
+    histColor1:"E7EDFF", histColor2:"B7D6FF", histColor3:"D8B8FF"})
+temas.Push({nombre:"Faro de Sal",
+    fondo:"0E2027", texto:"E4FBF9", barra:"214958", textoBarra:"E4FBF9", historial:"0E2027",
+    panel:"214958", cooldown:"7FDBD6", afk:"70A7BD", boton:"214958", hover:"386C76",
+    logo:"7FDBD6", luzOn:"7FDBD6", luzAccion:"E4FBF9", luzOff:"0E2027", btnTexto:"E4FBF9",
+    histColor1:"E4FBF9", histColor2:"7FDBD6", histColor3:"70A7BD"})
+temas.Push({nombre:"Estación Niebla",
+    fondo:"1A1D29", texto:"E5EFFF", barra:"3B465D", textoBarra:"E5EFFF", historial:"1A1D29",
+    panel:"3B465D", cooldown:"B8C8FD", afk:"8093BB", boton:"3B465D", hover:"596583",
+    logo:"B8C8FD", luzOn:"B8C8FD", luzAccion:"E5EFFF", luzOff:"1A1D29", btnTexto:"E5EFFF",
+    histColor1:"E5EFFF", histColor2:"B8C8FD", histColor3:"8093BB"})
+temas.Push({nombre:"Vitral Ámbar",
+    fondo:"241B22", texto:"FFF0D7", barra:"65403F", textoBarra:"FFF0D7", historial:"241B22",
+    panel:"65403F", cooldown:"FFC475", afk:"C98376", boton:"65403F", hover:"8A604C",
+    logo:"FFC475", luzOn:"FFC475", luzAccion:"FFF0D7", luzOff:"241B22", btnTexto:"FFF0D7",
+    histColor1:"FFF0D7", histColor2:"FFC475", histColor3:"C98376"})
+temas.Push({nombre:"Mandarina",
+    fondo:"29202A", texto:"FFECD8", barra:"6E4135", textoBarra:"FFECD8", historial:"29202A",
+    panel:"6E4135", cooldown:"FFB47A", afk:"B96851", boton:"6E4135", hover:"915D46",
+    logo:"FFB47A", luzOn:"FFB47A", luzAccion:"FFECD8", luzOff:"29202A", btnTexto:"FFECD8",
+    histColor1:"FFECD8", histColor2:"FFB47A", histColor3:"B96851"})
+temas.Push({nombre:"Barranco Índigo",
+    fondo:"141A30", texto:"EBECFF", barra:"34385E", textoBarra:"EBECFF", historial:"141A30",
+    panel:"34385E", cooldown:"B6AEFF", afk:"7F77BC", boton:"34385E", hover:"535485",
+    logo:"B6AEFF", luzOn:"B6AEFF", luzAccion:"EBECFF", luzOff:"141A30", btnTexto:"EBECFF",
+    histColor1:"EBECFF", histColor2:"B6AEFF", histColor3:"7F77BC"})
+temas.Push({nombre:"Invernadero",
+    fondo:"102625", texto:"E3F5E9", barra:"29594F", textoBarra:"ECFFF6", historial:"0D201F",
+    panel:"1B3C36", cooldown:"9BE3BB", afk:"EACE8B", boton:"21483F", hover:"38634F",
+    logo:"9BE3BB", luzOn:"EACE8B", luzAccion:"9BE3BB", luzOff:"183733", btnTexto:"E3F5E9",
+    histColor1:"E3F5E9", histColor2:"9BE3BB", histColor3:"EACE8B"})
+temas.Push({nombre:"Arcilla Rosa",
+    fondo:"2B1D29", texto:"FFEAF0", barra:"653E54", textoBarra:"FFEAF0", historial:"2B1D29",
+    panel:"653E54", cooldown:"F5A6B8", afk:"BC778A", boton:"653E54", hover:"88576C",
+    logo:"F5A6B8", luzOn:"F5A6B8", luzAccion:"FFEAF0", luzOff:"2B1D29", btnTexto:"FFEAF0",
+    histColor1:"FFEAF0", histColor2:"F5A6B8", histColor3:"BC778A"})
+temas.Push({nombre:"Brújula Polar",
+    fondo:"11202E", texto:"E6F9FF", barra:"2F5170", textoBarra:"E6F9FF", historial:"11202E",
+    panel:"2F5170", cooldown:"8DDCF8", afk:"587EA4", boton:"2F5170", hover:"467291",
+    logo:"8DDCF8", luzOn:"8DDCF8", luzAccion:"E6F9FF", luzOff:"11202E", btnTexto:"E6F9FF",
+    histColor1:"E6F9FF", histColor2:"8DDCF8", histColor3:"587EA4"})
+temas.Push({nombre:"Luciérnaga",
+    fondo:"0E211F", texto:"E3F7D6", barra:"254439", textoBarra:"F5FDD9", historial:"0C1C1A",
+    panel:"17332E", cooldown:"F5E677", afk:"A3D896", boton:"1C3C36", hover:"315747",
+    logo:"F5E677", luzOn:"A3D896", luzAccion:"F5E677", luzOff:"162D28", btnTexto:"E3F7D6",
+    histColor1:"E3F7D6", histColor2:"F5E677", histColor3:"A3D896"})
+temas.Push({nombre:"Laca Turquesa",
+    fondo:"14282E", texto:"E5FFF8", barra:"225F64", textoBarra:"E5FFF8", historial:"14282E",
+    panel:"225F64", cooldown:"7BDED0", afk:"46A6A1", boton:"225F64", hover:"377D7E",
+    logo:"7BDED0", luzOn:"7BDED0", luzAccion:"E5FFF8", luzOff:"14282E", btnTexto:"E5FFF8",
+    histColor1:"E5FFF8", histColor2:"7BDED0", histColor3:"46A6A1"})
+temas.Push({nombre:"Hotel Umbral", secreto:true, unlock:"hotelUmbral",
+    fondo:"201123", texto:"FDEDE4", barra:"5B2C4A", textoBarra:"FFE6C1", historial:"1B0E1D",
+    panel:"351C30", cooldown:"F7C979", afk:"E9A1BF", boton:"402236", hover:"65324F",
+    logo:"F7C979", luzOn:"E9A1BF", luzAccion:"F7C979", luzOff:"331A30", btnTexto:"FDEDE4",
+    histColor1:"FDEDE4", histColor2:"F7C979", histColor3:"E9A1BF"})
+temas.Push({nombre:"Atlas Hundido", secreto:true, unlock:"atlasHundido",
+    fondo:"0B1C32", texto:"E3F5FC", barra:"1A4962", textoBarra:"D8FBFA", historial:"09182A",
+    panel:"102C48", cooldown:"8DF1DA", afk:"FEE1A6", boton:"133453", hover:"255471",
+    logo:"8DF1DA", luzOn:"FEE1A6", luzAccion:"8DF1DA", luzOff:"102B42", btnTexto:"E3F5FC",
+    histColor1:"E3F5FC", histColor2:"8DF1DA", histColor3:"FEE1A6"})
+temas.Push({nombre:"Corona de Polen", secreto:true, unlock:"coronaPolen",
+    fondo:"1B2417", texto:"FFF6CC", barra:"454D26", textoBarra:"FFF5BC", historial:"171E13",
+    panel:"2B361D", cooldown:"FFDA76", afk:"C8EA99", boton:"333F20", hover:"54592D",
+    logo:"FFDA76", luzOn:"C8EA99", luzAccion:"FFDA76", luzOff:"29321C", btnTexto:"FFF6CC",
+    histColor1:"FFF6CC", histColor2:"FFDA76", histColor3:"C8EA99"})
+temas.Push({nombre:"Pergamino",
+    fondo:"F8F3E9", texto:"34251E", barra:"E8DEC9", textoBarra:"34251E", historial:"F8F3E9",
+    panel:"ECE0CB", cooldown:"8A3F2B", afk:"694A31", boton:"ECE0CB", hover:"E3CCB2",
+    logo:"8A3F2B", luzOn:"8A3F2B", luzAccion:"694A31", luzOff:"ECE0CB", btnTexto:"34251E",
+    histColor1:"34251E", histColor2:"8A3F2B", histColor3:"694A31"})
+temas.Push({nombre:"Limón",
+    fondo:"FAF6DF", texto:"333318", barra:"EDE5B6", textoBarra:"333318", historial:"FAF6DF",
+    panel:"F0E9BE", cooldown:"66491A", afk:"436047", boton:"F0E9BE", hover:"E5DA9B",
+    logo:"66491A", luzOn:"66491A", luzAccion:"436047", luzOff:"F0E9BE", btnTexto:"333318",
+    histColor1:"333318", histColor2:"66491A", histColor3:"436047"})
+temas.Push({nombre:"Porcelana",
+    fondo:"EFF5F8", texto:"213B50", barra:"D9E9F4", textoBarra:"213B50", historial:"EFF5F8",
+    panel:"DCEBF5", cooldown:"2E5A80", afk:"456884", boton:"DCEBF5", hover:"CCDFEB",
+    logo:"2E5A80", luzOn:"2E5A80", luzAccion:"456884", luzOff:"DCEBF5", btnTexto:"213B50",
+    histColor1:"213B50", histColor2:"2E5A80", histColor3:"456884"})
+temas.Push({nombre:"Escarcha",
+    fondo:"ECF8FD", texto:"224458", barra:"B8E2EE", textoBarra:"16394C", historial:"EFF9FD",
+    panel:"D9EFF8", cooldown:"23627B", afk:"335986", boton:"CFEAF6", hover:"ADD9EB",
+    logo:"23627B", luzOn:"335986", luzAccion:"23627B", luzOff:"DBF1F8", btnTexto:"224458",
+    histColor1:"224458", histColor2:"23627B", histColor3:"335986"})
+temas.Push({nombre:"Malva",
+    fondo:"F5EEF7", texto:"402C48", barra:"EADDF0", textoBarra:"402C48", historial:"F5EEF7",
+    panel:"EDDEF1", cooldown:"774580", afk:"584168", boton:"EDDEF1", hover:"E1C9E9",
+    logo:"774580", luzOn:"774580", luzAccion:"584168", luzOff:"EDDEF1", btnTexto:"402C48",
+    histColor1:"402C48", histColor2:"774580", histColor3:"584168"})
+temas.Push({nombre:"Nácar",
+    fondo:"FCF0E7", texto:"422C2E", barra:"F2DCD2", textoBarra:"422C2E", historial:"FCF0E7",
+    panel:"F4E0D6", cooldown:"854E51", afk:"6F4942", boton:"F4E0D6", hover:"EBCFC1",
+    logo:"854E51", luzOn:"854E51", luzAccion:"6F4942", luzOff:"F4E0D6", btnTexto:"422C2E",
+    histColor1:"422C2E", histColor2:"854E51", histColor3:"6F4942"})
+; Orden visual del selector. El catálogo conserva sus índices guardados.
+temas.Push({nombre:"Sal Marina",fondo:"F2F9F8",texto:"234950",barra:"D2EBE9",textoBarra:"234950",historial:"F2F9F8",panel:"DFF1EF",cooldown:"4E8B94",afk:"234950",boton:"DFF1EF",hover:"BCD9D9",logo:"4E8B94",luzOn:"4E8B94",luzAccion:"DFF8EF",luzOff:"F2F9F8",btnTexto:"234950",histColor1:"234950",histColor2:"4E8B94",histColor3:"8BD1C9"})
+temas.Push({nombre:"Alba",fondo:"FFF6E7",texto:"623D38",barra:"F5DDC5",textoBarra:"623D38",historial:"FFF6E7",panel:"F9E8D3",cooldown:"AE5C4F",afk:"623D38",boton:"F9E8D3",hover:"E7C6B3",logo:"AE5C4F",luzOn:"AE5C4F",luzAccion:"FFCF8B",luzOff:"FFF6E7",btnTexto:"623D38",histColor1:"623D38",histColor2:"AE5C4F",histColor3:"E69868"})
+temas.Push({nombre:"Caliza",fondo:"F0EEE8",texto:"453E38",barra:"DBD4C4",textoBarra:"453E38",historial:"F0EEE8",panel:"E4DFD3",cooldown:"827367",afk:"453E38",boton:"E4DFD3",hover:"CCC5B9",logo:"827367",luzOn:"827367",luzAccion:"E2D6C1",luzOff:"F0EEE8",btnTexto:"453E38",histColor1:"453E38",histColor2:"827367",histColor3:"B1A296"})
+temas.Push({nombre:"Nenúfar",fondo:"E7F3E2",texto:"324F40",barra:"CBDCCF",textoBarra:"324F40",historial:"E7F3E2",panel:"D7E6D7",cooldown:"43826D",afk:"324F40",boton:"D7E6D7",hover:"B3CEBE",logo:"43826D",luzOn:"43826D",luzAccion:"C3758E",luzOff:"E7F3E2",btnTexto:"324F40",histColor1:"324F40",histColor2:"43826D",histColor3:"87B37C"})
+temas.Push({nombre:"Pizarra",fondo:"536471",texto:"F1F7F9",barra:"354857",textoBarra:"F1F7F9",historial:"536471",panel:"3A4D5C",cooldown:"C0D4D9",afk:"F1F7F9",boton:"3A4D5C",hover:"5A6D7A",logo:"C0D4D9",luzOn:"C0D4D9",luzAccion:"C0D4D9",luzOff:"536471",btnTexto:"F1F7F9",histColor1:"F1F7F9",histColor2:"C0D4D9",histColor3:"8098A5"})
+temas.Push({nombre:"Cobre Verde",fondo:"364342",texto:"EDF7E8",barra:"25322F",textoBarra:"EDF7E8",historial:"364342",panel:"283532",cooldown:"CC8F60",afk:"EDF7E8",boton:"283532",hover:"4F4B3D",logo:"CC8F60",luzOn:"CC8F60",luzAccion:"CC8F60",luzOff:"364342",btnTexto:"EDF7E8",histColor1:"EDF7E8",histColor2:"CC8F60",histColor3:"76BA9B"})
+temas.Push({nombre:"Siroco",fondo:"624039",texto:"FFF1DA",barra:"492820",textoBarra:"FFF1DA",historial:"624039",panel:"4E2C24",cooldown:"EEB982",afk:"FFF1DA",boton:"4E2C24",hover:"744E3B",logo:"EEB982",luzOn:"EEB982",luzAccion:"EEB982",luzOff:"624039",btnTexto:"FFF1DA",histColor1:"FFF1DA",histColor2:"EEB982",histColor3:"CE794E"})
+temas.Push({nombre:"Tinta Azul",fondo:"101B2D",texto:"E8F0FF",barra:"293B65",textoBarra:"E8F0FF",historial:"101B2D",panel:"24355B",cooldown:"A7C0EB",afk:"E8F0FF",boton:"24355B",hover:"43567E",logo:"A7C0EB",luzOn:"A7C0EB",luzAccion:"A7C0EB",luzOff:"101B2D",btnTexto:"E8F0FF",histColor1:"E8F0FF",histColor2:"A7C0EB",histColor3:"6F84BC"})
+temas.Push({nombre:"Ascua",fondo:"210C11",texto:"FFE9D8",barra:"4B2029",textoBarra:"FFE9D8",historial:"210C11",panel:"431C25",cooldown:"F47B44",afk:"FFE9D8",boton:"431C25",hover:"6D332C",logo:"F47B44",luzOn:"F47B44",luzAccion:"F47B44",luzOff:"210C11",btnTexto:"FFE9D8",histColor1:"FFE9D8",histColor2:"F47B44",histColor3:"C6493F"})
+temas.Push({nombre:"Obsidiana",fondo:"15151C",texto:"EFEFF8",barra:"2B2C39",textoBarra:"EFEFF8",historial:"15151C",panel:"272834",cooldown:"91ACCC",afk:"EFEFF8",boton:"272834",hover:"404858",logo:"91ACCC",luzOn:"91ACCC",luzAccion:"91ACCC",luzOff:"15151C",btnTexto:"EFEFF8",histColor1:"EFEFF8",histColor2:"91ACCC",histColor3:"4C6687"})
+temas.Push({nombre:"Sol Negro",secreto:true,unlock:"solNegro",fondo:"160A12",texto:"FFEFDD",barra:"531C27",textoBarra:"FFE0B6",historial:"12080F",panel:"2D131D",cooldown:"FFA662",afk:"F9D29A",boton:"391823",hover:"612F36",logo:"FFA662",luzOn:"F9D29A",luzAccion:"FFA662",luzOff:"2A1019",btnTexto:"FFEFDD",histColor1:"FFEFDD",histColor2:"FFA662",histColor3:"F9D29A"})
+temas.Push({nombre:"Leviatán",secreto:true,unlock:"leviatan",fondo:"041923",texto:"DDFFF8",barra:"104552",textoBarra:"D4FFF7",historial:"03151D",panel:"0C2A38",cooldown:"75F1D2",afk:"83CDFF",boton:"103343",hover:"165465",logo:"75F1D2",luzOn:"83CDFF",luzAccion:"75F1D2",luzOff:"082833",btnTexto:"DDFFF8",histColor1:"DDFFF8",histColor2:"75F1D2",histColor3:"83CDFF"})
+temas.Push({nombre:"Estrella Rota",secreto:true,unlock:"estrellaRota",fondo:"160F2C",texto:"F8ECFF",barra:"442969",textoBarra:"FFEBFF",historial:"120D25",panel:"2A1A44",cooldown:"FFA4DA",afk:"C5ACFF",boton:"342050",hover:"543475",logo:"FFA4DA",luzOn:"C5ACFF",luzAccion:"FFA4DA",luzOff:"251840",btnTexto:"F8ECFF",histColor1:"F8ECFF",histColor2:"FFA4DA",histColor3:"C5ACFF"})
+temas.Push({nombre:"Plantas vs Zombis",secreto:true,unlock:"plantasZombis",fondo:"13271E",texto:"EDF6D5",barra:"325337",textoBarra:"F9FFDB",historial:"102119",panel:"1E3B27",boton:"24452B",hover:"3C6038",logo:"FFD367",btnTexto:"EDF6D5",cooldown:"FFD367",afk:"A8D877",luzOn:"A8D877",luzAccion:"FFD367",luzOff:"1D3626",histColor1:"EDF6D5",histColor2:"FFD367",histColor3:"A8D877"})
+temas.Push({nombre:"TikTok",secreto:true,unlock:"tiktok",fondo:"090B13",texto:"F4F4F9",barra:"202439",textoBarra:"C5FEFC",historial:"080910",panel:"181927",boton:"202032",hover:"37354C",logo:"31E7EB",btnTexto:"F4F4F9",cooldown:"31E7EB",afk:"FF7393",luzOn:"FF7393",luzAccion:"31E7EB",luzOff:"111320",histColor1:"F4F4F9",histColor2:"31E7EB",histColor3:"FF7393"})
+; Solo presentación. Públicos, secretos por color y Personalizado al final.
+
+global optHoverBreath := false, temaPanel := 0
 global gdipInited := false, temaPremiumActivo := true, temaEnTransicion := false, logoTemaOrigen := 0, logoTemaDestino := 0, logoFundidoT := 0
 global hoverActual := "", faseEspectro := .21, barraGradPhase := 0, colorBarra := "241B3B", colorTextoBarra := "FFF5DB", barraExtraBrillo := 0, colorBarraOverride := ""
 global barraSubclassCbH := 0, barraSubclassCbM := 0, barraMini := "", activo := false, optShimmerBarra := false
@@ -88,26 +321,108 @@ dcPrueba := DllCall("GetDC","Ptr",0,"Ptr")
 muestra := DllCall("CreateCompatibleDC","Ptr",dcPrueba,"Ptr")
 mapaPrueba := DllCall("CreateCompatibleBitmap","Ptr",dcPrueba,"Int",460,"Int",60,"Ptr")
 anteriorPrueba := DllCall("SelectObject","Ptr",muestra,"Ptr",mapaPrueba,"Ptr")
-muestrasRGB := Map()
-for ancho in [270,405] {
-    escala := ancho / 270
-    for fase in [0,.5, .82] {
-        faseEspectro := fase
-        DibujarBarraGradiente(muestra, ancho, Round(25*escala), colorBarra, colorTextoBarra,"Historial MacroSmart",0,0)
-        izquierda := PruebaPixel(muestra,Round(6*escala)+1, Round(3*escala)+1)
-        derecha := PruebaPixel(muestra,Round(242*escala)+1, Round(3*escala)+1)
-        muestrasRGB[izquierda] := 1
-        for boton in [btnTutorial, btnParches] {
-            pos := boton = btnTutorial ? 6 : 242
-            rc := Buffer(16)
-            NumPut("Int",Round(pos*escala),"Int",Round(3*escala),"Int",Round((pos+22)*escala),"Int",Round(22*escala),rc)
-            DibujarBarraGradiente(muestra, ancho, Round(25*escala), colorBarra, colorTextoBarra,boton.Text,0,0,boton.Hwnd,rc)
-            if (PruebaPixel(muestra,1,1) != (pos=6 ? izquierda : derecha))
-                throw Error("Fondo distinto en un botón")
+; Validar el rectángulo completo de cada botón contra la barra compartida.
+ControlarRecorte(cab, boton, destino) {
+    rc := boton.rect
+    x := NumGet(rc,0,"Int"), y := NumGet(rc,4,"Int")
+    w := NumGet(rc,8,"Int")-x, h := NumGet(rc,12,"Int")-y
+    DllCall("PatBlt","Ptr",destino,"Int",0,"Int",0,"Int",w,"Int",h,"UInt",0xFF0062)
+    DllCall("SendMessageW","Ptr",boton.hwnd,"UInt",0x318,"Ptr",destino,"Ptr",4)
+    if (w<=0 || h<=0)
+        throw Error("Tamaño del botón")
+    for p in [[0,0],[1,h//2],[w//2,1],[w//2,h//2],[w-1,h-1],[w-2,h//2],[w//2,h-1]] {
+        if (PruebaPixel(cab.lienzo.hdc,x+p[1],y+p[2]) != PruebaPixel(destino,p[1],p[2]))
+            throw Error("Recorte discontinuo en " p[1] ", " p[2])
+    }
+}
+cab := BarraIluminada.vivas[barraHistorial.Hwnd]
+Comprobar(cab.mandos.Length=2,"ambos botones usan la misma imagen")
+optShimmerBarra := true
+optHoverBreath := true
+totalPruebas := 0
+for escala in [1,1.25,1.5,2] {
+    barraHistorial.Move(0,0,Round(270*escala),Round(25*escala))
+    btnTutorial.Move(Round(6*escala),Round(3*escala),Round(22*escala),Round(19*escala))
+    btnParches.Move(Round(242*escala),Round(3*escala),Round(22*escala),Round(19*escala))
+    for tema in temas {
+        colorBarra := tema.barra, colorTextoBarra := tema.textoBarra
+        temaPremiumActivo := InStr(tema.nombre,"P R E M I U M") != 0
+        faseEspectro := .25
+        for paso in [0,.224,.5,.776,.999] {
+            barraGradPhase := paso
+            BarraIluminada.puntero := paso=.224 ? btnTutorial.Hwnd : (paso=.776 ? btnParches.Hwnd : 0)
+            cab.Hover(190,1000)
+            cab.Invalidar()
+            if !cab.Preparar()
+                throw Error("Sin lienzo")
+            for boton in cab.mandos
+                ControlarRecorte(cab,boton,muestra)
+            totalPruebas += 2
         }
     }
 }
-Comprobar(muestrasRGB.Count>=3,"continuidad del degradado en los dos botones al 100 y 150 por ciento")
+Comprobar(totalPruebas=4200, "4200 recortes con los 105 temas al 100, 125, 150 y 200 por ciento")
+temaPremiumActivo := false
+colorBarra := "1C3348", colorTextoBarra := "E8EDFC"
+optHoverBreath := false
+optShimmerBarra := false
+barraGradPhase := 0
+cab.Invalidar()
+cab.Preparar()
+basePixel := PruebaPixel(cab.lienzo.hdc,85,12)
+barraGradPhase := .3
+cab.Invalidar()
+cab.Preparar()
+Comprobar(basePixel=PruebaPixel(cab.lienzo.hdc,85,12),"sin brillo residual al desactivar")
+optShimmerBarra := true
+cab.Invalidar()
+cab.Preparar()
+Comprobar(basePixel!=PruebaPixel(cab.lienzo.hdc,85,12),"barrido visible al activar")
+BarraIluminada.puntero := btnTutorial.Hwnd
+cab.Hover(60,0)
+Comprobar(cab.mandos[1].luz>0 && cab.mandos[1].luz<1 && cab.mandos[2].luz=0,"entrada gradual independiente")
+cab.Hover(100,0)
+BarraIluminada.puntero := 0
+cab.Hover(100,0)
+Comprobar(cab.mandos[1].luz>0 && cab.mandos[1].luz<1,"salida gradual")
+cab.Hover(100,0)
+Comprobar(!cab.mandos[1].luz,"sin luz fija al retirar el ratón")
+temaEnTransicion := true
+logoTemaOrigen := {nombre:"Noche"}, logoTemaDestino := {nombre:"♦ P R E M I U M ♦"}
+Loop 31 {
+    logoFundidoT := (A_Index-1)/30
+    faseEspectro := A_Index/32
+    RepintarBarras()
+    cab.Preparar()
+    for boton in cab.mandos
+        ControlarRecorte(cab,boton,muestra)
+}
+temaEnTransicion := false
+Comprobar(true,"31 fotogramas de transición a Premium")
+nInicial := BarraIluminada.vivas.Count
+procesogdi := DllCall("GetCurrentProcess","Ptr")
+gdiInicio := DllCall("GetGuiResources","Ptr",procesogdi,"UInt",0)
+Loop 40 {
+    panelTmp := Gui("-Caption +ToolWindow")
+    tituloTmp := panelTmp.Add("Text","x0 y0 w264 h28 Center","Temas")
+    azarTmp := panelTmp.Add("Text","x8 y5 w39 h18 +0x201","Azar")
+    filtroTmp := panelTmp.Add("Text","x209 y5 w47 h18 +0x201","Todos")
+    temaPanel := {paleta:temas[A_Index]}
+    BarraIluminada.Instalar(tituloTmp, "temas", azarTmp, filtroTmp)
+    panelTmp.Show("w264 h60 Hide")
+    cicloTmp := BarraIluminada.vivas[tituloTmp.Hwnd]
+    cicloTmp.Preparar()
+    for boton in cicloTmp.mandos
+        ControlarRecorte(cicloTmp,boton,muestra)
+    filtroTmp.Text := "Fav."
+    cicloTmp.Preparar()
+    panelTmp.Destroy()
+    cicloTmp := 0
+    if BarraIluminada.vivas.Count != nInicial
+        throw Error("Barra no liberada")
+}
+gdiFin := DllCall("GetGuiResources","Ptr",procesogdi,"UInt",0)
+Comprobar(gdiFin-gdiInicio<10,"40 aperturas de Temas, variación GDI " (gdiFin-gdiInicio))
 DllCall("SelectObject","Ptr",muestra,"Ptr",anteriorPrueba)
 DllCall("DeleteObject","Ptr",mapaPrueba)
 DllCall("DeleteDC","Ptr",muestra)
@@ -354,8 +669,7 @@ PesoRGBBarra() {
     return temaPremiumActivo ? 1 : 0
 }
 
-; Las tres ventanas usan el mismo ancho, origen y fase. Los dos botones
-; toman su recorte del degradado completo, también con escalado de pantalla.
+; Dos gradientes sincronizados para el fondo y el filo de Premium.
 FondoBarraPremium(g, w, h, fuerza) {
     global faseEspectro
     static base := ["A72A61","985022","217650","107489","37459E","812FA3"]
@@ -374,249 +688,324 @@ FondoBarraPremium(g, w, h, fuerza) {
     }
 }
 
-IconoBarraHistorial(dc, boton, texto, rc, color) {
-    global hoverActual
-    fuente := DllCall("SendMessageW", "Ptr", boton, "UInt", 0x31, "Ptr", 0, "Ptr", 0, "Ptr")
+; El reflejo se extiende por toda la cabecera, también bajo los botones.
+ReflejoBarra(g, ancho, alto, centro, tramo, rgb, alfa, sesgo := .42) {
+    static posiciones := [0, .12, .26, .38, .46, .5, .54, .62, .74, .88, 1]
+    static intensidades := [0, .025, .14, .43, .76, 1, .76, .43, .14, .025, 0]
+    static paradas := Buffer(44), tonos := Buffer(44)
+    if (alfa < 1 || tramo < 1)
+        return
+    margen := (tramo + alto * sesgo) / 2
+    izq := Max(0, Floor(centro - margen)), der := Min(ancho, Ceil(centro + margen))
+    if (der <= izq)
+        return
+    desde := Buffer(8), hasta := Buffer(8)
+    x := centro - tramo/2, dx := tramo / (1 + sesgo*sesgo)
+    NumPut("Float", x, "Float", alto/2, desde)
+    NumPut("Float", x+dx, "Float", alto/2+dx*sesgo, hasta)
+    for i, t in posiciones {
+        NumPut("Float", t, paradas, (i-1)*4)
+        NumPut("UInt", (Round(alfa*intensidades[i]) << 24) | rgb, tonos, (i-1)*4)
+    }
+    brocha := 0
+    if DllCall("gdiplus\GdipCreateLineBrush", "Ptr", desde, "Ptr", hasta, "UInt", rgb, "UInt", rgb, "Int", 3, "Ptr*", &brocha)
+        return
+    try {
+        if !DllCall("gdiplus\GdipSetLinePresetBlend", "Ptr", brocha, "Ptr", tonos, "Ptr", paradas, "Int", posiciones.Length)
+            DllCall("gdiplus\GdipFillRectangleI", "Ptr", g, "Ptr", brocha, "Int", izq, "Int", 0, "Int", der-izq, "Int", alto)
+    } finally {
+        DllCall("gdiplus\GdipDeleteBrush", "Ptr", brocha)
+    }
+}
+
+DibujarBarraGradiente(dc, w, h, fondo, tinta, fase, brillo, peso, mandos, animada) {
+    global gdipInited
+    luminoso := LuminanciaHex(fondo) > 160
+    if brillo > 0
+        fondo := LerpHex(fondo, "FFFFFF", Min(luminoso ? .26 : .16, brillo/290))
+    g := 0
+    if (!gdipInited || DllCall("gdiplus\GdipCreateFromHDC", "Ptr", dc, "Ptr*", &g)) {
+        rc := Buffer(16, 0)
+        NumPut("Int", w, "Int", h, rc, 8)
+        DllCall("SetDCBrushColor", "Ptr", dc, "UInt", HexToBGR(fondo))
+        DllCall("FillRect", "Ptr", dc, "Ptr", rc, "Ptr", DllCall("GetStockObject", "Int", 18, "Ptr"))
+        return
+    }
+    try {
+        DllCall("gdiplus\GdipGraphicsClear", "Ptr", g, "UInt", 0xFF000000 | Integer("0x" fondo))
+        if (peso < 1) {
+            borde := 0
+            if !DllCall("gdiplus\GdipCreateSolidFill", "UInt", 0x35000000, "Ptr*", &borde) {
+                DllCall("gdiplus\GdipFillRectangleI", "Ptr", g, "Ptr", borde, "Int", 0, "Int", h-1, "Int", w, "Int", 1)
+                DllCall("gdiplus\GdipDeleteBrush", "Ptr", borde)
+            }
+        }
+        if (peso > 0)
+            FondoBarraPremium(g, w, h, peso)
+        if animada {
+            tramo := Max(h*3.1, w*.62)
+            recorrido := w + tramo + h*.42
+            centro := (w-recorrido)/2 + recorrido*fase
+            color := Integer("0x" LerpHex(fondo, "FFFFFF", .84 + .16*peso))
+            ReflejoBarra(g, w, h, centro, tramo, color, (luminoso ? 100 : 48) * (1-.32*peso))
+        }
+        if (animada && BarraIluminada.destello >= 0) {
+            centro := (w + h*4) * BarraIluminada.destello - h*2
+            ReflejoBarra(g, w, h, centro, h*3.4, 0xFFFFFF, 62)
+        }
+        for item in mandos {
+            if (item.luz <= 0)
+                continue
+            rc := item.rect
+            x := (NumGet(rc, 0, "Int") + NumGet(rc, 8, "Int")) / 2
+            ReflejoBarra(g, w, h, x, h*3.5, Integer("0x" tinta), 33*item.luz, 0)
+        }
+    } finally {
+        DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
+    }
+}
+
+; Texto e iconos en el mismo lienzo, con la fuente real de cada control.
+RotuloBarra(dc, hwnd, rc, tinta, peso, esTitulo, luz := 0) {
+    global faseEspectro
+    len := DllCall("GetWindowTextLengthW", "Ptr", hwnd, "Int")
+    if !len
+        return
+    buf := Buffer((len+1)*2, 0)
+    DllCall("GetWindowTextW", "Ptr", hwnd, "Ptr", buf, "Int", len+1)
+    texto := StrGet(buf)
+    fuente := DllCall("SendMessageW", "Ptr", hwnd, "UInt", 0x31, "Ptr", 0, "Ptr", 0, "Ptr")
     vieja := fuente ? DllCall("SelectObject", "Ptr", dc, "Ptr", fuente, "Ptr") : 0
     DllCall("SetBkMode", "Ptr", dc, "Int", 1)
-    activo := IsObject(hoverActual) && hoverActual.Hwnd = boton
     try {
-        DllCall("OffsetRect", "Ptr", rc, "Int", 0, "Int", 1)
-        DllCall("SetTextColor", "Ptr", dc, "UInt", 0x281306)
-        DllCall("DrawTextW", "Ptr", dc, "Str", texto, "Int", -1, "Ptr", rc, "UInt", 0x25)
-        DllCall("OffsetRect", "Ptr", rc, "Int", 0, "Int", -1)
-        DllCall("SetTextColor", "Ptr", dc, "UInt", activo ? 0xFFFFFF : HexToBGR(color))
-        DllCall("DrawTextW", "Ptr", dc, "Str", texto, "Int", -1, "Ptr", rc, "UInt", 0x25)
+        if (esTitulo && peso > 0) {
+            sz := Buffer(8)
+            DllCall("GetTextExtentPoint32W", "Ptr", dc, "Str", texto, "Int", len, "Ptr", sz)
+            x := (NumGet(rc, 8, "Int") - NumGet(sz, 0, "Int")) // 2
+            y := (NumGet(rc, 12, "Int") - NumGet(sz, 4, "Int")) // 2
+            for i, letra in StrSplit(texto) {
+                matiz := Mod((1-faseEspectro)*360 + (i-1)*22, 360)
+                color := LerpHex(tinta, HSVaHex(matiz, .19, 1), peso)
+                DllCall("SetTextColor", "Ptr", dc, "UInt", HexToBGR(color))
+                DllCall("TextOutW", "Ptr", dc, "Int", x, "Int", y, "Str", letra, "Int", StrLen(letra))
+                DllCall("GetTextExtentPoint32W", "Ptr", dc, "Str", letra, "Int", StrLen(letra), "Ptr", sz)
+                x += NumGet(sz, 0, "Int")
+            }
+            return
+        }
+        if !esTitulo {
+            tinta := LerpHex(tinta, "FAFCFF", peso)
+            clara := LuminanciaHex(tinta) > 140
+            tinta := LerpHex(tinta, clara ? "FFFFFF" : "071020", luz)
+            rcTexto := Buffer(16)
+            DllCall("CopyRect", "Ptr", rcTexto, "Ptr", rc)
+            alza := Round(luz*(NumGet(rc,12,"Int")-NumGet(rc,4,"Int"))/19)
+            DllCall("OffsetRect", "Ptr", rcTexto, "Int", 0, "Int", -alza)
+            rc := rcTexto
+            if (clara && peso > 0) {
+                DllCall("OffsetRect", "Ptr", rc, "Int", 0, "Int", 1)
+                DllCall("SetTextColor", "Ptr", dc, "UInt", 0x281306)
+                DllCall("DrawTextW", "Ptr", dc, "Str", texto, "Int", -1, "Ptr", rc, "UInt", 0x825)
+                DllCall("OffsetRect", "Ptr", rc, "Int", 0, "Int", -1)
+            }
+        }
+        DllCall("SetTextColor", "Ptr", dc, "UInt", HexToBGR(tinta))
+        DllCall("DrawTextW", "Ptr", dc, "Str", texto, "Int", -1, "Ptr", rc, "UInt", 0x825)
     } finally {
         if vieja
             DllCall("SelectObject", "Ptr", dc, "Ptr", vieja)
     }
 }
 
-DibujarBarraGradiente(hdc, w, h, hexBase, hexTexto, texto, phase, brillo, boton := 0, recorte := 0) {
-    global gdipInited, faseEspectro
-    peso := PesoRGBBarra()
-    memDC := DllCall("CreateCompatibleDC", "Ptr", hdc, "Ptr")
-    hbm   := DllCall("CreateCompatibleBitmap", "Ptr", hdc, "Int", w, "Int", h, "Ptr")
-    oldBmp := DllCall("SelectObject", "Ptr", memDC, "Ptr", hbm, "Ptr")
+; Cada barra tiene un único lienzo. Los botones copian su zona del mismo
+; fotograma, independientemente del orden de WM_PAINT o de la escala DPI.
+class BarraIluminada {
+    static vivas := Map()
+    static puntero := 0
+    static inicioDestello := -1
+    static destello := -1
+    static callback := 0
 
-    ; Color base + brillo aditivo (clamp)
-    rB := Max(0, Min(255, Integer("0x" SubStr(hexBase, 1, 2)) + brillo))
-    gB := Max(0, Min(255, Integer("0x" SubStr(hexBase, 3, 2)) + brillo))
-    bB := Max(0, Min(255, Integer("0x" SubStr(hexBase, 5, 2)) + brillo))
+    static Instalar(ctrl, tipo, botones*) {
+        if !IsObject(ctrl) || this.vivas.Has(ctrl.Hwnd)
+            return
+        if !this.callback
+            this.callback := CallbackCreate(BarraSubclassProc, "F", 6)
+        cab := BarraIluminada(ctrl.Hwnd, tipo)
+        this.vivas[cab.hwnd] := cab
+        if !DllCall("Comctl32.dll\SetWindowSubclass", "Ptr", cab.hwnd, "Ptr", this.callback, "Ptr", 10, "Ptr", cab.hwnd) {
+            this.vivas.Delete(cab.hwnd)
+            return
+        }
+        for boton in botones {
+            if DllCall("Comctl32.dll\SetWindowSubclass", "Ptr", boton.Hwnd, "Ptr", this.callback, "Ptr", 11, "Ptr", cab.hwnd)
+                cab.mandos.Push({hwnd:boton.Hwnd, rect:Buffer(16, 0), t:0.0, luz:0.0})
+        }
+        cab.Invalidar()
+    }
 
-    if (gdipInited) {
-        g := 0
-        DllCall("gdiplus\GdipCreateFromHDC", "Ptr", memDC, "Ptr*", &g)
-        if (g) {
-            DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", g, "Int", 4)
-            DllCall("gdiplus\GdipSetTextRenderingHint", "Ptr", g, "Int", 4)
+    __New(hwnd, tipo) {
+        this.hwnd := hwnd
+        this.tipo := tipo
+        this.mandos := []
+        this.sucia := true
+        this.lienzo := 0
+    }
 
-            if (peso >= 1) {
-                FondoBarraPremium(g, w, h, 1)
-                DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
-            } else {
-                ; Fondo base
-                cBaseArgb := 0xFF000000 | (rB << 16) | (gB << 8) | bB
-                brushBase := 0
-                DllCall("gdiplus\GdipCreateSolidFill", "UInt", cBaseArgb, "Ptr*", &brushBase)
-                DllCall("gdiplus\GdipFillRectangle", "Ptr", g, "Ptr", brushBase, "Float", 0, "Float", 0, "Float", w, "Float", h)
-                DllCall("gdiplus\GdipDeleteBrush", "Ptr", brushBase)
+    Invalidar() {
+        this.sucia := true
+        DllCall("InvalidateRect", "Ptr", this.hwnd, "Ptr", 0, "Int", 0)
+        for item in this.mandos
+            DllCall("InvalidateRect", "Ptr", item.hwnd, "Ptr", 0, "Int", 0)
+    }
 
-                ; Bandas de brillo (3 fases desplazadas) — gauss columna a columna.
-                ; Color de la banda: el propio color de la barra aclarado hacia blanco
-                ; (antes blanco puro fijo — chocaba como un tajo ajeno en temas oscuros).
-                brilloHex := AclararHex(hexBase, 0.7)
-                rBr := Integer("0x" SubStr(brilloHex, 1, 2))
-                gBr := Integer("0x" SubStr(brilloHex, 3, 2))
-                bBr := Integer("0x" SubStr(brilloHex, 5, 2))
-                rgbBrillo := (rBr << 16) | (gBr << 8) | bBr
-                bandaW := w * 0.40
-                cols := 26
-                colW := bandaW / cols
-                Loop 3 {
-                    i := A_Index - 1
-                    offset := Mod(phase + i * 0.33, 1.0)
-                    cx := (offset * (w + bandaW)) - bandaW / 2
-                    Loop cols {
-                        j := A_Index - 1
-                        tCol := j / cols
-                        d := (tCol - 0.5) * 2
-                        gauss := Exp(-d * d * 4)
-                        alpha := Round(gauss * 50)
-                        if (alpha > 255)
-                            alpha := 255
-                        if (alpha < 4)
-                            continue
-                        argbHi := (alpha << 24) | rgbBrillo
-                        brushHi := 0
-                        DllCall("gdiplus\GdipCreateSolidFill", "UInt", argbHi, "Ptr*", &brushHi)
-                        xRect := cx + j * colW
-                        DllCall("gdiplus\GdipFillRectangle", "Ptr", g, "Ptr", brushHi, "Float", xRect, "Float", 0, "Float", colW + 1, "Float", h)
-                        DllCall("gdiplus\GdipDeleteBrush", "Ptr", brushHi)
-                    }
-                }
-
-                ; Línea inferior fina más oscura para dar grosor
-                rD := Round(rB * 0.55)
-                gD := Round(gB * 0.55)
-                bD := Round(bB * 0.55)
-                argbD := 0x80000000 | (rD << 16) | (gD << 8) | bD
-                brushD := 0
-                DllCall("gdiplus\GdipCreateSolidFill", "UInt", argbD, "Ptr*", &brushD)
-                DllCall("gdiplus\GdipFillRectangle", "Ptr", g, "Ptr", brushD, "Float", 0, "Float", h - 2, "Float", w, "Float", 2)
-                DllCall("gdiplus\GdipDeleteBrush", "Ptr", brushD)
-                if (peso > 0)
-                    FondoBarraPremium(g, w, h, peso)
-
-                DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
+    Hover(dt, ahora) {
+        global optHoverBreath
+        cambio := false
+        for item in this.mandos {
+            entra := BarraIluminada.puntero = item.hwnd
+            item.t := Max(0, Min(1, item.t + dt * (entra ? 1/135 : -1/185)))
+            intensidad := item.t * item.t * (3 - 2*item.t)
+            if (intensidad && optHoverBreath)
+                intensidad *= .88 + .12*Sin(ahora/420)
+            if (item.luz != intensidad) {
+                item.luz := intensidad
+                cambio := true
             }
         }
-    } else {
-        ; Fallback GDI puro si Gdip no inicializado
-        brushBg := DllCall("CreateSolidBrush", "UInt", (bB << 16) | (gB << 8) | rB, "Ptr")
-        rcBg := Buffer(16, 0)
-        NumPut("Int", 0, rcBg, 0), NumPut("Int", 0, rcBg, 4), NumPut("Int", w, rcBg, 8), NumPut("Int", h, rcBg, 12)
-        DllCall("FillRect", "Ptr", memDC, "Ptr", rcBg, "Ptr", brushBg)
-        DllCall("DeleteObject", "Ptr", brushBg)
+        return cambio
     }
 
-    ; Texto centrado (GDI)
-    if boton {
-        IconoBarraHistorial(memDC, boton, texto, recorte, LerpHex(hexTexto, "FAFCFF", peso))
-    } else if (texto != "") {
-        fontH := (h >= 24) ? -16 : -14
-        hFont := DllCall("CreateFont", "Int", fontH, "Int", 0, "Int", 0, "Int", 0,
-            "Int", 700, "UInt", 0, "UInt", 0, "UInt", 0, "UInt", 1,
-            "UInt", 0, "UInt", 0, "UInt", 4, "UInt", 0, "Str", "Segoe UI Semibold", "Ptr")
-        oldFont := DllCall("SelectObject", "Ptr", memDC, "Ptr", hFont, "Ptr")
-        DllCall("SetBkMode", "Ptr", memDC, "Int", 1)
-        rTxt := Integer("0x" SubStr(hexTexto, 1, 2))
-        gTxt := Integer("0x" SubStr(hexTexto, 3, 2))
-        bTxt := Integer("0x" SubStr(hexTexto, 5, 2))
-        sz := Buffer(8, 0)
-        DllCall("GetTextExtentPoint32", "Ptr", memDC, "Str", texto, "Int", StrLen(texto), "Ptr", sz)
-        txtW := NumGet(sz, 0, "Int")
-        txtH := NumGet(sz, 4, "Int")
-        xTxt := (w - txtW) // 2
-        yTxt := (h - txtH) // 2
-
-        if (peso > 0) {
-            ; ── Texto letra por letra con colores del arcoíris cambiantes ──
-            xCur := xTxt
-            chars := StrSplit(texto)
-            for i, ch in chars {
-                hueChar := Mod((1 - faseEspectro) * 360 + (i - 1) * 22, 360)
-                cHex := LerpHex(hexTexto, HSVaHex(hueChar, 0.19, 1.0), peso)
-                rPi := Integer("0x" SubStr(cHex, 1, 2))
-                gPi := Integer("0x" SubStr(cHex, 3, 2))
-                bPi := Integer("0x" SubStr(cHex, 5, 2))
-                DllCall("SetTextColor", "Ptr", memDC, "UInt", (bPi << 16) | (gPi << 8) | rPi)
-                DllCall("TextOut", "Ptr", memDC, "Int", xCur, "Int", yTxt, "Str", ch, "Int", StrLen(ch))
-                szCh := Buffer(8, 0)
-                DllCall("GetTextExtentPoint32", "Ptr", memDC, "Str", ch, "Int", StrLen(ch), "Ptr", szCh)
-                xCur += NumGet(szCh, 0, "Int")
-            }
-        } else {
-            DllCall("SetTextColor", "Ptr", memDC, "UInt", (bTxt << 16) | (gTxt << 8) | rTxt)
-            DllCall("TextOut", "Ptr", memDC, "Int", xTxt, "Int", yTxt, "Str", texto, "Int", StrLen(texto))
+    Preparar() {
+        global colorBarraOverride, colorBarra, colorTextoBarra, barraGradPhase, barraExtraBrillo
+        global optShimmerBarra, temaPanel, gdipInited
+        rc := Buffer(16, 0)
+        if !DllCall("GetClientRect", "Ptr", this.hwnd, "Ptr", rc)
+            return false
+        w := NumGet(rc, 8, "Int"), h := NumGet(rc, 12, "Int")
+        if (w <= 0 || h <= 0)
+            return false
+        if (!this.lienzo || this.lienzo.w != w || this.lienzo.h != h) {
+            nuevo := LienzoOverlay(w, h, false)
+            if (!nuevo.hdc || !nuevo.anterior)
+                return false
+            this.lienzo := nuevo
+            this.sucia := true
         }
-        DllCall("SelectObject", "Ptr", memDC, "Ptr", oldFont)
-        DllCall("DeleteObject", "Ptr", hFont)
+        if !this.sucia
+            return true
+        propia := this.tipo = "temas" && IsObject(temaPanel) && temaPanel.HasProp("paleta")
+        principal := this.tipo != "temas" && this.tipo != "panel"
+        fondo := propia ? temaPanel.paleta.barra : (principal && colorBarraOverride != "" ? colorBarraOverride : colorBarra)
+        tinta := propia ? temaPanel.paleta.textoBarra : colorTextoBarra
+        peso := principal && gdipInited ? PesoRGBBarra() : 0
+        dc := this.lienzo.hdc
+        for item in this.mandos {
+            DllCall("GetClientRect", "Ptr", item.hwnd, "Ptr", item.rect)
+            DllCall("MapWindowPoints", "Ptr", item.hwnd, "Ptr", this.hwnd, "Ptr", item.rect, "UInt", 2)
+        }
+        DibujarBarraGradiente(dc, w, h, fondo, tinta, barraGradPhase, principal ? barraExtraBrillo : 0, peso, this.mandos, optShimmerBarra)
+        RotuloBarra(dc, this.hwnd, rc, tinta, peso, true)
+        for item in this.mandos
+            RotuloBarra(dc, item.hwnd, item.rect, tinta, peso, false, item.luz)
+        this.sucia := false
+        return true
     }
 
-    ox := 0, oy := 0
-    if boton {
-        ox := NumGet(recorte, 0, "Int"), oy := NumGet(recorte, 4, "Int")
-        w := NumGet(recorte, 8, "Int") - ox, h := NumGet(recorte, 12, "Int") - oy
+    Pintar(hwnd, dc) {
+        if !this.Preparar()
+            return
+        x := 0, y := 0, w := this.lienzo.w, h := this.lienzo.h
+        if (hwnd != this.hwnd) {
+            for item in this.mandos {
+                if (item.hwnd != hwnd)
+                    continue
+                x := NumGet(item.rect, 0, "Int"), y := NumGet(item.rect, 4, "Int")
+                w := NumGet(item.rect, 8, "Int") - x, h := NumGet(item.rect, 12, "Int") - y
+                break
+            }
+        }
+        DllCall("BitBlt", "Ptr", dc, "Int", 0, "Int", 0, "Int", w, "Int", h, "Ptr", this.lienzo.hdc, "Int", x, "Int", y, "UInt", 0x00CC0020)
     }
-    DllCall("BitBlt", "Ptr", hdc, "Int", 0, "Int", 0, "Int", w, "Int", h, "Ptr", memDC, "Int", ox, "Int", oy, "UInt", 0x00CC0020)
-    DllCall("SelectObject", "Ptr", memDC, "Ptr", oldBmp)
-    DllCall("DeleteObject", "Ptr", hbm)
-    DllCall("DeleteDC", "Ptr", memDC)
 }
 
 BarraSubclassProc(hWnd, uMsg, wParam, lParam, idSubclass, refData) {
-    static WM_PAINT := 0x000F, WM_ERASEBKGND := 0x0014
-    global barraHistorial
-    if (idSubclass = 11 && (uMsg != WM_PAINT && uMsg != WM_ERASEBKGND || PesoRGBBarra() <= 0))
-        return DllCall("Comctl32.dll\DefSubclassProc", "Ptr", hWnd, "UInt", uMsg, "Ptr", wParam, "Ptr", lParam, "Ptr")
-    if (uMsg = WM_ERASEBKGND)
-        return 1
-    if (uMsg = WM_PAINT) {
-        global barraGradPhase, colorBarra, colorTextoBarra, colorBarraOverride, barraExtraBrillo
-        ps := Buffer(72, 0)
-        hdc := DllCall("BeginPaint", "Ptr", hWnd, "Ptr", ps, "Ptr")
-        if (hdc) {
-            try {
-                rc := Buffer(16, 0)
-                DllCall("GetClientRect", "Ptr", hWnd, "Ptr", rc)
-                recorte := 0
-                if (idSubclass = 11) {
-                    recorte := rc
-                    DllCall("MapWindowPoints", "Ptr", hWnd, "Ptr", barraHistorial.Hwnd, "Ptr", recorte, "UInt", 2)
-                    rc := Buffer(16)
-                    DllCall("GetClientRect", "Ptr", barraHistorial.Hwnd, "Ptr", rc)
+    static WM_PAINT := 0x000F, WM_ERASEBKGND := 0x0014, WM_PRINTCLIENT := 0x0318
+    registro := BarraIluminada.vivas
+    if (uMsg = 0x0082) { ; WM_NCDESTROY
+        if (hWnd = refData && registro.Has(refData))
+            registro.Delete(refData)
+        DllCall("Comctl32.dll\RemoveWindowSubclass", "Ptr", hWnd, "Ptr", BarraIluminada.callback, "Ptr", idSubclass)
+    } else if registro.Has(refData) {
+        if (uMsg = WM_ERASEBKGND)
+            return 1
+        if (uMsg = WM_PAINT || uMsg = WM_PRINTCLIENT) {
+            ps := Buffer(72, 0)
+            dc := uMsg = WM_PAINT ? DllCall("BeginPaint", "Ptr", hWnd, "Ptr", ps, "Ptr") : wParam
+            if dc {
+                try registro[refData].Pintar(hWnd, dc)
+                catch Error as err
+                    ManejarErrorGlobal(err, "Return")
+                finally {
+                    if (uMsg = WM_PAINT)
+                        DllCall("EndPaint", "Ptr", hWnd, "Ptr", ps)
                 }
-                w := NumGet(rc, 8, "Int")
-                h := NumGet(rc, 12, "Int")
-                len := DllCall("GetWindowTextLength", "Ptr", hWnd, "Int") + 1
-                buf := Buffer(len * 2, 0)
-                DllCall("GetWindowText", "Ptr", hWnd, "Ptr", buf, "Int", len)
-                texto := StrGet(buf)
-                if (colorBarraOverride != "") {
-                    base := colorBarraOverride
-                    txtCol := colorTextoBarra
-                } else {
-                    base := colorBarra
-                    txtCol := colorTextoBarra
-                }
-                DibujarBarraGradiente(hdc, w, h, base, txtCol, texto, barraGradPhase, barraExtraBrillo, idSubclass = 11 ? hWnd : 0, recorte)
-            } catch Error as err {
-                ManejarErrorGlobal(err, "Return")
-            } finally {
-                DllCall("EndPaint", "Ptr", hWnd, "Ptr", ps)
             }
+            return 0
         }
-        return 0
+        if (uMsg = 0x0C || uMsg = 0x30 || uMsg = 0x47 || uMsg = 0x02E3)
+            registro[refData].Invalidar() ; texto, fuente, posición o DPI
     }
     return DllCall("Comctl32.dll\DefSubclassProc", "Ptr", hWnd, "UInt", uMsg, "Ptr", wParam, "Ptr", lParam, "Ptr")
 }
 
 InstalarSubclassBarras() {
-    global barra, barraHistorial, barraSubclassCbM, barraSubclassCbH, btnTutorial, btnParches
-    if (!barraSubclassCbM && IsObject(barra)) {
-        barraSubclassCbM := CallbackCreate(BarraSubclassProc, "F", 6)
-        DllCall("Comctl32.dll\SetWindowSubclass", "Ptr", barra.Hwnd, "Ptr", barraSubclassCbM, "Ptr", 10, "Ptr", 0)
-    }
-    if (!barraSubclassCbH && IsObject(barraHistorial)) {
-        barraSubclassCbH := CallbackCreate(BarraSubclassProc, "F", 6)
-        DllCall("Comctl32.dll\SetWindowSubclass", "Ptr", barraHistorial.Hwnd, "Ptr", barraSubclassCbH, "Ptr", 10, "Ptr", 0)
-        for boton in [btnTutorial, btnParches]
-            DllCall("Comctl32.dll\SetWindowSubclass", "Ptr", boton.Hwnd, "Ptr", barraSubclassCbH, "Ptr", 11, "Ptr", 0)
-    }
+    global barra, barraHistorial, btnTutorial, btnParches
+    BarraIluminada.Instalar(barra, "principal")
+    BarraIluminada.Instalar(barraHistorial, "historial", btnTutorial, btnParches)
+}
+
+RepintarBarras() {
+    for hwnd, cab in BarraIluminada.vivas
+        cab.Invalidar()
 }
 
 AnimarBarras() {
-    global barraGradPhase, barra, barraHistorial, barraMini, modoMini, activo, temaEnTransicion, optShimmerBarra
-    global btnTutorial, btnParches, temaPremiumActivo, faseEspectro
-    if (temaEnTransicion || (!optShimmerBarra && !temaPremiumActivo))
-        return
-    if temaPremiumActivo {
-        faseEspectro := Mod(A_TickCount, 16000) / 16000
-        for boton in [btnTutorial, btnParches]
-            DllCall("InvalidateRect", "Ptr", boton.Hwnd, "Ptr", 0, "Int", 0)
+    global barraGradPhase, activo, temaPremiumActivo, faseEspectro, optShimmerBarra
+    global barraExtraBrillo, colorBarraOverride
+    static ultimo := 0, brilloPrevio := 0, colorPrevio := "", anterior := false
+    ahora := A_TickCount
+    dt := ultimo ? Min(150, Max(0, ahora - ultimo)) : 16
+    ultimo := ahora
+    if (BarraIluminada.inicioDestello >= 0) {
+        avance := (ahora - BarraIluminada.inicioDestello) / 620
+        if (!optShimmerBarra || avance >= 1 || avance < 0)
+            BarraIluminada.inicioDestello := BarraIluminada.destello := -1
+        else
+            BarraIluminada.destello := avance * avance * (3 - 2*avance)
     }
-    vel := activo ? 0.013 : 0.005
-    barraGradPhase += vel
-    if (barraGradPhase >= 1000)
-        barraGradPhase -= 1000
-    if (IsObject(barra))
-        DllCall("InvalidateRect", "Ptr", barra.Hwnd, "Ptr", 0, "Int", 0)
-    if (IsObject(barraHistorial))
-        DllCall("InvalidateRect", "Ptr", barraHistorial.Hwnd, "Ptr", 0, "Int", 0)
-    if (modoMini && IsObject(barraMini))
-        DllCall("InvalidateRect", "Ptr", barraMini.Hwnd, "Ptr", 0, "Int", 0)
+    if optShimmerBarra
+        barraGradPhase := Mod(barraGradPhase + dt / (activo ? 3200 : 4700), 1.0)
+    if temaPremiumActivo
+        faseEspectro := Mod(ahora, 16000) / 16000
+    cambio := brilloPrevio != barraExtraBrillo || colorPrevio != colorBarraOverride
+    brilloPrevio := barraExtraBrillo, colorPrevio := colorBarraOverride
+    barrido := optShimmerBarra || anterior
+    anterior := optShimmerBarra
+    for hwnd, cab in BarraIluminada.vivas {
+        localHover := cab.Hover(dt, ahora)
+        especial := cab.tipo != "panel" && cab.tipo != "temas" && (temaPremiumActivo || cambio)
+        if (localHover || barrido || especial)
+            cab.Invalidar()
+    }
+}
+
+
+LuminanciaHex(hex) {
+    r := Integer("0x" SubStr(hex, 1, 2))
+    g := Integer("0x" SubStr(hex, 3, 2))
+    b := Integer("0x" SubStr(hex, 5, 2))
+    return (r * 299 + g * 587 + b * 114) / 1000
 }
 
 class EmblemaTema {

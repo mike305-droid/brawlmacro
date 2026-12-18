@@ -1,4 +1,4 @@
-﻿global VERSION_ACTUAL := "50.6.11"
+﻿global VERSION_ACTUAL := "50.6.12"
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 CoordMode("Pixel", "Screen")
@@ -478,7 +478,7 @@ global overlayPixeles := "", overlayVisible := false
 global miGui, barra, barraHistorial, logoMacro, tituloMacro, timerLabel
 global miniGui := "", modoMini := false, logoMacroMini := "", miniSubclassCb := 0
 global miniHistLabel := "", miniHistBuffer := []   ; mini historial del modo mini (últimas 3 líneas)
-global barraMini := "", miniBarraSubclassCb := 0
+global barraMini := ""
 global overlayPartMini := "", particulasMini := [], overlayDecoMini := "", overlayDecoMiniSubCb := 0
 global btnIniciar, btnParar, btnCodigo, btnReset, btnHistorial, btnTema, btnMin, btnClose, btnUpdate, btnOverlay, btnStatsBtn, btnWebhook, btnLogros, btnPerfil, btnMini, btnTutorial, btnParches, btnMiniTema
 global btnMiniIniciar := "", btnMiniParar := ""
@@ -686,7 +686,6 @@ global presetLogros := 5000          ; intervalo de VerificarLogros
 
 ; ===== BARRA GRADIENTE / ANILLO COOLDOWN / STATS (GDI+) =====
 global barraGradPhase := 0.0, faseEspectro := 0.0
-global barraSubclassCbM := 0, barraSubclassCbH := 0
 global colorBarraOverride := ""   ; "" = base; HEX = override total (flash error)
 global barraExtraBrillo := 0      ; pulso/shimmer aditivo
 global statsGuiActive := ""
@@ -1667,7 +1666,7 @@ InstalarSubclassMiniLogo() {
 ToggleMiniMode(*) {
     global modoMini, miGui, historialGui, historialVisible, miniGui, logoMacroMini, barraMini
     global colorFondoPrincipal, colorBarra, colorTextoBarra, colorBotonNormal, colorBtnTexto, colorLogoMacro
-    global overlayPartMain, overlayPartHist, miniBarraSubclassCb
+    global overlayPartMain, overlayPartHist
     global overlayPartMini, particulasMini, overlayDecoMini, overlayDecoraciones, configPath
 
     if (modoMini) {
@@ -1718,7 +1717,7 @@ ToggleMiniMode(*) {
 }
 
 CrearMiniGui(posX, posY) {
-    global miniGui, logoMacroMini, barraMini, miniBarraSubclassCb
+    global miniGui, logoMacroMini, barraMini
     global colorFondoPrincipal, colorBarra, colorTextoBarra, colorLogoMacro, colorBotonNormal, colorBtnTexto
     global overlayPartMini, particulasMini, particulasActivas
     global overlayDecoMini, overlayDecoMiniSubCb, DECO_COLORKEY_HEX, DECO_COLORKEY_BGR
@@ -1764,12 +1763,7 @@ CrearMiniGui(posX, posY) {
                                    () => MezclarHex(colorCooldown, colorBotonNormal, 0.45))
     RegistrarHover(btnMiniTema,    () => colorBotonNormal)
 
-    ; Instalar subclass de ondas en la barra mini (mismo efecto que la barra principal).
-    ; El callback se crea UNA vez y se reutiliza en cada recreación del mini —
-    ; antes se creaba uno nuevo por cambio de tema sin liberar el anterior (fuga).
-    if (!miniBarraSubclassCb)
-        miniBarraSubclassCb := CallbackCreate(BarraSubclassProc, "F", 6)
-    DllCall("Comctl32.dll\SetWindowSubclass", "Ptr", barraMini.Hwnd, "Ptr", miniBarraSubclassCb, "Ptr", 10, "Ptr", 0)
+    BarraIluminada.Instalar(barraMini, "mini")
 
     miniGui.Show("x" posX " y" posY " w" MINI_W " h" MINI_H)
     RedondearVentana(miniGui.Hwnd, 14)
@@ -1905,8 +1899,7 @@ PesoRGBBarra() {
     return temaPremiumActivo ? 1 : 0
 }
 
-; Las tres ventanas usan el mismo ancho, origen y fase. Los dos botones
-; toman su recorte del degradado completo, también con escalado de pantalla.
+; Dos gradientes sincronizados para el fondo y el filo de Premium.
 FondoBarraPremium(g, w, h, fuerza) {
     global faseEspectro
     static base := ["A72A61","985022","217650","107489","37459E","812FA3"]
@@ -1925,249 +1918,316 @@ FondoBarraPremium(g, w, h, fuerza) {
     }
 }
 
-IconoBarraHistorial(dc, boton, texto, rc, color) {
-    global hoverActual
-    fuente := DllCall("SendMessageW", "Ptr", boton, "UInt", 0x31, "Ptr", 0, "Ptr", 0, "Ptr")
+; El reflejo se extiende por toda la cabecera, también bajo los botones.
+ReflejoBarra(g, ancho, alto, centro, tramo, rgb, alfa, sesgo := .42) {
+    static posiciones := [0, .12, .26, .38, .46, .5, .54, .62, .74, .88, 1]
+    static intensidades := [0, .025, .14, .43, .76, 1, .76, .43, .14, .025, 0]
+    static paradas := Buffer(44), tonos := Buffer(44)
+    if (alfa < 1 || tramo < 1)
+        return
+    margen := (tramo + alto * sesgo) / 2
+    izq := Max(0, Floor(centro - margen)), der := Min(ancho, Ceil(centro + margen))
+    if (der <= izq)
+        return
+    desde := Buffer(8), hasta := Buffer(8)
+    x := centro - tramo/2, dx := tramo / (1 + sesgo*sesgo)
+    NumPut("Float", x, "Float", alto/2, desde)
+    NumPut("Float", x+dx, "Float", alto/2+dx*sesgo, hasta)
+    for i, t in posiciones {
+        NumPut("Float", t, paradas, (i-1)*4)
+        NumPut("UInt", (Round(alfa*intensidades[i]) << 24) | rgb, tonos, (i-1)*4)
+    }
+    brocha := 0
+    if DllCall("gdiplus\GdipCreateLineBrush", "Ptr", desde, "Ptr", hasta, "UInt", rgb, "UInt", rgb, "Int", 3, "Ptr*", &brocha)
+        return
+    try {
+        if !DllCall("gdiplus\GdipSetLinePresetBlend", "Ptr", brocha, "Ptr", tonos, "Ptr", paradas, "Int", posiciones.Length)
+            DllCall("gdiplus\GdipFillRectangleI", "Ptr", g, "Ptr", brocha, "Int", izq, "Int", 0, "Int", der-izq, "Int", alto)
+    } finally {
+        DllCall("gdiplus\GdipDeleteBrush", "Ptr", brocha)
+    }
+}
+
+DibujarBarraGradiente(dc, w, h, fondo, tinta, fase, brillo, peso, mandos, animada) {
+    global gdipInited
+    luminoso := LuminanciaHex(fondo) > 160
+    if brillo > 0
+        fondo := LerpHex(fondo, "FFFFFF", Min(luminoso ? .26 : .16, brillo/290))
+    g := 0
+    if (!gdipInited || DllCall("gdiplus\GdipCreateFromHDC", "Ptr", dc, "Ptr*", &g)) {
+        rc := Buffer(16, 0)
+        NumPut("Int", w, "Int", h, rc, 8)
+        DllCall("SetDCBrushColor", "Ptr", dc, "UInt", HexToBGR(fondo))
+        DllCall("FillRect", "Ptr", dc, "Ptr", rc, "Ptr", DllCall("GetStockObject", "Int", 18, "Ptr"))
+        return
+    }
+    try {
+        DllCall("gdiplus\GdipGraphicsClear", "Ptr", g, "UInt", 0xFF000000 | Integer("0x" fondo))
+        if (peso < 1) {
+            borde := 0
+            if !DllCall("gdiplus\GdipCreateSolidFill", "UInt", 0x35000000, "Ptr*", &borde) {
+                DllCall("gdiplus\GdipFillRectangleI", "Ptr", g, "Ptr", borde, "Int", 0, "Int", h-1, "Int", w, "Int", 1)
+                DllCall("gdiplus\GdipDeleteBrush", "Ptr", borde)
+            }
+        }
+        if (peso > 0)
+            FondoBarraPremium(g, w, h, peso)
+        if animada {
+            tramo := Max(h*3.1, w*.62)
+            recorrido := w + tramo + h*.42
+            centro := (w-recorrido)/2 + recorrido*fase
+            color := Integer("0x" LerpHex(fondo, "FFFFFF", .84 + .16*peso))
+            ReflejoBarra(g, w, h, centro, tramo, color, (luminoso ? 100 : 48) * (1-.32*peso))
+        }
+        if (animada && BarraIluminada.destello >= 0) {
+            centro := (w + h*4) * BarraIluminada.destello - h*2
+            ReflejoBarra(g, w, h, centro, h*3.4, 0xFFFFFF, 62)
+        }
+        for item in mandos {
+            if (item.luz <= 0)
+                continue
+            rc := item.rect
+            x := (NumGet(rc, 0, "Int") + NumGet(rc, 8, "Int")) / 2
+            ReflejoBarra(g, w, h, x, h*3.5, Integer("0x" tinta), 33*item.luz, 0)
+        }
+    } finally {
+        DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
+    }
+}
+
+; Texto e iconos en el mismo lienzo, con la fuente real de cada control.
+RotuloBarra(dc, hwnd, rc, tinta, peso, esTitulo, luz := 0) {
+    global faseEspectro
+    len := DllCall("GetWindowTextLengthW", "Ptr", hwnd, "Int")
+    if !len
+        return
+    buf := Buffer((len+1)*2, 0)
+    DllCall("GetWindowTextW", "Ptr", hwnd, "Ptr", buf, "Int", len+1)
+    texto := StrGet(buf)
+    fuente := DllCall("SendMessageW", "Ptr", hwnd, "UInt", 0x31, "Ptr", 0, "Ptr", 0, "Ptr")
     vieja := fuente ? DllCall("SelectObject", "Ptr", dc, "Ptr", fuente, "Ptr") : 0
     DllCall("SetBkMode", "Ptr", dc, "Int", 1)
-    activo := IsObject(hoverActual) && hoverActual.Hwnd = boton
     try {
-        DllCall("OffsetRect", "Ptr", rc, "Int", 0, "Int", 1)
-        DllCall("SetTextColor", "Ptr", dc, "UInt", 0x281306)
-        DllCall("DrawTextW", "Ptr", dc, "Str", texto, "Int", -1, "Ptr", rc, "UInt", 0x25)
-        DllCall("OffsetRect", "Ptr", rc, "Int", 0, "Int", -1)
-        DllCall("SetTextColor", "Ptr", dc, "UInt", activo ? 0xFFFFFF : HexToBGR(color))
-        DllCall("DrawTextW", "Ptr", dc, "Str", texto, "Int", -1, "Ptr", rc, "UInt", 0x25)
+        if (esTitulo && peso > 0) {
+            sz := Buffer(8)
+            DllCall("GetTextExtentPoint32W", "Ptr", dc, "Str", texto, "Int", len, "Ptr", sz)
+            x := (NumGet(rc, 8, "Int") - NumGet(sz, 0, "Int")) // 2
+            y := (NumGet(rc, 12, "Int") - NumGet(sz, 4, "Int")) // 2
+            for i, letra in StrSplit(texto) {
+                matiz := Mod((1-faseEspectro)*360 + (i-1)*22, 360)
+                color := LerpHex(tinta, HSVaHex(matiz, .19, 1), peso)
+                DllCall("SetTextColor", "Ptr", dc, "UInt", HexToBGR(color))
+                DllCall("TextOutW", "Ptr", dc, "Int", x, "Int", y, "Str", letra, "Int", StrLen(letra))
+                DllCall("GetTextExtentPoint32W", "Ptr", dc, "Str", letra, "Int", StrLen(letra), "Ptr", sz)
+                x += NumGet(sz, 0, "Int")
+            }
+            return
+        }
+        if !esTitulo {
+            tinta := LerpHex(tinta, "FAFCFF", peso)
+            clara := LuminanciaHex(tinta) > 140
+            tinta := LerpHex(tinta, clara ? "FFFFFF" : "071020", luz)
+            rcTexto := Buffer(16)
+            DllCall("CopyRect", "Ptr", rcTexto, "Ptr", rc)
+            alza := Round(luz*(NumGet(rc,12,"Int")-NumGet(rc,4,"Int"))/19)
+            DllCall("OffsetRect", "Ptr", rcTexto, "Int", 0, "Int", -alza)
+            rc := rcTexto
+            if (clara && peso > 0) {
+                DllCall("OffsetRect", "Ptr", rc, "Int", 0, "Int", 1)
+                DllCall("SetTextColor", "Ptr", dc, "UInt", 0x281306)
+                DllCall("DrawTextW", "Ptr", dc, "Str", texto, "Int", -1, "Ptr", rc, "UInt", 0x825)
+                DllCall("OffsetRect", "Ptr", rc, "Int", 0, "Int", -1)
+            }
+        }
+        DllCall("SetTextColor", "Ptr", dc, "UInt", HexToBGR(tinta))
+        DllCall("DrawTextW", "Ptr", dc, "Str", texto, "Int", -1, "Ptr", rc, "UInt", 0x825)
     } finally {
         if vieja
             DllCall("SelectObject", "Ptr", dc, "Ptr", vieja)
     }
 }
 
-DibujarBarraGradiente(hdc, w, h, hexBase, hexTexto, texto, phase, brillo, boton := 0, recorte := 0) {
-    global gdipInited, faseEspectro
-    peso := PesoRGBBarra()
-    memDC := DllCall("CreateCompatibleDC", "Ptr", hdc, "Ptr")
-    hbm   := DllCall("CreateCompatibleBitmap", "Ptr", hdc, "Int", w, "Int", h, "Ptr")
-    oldBmp := DllCall("SelectObject", "Ptr", memDC, "Ptr", hbm, "Ptr")
+; Cada barra tiene un único lienzo. Los botones copian su zona del mismo
+; fotograma, independientemente del orden de WM_PAINT o de la escala DPI.
+class BarraIluminada {
+    static vivas := Map()
+    static puntero := 0
+    static inicioDestello := -1
+    static destello := -1
+    static callback := 0
 
-    ; Color base + brillo aditivo (clamp)
-    rB := Max(0, Min(255, Integer("0x" SubStr(hexBase, 1, 2)) + brillo))
-    gB := Max(0, Min(255, Integer("0x" SubStr(hexBase, 3, 2)) + brillo))
-    bB := Max(0, Min(255, Integer("0x" SubStr(hexBase, 5, 2)) + brillo))
+    static Instalar(ctrl, tipo, botones*) {
+        if !IsObject(ctrl) || this.vivas.Has(ctrl.Hwnd)
+            return
+        if !this.callback
+            this.callback := CallbackCreate(BarraSubclassProc, "F", 6)
+        cab := BarraIluminada(ctrl.Hwnd, tipo)
+        this.vivas[cab.hwnd] := cab
+        if !DllCall("Comctl32.dll\SetWindowSubclass", "Ptr", cab.hwnd, "Ptr", this.callback, "Ptr", 10, "Ptr", cab.hwnd) {
+            this.vivas.Delete(cab.hwnd)
+            return
+        }
+        for boton in botones {
+            if DllCall("Comctl32.dll\SetWindowSubclass", "Ptr", boton.Hwnd, "Ptr", this.callback, "Ptr", 11, "Ptr", cab.hwnd)
+                cab.mandos.Push({hwnd:boton.Hwnd, rect:Buffer(16, 0), t:0.0, luz:0.0})
+        }
+        cab.Invalidar()
+    }
 
-    if (gdipInited) {
-        g := 0
-        DllCall("gdiplus\GdipCreateFromHDC", "Ptr", memDC, "Ptr*", &g)
-        if (g) {
-            DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", g, "Int", 4)
-            DllCall("gdiplus\GdipSetTextRenderingHint", "Ptr", g, "Int", 4)
+    __New(hwnd, tipo) {
+        this.hwnd := hwnd
+        this.tipo := tipo
+        this.mandos := []
+        this.sucia := true
+        this.lienzo := 0
+    }
 
-            if (peso >= 1) {
-                FondoBarraPremium(g, w, h, 1)
-                DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
-            } else {
-                ; Fondo base
-                cBaseArgb := 0xFF000000 | (rB << 16) | (gB << 8) | bB
-                brushBase := 0
-                DllCall("gdiplus\GdipCreateSolidFill", "UInt", cBaseArgb, "Ptr*", &brushBase)
-                DllCall("gdiplus\GdipFillRectangle", "Ptr", g, "Ptr", brushBase, "Float", 0, "Float", 0, "Float", w, "Float", h)
-                DllCall("gdiplus\GdipDeleteBrush", "Ptr", brushBase)
+    Invalidar() {
+        this.sucia := true
+        DllCall("InvalidateRect", "Ptr", this.hwnd, "Ptr", 0, "Int", 0)
+        for item in this.mandos
+            DllCall("InvalidateRect", "Ptr", item.hwnd, "Ptr", 0, "Int", 0)
+    }
 
-                ; Bandas de brillo (3 fases desplazadas) — gauss columna a columna.
-                ; Color de la banda: el propio color de la barra aclarado hacia blanco
-                ; (antes blanco puro fijo — chocaba como un tajo ajeno en temas oscuros).
-                brilloHex := AclararHex(hexBase, 0.7)
-                rBr := Integer("0x" SubStr(brilloHex, 1, 2))
-                gBr := Integer("0x" SubStr(brilloHex, 3, 2))
-                bBr := Integer("0x" SubStr(brilloHex, 5, 2))
-                rgbBrillo := (rBr << 16) | (gBr << 8) | bBr
-                bandaW := w * 0.40
-                cols := 26
-                colW := bandaW / cols
-                Loop 3 {
-                    i := A_Index - 1
-                    offset := Mod(phase + i * 0.33, 1.0)
-                    cx := (offset * (w + bandaW)) - bandaW / 2
-                    Loop cols {
-                        j := A_Index - 1
-                        tCol := j / cols
-                        d := (tCol - 0.5) * 2
-                        gauss := Exp(-d * d * 4)
-                        alpha := Round(gauss * 50)
-                        if (alpha > 255)
-                            alpha := 255
-                        if (alpha < 4)
-                            continue
-                        argbHi := (alpha << 24) | rgbBrillo
-                        brushHi := 0
-                        DllCall("gdiplus\GdipCreateSolidFill", "UInt", argbHi, "Ptr*", &brushHi)
-                        xRect := cx + j * colW
-                        DllCall("gdiplus\GdipFillRectangle", "Ptr", g, "Ptr", brushHi, "Float", xRect, "Float", 0, "Float", colW + 1, "Float", h)
-                        DllCall("gdiplus\GdipDeleteBrush", "Ptr", brushHi)
-                    }
-                }
-
-                ; Línea inferior fina más oscura para dar grosor
-                rD := Round(rB * 0.55)
-                gD := Round(gB * 0.55)
-                bD := Round(bB * 0.55)
-                argbD := 0x80000000 | (rD << 16) | (gD << 8) | bD
-                brushD := 0
-                DllCall("gdiplus\GdipCreateSolidFill", "UInt", argbD, "Ptr*", &brushD)
-                DllCall("gdiplus\GdipFillRectangle", "Ptr", g, "Ptr", brushD, "Float", 0, "Float", h - 2, "Float", w, "Float", 2)
-                DllCall("gdiplus\GdipDeleteBrush", "Ptr", brushD)
-                if (peso > 0)
-                    FondoBarraPremium(g, w, h, peso)
-
-                DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
+    Hover(dt, ahora) {
+        global optHoverBreath
+        cambio := false
+        for item in this.mandos {
+            entra := BarraIluminada.puntero = item.hwnd
+            item.t := Max(0, Min(1, item.t + dt * (entra ? 1/135 : -1/185)))
+            intensidad := item.t * item.t * (3 - 2*item.t)
+            if (intensidad && optHoverBreath)
+                intensidad *= .88 + .12*Sin(ahora/420)
+            if (item.luz != intensidad) {
+                item.luz := intensidad
+                cambio := true
             }
         }
-    } else {
-        ; Fallback GDI puro si Gdip no inicializado
-        brushBg := DllCall("CreateSolidBrush", "UInt", (bB << 16) | (gB << 8) | rB, "Ptr")
-        rcBg := Buffer(16, 0)
-        NumPut("Int", 0, rcBg, 0), NumPut("Int", 0, rcBg, 4), NumPut("Int", w, rcBg, 8), NumPut("Int", h, rcBg, 12)
-        DllCall("FillRect", "Ptr", memDC, "Ptr", rcBg, "Ptr", brushBg)
-        DllCall("DeleteObject", "Ptr", brushBg)
+        return cambio
     }
 
-    ; Texto centrado (GDI)
-    if boton {
-        IconoBarraHistorial(memDC, boton, texto, recorte, LerpHex(hexTexto, "FAFCFF", peso))
-    } else if (texto != "") {
-        fontH := (h >= 24) ? -16 : -14
-        hFont := DllCall("CreateFont", "Int", fontH, "Int", 0, "Int", 0, "Int", 0,
-            "Int", 700, "UInt", 0, "UInt", 0, "UInt", 0, "UInt", 1,
-            "UInt", 0, "UInt", 0, "UInt", 4, "UInt", 0, "Str", "Segoe UI Semibold", "Ptr")
-        oldFont := DllCall("SelectObject", "Ptr", memDC, "Ptr", hFont, "Ptr")
-        DllCall("SetBkMode", "Ptr", memDC, "Int", 1)
-        rTxt := Integer("0x" SubStr(hexTexto, 1, 2))
-        gTxt := Integer("0x" SubStr(hexTexto, 3, 2))
-        bTxt := Integer("0x" SubStr(hexTexto, 5, 2))
-        sz := Buffer(8, 0)
-        DllCall("GetTextExtentPoint32", "Ptr", memDC, "Str", texto, "Int", StrLen(texto), "Ptr", sz)
-        txtW := NumGet(sz, 0, "Int")
-        txtH := NumGet(sz, 4, "Int")
-        xTxt := (w - txtW) // 2
-        yTxt := (h - txtH) // 2
-
-        if (peso > 0) {
-            ; ── Texto letra por letra con colores del arcoíris cambiantes ──
-            xCur := xTxt
-            chars := StrSplit(texto)
-            for i, ch in chars {
-                hueChar := Mod((1 - faseEspectro) * 360 + (i - 1) * 22, 360)
-                cHex := LerpHex(hexTexto, HSVaHex(hueChar, 0.19, 1.0), peso)
-                rPi := Integer("0x" SubStr(cHex, 1, 2))
-                gPi := Integer("0x" SubStr(cHex, 3, 2))
-                bPi := Integer("0x" SubStr(cHex, 5, 2))
-                DllCall("SetTextColor", "Ptr", memDC, "UInt", (bPi << 16) | (gPi << 8) | rPi)
-                DllCall("TextOut", "Ptr", memDC, "Int", xCur, "Int", yTxt, "Str", ch, "Int", StrLen(ch))
-                szCh := Buffer(8, 0)
-                DllCall("GetTextExtentPoint32", "Ptr", memDC, "Str", ch, "Int", StrLen(ch), "Ptr", szCh)
-                xCur += NumGet(szCh, 0, "Int")
-            }
-        } else {
-            DllCall("SetTextColor", "Ptr", memDC, "UInt", (bTxt << 16) | (gTxt << 8) | rTxt)
-            DllCall("TextOut", "Ptr", memDC, "Int", xTxt, "Int", yTxt, "Str", texto, "Int", StrLen(texto))
+    Preparar() {
+        global colorBarraOverride, colorBarra, colorTextoBarra, barraGradPhase, barraExtraBrillo
+        global optShimmerBarra, temaPanel, gdipInited
+        rc := Buffer(16, 0)
+        if !DllCall("GetClientRect", "Ptr", this.hwnd, "Ptr", rc)
+            return false
+        w := NumGet(rc, 8, "Int"), h := NumGet(rc, 12, "Int")
+        if (w <= 0 || h <= 0)
+            return false
+        if (!this.lienzo || this.lienzo.w != w || this.lienzo.h != h) {
+            nuevo := LienzoOverlay(w, h, false)
+            if (!nuevo.hdc || !nuevo.anterior)
+                return false
+            this.lienzo := nuevo
+            this.sucia := true
         }
-        DllCall("SelectObject", "Ptr", memDC, "Ptr", oldFont)
-        DllCall("DeleteObject", "Ptr", hFont)
+        if !this.sucia
+            return true
+        propia := this.tipo = "temas" && IsObject(temaPanel) && temaPanel.HasProp("paleta")
+        principal := this.tipo != "temas" && this.tipo != "panel"
+        fondo := propia ? temaPanel.paleta.barra : (principal && colorBarraOverride != "" ? colorBarraOverride : colorBarra)
+        tinta := propia ? temaPanel.paleta.textoBarra : colorTextoBarra
+        peso := principal && gdipInited ? PesoRGBBarra() : 0
+        dc := this.lienzo.hdc
+        for item in this.mandos {
+            DllCall("GetClientRect", "Ptr", item.hwnd, "Ptr", item.rect)
+            DllCall("MapWindowPoints", "Ptr", item.hwnd, "Ptr", this.hwnd, "Ptr", item.rect, "UInt", 2)
+        }
+        DibujarBarraGradiente(dc, w, h, fondo, tinta, barraGradPhase, principal ? barraExtraBrillo : 0, peso, this.mandos, optShimmerBarra)
+        RotuloBarra(dc, this.hwnd, rc, tinta, peso, true)
+        for item in this.mandos
+            RotuloBarra(dc, item.hwnd, item.rect, tinta, peso, false, item.luz)
+        this.sucia := false
+        return true
     }
 
-    ox := 0, oy := 0
-    if boton {
-        ox := NumGet(recorte, 0, "Int"), oy := NumGet(recorte, 4, "Int")
-        w := NumGet(recorte, 8, "Int") - ox, h := NumGet(recorte, 12, "Int") - oy
+    Pintar(hwnd, dc) {
+        if !this.Preparar()
+            return
+        x := 0, y := 0, w := this.lienzo.w, h := this.lienzo.h
+        if (hwnd != this.hwnd) {
+            for item in this.mandos {
+                if (item.hwnd != hwnd)
+                    continue
+                x := NumGet(item.rect, 0, "Int"), y := NumGet(item.rect, 4, "Int")
+                w := NumGet(item.rect, 8, "Int") - x, h := NumGet(item.rect, 12, "Int") - y
+                break
+            }
+        }
+        DllCall("BitBlt", "Ptr", dc, "Int", 0, "Int", 0, "Int", w, "Int", h, "Ptr", this.lienzo.hdc, "Int", x, "Int", y, "UInt", 0x00CC0020)
     }
-    DllCall("BitBlt", "Ptr", hdc, "Int", 0, "Int", 0, "Int", w, "Int", h, "Ptr", memDC, "Int", ox, "Int", oy, "UInt", 0x00CC0020)
-    DllCall("SelectObject", "Ptr", memDC, "Ptr", oldBmp)
-    DllCall("DeleteObject", "Ptr", hbm)
-    DllCall("DeleteDC", "Ptr", memDC)
 }
 
 BarraSubclassProc(hWnd, uMsg, wParam, lParam, idSubclass, refData) {
-    static WM_PAINT := 0x000F, WM_ERASEBKGND := 0x0014
-    global barraHistorial
-    if (idSubclass = 11 && (uMsg != WM_PAINT && uMsg != WM_ERASEBKGND || PesoRGBBarra() <= 0))
-        return DllCall("Comctl32.dll\DefSubclassProc", "Ptr", hWnd, "UInt", uMsg, "Ptr", wParam, "Ptr", lParam, "Ptr")
-    if (uMsg = WM_ERASEBKGND)
-        return 1
-    if (uMsg = WM_PAINT) {
-        global barraGradPhase, colorBarra, colorTextoBarra, colorBarraOverride, barraExtraBrillo
-        ps := Buffer(72, 0)
-        hdc := DllCall("BeginPaint", "Ptr", hWnd, "Ptr", ps, "Ptr")
-        if (hdc) {
-            try {
-                rc := Buffer(16, 0)
-                DllCall("GetClientRect", "Ptr", hWnd, "Ptr", rc)
-                recorte := 0
-                if (idSubclass = 11) {
-                    recorte := rc
-                    DllCall("MapWindowPoints", "Ptr", hWnd, "Ptr", barraHistorial.Hwnd, "Ptr", recorte, "UInt", 2)
-                    rc := Buffer(16)
-                    DllCall("GetClientRect", "Ptr", barraHistorial.Hwnd, "Ptr", rc)
+    static WM_PAINT := 0x000F, WM_ERASEBKGND := 0x0014, WM_PRINTCLIENT := 0x0318
+    registro := BarraIluminada.vivas
+    if (uMsg = 0x0082) { ; WM_NCDESTROY
+        if (hWnd = refData && registro.Has(refData))
+            registro.Delete(refData)
+        DllCall("Comctl32.dll\RemoveWindowSubclass", "Ptr", hWnd, "Ptr", BarraIluminada.callback, "Ptr", idSubclass)
+    } else if registro.Has(refData) {
+        if (uMsg = WM_ERASEBKGND)
+            return 1
+        if (uMsg = WM_PAINT || uMsg = WM_PRINTCLIENT) {
+            ps := Buffer(72, 0)
+            dc := uMsg = WM_PAINT ? DllCall("BeginPaint", "Ptr", hWnd, "Ptr", ps, "Ptr") : wParam
+            if dc {
+                try registro[refData].Pintar(hWnd, dc)
+                catch Error as err
+                    ManejarErrorGlobal(err, "Return")
+                finally {
+                    if (uMsg = WM_PAINT)
+                        DllCall("EndPaint", "Ptr", hWnd, "Ptr", ps)
                 }
-                w := NumGet(rc, 8, "Int")
-                h := NumGet(rc, 12, "Int")
-                len := DllCall("GetWindowTextLength", "Ptr", hWnd, "Int") + 1
-                buf := Buffer(len * 2, 0)
-                DllCall("GetWindowText", "Ptr", hWnd, "Ptr", buf, "Int", len)
-                texto := StrGet(buf)
-                if (colorBarraOverride != "") {
-                    base := colorBarraOverride
-                    txtCol := colorTextoBarra
-                } else {
-                    base := colorBarra
-                    txtCol := colorTextoBarra
-                }
-                DibujarBarraGradiente(hdc, w, h, base, txtCol, texto, barraGradPhase, barraExtraBrillo, idSubclass = 11 ? hWnd : 0, recorte)
-            } catch Error as err {
-                ManejarErrorGlobal(err, "Return")
-            } finally {
-                DllCall("EndPaint", "Ptr", hWnd, "Ptr", ps)
             }
+            return 0
         }
-        return 0
+        if (uMsg = 0x0C || uMsg = 0x30 || uMsg = 0x47 || uMsg = 0x02E3)
+            registro[refData].Invalidar() ; texto, fuente, posición o DPI
     }
     return DllCall("Comctl32.dll\DefSubclassProc", "Ptr", hWnd, "UInt", uMsg, "Ptr", wParam, "Ptr", lParam, "Ptr")
 }
 
 InstalarSubclassBarras() {
-    global barra, barraHistorial, barraSubclassCbM, barraSubclassCbH, btnTutorial, btnParches
-    if (!barraSubclassCbM && IsObject(barra)) {
-        barraSubclassCbM := CallbackCreate(BarraSubclassProc, "F", 6)
-        DllCall("Comctl32.dll\SetWindowSubclass", "Ptr", barra.Hwnd, "Ptr", barraSubclassCbM, "Ptr", 10, "Ptr", 0)
-    }
-    if (!barraSubclassCbH && IsObject(barraHistorial)) {
-        barraSubclassCbH := CallbackCreate(BarraSubclassProc, "F", 6)
-        DllCall("Comctl32.dll\SetWindowSubclass", "Ptr", barraHistorial.Hwnd, "Ptr", barraSubclassCbH, "Ptr", 10, "Ptr", 0)
-        for boton in [btnTutorial, btnParches]
-            DllCall("Comctl32.dll\SetWindowSubclass", "Ptr", boton.Hwnd, "Ptr", barraSubclassCbH, "Ptr", 11, "Ptr", 0)
-    }
+    global barra, barraHistorial, btnTutorial, btnParches
+    BarraIluminada.Instalar(barra, "principal")
+    BarraIluminada.Instalar(barraHistorial, "historial", btnTutorial, btnParches)
+}
+
+RepintarBarras() {
+    for hwnd, cab in BarraIluminada.vivas
+        cab.Invalidar()
 }
 
 AnimarBarras() {
-    global barraGradPhase, barra, barraHistorial, barraMini, modoMini, activo, temaEnTransicion, optShimmerBarra
-    global btnTutorial, btnParches, temaPremiumActivo, faseEspectro
-    if (temaEnTransicion || (!optShimmerBarra && !temaPremiumActivo))
-        return
-    if temaPremiumActivo {
-        faseEspectro := Mod(A_TickCount, 16000) / 16000
-        for boton in [btnTutorial, btnParches]
-            DllCall("InvalidateRect", "Ptr", boton.Hwnd, "Ptr", 0, "Int", 0)
+    global barraGradPhase, activo, temaPremiumActivo, faseEspectro, optShimmerBarra
+    global barraExtraBrillo, colorBarraOverride
+    static ultimo := 0, brilloPrevio := 0, colorPrevio := "", anterior := false
+    ahora := A_TickCount
+    dt := ultimo ? Min(150, Max(0, ahora - ultimo)) : 16
+    ultimo := ahora
+    if (BarraIluminada.inicioDestello >= 0) {
+        avance := (ahora - BarraIluminada.inicioDestello) / 620
+        if (!optShimmerBarra || avance >= 1 || avance < 0)
+            BarraIluminada.inicioDestello := BarraIluminada.destello := -1
+        else
+            BarraIluminada.destello := avance * avance * (3 - 2*avance)
     }
-    vel := activo ? 0.013 : 0.005
-    barraGradPhase += vel
-    if (barraGradPhase >= 1000)
-        barraGradPhase -= 1000
-    if (IsObject(barra))
-        DllCall("InvalidateRect", "Ptr", barra.Hwnd, "Ptr", 0, "Int", 0)
-    if (IsObject(barraHistorial))
-        DllCall("InvalidateRect", "Ptr", barraHistorial.Hwnd, "Ptr", 0, "Int", 0)
-    if (modoMini && IsObject(barraMini))
-        DllCall("InvalidateRect", "Ptr", barraMini.Hwnd, "Ptr", 0, "Int", 0)
+    if optShimmerBarra
+        barraGradPhase := Mod(barraGradPhase + dt / (activo ? 3200 : 4700), 1.0)
+    if temaPremiumActivo
+        faseEspectro := Mod(ahora, 16000) / 16000
+    cambio := brilloPrevio != barraExtraBrillo || colorPrevio != colorBarraOverride
+    brilloPrevio := barraExtraBrillo, colorPrevio := colorBarraOverride
+    barrido := optShimmerBarra || anterior
+    anterior := optShimmerBarra
+    for hwnd, cab in BarraIluminada.vivas {
+        localHover := cab.Hover(dt, ahora)
+        especial := cab.tipo != "panel" && cab.tipo != "temas" && (temaPremiumActivo || cambio)
+        if (localHover || barrido || especial)
+            cab.Invalidar()
+    }
 }
 
 ; ===== PARTICULAS DE FONDO (GDI+) =====
@@ -6733,8 +6793,7 @@ RegistrarHover(btnOverlay,   () => colorBotonNormal)
 RegistrarHover(btnStatsBtn,  () => colorBotonNormal)
 RegistrarHover(btnWebhook,   () => colorBotonNormal)
 RegistrarHover(btnLogros,    () => colorBotonNormal)
-RegistrarHover(btnTutorial,  () => colorBarra, () => AclararHex(colorBarra, 0.25))
-RegistrarHover(btnParches,   () => colorBarra, () => AclararHex(colorBarra, 0.25))
+; Tutorial y Parches usan el brillo continuo de la cabecera.
 RegistrarHover(btnMini,      () => colorBotonNormal)
 
 timerLabel := miGui.Add("Text", "x220 y130 w140 h25 Center Background" colorFondoPrincipal " c" colorTextoPrincipal, Chr(0x23F0) " 00:00")
@@ -6997,7 +7056,8 @@ HoverPoll() {
     DllCall("GetCursorPos", "Ptr", pt)
     x := NumGet(pt, 0, "Int")
     y := NumGet(pt, 4, "Int")
-    hwndBajo := DllCall("WindowFromPoint", "Int64", x | (y << 32), "Ptr")
+    hwndBajo := DllCall("WindowFromPoint", "Int64", (x & 0xFFFFFFFF) | (y << 32), "Ptr")
+    BarraIluminada.puntero := hwndBajo
 
     encontrado := ""
     if (hoverBotones.Has(hwndBajo))
@@ -8060,6 +8120,7 @@ EnviarWebhookForce(titulo, mensaje, colorHex) {
 
 ConfigurarBarraPanel(barra, cerrar) {
     PanelBarraConTema(barra)
+    BarraIluminada.Instalar(barra, "panel")
     barra.OnEvent("Click", ArrastrarGenerico.Bind(barra.Gui))
     barra.OnEvent("DoubleClick", cerrar)
 }
@@ -8286,7 +8347,7 @@ AbrirPanelOptimizacion(*) {
     toggles := [
         {var: "optHoverAccent",   label: "Hover Accent",         desc: "Colores de efecto de los botones"},
         {var: "optHoverBreath",   label: "Hover Breath",         desc: "Efecto de los botones"},
-        {var: "optShimmerBarra",  label: "Shimmer Barra",        desc: "Gradiente animado en barras"},
+        {var: "optShimmerBarra",  label: "Shimmer Barra",        desc: "Reflejo suave en barras e iconos"},
         {var: "optPulsoBarra",    label: "Pulso Detección",      desc: "Onda en barra al detectar"},
         {var: "optPulsoLogo",     label: "Pulso Logo",           desc: "Pulso de brillo del logo"},
         {var: "optLogoGiratorio", label: "Logo Giratorio",       desc: "Animación del engranaje"},
@@ -8391,6 +8452,8 @@ OptToggleCallback(varName, ctrl, *) {
     }
     iniKey := StrReplace(varName, "opt", "")
     IniWrite(val ? 1 : 0, configPath, "Optimizacion", iniKey)
+    if (varName = "optShimmerBarra" || varName = "optPulsoBarra")
+        RepintarBarras()
     if (varName = "optEscena")
         RefrescarTimersVisuales()   ; encender/apagar la escena al instante (incluso en Eco)
     if (varName = "optTrailRaton")
@@ -8406,6 +8469,7 @@ OptSetTodos(val) {
     optHoverBreath   := val
     optShimmerBarra  := val
     optPulsoBarra    := val
+    RepintarBarras()
     optPulsoLogo     := val
     optLogoGiratorio := val
     optDecoraciones  := val
@@ -8668,6 +8732,9 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     paginas := [
+    { ico: Chr(0x2728), tit: "MacroSmart v50.6.12",
+      txt: "El brillo recorre las barras y sus botones sin cortes. Al pasar el ratón, el icono se eleva y la luz se desvanece en el fondo. El barrido mantiene el ritmo en todos los modos de rendimiento." },
+
     { ico: Chr(0x1F409), tit: "MacroSmart v50.6.11",
       txt: "Leviatán estrena una cabeza más definida, escamas curvas, aletas de dos tonos y un movimiento suave del cuerpo y la cola." },
 
@@ -9117,10 +9184,9 @@ AbrirPanelTemas(*) {
     RedondearVentana(temaGui.Hwnd, 14)
     for boton in [temaPanel.filtro, temaPanel.azar] {
         boton.SetFont("s8", "Segoe UI Semibold")
-        RegistrarHover(boton, () => temaPanel.paleta.barra,
-            () => MezclarHex(temaPanel.paleta.barra, temaPanel.paleta.textoBarra, 0.18))
         RedondearControl(boton, 5)
     }
+    BarraIluminada.Instalar(temaPanel.barra, "temas", temaPanel.azar, temaPanel.filtro)
     OnMessage(0x20A, ManejarScrollTema)
     SetTimer(RefrescarTarjetasTemas, 40)
 }
@@ -9371,16 +9437,16 @@ AplicarTemaAlPanelTemas(tema) {
 }
 
 PintarColorPanelTemas(tema) {
-    global temaGui, temaPanel, hoverActual, hoverBreathBase
+    global temaGui, temaPanel
     temaPanel.paleta := tema
     temaGui.BackColor := tema.fondo
-    temaPanel.barra.Opt("Background" tema.barra " c" tema.textoBarra)
     temaPanel.vacio.Opt("c" tema.texto)
-    estilo := "Background" tema.barra " c" tema.textoBarra
-    for boton in [temaPanel.azar, temaPanel.filtro] {
-        boton.Opt(estilo)
-        if (boton = hoverActual)
-            hoverActual := "", hoverBreathBase := ""
+    cab := BarraIluminada.vivas.Get(temaPanel.barra.Hwnd, 0)
+    if cab
+        cab.Invalidar()
+    else {
+        for ctrl in [temaPanel.barra, temaPanel.azar, temaPanel.filtro]
+            ctrl.Opt("Background" tema.barra " c" tema.textoBarra)
     }
 }
 
@@ -10195,7 +10261,7 @@ TransicionPaso() {
     global colorLogoEnTransicion, colorFondoEnTransicion, colorTextoBarra
     global luzActiva, luzAccion, luzApagado, historialBox, separadorHistorial
     global glowTitulo, glowTituloL, glowTituloR, sepEstado, sepEstadoL, sepEstadoR, sepAccion, sepAccionL, sepAccionR, activo
-    global btnTutorial, cicloLabel
+    global cicloLabel
     global bordeInferiorMacro
     global hoverAccentHist, hoverAccentBotHist, hoverAccentRightHist
     global modoMini, miniGui, btnMiniIniciar, btnMiniParar, logoMacroMini
@@ -10236,7 +10302,8 @@ TransicionPaso() {
     faseEspectro := Mod(A_TickCount, 16000) / 16000
     logoFundidoT           := t2
     colorBarraOverride     := cBarra
-    colorTextoBarra        := cTextoBarra  ; para que el titulo de la barra lerpee
+    colorTextoBarra        := cTextoBarra
+    RepintarBarras()
 
     ; ── PASO 1: deshabilitar repaints en ambas ventanas ──
     ; Usamos DllCall directo (no SendMessage de AHK) porque AHK resuelve el
@@ -10343,17 +10410,6 @@ TransicionPaso() {
                 sepAccionR.Opt("Background" MezclarHex(cBarra, cFondo, 0.11))
         }
 
-        ; Scrollbar personalizado
-
-        ; Controles que antes NO transicionaban (saltaban de golpe al final)
-        if (IsObject(btnTutorial)) {
-            btnTutorial.Opt("Background" cBarra " c" cTextoBarra)
-            AplicarRegion(btnTutorial, false)
-        }
-        if (IsObject(btnParches)) {
-            btnParches.Opt("Background" cBarra " c" cTextoBarra)
-            AplicarRegion(btnParches, false)
-        }
         if (IsObject(cicloLabel)) {
             cicloLabel.Opt("Background" cFondo " c" cTexto)
         }
@@ -10612,16 +10668,7 @@ AplicarTema(tema, guardar := true, fromTrans := false) {
     historialGui.BackColor := colorVentanaHistorial
     barra.Opt("Background" colorBarra " c" colorTextoBarra)
     barraHistorial.Opt("Background" colorBarra " c" colorTextoBarra)
-    if (IsObject(btnTutorial)) {
-        btnTutorial.Opt("Background" colorBarra " c" colorTextoBarra)
-        AplicarRegion(btnTutorial)
-        DllCall("InvalidateRect", "Ptr", btnTutorial.Hwnd, "Ptr", 0, "Int", 1)
-    }
-    if (IsObject(btnParches)) {
-        btnParches.Opt("Background" colorBarra " c" colorTextoBarra)
-        AplicarRegion(btnParches)
-        DllCall("InvalidateRect", "Ptr", btnParches.Hwnd, "Ptr", 0, "Int", 1)
-    }
+    RepintarBarras()
     if (IsObject(separadorHistorial))
         separadorHistorial.Opt("Background" MezclarHex(colorBarra, colorFondoPrincipal, 0.45))
     bordeInferiorMacro.Opt("Background" colorBarra)
@@ -11193,7 +11240,9 @@ LuzAccionFlash(catColor := "") {
 }
 
 OndaBarra() {
-    global barraOndaOffset, barraExtraBrillo
+    global barraOndaOffset, barraExtraBrillo, optPulsoBarra, presetPulsoBar
+    if (!optPulsoBarra || !presetPulsoBar)
+        return
     barraOndaOffset := 70.0
     if (barraExtraBrillo < 55)
         barraExtraBrillo := 55
@@ -11208,8 +11257,7 @@ PulsoBarraActivo(*) {
     global barraOndaOffset, barraExtraBrillo
     if (!activo || temaEnTransicion || !optPulsoBarra) {
         barraOndaOffset := 0.0
-        if (!activo)
-            barraExtraBrillo := 0
+        barraExtraBrillo := 0
         return
     }
     pulsoBrilloT += 0.04 * pulsoBrilloDir
@@ -12122,19 +12170,11 @@ BarraFlashError() {
     colorBarraOverride := ""
 }
 
-; Shimmer de barra al iniciar/parar — barrido rápido de brillo
-BarraShimmer(colorBase) {
-    global barraExtraBrillo
-    pasos := 10
-    loop pasos {
-        barraExtraBrillo := Round(85 * (A_Index / pasos))
-        Sleep(12)
-    }
-    loop pasos {
-        barraExtraBrillo := Round(85 * (1 - A_Index / pasos))
-        Sleep(12)
-    }
-    barraExtraBrillo := 0
+; Un destello breve se integra en el reloj visual, sin bucles con Sleep.
+BarraShimmer() {
+    global optShimmerBarra
+    if optShimmerBarra
+        BarraIluminada.inicioDestello := A_TickCount
 }
 
 ; ===== TIMER =====
@@ -14478,7 +14518,7 @@ Iniciar(*) {
         SetTimer(PulsoBarraActivo, presetPulsoBar)
     if (presetPulsoLogo > 0)
         SetTimer(PulsoLogoActivo, presetPulsoLogo)
-    SetTimer(() => BarraShimmer(colorBarra), -1)
+    BarraShimmer()
     IniciarTimer()
     ActualizarTimersFrt()  ; arranca timers de spam si perfilActivo=3
     EscribirHeartbeat()   ; capturar activo=1 al instante (no esperar 5s)
@@ -14487,7 +14527,7 @@ Iniciar(*) {
 
 Parar(*) {
     global activo, accionEnCurso, bloqueoGlobalHasta, modoDestruccion, ultimoPasoEjecutado
-    global tiempoUltimoLanzamiento, barra, barraHistorial, colorBarra, logoMacro, colorLogoMacro
+    global tiempoUltimoLanzamiento, barraExtraBrillo, logoMacro, colorLogoMacro
     global logoVelObjetivo
     global afkAlertaFlash, afkText, colorAFK, timerLabel, colorTextoPrincipal
     global configPath
@@ -14522,8 +14562,8 @@ Parar(*) {
     ; Restaurar logo al color del tema
     logoMacro.SetFont("s49 c" colorLogoMacro " Bold", "Segoe UI Symbol")
     DllCall("InvalidateRect", "Ptr", logoMacro.Hwnd, "Ptr", 0, "Int", 1)
-    ; Shimmer de apagado y restaurar barra
-    SetTimer(() => (BarraShimmer(colorBarra), barra.Opt("Background" colorBarra), barraHistorial.Opt("Background" colorBarra), DllCall("InvalidateRect", "Ptr", barra.Hwnd, "Ptr", 0, "Int", 1)), -1)
+    barraExtraBrillo := 0
+    BarraShimmer()
     PararTimer()
     EscribirHeartbeat()   ; capturar activo=0 al instante (el watchdog no debe re-arrancar)
     EnviarWebhookEvento("parado")
