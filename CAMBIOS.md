@@ -1,5 +1,10 @@
 # Cambios de BrawlMacro
 
+## 50.6.16
+
+- 22 emblemas y fondos revisados. Nuevos degradados para cristal, metal y luz. Los aros de Azul y Rojo y las aspas de Mostaza completan vueltas continuas.
+- Alba, Tropical, Miel, Mostaza, Verde, Hielo, Lavanda, Sakura, Chicle, Tundra, Azul, Submarino, Aurora, Rojo, Sangre, Dorado, Abismo, Noche, ✦ N I K A ✦, ◓ Pokémon, ⌖ Valorant, Sol Negro.
+
 ## 50.6.15
 
 - Nueve emblemas renovados y nuevos aros de luz en Azul y Rojo. El planeador y la cometa quedan dentro de las órbitas durante la transición.
