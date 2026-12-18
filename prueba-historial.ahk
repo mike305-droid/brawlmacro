@@ -69,7 +69,7 @@ temas := [
     { nombre:"Monocromo",  fondo:"F0F0F0", texto:"1A1A1A", barra:"808080", textoBarra:"FFFFFF", historial:"F5F5F5", panel:"E0E0E0", cooldown:"404040", afk:"606060", boton:"808080", hover:"A0A0A0", logo:"1A1A1A", luzOn:"606060", luzAccion:"808080", luzOff:"1A1A1A",  btnTexto:"FFFFFF", histColor1:"1A1A1A", histColor2:"606060", histColor3:"808080" },
     { nombre:"Atardecer",  fondo:"FFE5D4", texto:"6B2F4A", barra:"E0735C", textoBarra:"FFF5EE", historial:"FFF2E8", panel:"F8C9A3", cooldown:"B91744", afk:"D4326B", boton:"E0735C", hover:"F08A6F", logo:"6B2F4A", luzOn:"A03A6E", luzAccion:"D4326B", luzOff:"6B2F4A",  btnTexto:"FFF5EE", histColor1:"6B2F4A", histColor2:"D4326B", histColor3:"F08A6F" },
     { nombre:"Melocotón",  fondo:"FFF5EC", texto:"7A2E2E", barra:"FFAB91", textoBarra:"FFFFFF", historial:"FFFAF3", panel:"FFD7BD", cooldown:"E63946", afk:"D86E3C", boton:"FFAB91", hover:"FFBFA8", logo:"7A2E2E", luzOn:"D86E3C", luzAccion:"FFAB91", luzOff:"7A2E2E",  btnTexto:"FFFFFF", histColor1:"7A2E2E", histColor2:"D86E3C", histColor3:"FFAB91" },
-    { nombre:"Desierto",   fondo:"F5E6CB", texto:"4A2E0E", barra:"D2691E", textoBarra:"FFF8E1", historial:"F9F0DC", panel:"EDD5A8", cooldown:"B22222", afk:"8B4513", boton:"D2691E", hover:"E07E2A", logo:"6B3410", luzOn:"A0522D", luzAccion:"CD853F", luzOff:"6B3410",  btnTexto:"FFF8E1", histColor1:"4A2E0E", histColor2:"A0522D", histColor3:"CD853F" },
+    { nombre:"Desierto",   fondo:"F8E8C9", texto:"522C1B", barra:"884320", textoBarra:"FFF1D7", historial:"FFF3DA", panel:"EED6A9", cooldown:"842F23", afk:"155361", boton:"93461F", hover:"7A351F", logo:"763C20", luzOn:"155361", luzAccion:"842F23", luzOff:"EED6A9",  btnTexto:"FFF1D7", histColor1:"522C1B", histColor2:"842F23", histColor3:"155361" },
     { nombre:"Tropical",   fondo:"E0F7FA", texto:"006064", barra:"FF6F00", textoBarra:"FFFFFF", historial:"E8FAFC", panel:"B2EBF2", cooldown:"D81B60", afk:"00897B", boton:"FF6F00", hover:"FF9100", logo:"006064", luzOn:"00ACC1", luzAccion:"FF6F00", luzOff:"006064",  btnTexto:"FFFFFF", histColor1:"006064", histColor2:"FF6F00", histColor3:"00ACC1" },
     { nombre:"Naranja",    fondo:"FFE7CC", texto:"7A3B00", barra:"F28C28", textoBarra:"FFFFFF", historial:"FFF2E6", panel:"FFD9AD", cooldown:"CC3333", afk:"1D5BD7", boton:"F28C28", hover:"FFAA4D", logo:"4A2100", luzOn:"7A3600", luzAccion:"994700", luzOff:"4A2100",  btnTexto:"FFFFFF", histColor1:"7A3B00", histColor2:"994700", histColor3:"CC6600" },
     { nombre:"Mostaza",    fondo:"FFFDE7", texto:"5D4037", barra:"D4A017", textoBarra:"2C1810", historial:"FFFEF3", panel:"FFF59D", cooldown:"BF360C", afk:"6D4C41", boton:"D4A017", hover:"E5B82C", logo:"5D4037", luzOn:"795548", luzAccion:"D4A017", luzOff:"5D4037",  btnTexto:"2C1810", histColor1:"5D4037", histColor2:"795548", histColor3:"D4A017" },
@@ -82,7 +82,7 @@ temas := [
     { nombre:"Polar",      fondo:"F0F8FF", texto:"0B2545", barra:"8ECAE6", textoBarra:"0B2545", historial:"F8FCFF", panel:"D1E5F2", cooldown:"E63946", afk:"219EBC", boton:"8ECAE6", hover:"ADD8E6", logo:"0B2545", luzOn:"219EBC", luzAccion:"95D5B2", luzOff:"5E8AAE",  btnTexto:"0B2545", histColor1:"0B2545", histColor2:"219EBC", histColor3:"95D5B2" },
     { nombre:"Nube",       fondo:"EEF6FF", texto:"203C5B", barra:"B8D6F0", textoBarra:"1B3855", historial:"F1F7FF", panel:"DFEDFD", cooldown:"245984", afk:"855514", boton:"D8E9FC", hover:"BCD9F2", logo:"245984", luzOn:"855514", luzAccion:"245984", luzOff:"DCEBFA",  btnTexto:"203C5B", histColor1:"203C5B", histColor2:"245984", histColor3:"855514" },
     { nombre:"Hielo",      fondo:"E8F4FD", texto:"1A5276", barra:"85C1E9", textoBarra:"FFFFFF", historial:"F0F9FF", panel:"D6EAF8", cooldown:"E74C3C", afk:"2980B9", boton:"85C1E9", hover:"AED6F1", logo:"1A5276", luzOn:"2471A3", luzAccion:"2E86C1", luzOff:"1A5276",  btnTexto:"FFFFFF", histColor1:"1A5276", histColor2:"2E86C1", histColor3:"85C1E9" },
-    { nombre:"Lila",       fondo:"EFE6FF", texto:"4A2C7A", barra:"7B61C9", textoBarra:"FFFFFF", historial:"F7F1FF", panel:"E1D3FF", cooldown:"D94A6A", afk:"3D5AFE", boton:"7B61C9", hover:"9279DC", logo:"271052", luzOn:"3B1D78", luzAccion:"4E279E", luzOff:"271052",  btnTexto:"FFFFFF", histColor1:"4A2C7A", histColor2:"4E279E", histColor3:"7B61C9" },
+    { nombre:"Lila",       fondo:"F2E9FF", texto:"43205D", barra:"674296", textoBarra:"FFF8FE", historial:"F9F4FF", panel:"E0CFF5", cooldown:"84295E", afk:"493292", boton:"6C49A1", hover:"563387", logo:"502076", luzOn:"493292", luzAccion:"84295E", luzOff:"E0CFF5",  btnTexto:"FFF8FE", histColor1:"43205D", histColor2:"84295E", histColor3:"493292" },
     { nombre:"Lavanda",    fondo:"F8F4FF", texto:"5E3A8C", barra:"C8B6E2", textoBarra:"FFFFFF", historial:"FCFAFF", panel:"E8DEFC", cooldown:"D87093", afk:"9370DB", boton:"C8B6E2", hover:"D4C5E8", logo:"5E3A8C", luzOn:"9370DB", luzAccion:"BA9CDB", luzOff:"5E3A8C",  btnTexto:"FFFFFF", histColor1:"5E3A8C", histColor2:"9370DB", histColor3:"BA9CDB" },
     { nombre:"Sakura",     fondo:"FFF5F8", texto:"8B2252", barra:"F48FB1", textoBarra:"5D0030", historial:"FFF0F5", panel:"FCDDE8", cooldown:"C0392B", afk:"AD1457", boton:"F8BBD9", hover:"F48FB1", logo:"8B2252", luzOn:"C2185B", luzAccion:"E91E8C", luzOff:"8B2252",  btnTexto:"5D0030", histColor1:"8B2252", histColor2:"C2185B", histColor3:"F06292" },
     { nombre:"Rosa",       fondo:"FFE8F0", texto:"7A1040", barra:"E8528A", textoBarra:"FFFFFF", historial:"FFF0F5", panel:"FFDCEA", cooldown:"CC2244", afk:"D42070", boton:"E8528A", hover:"F07AAA", logo:"5A0028", luzOn:"C03060", luzAccion:"E04080", luzOff:"5A0028",  btnTexto:"FFFFFF", histColor1:"7A1040", histColor2:"E04080", histColor3:"CC3366" },
@@ -92,14 +92,14 @@ temas := [
     { nombre:"Ceniza",     fondo:"2C2C2C", texto:"BDBDBD", barra:"424242", textoBarra:"EEEEEE", historial:"242424", panel:"333333", cooldown:"EF5350", afk:"90A4AE", boton:"424242", hover:"555555", logo:"EEEEEE", luzOn:"9E9E9E", luzAccion:"BDBDBD", luzOff:"212121",  btnTexto:"EEEEEE", histColor1:"BDBDBD", histColor2:"9E9E9E", histColor3:"EEEEEE" },
     { nombre:"Sangre",     fondo:"0A0000", texto:"F5DDD0", barra:"2A0000", textoBarra:"FFD0C0", historial:"060000", panel:"160000", cooldown:"FF0000", afk:"FF6644", boton:"1A0000", hover:"3A0000", logo:"FF2222", luzOn:"CC0000", luzAccion:"FF3322", luzOff:"0A0000",  btnTexto:"FFD0C0", histColor1:"F5DDD0", histColor2:"CC0000", histColor3:"FF3322" },
     { nombre:"Rojo",       fondo:"2A0000", texto:"FFFFFF", barra:"DD0000", textoBarra:"FFFFFF", historial:"1A0000", panel:"3A0000", cooldown:"FF8888", afk:"FF4444", boton:"DD0000", hover:"FF2222", logo:"FF4444", luzOn:"FF4444", luzAccion:"FF4444", luzOff:"1A0000",  btnTexto:"FFFFFF", histColor1:"FFFFFF", histColor2:"FF4444", histColor3:"DD0000", deco:"rojo" },
-    { nombre:"Magma",      fondo:"0E0400", texto:"FF6B35", barra:"1E0800", textoBarra:"FF9A5C", historial:"080200", panel:"180600", cooldown:"FF1744", afk:"FF6B35", boton:"1E0800", hover:"330D00", logo:"FF9A5C", luzOn:"FF4500", luzAccion:"FF6B35", luzOff:"1E0800",  btnTexto:"FF9A5C", histColor1:"FF6B35", histColor2:"FF4500", histColor3:"FF9A5C" },
+    { nombre:"Magma",      fondo:"180B12", texto:"FFE4C3", barra:"67252B", textoBarra:"FFF0CE", historial:"10070F", panel:"32121C", cooldown:"FFD05F", afk:"FF8050", boton:"471922", hover:"7A2B23", logo:"FF9253", luzOn:"FF8050", luzAccion:"FFD05F", luzOff:"32121C",  btnTexto:"FFF0CE", histColor1:"FFE4C3", histColor2:"FFD05F", histColor3:"FF8050" },
     { nombre:"Cobre",      fondo:"180F0A", texto:"D97849", barra:"4A2818", textoBarra:"F2A878", historial:"100A08", panel:"261810", cooldown:"FFD700", afk:"B85C2E", boton:"4A2818", hover:"6B3A22", logo:"D97849", luzOn:"B85C2E", luzAccion:"FFD700", luzOff:"180F0A",  btnTexto:"F2A878", histColor1:"D97849", histColor2:"B85C2E", histColor3:"FFD700" },
     { nombre:"Cafe",       fondo:"1A1008", texto:"DEB887", barra:"3D2010", textoBarra:"F5D5A0", historial:"120B04", panel:"251508", cooldown:"FF5533", afk:"C8963C", boton:"3D2010", hover:"5A3018", logo:"F5D5A0", luzOn:"C8963C", luzAccion:"F5D5A0", luzOff:"3D2010",  btnTexto:"F5D5A0", histColor1:"DEB887", histColor2:"C8963C", histColor3:"F5D5A0" },
     { nombre:"Bosque",     fondo:"1C1208", texto:"C8A96E", barra:"2D1E0A", textoBarra:"E8C97A", historial:"140E06", panel:"231508", cooldown:"FF5533", afk:"8BC34A", boton:"3B2610", hover:"5A3D18", logo:"8BC34A", luzOn:"6D9B2A", luzAccion:"C8A96E", luzOff:"1C1208",  btnTexto:"E8C97A", histColor1:"C8A96E", histColor2:"8BC34A", histColor3:"D4944A" },
     { nombre:"Dorado",     fondo:"0A0800", texto:"FFD700", barra:"1E0F00", textoBarra:"FFE55C", historial:"070500", panel:"140C00", cooldown:"FF4422", afk:"FFA500", boton:"1A0F00", hover:"2E1A00", logo:"FFD700", luzOn:"CC8800", luzAccion:"FF6600", luzOff:"0A0800",  btnTexto:"FFE55C", histColor1:"FFD700", histColor2:"FF6600", histColor3:"FFA500" },
     { nombre:"Veneno",     fondo:"0A1208", texto:"C8FF00", barra:"2A4505", textoBarra:"E5FF7A", historial:"060A04", panel:"131F0A", cooldown:"FF1493", afk:"00FF7F", boton:"2A4505", hover:"3D6010", logo:"C8FF00", luzOn:"7FFF00", luzAccion:"C8FF00", luzOff:"0A1208",  btnTexto:"E5FF7A", histColor1:"C8FF00", histColor2:"7FFF00", histColor3:"00FF7F" },
     { nombre:"Neon",       efecto:"multi", fondo:"050F03", texto:"39FF14", barra:"0A1F06", textoBarra:"39FF14", historial:"030A02", panel:"081A04", cooldown:"FF003C", afk:"CCFF00", boton:"0A1F06", hover:"133D0A", logo:"39FF14", luzOn:"39FF14", luzAccion:"CCFF00", luzOff:"0A1F06",  btnTexto:"39FF14", histColor1:"39FF14", histColor2:"CCFF00", histColor3:"00FF66" },
-    { nombre:"Jungla",     fondo:"0F1E0F", texto:"B4E197", barra:"1F4D2F", textoBarra:"E0FFCB", historial:"081108", panel:"152618", cooldown:"FF7043", afk:"FFB300", boton:"1F4D2F", hover:"2E6B3F", logo:"F4C430", luzOn:"4CAF50", luzAccion:"FFB300", luzOff:"0F1E0F",  btnTexto:"E0FFCB", histColor1:"B4E197", histColor2:"F4C430", histColor3:"4CAF50" },
+    { nombre:"Jungla",     fondo:"071D1C", texto:"DFFCDD", barra:"154940", textoBarra:"F0FFDF", historial:"061714", panel:"0E302A", cooldown:"FFD36D", afk:"69E2C3", boton:"153B32", hover:"235946", logo:"B7EA86", luzOn:"69E2C3", luzAccion:"FFD36D", luzOff:"0E302A",  btnTexto:"F0FFDF", histColor1:"DFFCDD", histColor2:"FFD36D", histColor3:"69E2C3" },
     { nombre:"Cyber",      efecto:"multi", fondo:"030D06", texto:"00FF88", barra:"001A0D", textoBarra:"00FF88", historial:"020B05", panel:"041208", cooldown:"FF3355", afk:"00FFCC", boton:"002211", hover:"004422", logo:"00FF88", luzOn:"00CC66", luzAccion:"00FF88", luzOff:"001A0D",  btnTexto:"00FF88", histColor1:"00FF88", histColor2:"00CC66", histColor3:"00FFCC" },
     { nombre:"Esmeralda",  fondo:"010F08", texto:"A8FFD0", barra:"003320", textoBarra:"C8FFE8", historial:"000A05", panel:"001A0F", cooldown:"FF4444", afk:"00FF88", boton:"002218", hover:"004430", logo:"FFD700", luzOn:"00CC66", luzAccion:"FFD700", luzOff:"010F08",  btnTexto:"C8FFE8", histColor1:"00FF88", histColor2:"FFD700", histColor3:"00CC66" },
     { nombre:"Tundra",     fondo:"0C1A22", texto:"AED9E0", barra:"4F8A8B", textoBarra:"E0F4F5", historial:"081218", panel:"152A35", cooldown:"FF6B6B", afk:"79EAD0", boton:"4F8A8B", hover:"6BA8A9", logo:"FBD46D", luzOn:"79EAD0", luzAccion:"FBD46D", luzOff:"0C1A22",  btnTexto:"E0F4F5", histColor1:"AED9E0", histColor2:"FBD46D", histColor3:"79EAD0" },
@@ -109,10 +109,10 @@ temas := [
     { nombre:"Aurora",     fondo:"0D162C", texto:"E0EEFD", barra:"253858", textoBarra:"E5FFF9", historial:"0B1225", panel:"1A2844", cooldown:"79F2C2", afk:"C8B2FF", boton:"203250", hover:"334B6C", logo:"79F2C2", luzOn:"C8B2FF", luzAccion:"79F2C2", luzOff:"15213B",  btnTexto:"E0EEFD", histColor1:"E0EEFD", histColor2:"79F2C2", histColor3:"C8B2FF" },
     { nombre:"Grafito",    fondo:"26313D", texto:"EAF2FC", barra:"3E78B2", textoBarra:"FFFFFF", historial:"1E2730", panel:"303D4A", cooldown:"FF6B6B", afk:"73A7FF", boton:"3E78B2", hover:"5591CC", logo:"FFFFFF", luzOn:"9DD2FF", luzAccion:"C7E6FF", luzOff:"FFFFFF",  btnTexto:"FFFFFF", histColor1:"EAF2FC", histColor2:"9DD2FF", histColor3:"5591CC" },
     { nombre:"Azul",       fondo:"000A2E", texto:"FFFFFF", barra:"0050D5", textoBarra:"FFFFFF", historial:"000510", panel:"001A4D", cooldown:"FF6B6B", afk:"00BFFF", boton:"0050D5", hover:"1976D2", logo:"00BFFF", luzOn:"00BFFF", luzAccion:"00BFFF", luzOff:"000A2E",  btnTexto:"FFFFFF", histColor1:"FFFFFF", histColor2:"00BFFF", histColor3:"0050D5", deco:"azul" },
-    { nombre:"Glitch",     efecto:"multi", fondo:"050510", texto:"00FFFF", barra:"FF00FF", textoBarra:"00FFFF", historial:"030308", panel:"0A0A18", cooldown:"FFFF00", afk:"00FFFF", boton:"1A1A2A", hover:"FF00FF", logo:"00FFFF", luzOn:"FF00FF", luzAccion:"00FFFF", luzOff:"0A0A18",  btnTexto:"00FFFF", histColor1:"00FFFF", histColor2:"FF00FF", histColor3:"FFFF00" },
-    { nombre:"Electrico",  efecto:"multi", fondo:"0A0A1A", texto:"E040FB", barra:"4A148C", textoBarra:"EA80FC", historial:"080812", panel:"0D0D22", cooldown:"FF1744", afk:"7B1FA2", boton:"4A148C", hover:"6A1EB0", logo:"E040FB", luzOn:"AA00FF", luzAccion:"E040FB", luzOff:"1A0030",  btnTexto:"EA80FC", histColor1:"E040FB", histColor2:"AA00FF", histColor3:"CE93D8" },
+    { nombre:"Glitch",     efecto:"multi", fondo:"09091D", texto:"F2F2FF", barra:"471C57", textoBarra:"C0FFF7", historial:"070716", panel:"18102A", cooldown:"FF689F", afk:"7EF6ED", boton:"291940", hover:"52225B", logo:"45F5DD", luzOn:"7EF6ED", luzAccion:"FF689F", luzOff:"18102A",  btnTexto:"C0FFF7", histColor1:"F2F2FF", histColor2:"FF689F", histColor3:"7EF6ED" },
+    { nombre:"Electrico",  efecto:"multi", fondo:"080F25", texto:"E2F4FF", barra:"1A3972", textoBarra:"F6FDFF", historial:"070B1F", panel:"102149", cooldown:"FFE580", afk:"87BCFF", boton:"182D5D", hover:"29488A", logo:"64E5FF", luzOn:"87BCFF", luzAccion:"FFE580", luzOff:"102149",  btnTexto:"F6FDFF", histColor1:"E2F4FF", histColor2:"FFE580", histColor3:"87BCFF" },
     { nombre:"Abismo",     fondo:"100B22", texto:"F0E9FF", barra:"322250", textoBarra:"EFE3FF", historial:"0D091D", panel:"201538", cooldown:"CCB5FF", afk:"B19AF3", boton:"281A44", hover:"493262", logo:"CCB5FF", luzOn:"B19AF3", luzAccion:"CCB5FF", luzOff:"1B1331",  btnTexto:"F0E9FF", histColor1:"F0E9FF", histColor2:"CCB5FF", histColor3:"B19AF3" },
-    { nombre:"Vino",       fondo:"180510", texto:"E8B7CC", barra:"5D0A2A", textoBarra:"F5D5DE", historial:"100308", panel:"260818", cooldown:"FF1744", afk:"D81B60", boton:"5D0A2A", hover:"7E1040", logo:"E8B7CC", luzOn:"AD1457", luzAccion:"E8B7CC", luzOff:"180510",  btnTexto:"F5D5DE", histColor1:"E8B7CC", histColor2:"AD1457", histColor3:"5D0A2A" },
+    { nombre:"Vino",       fondo:"1C0916", texto:"FDE6EE", barra:"63223E", textoBarra:"FFEBD1", historial:"150811", panel:"361425", cooldown:"F8CC85", afk:"FFA9AF", boton:"49192D", hover:"752947", logo:"F19BB6", luzOn:"FFA9AF", luzAccion:"F8CC85", luzOff:"361425",  btnTexto:"FFEBD1", histColor1:"FDE6EE", histColor2:"F8CC85", histColor3:"FFA9AF" },
     ; ─────────── SECRETOS (índices guardados) ───────────
     { nombre:"⚡ V O I D ⚡",      secreto:true, unlock:"void",    efecto:"cross", fondo:"030102", texto:"FFECEC", barra:"28080D", textoBarra:"FF9993", historial:"030102", panel:"120507", cooldown:"FF6059", afk:"FF8D7D", boton:"19070A", hover:"461016", logo:"FF6059", luzOn:"FF8D7D", luzAccion:"FF6059", luzOff:"0F0306",  btnTexto:"FFECEC", histColor1:"FFECEC", histColor2:"FF6059", histColor3:"FF8D7D" },
     { nombre:"♪ Spotify",    secreto:true, unlock:"gamer", fondo:"0C1613", texto:"E5F6ED", barra:"13633D", textoBarra:"F0FFF7", historial:"0A1210", panel:"142E23", cooldown:"48E487", afk:"9CEFBD", boton:"183B2B", hover:"23553B", logo:"48E487", luzOn:"9CEFBD", luzAccion:"48E487", luzOff:"0E2F21",  btnTexto:"E5F6ED", histColor1:"E5F6ED", histColor2:"48E487", histColor3:"9CEFBD" },
@@ -123,15 +123,15 @@ temas := [
     { nombre:"➰ Naruto",      secreto:true, unlock:"leyendas", efecto:"multi", fondo:"21191D", texto:"FFEDD8", barra:"723717", textoBarra:"FFE9D3", historial:"1C1518", panel:"37251F", cooldown:"FFA34F", afk:"90BEFF", boton:"432B20", hover:"65422B", logo:"FFA34F", luzOn:"90BEFF", luzAccion:"FFA34F", luzOff:"3C231B",  btnTexto:"FFEDD8", histColor1:"FFEDD8", histColor2:"FFA34F", histColor3:"90BEFF" },
     { nombre:"☀ F E N I X ☀",   secreto:true, unlock:"solar",   fondo:"FFF3DC", texto:"692C22", barra:"F4AD62", textoBarra:"501B15", historial:"FFF5E2", panel:"FCE2B9", cooldown:"A6361C", afk:"833922", boton:"FAD9A7", hover:"F6BE82", logo:"A6361C", luzOn:"833922", luzAccion:"A6361C", luzOff:"FBDCB4",  btnTexto:"692C22", histColor1:"692C22", histColor2:"A6361C", histColor3:"833922" },
     { nombre:"⛏ Minecraft",   secreto:true, unlock:"gamer", fondo:"1C251A", texto:"E3F6CF", barra:"365731", textoBarra:"F1FFDB", historial:"181F16", panel:"2C3B27", cooldown:"B8E783", afk:"E4BD8A", boton:"34462E", hover:"4D643C", logo:"B8E783", luzOn:"E4BD8A", luzAccion:"B8E783", luzOff:"253622",  btnTexto:"E3F6CF", histColor1:"E3F6CF", histColor2:"B8E783", histColor3:"E4BD8A" },
-    { nombre:"▣ Matrix",      secreto:true, unlock:"leyendas", efecto:"scan", fondo:"030E0B", texto:"CBFFDA", barra:"093326", textoBarra:"A0FFBD", historial:"030C09", panel:"082018", cooldown:"57FB97", afk:"9CE5BC", boton:"0B291E", hover:"124633", logo:"57FB97", luzOn:"9CE5BC", luzAccion:"57FB97", luzOff:"051A14",  btnTexto:"CBFFDA", histColor1:"CBFFDA", histColor2:"57FB97", histColor3:"9CE5BC" },
+    { nombre:"▣ Matrix",      secreto:true, unlock:"leyendas", efecto:"scan", fondo:"030F0C", texto:"CFFFF1", barra:"0D3929", textoBarra:"DDFFEA", historial:"020B09", panel:"072218", cooldown:"96FFD4", afk:"59E493", boton:"0B2C20", hover:"155139", logo:"4DF595", luzOn:"59E493", luzAccion:"96FFD4", luzOff:"072218",  btnTexto:"DDFFEA", histColor1:"CFFFF1", histColor2:"96FFD4", histColor3:"59E493" },
     { nombre:"⌖ Valorant",    secreto:true, unlock:"gamer", fondo:"101B28", texto:"F5F1EC", barra:"932D45", textoBarra:"FFF5F0", historial:"0D1722", panel:"1B2B3C", cooldown:"FF7A86", afk:"8FDECC", boton:"203346", hover:"364B61", logo:"FF7A86", luzOn:"8FDECC", luzAccion:"FF7A86", luzOff:"3B2132",  btnTexto:"F5F1EC", histColor1:"F5F1EC", histColor2:"FF7A86", histColor3:"8FDECC" },
     { nombre:"★ Brawl",       secreto:true, unlock:"gamer", fondo:"0C1834", texto:"FCF2DA", barra:"2152A0", textoBarra:"FFF7DC", historial:"0A142C", panel:"152E57", cooldown:"FFCD5D", afk:"88D9FC", boton:"193969", hover:"2C528A", logo:"FFCD5D", luzOn:"88D9FC", luzAccion:"FFCD5D", luzOff:"132B58",  btnTexto:"FCF2DA", histColor1:"FCF2DA", histColor2:"FFCD5D", histColor3:"88D9FC" },
     { nombre:"✦ Discord",    secreto:true, unlock:"gamer", fondo:"20243A", texto:"F1F2FF", barra:"464EAA", textoBarra:"FFFFFF", historial:"1B1E31", panel:"2D3353", cooldown:"A8B5FF", afk:"78E5BF", boton:"343A60", hover:"4B5286", logo:"A8B5FF", luzOn:"78E5BF", luzAccion:"A8B5FF", luzOff:"2D325F",  btnTexto:"F1F2FF", histColor1:"F1F2FF", histColor2:"A8B5FF", histColor3:"78E5BF" },
     { nombre:"✦ E C L I P S E ✦", secreto:true, unlock:"shadow",  efecto:"nova", fondo:"0D0C1A", texto:"FFF0D7", barra:"382943", textoBarra:"FFE4AB", historial:"0B0A16", panel:"1F1B2D", cooldown:"FFB35F", afk:"E5C1F8", boton:"292237", hover:"45384E", logo:"FFB35F", luzOn:"E5C1F8", luzAccion:"FFB35F", luzOff:"1B1628",  btnTexto:"FFF0D7", histColor1:"FFF0D7", histColor2:"FFB35F", histColor3:"E5C1F8" },
     { nombre:"✦ C O S M O S ✦",   secreto:true, unlock:"cosmos",  efecto:"pulse", fondo:"0E0A25", texto:"ECE6FF", barra:"36235D", textoBarra:"F3D9FF", historial:"0C081F", panel:"1F173E", cooldown:"DAB0FF", afk:"8BE5FC", boton:"281D4B", hover:"48316D", logo:"DAB0FF", luzOn:"8BE5FC", luzAccion:"DAB0FF", luzOff:"1B1237",  btnTexto:"ECE6FF", histColor1:"ECE6FF", histColor2:"DAB0FF", histColor3:"8BE5FC" },
     { nombre:"♦ P R E M I U M ♦", secreto:true, unlock:"premium", fondo:"080811", texto:"F4F2FF", barra:"241B3B", textoBarra:"FFF5DB", historial:"07070E", panel:"191528", cooldown:"FFA2DE", afk:"8EEBEE", boton:"211C34", hover:"413251", logo:"FFFFFF", luzOn:"8EEBEE", luzAccion:"FFFFFF", luzOff:"110E1F",  btnTexto:"F4F2FF", histColor1:"F4F2FF", histColor2:"FFA2DE", histColor3:"8EEBEE" },
-    { nombre:"☀ Retrowave",   secreto:true, unlock:"gamer", efecto:"nova", fondo:"190E32", texto:"FFE6F7", barra:"58235F", textoBarra:"FFDCF6", historial:"150C2A", panel:"2E1A45", cooldown:"FF94BB", afk:"77EEFA", boton:"39204F", hover:"622D70", logo:"FF94BB", luzOn:"77EEFA", luzAccion:"FF94BB", luzOff:"2E1541",  btnTexto:"FFE6F7", histColor1:"FFE6F7", histColor2:"FF94BB", histColor3:"77EEFA" },
-    { nombre:"◆ Cyberpunk",   secreto:true, unlock:"gamer", efecto:"multi", fondo:"100F25", texto:"EEF7FF", barra:"522552", textoBarra:"FFEA72", historial:"0D0D1F", panel:"1F1C37", cooldown:"FBE95E", afk:"54EDF2", boton:"272340", hover:"49325D", logo:"FBE95E", luzOn:"54EDF2", luzAccion:"FBE95E", luzOff:"261634",  btnTexto:"EEF7FF", histColor1:"EEF7FF", histColor2:"FBE95E", histColor3:"54EDF2" },
+    { nombre:"☀ Retrowave",   secreto:true, unlock:"gamer", efecto:"nova", fondo:"150C2D", texto:"FFE9FD", barra:"522152", textoBarra:"FFE8FE", historial:"0F0921", panel:"2B1544", cooldown:"FF996C", afk:"62E9FF", boton:"391C50", hover:"613269", logo:"FF87C5", luzOn:"62E9FF", luzAccion:"FF996C", luzOff:"2B1544",  btnTexto:"FFE8FE", histColor1:"FFE9FD", histColor2:"FF996C", histColor3:"62E9FF" },
+    { nombre:"◆ Cyberpunk",   secreto:true, unlock:"gamer", efecto:"multi", fondo:"110D22", texto:"F9F1FF", barra:"542153", textoBarra:"FFEA83", historial:"0C0D20", panel:"291535", cooldown:"FF72AF", afk:"5DEAFA", boton:"332249", hover:"52325E", logo:"FFDE48", luzOn:"5DEAFA", luzAccion:"FF72AF", luzOff:"291535",  btnTexto:"FFEA83", histColor1:"F9F1FF", histColor2:"FF72AF", histColor3:"5DEAFA" },
     ; ── GOJO y SUKUNA fijos al final de los secretos (no por color): son los
     ;    unlocks más especiales, así que van siempre los últimos antes del custom.
     ; ── SUKUNA: Rey de las Maldiciones. Negro + rojos + gris rojizo + blanco hueso ──
@@ -142,14 +142,13 @@ temas := [
       boton:"33121B", hover:"551D29", logo:"FF6C70",
       luzOn:"E5AAA4", luzAccion:"FF6C70", luzOff:"240B12",
       btnTexto:"FBE8DF", histColor1:"FBE8DF", histColor2:"FF6C70", histColor3:"E5AAA4" },
-    ; ── GOJO: el más fuerte. Uniforme negro + pelo blanco + Limitless beige + Six Eyes azul + Hollow Purple ──
-    ; Logo: ∞ (Limitless). Negro azulado del uniforme, blanco del pelo, beige del Infinito, azul cielo, morado Hollow Purple.
+    ; Gojo. El infinito blanco atraviesa el iris en las tres vistas.
     { nombre:"♾ The Honored One", secreto:true, unlock:"gojo", logoChar:Chr(0x221E), efecto:"pulse",
-      fondo:"090E20", texto:"EDEEFF", barra:"432764", textoBarra:"F4F1FF",
-      historial:"080C1B", panel:"141D36", cooldown:"FFFFFF", afk:"85D7FF",
-      boton:"1A2541", hover:"34365C", logo:"FFFFFF",
-      luzOn:"85D7FF", luzAccion:"FFFFFF", luzOff:"1C1636",
-      btnTexto:"EDEEFF", histColor1:"EDEEFF", histColor2:"FFFFFF", histColor3:"85D7FF" },
+      fondo:"050E1D", texto:"E5F6FF", barra:"113963", textoBarra:"E9FAFF",
+      historial:"040C19", panel:"0A2039", cooldown:"76DEFF", afk:"83AEFF",
+      boton:"102846", hover:"1B4E7C", logo:"FFFFFF",
+      luzOn:"83AEFF", luzAccion:"76DEFF", luzOff:"0A2039",
+      btnTexto:"E9FAFF", histColor1:"E5F6FF", histColor2:"76DEFF", histColor3:"83AEFF" },
 ]
 
 ; ── TEMA PERSONALIZABLE (v31.2): editable por el usuario y guardado en [TemaCustom] ──
@@ -499,6 +498,65 @@ for nombrePrueba in ["☆ Sky","➰ Naruto","♦ P R E M I U M ♦"] {
     }
 }
 Comprobar(true,"135 fotogramas de las escenas")
+
+nuevos := ["Vainilla","Desierto","Lila","Arcilla Rosa","Jungla","Laca Turquesa","Océano","Electrico","Glitch","Vino","Magma","▣ Matrix","Atlas Hundido","♾ The Honored One","Estrella Rota","☀ Retrowave","◆ Cyberpunk","Hotel Umbral"]
+for nombrePrueba in nuevos {
+    modeloPrueba := ModeloEmblema(nombrePrueba)
+    artePrueba := EmblemaTema(modeloPrueba,modeloPrueba.paleta)
+    for tam in [35,80,95,186] {
+        for t in [0,.5,1.3,2.4,4.7] {
+            DllCall("gdiplus\GdipGraphicsClear","Ptr",lienzoPrueba.g,"UInt",0)
+            artePrueba.Pintar(lienzoPrueba.g,tam,tam,t)
+            DllCall("gdiplus\GdipFlush","Ptr",lienzoPrueba.g,"Int",1)
+            if !HayTinta(lienzoPrueba.imagen,tam)
+                throw Error("Falta el logo de " nombrePrueba " en " tam)
+        }
+    }
+    visual := GenerarDatosVisualesTema(nombrePrueba)
+    temporal := EmblemaTema.Trazado(visual.particula)
+    DllCall("gdiplus\GdipDeletePath","Ptr",temporal)
+    fondoPrueba := visual.escena
+    paisaje := EmblemaTema(fondoPrueba,fondoPrueba.paleta,fondoPrueba.opacidades)
+    Loop 60 {
+        DllCall("gdiplus\GdipGraphicsClear","Ptr",lienzoPrueba.g,"UInt",0)
+        paisaje.Pintar(lienzoPrueba.g,384,215,A_Index/8)
+    }
+    if fondoPrueba.HasProp("flujo") {
+        if !paisaje.flujo
+            throw Error("Pluma dinámica")
+        ; Aislar el trazado móvil para saber si realmente avanza.
+        Loop 2 {
+            DllCall("gdiplus\GdipGraphicsClear","Ptr",lienzoPrueba.g,"UInt",0)
+            paisaje.PintarFlujo(lienzoPrueba.g,A_Index/3)
+            DllCall("gdiplus\GdipFlush","Ptr",lienzoPrueba.g,"Int",1)
+            totalPx := 0
+            Loop 96 {
+                yy := A_Index-1
+                Loop 96 {
+                    px := 0
+                    DllCall("gdiplus\GdipBitmapGetPixel","Ptr",lienzoPrueba.imagen,"Int",A_Index-1,"Int",yy,"UInt*",&px)
+                    totalPx += (px>>24)*(yy+1)
+                }
+            }
+            if A_Index=1
+                antesPx := totalPx
+        }
+        Comprobar(antesPx && totalPx && antesPx!=totalPx,"movimiento real de " nombrePrueba)
+    }
+}
+Comprobar(nuevos.Length=18,"18 emblemas a cuatro tamaños, 360 fotogramas de logos y 1080 de fondos")
+HayTinta(img,tam) {
+    Loop 7 {
+        y := Round(tam*A_Index/8)
+        Loop 7 {
+            px := 0
+            DllCall("gdiplus\GdipBitmapGetPixel","Ptr",img,"Int",Round(tam*A_Index/8),"Int",y,"UInt*",&px)
+            if px>>24
+                return true
+        }
+    }
+    return false
+}
 
 ExitApp(0)
 TrailVentanaBajoCursor(x, y) {
@@ -1062,6 +1120,7 @@ class EmblemaTema {
         alfa := opacidades
         this.rgb := 0
         this.prismas := []
+        this.PrepararFlujo(modelo)
         for i, hex in colores {
             brocha := 0
             tono := ((IsObject(alfa) ? alfa[i] : 255) << 24) | Integer("0x" hex)
@@ -1112,6 +1171,52 @@ class EmblemaTema {
                 pluma: pluma, dx: Float(mov[1]), dy: Float(mov[2]), giro: Float(mov[3]),
                 periodo: Float(mov[4]), cx: Float(mov[5]), cy: Float(mov[6]),
                 escalaX: mov.Length >= 8 ? Float(mov[7]) : 0, escalaY: mov.Length >= 8 ? Float(mov[8]) : 0})
+        }
+    }
+
+    ; Una pluma por escena animada, liberada junto a las demás plumas.
+    PrepararFlujo(modelo) {
+        this.flujo := modelo.HasProp("flujo") ? modelo.flujo : ""
+        if (this.flujo != "") {
+            pluma := 0
+            if !DllCall("gdiplus\GdipCreatePen1", "UInt", 0xFFFFFFFF, "Float", .5, "Int", 2, "Ptr*", &pluma)
+                this.plumas["flujo"] := pluma
+            else
+                this.flujo := ""
+        }
+    }
+
+    PintarFlujo(g, tiempo) {
+        p := this.plumas["flujo"]
+        if (this.flujo = "carretera") {
+            ; Aumentar la separación al acercarse a la cámara. Al reciclarse
+            ; cada línea nace transparente y la fase se conserva al cambiar los FPS.
+            Loop 10 {
+                t := Mod(tiempo * .36 + (A_Index-1)/10, 1)
+                z := t*t
+                y := 57 + 39*z
+                DllCall("gdiplus\GdipSetPenWidth", "Ptr", p, "Float", .2 + .61*z)
+                DllCall("gdiplus\GdipSetPenColor", "Ptr", p, "UInt", (Round(125*t)<<24) | 0xFF53BB)
+                DllCall("gdiplus\GdipDrawLine", "Ptr", g, "Ptr", p, "Float", 0, "Float", y, "Float", 96, "Float", y)
+                DllCall("gdiplus\GdipSetPenColor", "Ptr", p, "UInt", (Round(165*t)<<24) | 0x65DBFF)
+                DllCall("gdiplus\GdipDrawLine", "Ptr", g, "Ptr", p, "Float", 48-36*z, "Float", y, "Float", 48+36*z, "Float", y)
+            }
+        } else if (this.flujo = "lluvia") {
+            ; Columnas de código con velocidades independientes y una cola corta.
+            Loop 17 {
+                col := A_Index - 1
+                x := 2 + col*5.7
+                y := Mod(tiempo*(12 + Mod(col*7,13)) + col*37, 116) - 4
+                Loop 4 {
+                    k := A_Index - 1
+                    y0 := y - k*4
+                    if (y0 < -3 || y0 > 96)
+                        continue
+                    color := k ? ((114-k*26)<<24) | 0x37FF89 : 0xA3C6FFE6
+                    DllCall("gdiplus\GdipSetPenColor", "Ptr", p, "UInt", color)
+                    DllCall("gdiplus\GdipDrawRectangle", "Ptr", g, "Ptr", p, "Float", x, "Float", y0, "Float", 1.15, "Float", 2.64)
+                }
+            }
         }
     }
 
@@ -1209,6 +1314,8 @@ class EmblemaTema {
                 if animada
                     DllCall("gdiplus\GdipRestoreGraphics", "Ptr", g, "UInt", localEstado)
             }
+            if this.flujo != ""
+                this.PintarFlujo(g, tiempo)
         } finally {
             DllCall("gdiplus\GdipRestoreGraphics", "Ptr", g, "UInt", estado)
         }
@@ -1223,6 +1330,7 @@ class EmblemaTema {
             DllCall("gdiplus\GdipDeletePen", "Ptr", pluma)
     }
 }
+
 
 LerpHex(hexA, hexB, t) {
     rA := "0x" SubStr(hexA,1,2), gA := "0x" SubStr(hexA,3,2), bA := "0x" SubStr(hexA,5,2)
@@ -1294,6 +1402,47 @@ CrearLuzEmblema(ruta, color, alfa := 255) {
 
 ModeloEmblema(nombre) {
     switch nombre {
+        case "♾ The Honored One":
+            return {nombre:nombre, paleta:"030B19 092349 104A87 137FD0 2AC7FF 8BF2FF DFF9FF FFFFFF 578AE8", capas:[
+                "-1|2|0.9|0 0 0 0 0 0|M 88 48 C 88 70.09 70.09 88 48 88 C 25.91 88 8 70.09 8 48 C 8 25.91 25.91 8 48 8 C 70.09 8 88 25.91 88 48 Z",
+                "-1|3|0.6|0 0 0 0 0 0|M 85 48 C 85 68.44 68.44 85 48 85 C 27.56 85 11 68.44 11 48 C 11 27.56 27.56 11 48 11 C 68.44 11 85 27.56 85 48 Z",
+                "-1|5|1.35|0 0 5 9 48 48|M 54.26 8.49 L 58.8 9.49 L 63.2 11 L 67.39 13.02",
+                "1|4|0.85|0 0 5 9 48 48|M 52.1 8 C 52.1 10.26 50.26 12.1 48 12.1 C 45.74 12.1 43.9 10.26 43.9 8 C 43.9 5.74 45.74 3.9 48 3.9 C 50.26 3.9 52.1 5.74 52.1 8 Z|1",
+                "6|-1|1|0 0 5 9 48 48|M 49.95 8 C 49.95 9.08 49.08 9.95 48 9.95 C 46.92 9.95 46.05 9.08 46.05 8 C 46.05 6.92 46.92 6.05 48 6.05 C 49.08 6.05 49.95 6.92 49.95 8 Z",
+                "-1|5|1.35|0 0 5 9 48 48|M 85.34 33.67 L 86.75 38.1 L 87.64 42.66 L 87.99 47.3",
+                "1|4|0.85|0 0 5 9 48 48|M 86.74 28 C 86.74 30.26 84.91 32.1 82.64 32.1 C 80.38 32.1 78.54 30.26 78.54 28 C 78.54 25.74 80.38 23.9 82.64 23.9 C 84.91 23.9 86.74 25.74 86.74 28 Z|1",
+                "6|-1|1|0 0 5 9 48 48|M 84.59 28 C 84.59 29.08 83.72 29.95 82.64 29.95 C 81.56 29.95 80.69 29.08 80.69 28 C 80.69 26.92 81.56 26.05 82.64 26.05 C 83.72 26.05 84.59 26.92 84.59 28 Z",
+                "-1|5|1.35|0 0 5 9 48 48|M 79.09 73.17 L 75.95 76.61 L 72.44 79.66 L 68.6 82.29",
+                "1|4|0.85|0 0 5 9 48 48|M 86.74 68 C 86.74 70.26 84.91 72.1 82.64 72.1 C 80.38 72.1 78.54 70.26 78.54 68 C 78.54 65.74 80.38 63.9 82.64 63.9 C 84.91 63.9 86.74 65.74 86.74 68 Z|1",
+                "6|-1|1|0 0 5 9 48 48|M 84.59 68 C 84.59 69.08 83.72 69.95 82.64 69.95 C 81.56 69.95 80.69 69.08 80.69 68 C 80.69 66.92 81.56 66.05 82.64 66.05 C 83.72 66.05 84.59 66.92 84.59 68 Z",
+                "-1|5|1.35|0 0 5 9 48 48|M 41.74 87.51 L 37.2 86.51 L 32.8 85 L 28.61 82.98",
+                "1|4|0.85|0 0 5 9 48 48|M 52.1 88 C 52.1 90.26 50.26 92.1 48 92.1 C 45.74 92.1 43.9 90.26 43.9 88 C 43.9 85.74 45.74 83.9 48 83.9 C 50.26 83.9 52.1 85.74 52.1 88 Z|1",
+                "6|-1|1|0 0 5 9 48 48|M 49.95 88 C 49.95 89.08 49.08 89.95 48 89.95 C 46.92 89.95 46.05 89.08 46.05 88 C 46.05 86.92 46.92 86.05 48 86.05 C 49.08 86.05 49.95 86.92 49.95 88 Z",
+                "-1|5|1.35|0 0 5 9 48 48|M 10.66 62.33 L 9.25 57.9 L 8.36 53.34 L 8.01 48.7",
+                "1|4|0.85|0 0 5 9 48 48|M 17.46 68 C 17.46 70.26 15.62 72.1 13.36 72.1 C 11.09 72.1 9.26 70.26 9.26 68 C 9.26 65.74 11.09 63.9 13.36 63.9 C 15.62 63.9 17.46 65.74 17.46 68 Z|1",
+                "6|-1|1|0 0 5 9 48 48|M 15.31 68 C 15.31 69.08 14.44 69.95 13.36 69.95 C 12.28 69.95 11.41 69.08 11.41 68 C 11.41 66.92 12.28 66.05 13.36 66.05 C 14.44 66.05 15.31 66.92 15.31 68 Z",
+                "-1|5|1.35|0 0 5 9 48 48|M 16.91 22.83 L 20.05 19.39 L 23.56 16.34 L 27.4 13.71",
+                "1|4|0.85|0 0 5 9 48 48|M 17.46 28 C 17.46 30.26 15.62 32.1 13.36 32.1 C 11.09 32.1 9.26 30.26 9.26 28 C 9.26 25.74 11.09 23.9 13.36 23.9 C 15.62 23.9 17.46 25.74 17.46 28 Z|1",
+                "6|-1|1|0 0 5 9 48 48|M 15.31 28 C 15.31 29.08 14.44 29.95 13.36 29.95 C 12.28 29.95 11.41 29.08 11.41 28 C 11.41 26.92 12.28 26.05 13.36 26.05 C 14.44 26.05 15.31 26.92 15.31 28 Z",
+                "1|-1|1|0 0 0 0 0 0|M 48 22 C 26 22 17 42 4 41 C 12 56 24 72 48 72 Z M 48 22 C 70 22 79 42 92 41 C 84 56 72 72 48 72 Z|1",
+                "6|4|1.4|0 0 0 0 0 0|M 6 45 C 21 42 27 24 48 24 C 67 24 76 41 90 45 C 72 57 71 70 48 70 C 27 70 20 57 6 45 Z|1",
+                "5|-1|1|0 0 0 0 0 0|M 9 46 C 28 42 31 29 48 29 C 66 29 73 43 86 46 C 70 43 65 34 48 34 C 31 34 25 43 9 46 Z",
+                "3|0|2|0 0 0 0 0 0|M 72 47 C 72 60.26 61.26 71 48 71 C 34.74 71 24 60.26 24 47 C 24 33.74 34.74 23 48 23 C 61.26 23 72 33.74 72 47 Z|1",
+                "4|5|1|0 0 0 5.6 48 48 0.04 0.04|M 68 47 C 68 58.05 59.05 67 48 67 C 36.95 67 28 58.05 28 47 C 28 35.95 36.95 27 48 27 C 59.05 27 68 35.95 68 47 Z|1",
+                "-1|2|0.95|0 0 0 5.6 48 48 0.04 0.04|M 60 47 L 66 47 M 59.71 52.64 L 65.12 55.24 M 56.73 57.95 L 60.47 62.64 M 50.67 58.7 L 52.67 67.47 M 45.11 59.67 L 43.99 64.55 M 39.27 57.95 L 36.15 61.85 M 37.19 52.21 L 29.98 55.68 M 35 47 L 27 47 M 35.39 40.93 L 31.78 39.19 M 40.52 37.62 L 36.15 32.15 M 45.11 34.33 L 43.55 27.5 M 51.12 33.35 L 52.67 26.53 M 55.48 37.62 L 59.22 32.93 M 59.71 41.36 L 65.12 38.76",
+                "-1|5|0.95|0 0 0 5.6 48 48 0.04 0.04|M 59.87 48.78 L 65.8 49.68 M 58.74 54.32 L 63.7 57.7 M 55 59.12 L 58.01 64.32 M 48.9 58.97 L 49.58 67.94 M 43.26 59.1 L 41.43 63.76 M 37.74 56.53 L 34.08 59.93 M 36.53 50.54 L 28.89 52.9 M 35.14 45.07 L 27.23 43.88 M 36.43 39.12 L 33.12 36.87 M 42 36.61 L 38.49 30.55 M 47.02 34.04 L 46.5 27.06 M 53.11 33.97 L 55.66 27.45 M 56.79 38.83 L 61.19 34.75 M 60.42 43.16 L 66.15 41.39",
+                "-1|6|0.95|0 0 0 5.6 48 48 0.04 0.04|M 59.47 50.53 L 65.2 52.29 M 57.54 55.84 L 61.94 59.91 M 53.12 60.03 L 55.32 65.61 M 47.11 58.97 L 46.45 67.94 M 41.51 58.26 L 39.01 62.6 M 36.44 54.9 L 32.31 57.71 M 36.14 48.8 L 28.23 50 M 35.57 43.18 L 27.93 40.83 M 37.73 37.49 L 34.8 34.77 M 43.61 35.83 L 41.05 29.32 M 48.96 34.04 L 49.48 27.05 M 54.99 34.87 L 58.49 28.81 M 57.91 40.23 L 62.86 36.85 M 60.85 45.05 L 66.79 44.15",
+                "1|6|1.15|0 0 0 5.6 48 48 0.04 0.04|M 59 47 C 59 53.08 54.08 58 48 58 C 41.92 58 37 53.08 37 47 C 37 40.92 41.92 36 48 36 C 54.08 36 59 40.92 59 47 Z|1",
+                "0|3|1|0 0 0 5.6 48 48 0.04 0.04|M 55 47 C 55 50.87 51.87 54 48 54 C 44.13 54 41 50.87 41 47 C 41 43.13 44.13 40 48 40 C 51.87 40 55 43.13 55 47 Z|1",
+                "0|-1|1|0 0 0 0 0 0|M 4 42 C 19 43 27 19 48 20 C 68 20 80 40 93 41 L 85 47 C 71 40 63 26 48 26 C 30 26 23 43 11 47 Z",
+                "-1|5|1.35|0 0 0 0 0 0|M 17 33 C 30 19 39 17 48 17 C 62 17 73 26 78 30",
+                "-1|1|7|0 0 0 0 0 0|M 48 50 C 38 38 32 37 26 37 C 8 37 8 63 26 63 C 42 63 54 37 70 37 C 88 37 88 63 70 63 C 63 63 58 62 48 50 Z",
+                "-1|7|3.9|0 0 0 0 0 0|M 48 50 C 38 38 32 37 26 37 C 8 37 8 63 26 63 C 42 63 54 37 70 37 C 88 37 88 63 70 63 C 63 63 58 62 48 50 Z",
+                "-1|1|7|0 0 0 0 0 0|M 42 56 C 45 53 51 47 54 44",
+                "-1|7|3.9|0 0 0 0 0 0|M 39 58.55 C 44 55 51 47 57 42",
+                "7|-1|1|0 0 0 3.7 39 32 0.23 0.23|M 39 27 C 39.6 30.85 39.9 31.4 43.1 32 C 39.9 32.6 39.6 33.15 39 37 C 38.4 33.15 38.1 32.6 34.9 32 C 38.1 31.4 38.4 30.85 39 27 Z",
+                "6|-1|1|0 0 0 4.4 65 58 0.23 0.23|M 65 54.5 C 65.42 57.2 65.63 57.58 67.87 58 C 65.63 58.42 65.42 58.8 65 61.5 C 64.58 58.8 64.37 58.42 62.13 58 C 64.37 57.58 64.58 57.2 65 54.5 Z"
+            ]}
         case "Plantas vs Zombis":
             return {nombre:nombre, paleta:"173A2B 41794A 9BC86A F4BE55 FFF1AB 736D81 B2B2A2", capas:[
                 "0|1|1.4|0 0 0 0 0 0|M 6 72 L 34 60 L 70 61 L 91 75 L 49 91 L 7 84 Z|1",
@@ -1584,21 +1733,41 @@ ModeloEmblema(nombre) {
                 "6|-1|1|0 -0.6 0 4 89 6|M 88.14 6 C 88.14 4.856199999999999 89.86 4.856199999999999 89.86 6 C 89.86 7.143800000000001 88.14 7.143800000000001 88.14 6 Z"
             ]}
         case "Estrella Rota":
-            return {nombre:nombre, paleta:"231837 654283 BA70B3 F39FBD FFE3B7", capas:[
-                "1|2|1.25|0.5 1.2 4.5 5.1 48 48|M 9 46 L 24 43 L 16 55 L 4 60 Z M 13 77 L 19 64 L 33 67 L 26 83 Z M 76 12 L 86 16 L 84 27 L 74 23 Z|1",
-                "2|4|1.35|-1 0 -2.2 4.9 43 45|M 46 7 L 50 23 L 44 36 L 52 40 L 39 55 L 37 69 L 21 80 L 25 55 L 6 40 L 32 36 Z|1",
-                "1|2|1.2|-1 0 -2.2 4.9 43 45|M 46 7 L 42 37 L 32 36 Z M 42 40 L 25 55 L 21 80 L 37 69 L 39 55 Z|1",
-                "3|2|1|-1 0 -2.2 4.9 43 45|M 32 36 L 42 37 L 39 47 L 25 55 L 6 40 Z|1",
-                "2|4|1.4|1 -0.5 2.7 4.9 51 43|M 50 9 L 60 33 L 88 35 L 68 52 L 74 80 L 53 66 L 49 52 L 58 42 L 49 34 L 55 23 Z|1",
-                "3|2|1.15|1 -0.5 2.7 4.9 51 43|M 50 9 L 60 33 L 57 40 L 49 34 L 55 23 Z M 58 42 L 88 35 L 68 52 L 62 54 Z|1",
-                "1|2|1.05|1 -0.5 2.7 4.9 51 43|M 62 54 L 68 52 L 74 80 L 53 66 L 49 52 L 58 42 Z|1",
-                "4|3|0.9|0 -0.4 0 4.9 48 45|M 46 20 L 44 35 L 52 39 L 43 52 L 39 69 L 49 55 L 46 49 L 58 42 L 49 34 L 54 24 L 50 10 Z|1",
-                "2|3|1.2|0.9 1 3.5 4.2 70 72|M 47 68 L 55 72 L 61 86 L 48 90 L 38 79 Z|1",
-                "3|1|0.95|0.9 1 3.5 4.2 70 72|M 47 68 L 50 80 L 48 90 L 38 79 Z|1",
-                "4|2|0.9|0.9 1 3.5 4.2 70 72|M 47 68 L 55 72 L 57 76 L 50 80 Z|1",
-                "-1|4|1.2|-1 0 -2.2 4.9 43 45|M 11 40 L 32 38 M 24 74 L 37 67",
-                "-1|4|1.15|1 -0.5 2.7 4.9 51 43|M 60 35 L 84 36 M 70 66 L 71 74",
-                "4|-1|1|0.3 1 5 4.1 48 45|M 79 57.4 L 79.97 60.03 L 82.6 61 L 79.97 61.97 L 79 64.6 L 78.03 61.97 L 75.4 61 L 78.03 60.03 Z M 9 17.9 L 9.84 20.16 L 12.1 21 L 9.84 21.84 L 9 24.1 L 8.16 21.84 L 5.9 21 L 8.16 20.16 Z M 61 9.7 L 61.62 11.38 L 63.3 12 L 61.62 12.62 L 61 14.3 L 60.38 12.62 L 58.7 12 L 60.38 11.38 Z M 34 83.5 L 34.67 85.33 L 36.5 86 L 34.67 86.68 L 34 88.5 L 33.33 86.68 L 31.5 86 L 33.33 85.33 Z"
+            return {nombre:nombre, paleta:"1E1239 49266C 793AA0 A963D0 EE86CF FFADC7 FFD68F FFF8CA FFFFF7 99A8FF", capas:[
+                "-1|2|1.1|0 0 0 0 0 0|M 71.78 19.66 L 75.82 23.6 L 79.21 28.12 L 81.87 33.1 L 83.74 38.42 L 84.78 43.97 L 84.96 49.61 L 84.29 55.22 L 82.77 60.65 M 35.35 82.77 L 30.12 80.39 L 25.32 77.24 L 21.07 73.38 L 17.47 68.9 L 14.6 63.93 L 12.54 58.57 L 11.33 52.96 L 11.01 47.23 L 11.57 41.51 L 13.02 35.95",
+                "-1|3|0.8|0 0 0 0 0 0|M 84.25 64.9 L 81.26 70.22 L 77.49 75.02 L 73.04 79.2 L 68 82.64 M 8.39 42.43 L 9.49 37.2 L 11.27 32.16 L 13.71 27.4 L 16.77 23.01 L 20.38 19.07 L 24.49 15.64",
+                "3|6|1.6|-0.65 0.4 -1.4 6.8 46 48|M 46 6 L 49 23 L 43 35 L 51 40 L 38 54 L 36 68 L 19 81 L 25 54 L 5 35 L 33 32 Z|1",
+                "2|-1|1|-0.65 0.4 -1.4 6.8 46 48|M 46 8 L 43 35 L 32 33 Z M 7 36 L 41 38 L 26 55 Z M 21 78 L 38 54 L 36 68 Z",
+                "5|-1|1|-0.65 0.4 -1.4 6.8 46 48|M 6 35 L 32 32 L 43 35 L 39 41 Z M 33 32 L 46 7 L 38 31 Z",
+                "1|-1|1|-0.65 0.4 -1.4 6.8 46 48|M 25 54 L 39 42 L 20 79 Z",
+                "3|7|1.5|0.65 -0.4 1.4 6.8 50 48|M 51 8 L 63 32 L 91 35 L 70 54 L 76 81 L 54 67 L 49 54 L 59 42 L 50 35 L 55 23 Z|1",
+                "2|-1|1|0.65 -0.4 1.4 6.8 50 48|M 59 42 L 90 35 L 70 54 L 63 58 Z M 54 67 L 62 58 L 76 81 Z",
+                "5|-1|1|0.65 -0.4 1.4 6.8 50 48|M 63 32 L 91 35 L 59 42 L 50 35 L 55 23 L 52 12 Z",
+                "1|-1|1|0.65 -0.4 1.4 6.8 50 48|M 70 54 L 75 79 L 62 58 Z",
+                "-1|4|1.15|0.65 -0.4 1.4 6.8 50 48|M 62 34 L 59 42 L 62 58 L 54 66 M 64 57 L 70 54",
+                "6|-1|1|0 0 0 0 0 0|M 50 14 L 49 26 L 45 35 L 54 40 L 40 55 L 38 68 L 48 55 L 48 51 L 58 41 L 48 34 L 53 23 Z",
+                "-1|8|1.95|0 0 0 0 0 0|M 49 22 L 46 35 L 56 41 L 45 51 L 41 61",
+                "3|6|1.45|0 1 0.65 4.6 49 75|M 47 68 L 58 74 L 61 85 L 49 91 L 37 79 Z|1",
+                "5|-1|1|0 1 0.65 4.6 49 75|M 47 68 L 58 74 L 52 81 L 38 79 Z",
+                "-1|7|0.94|0 0 0 0 0 0|M 11 36 L 32 34 M 21 76 L 26 60 M 65 34 L 83 36 M 71 63 L 74 77",
+                "3|5|0.93|0.6 -1.1 9 5 13 55|M 9 54 L 15 51 L 17 56 L 12 59 Z",
+                "-1|6|0.83|0.6 -1.1 9 5 13 55|M 9 54 L 17 56",
+                "3|5|0.93|0.6 -1.1 9 4.2 25 18|M 21.8 17 L 27 14.8 L 28.2 19 L 24 21.2 Z",
+                "-1|6|0.83|0.6 -1.1 9 4.2 25 18|M 21.8 17 L 28.2 19",
+                "3|5|0.93|0.6 -1.1 9 5.2 76 18|M 71.8 17 L 78 13.8 L 80.2 19 L 75 22.2 Z",
+                "-1|6|0.83|0.6 -1.1 9 5.2 76 18|M 71.8 17 L 80.2 19",
+                "3|5|0.93|0.6 -1.1 9 4.7 85 61|M 81.3 60 L 87 57.3 L 88.7 62 L 84 64.7 Z",
+                "-1|6|0.83|0.6 -1.1 9 4.7 85 61|M 81.3 60 L 88.7 62",
+                "3|5|0.93|0.6 -1.1 9 3.2 64 9|M 61.8 8 L 66 6.8 L 66.2 10 L 63 11.2 Z",
+                "-1|6|0.83|0.6 -1.1 9 3.2 64 9|M 61.8 8 L 66.2 10",
+                "3|5|0.93|0.6 -1.1 9 3.2 33 85|M 30.8 84 L 35 82.8 L 35.2 86 L 32 87.2 Z",
+                "-1|6|0.83|0.6 -1.1 9 3.2 33 85|M 30.8 84 L 35.2 86",
+                "8|-1|1|0 0 0 3.8 46 48 0.23 0.23|M 46 42.4 C 46.67 46.71 47.01 47.33 50.59 48 C 47.01 48.67 46.67 49.29 46 53.6 C 45.33 49.29 44.99 48.67 41.41 48 C 44.99 47.33 45.33 46.71 46 42.4 Z",
+                "8|-1|1|0 0 0 4.43 32 33 0.23 0.23|M 32 29.4 C 32.43 32.17 32.65 32.57 34.95 33 C 32.65 33.43 32.43 33.83 32 36.6 C 31.57 33.83 31.35 33.43 29.05 33 C 31.35 32.57 31.57 32.17 32 29.4 Z",
+                "8|-1|1|0 0 0 5.06 71 57 0.23 0.23|M 71 53.6 C 71.41 56.22 71.61 56.59 73.79 57 C 71.61 57.41 71.41 57.78 71 60.4 C 70.59 57.78 70.39 57.41 68.21 57 C 70.39 56.59 70.59 56.22 71 53.6 Z",
+                "8|-1|1|0 0 0 5.69 82 24 0.23 0.23|M 82 22 C 82.24 23.54 82.36 23.76 83.64 24 C 82.36 24.24 82.24 24.46 82 26 C 81.76 24.46 81.64 24.24 80.36 24 C 81.64 23.76 81.76 23.54 82 22 Z",
+                "8|-1|1|0 0 0 6.32 9 23 0.23 0.23|M 9 20.3 C 9.32 22.38 9.49 22.68 11.21 23 C 9.49 23.32 9.32 23.62 9 25.7 C 8.68 23.62 8.51 23.32 6.79 23 C 8.51 22.68 8.68 22.38 9 20.3 Z",
+                "8|-1|1|0 0 0 6.95 52 76 0.23 0.23|M 52 72.9 C 52.37 75.29 52.56 75.63 54.54 76 C 52.56 76.37 52.37 76.71 52 79.1 C 51.63 76.71 51.44 76.37 49.46 76 C 51.44 75.63 51.63 75.29 52 72.9 Z"
             ]}
         case "Pergamino":
             return {nombre:nombre, paleta:"5E3526 995937 C08A51 E4BB7D FBE4B2 FFF6DA AB3B30", capas:[
@@ -1866,12 +2035,29 @@ ModeloEmblema(nombre) {
                 "4|-1|1|0 -1 0 4 48 30|M 18 24 L 18.66 26.34 L 21 27 L 18.66 27.66 L 18 30 L 17.34 27.66 L 15 27 L 17.34 26.34 Z M 75 18.6 L 75.53 20.47 L 77.4 21 L 75.53 21.53 L 75 23.4 L 74.47 21.53 L 72.6 21 L 74.47 20.47 Z"
             ]}
         case "Arcilla Rosa":
-            return {nombre:nombre, paleta:"502E40 925969 FADDD8 E9A99E CA827D", capas:[
-                "1|3|1.6|0 0 2.6 4.6 45 87|M 55 34 C 80 22 90 42 77 62 C 72 69 62 70 59 67 L 60 60 C 74 60 80 43 71 39 C 68 37 62 41 57 43 Z|1",
-                "4|3|1.65|0 0 2.6 4.6 45 87|M 29 18 C 34 20 42 20 47 17 L 59 20 L 56 29 C 55 36 62 41 65 52 C 72 77 61 87 46 88 C 25 88 15 74 18 56 C 20 45 32 36 31 29 L 23 23 Z|1",
-                "1|3|1|0 0 2.6 4.6 45 87|M 20 55 C 32 61 34 50 43 51 C 52 52 55 60 67 57 L 68 65 C 61 70 54 61 44 61 C 36 60 34 69 19 65 Z|1",
-                "-1|2|1.3|0 0 2.6 4.6 45 87|M 30 22 C 37 26 51 24 57 22 M 23 73 C 36 79 51 81 63 74 M 29 81 C 40 86 48 86 57 81",
-                "3|-1|1|0.5 1.6 0 4 48 64|M 16.00 39.00 L 17.04 41.92 L 20.00 43.00 L 17.04 44.08 L 16.00 47.00 L 14.96 44.08 L 12.00 43.00 L 14.96 41.92 Z M 76.00 75.80 L 76.83 78.14 L 79.20 79.00 L 76.83 79.86 L 76.00 82.20 L 75.17 79.86 L 72.80 79.00 L 75.17 78.14 Z"
+            return {nombre:nombre, paleta:"401C2C 6E2E3E A04451 CC6266 E7877B F2A693 FFD5B4 FFF0D8 498178 94C2A0", capas:[
+                "-1|9|1.5|0 0 3.2 6 48 37|M 49 40 C 43 23 33 14 17 17 M 47 38 C 51 16 62 12 73 9 M 49 36 C 57 28 65 28 77 25",
+                "8|9|1|0 0 3.2 6 48 37|M 34 21 C 23 27 14 22 9 15 C 22 14 29 13 34 21 Z M 38 23 C 29 16 31 9 32 5 C 42 10 41 17 38 23 Z M 54 23 C 55 12 62 7 68 5 C 67 14 61 17 54 23 Z M 59 29 C 66 20 76 12 87 15 C 82 26 69 28 59 29 Z|1",
+                "5|6|0.96|0 0 3.2 6 48 37|M 48 15 C 41 8 54.3 3.8 48 15 Z M 48 15 C 52.49 6.18 60.6 17.53 48 15 Z M 48 15 C 57.78 16.55 49.49 27.76 48 15 Z M 48 15 C 49.55 24.78 36.32 20.36 48 15 Z M 48 15 C 39.18 19.49 39.29 5.55 48 15 Z",
+                "7|-1|1|0 0 3.2 6 48 37|M 50 15 C 50 16.1 49.1 17 48 17 C 46.9 17 46 16.1 46 15 C 46 13.9 46.9 13 48 13 C 49.1 13 50 13.9 50 15 Z",
+                "5|6|0.96|0 0 3.2 6 48 37|M 68 29 C 62 23 73.4 19.4 68 29 Z M 68 29 C 71.85 21.44 78.8 31.17 68 29 Z M 68 29 C 76.38 30.33 69.27 39.94 68 29 Z M 68 29 C 69.33 37.38 57.99 33.59 68 29 Z M 68 29 C 60.44 32.85 60.54 20.9 68 29 Z",
+                "7|-1|1|0 0 3.2 6 48 37|M 70 29 C 70 30.1 69.1 31 68 31 C 66.9 31 66 30.1 66 29 C 66 27.9 66.9 27 68 27 C 69.1 27 70 27.9 70 29 Z",
+                "5|6|0.96|0 0 3.2 6 48 37|M 24 28 C 19 23 28.5 20 24 28 Z M 24 28 C 27.21 21.7 33 29.81 24 28 Z M 24 28 C 30.98 29.11 25.06 37.12 24 28 Z M 24 28 C 25.11 34.98 15.66 31.83 24 28 Z M 24 28 C 17.7 31.21 17.78 21.25 24 28 Z",
+                "7|-1|1|0 0 3.2 6 48 37|M 26 28 C 26 29.1 25.1 30 24 30 C 22.9 30 22 29.1 22 28 C 22 26.9 22.9 26 24 26 C 25.1 26 26 26.9 26 28 Z",
+                "-1|2|7|0 0 0 0 0 0|M 35 44 C 6 27 9 64 32 65 M 61 44 C 90 27 87 64 64 65",
+                "-1|5|3.4|0 0 0 0 0 0|M 35 44 C 6 27 9 64 32 65 M 61 44 C 90 27 87 64 64 65",
+                "3|6|1.4|0 0 0 0 0 0|M 33 35 L 63 35 C 58 47 77 50 72 69 C 70 78 63 79 62 87 L 34 87 C 33 79 26 78 24 69 C 19 50 38 47 33 35 Z|1",
+                "2|-1|1|0 0 0 0 0 0|M 56 39 C 51 51 66 60 59 75 L 53 86 L 62 86 C 63 78 79 70 69 55 C 64 49 59 44 61 39 Z",
+                "5|-1|1|0 0 0 0 0 0|M 36 44 C 36 51 23 51 28 70 C 29 60 36 54 40 51 L 40 44 Z",
+                "4|6|1.35|0 0 0 0 0 0|M 25 56 C 39 60 57 60 71 56 L 72 68 C 61 74 35 74 24 68 Z|1",
+                "-1|1|1.35|0 0 0 0 0 0|M 25 66 L 30 60 L 36 69 L 42 61 L 48 70 L 54 61 L 60 69 L 66 60 L 71 66",
+                "7|-1|1|0 0 0 0 0 0|M 31.45 66 C 31.45 66.8 30.8 67.45 30 67.45 C 29.2 67.45 28.55 66.8 28.55 66 C 28.55 65.2 29.2 64.55 30 64.55 C 30.8 64.55 31.45 65.2 31.45 66 Z",
+                "7|-1|1|0 0 0 0 0 0|M 43.45 68 C 43.45 68.8 42.8 69.45 42 69.45 C 41.2 69.45 40.55 68.8 40.55 68 C 40.55 67.2 41.2 66.55 42 66.55 C 42.8 66.55 43.45 67.2 43.45 68 Z",
+                "7|-1|1|0 0 0 0 0 0|M 55.45 68 C 55.45 68.8 54.8 69.45 54 69.45 C 53.2 69.45 52.55 68.8 52.55 68 C 52.55 67.2 53.2 66.55 54 66.55 C 54.8 66.55 55.45 67.2 55.45 68 Z",
+                "7|-1|1|0 0 0 0 0 0|M 67.45 66 C 67.45 66.8 66.8 67.45 66 67.45 C 65.2 67.45 64.55 66.8 64.55 66 C 64.55 65.2 65.2 64.55 66 64.55 C 66.8 64.55 67.45 65.2 67.45 66 Z",
+                "2|6|1.35|0 0 0 0 0 0|M 65 36 C 65 38.21 57.39 40 48 40 C 38.61 40 31 38.21 31 36 C 31 33.79 38.61 32 48 32 C 57.39 32 65 33.79 65 36 Z|1",
+                "0|-1|1|0 0 0 0 0 0|M 60.5 35.6 C 60.5 36.59 54.9 37.4 48 37.4 C 41.1 37.4 35.5 36.59 35.5 35.6 C 35.5 34.61 41.1 33.8 48 33.8 C 54.9 33.8 60.5 34.61 60.5 35.6 Z|1",
+                "-1|6|1.35|0 0 0 0 0 0|M 33 45 C 39 47 57 47 63 45 M 32 80 C 41 82 55 82 64 80 M 32 88 L 64 88"
             ]}
         case "Brújula Polar":
             return {nombre:nombre, paleta:"193348 486B88 E7F4FA A5E3F0 80A1BB", capas:[
@@ -1911,51 +2097,114 @@ ModeloEmblema(nombre) {
                 "4|-1|1|-0.6 1.1 0 4.4 48 52|M 69.3 18 C 69.3 18.72 68.72 19.3 68 19.3 C 67.28 19.3 66.7 18.72 66.7 18 C 66.7 17.28 67.28 16.7 68 16.7 C 68.72 16.7 69.3 17.28 69.3 18 Z M 13.2 51 C 13.2 51.66 12.66 52.2 12 52.2 C 11.34 52.2 10.8 51.66 10.8 51 C 10.8 50.34 11.34 49.8 12 49.8 C 12.66 49.8 13.2 50.34 13.2 51 Z M 64.4 77 C 64.4 77.77 63.77 78.4 63 78.4 C 62.23 78.4 61.6 77.77 61.6 77 C 61.6 76.23 62.23 75.6 63 75.6 C 63.77 75.6 64.4 76.23 64.4 77 Z"
             ]}
         case "Laca Turquesa":
-            return {nombre:nombre, paleta:"173D45 337C79 D9F3E9 98DFCE 58ABA5", capas:[
-                "0|4|1.55|0 -0.5 2 4.4 48 46|M 48 6 L 82 23 L 94 39 L 48 83 L 4 39 L 16 23 Z|1",
-                "1|3|1.3|0 -0.5 2 4.4 48 46|M 48 10 L 79 26 L 89 39 L 48 78 L 9 39 L 19 26 Z|1",
-                "4|1|1.1|0 -0.5 2 4.4 48 46|M 48 10 L 48 40 L 9 39 L 19 26 Z|1",
-                "3|1|1.05|0 -0.5 2 4.4 48 46|M 48 10 L 79 26 L 89 39 L 48 40 Z|1",
-                "1|0|1.1|0 -0.5 2 4.4 48 46|M 48 78 L 9 39 L 48 40 Z|1",
-                "4|1|1|0 -0.5 2 4.4 48 46|M 48 78 L 89 39 L 48 40 Z|1",
-                "-1|2|1.3|0 -0.5 2 4.4 48 46|M 48 11 L 48 78 M 10 39 L 88 39",
-                "-1|3|1.25|0 -0.5 2 4.4 48 46|M 16 37 C 25 28 28 35 36 30 C 43 25 40 20 47 17 M 51 24 C 61 20 70 30 76 29 M 54 61 C 61 52 69 57 76 47 M 21 46 C 27 47 31 55 38 57",
-                "-1|2|1.1|0 -0.5 2 4.4 48 46|M 18 29 L 30 24 M 63 21 L 73 27 M 16 42 L 38 64 M 54 69 L 76 48",
-                "2|1|1|0 -0.5 2 4.4 48 46|M 48 77 C 52 82 61 78 63 83 C 66 88 59 90 56 93 L 49 90 C 52 87 56 87 56 85 C 54 83 49 86 45 82 Z|1",
-                "4|3|0.9|0.4 0 5 4.4 56 87|M 56 87 L 63 91 L 60 95 L 55 93 Z|1",
-                "2|-1|1|0.3 -0.4 5 5 48 44|M 9 17.3 L 9.73 19.27 L 11.7 20 L 9.73 20.73 L 9 22.7 L 8.27 20.73 L 6.3 20 L 8.27 19.27 Z M 88 12.1 L 88.78 14.22 L 90.9 15 L 88.78 15.78 L 88 17.9 L 87.22 15.78 L 85.1 15 L 87.22 14.22 Z"
+            return {nombre:nombre, paleta:"061F2C 0C3842 105960 12747A 22ABA3 71DFCD A5F8DA D69540 FBD686 FFF5CD E96E50", capas:[
+                "1|7|1.65|0 0 0 0 12.48 5.28|M 14.03 55.65 L 17.21 49.61 L 21.13 44.24 L 25.7 39.66 L 30.79 35.98 L 36.29 33.29 L 42.07 31.64 L 48 31.09 L 53.93 31.64 L 59.71 33.29 L 65.21 35.98 L 70.3 39.66 L 74.87 44.24 L 78.79 49.61 L 81.97 55.65 L 48.65 76.95 L 48.59 76.84 L 48.52 76.73 L 48.43 76.65 L 48.33 76.58 L 48.22 76.52 L 48.11 76.49 L 48 76.48 L 47.89 76.49 L 47.78 76.52 L 47.67 76.58 L 47.57 76.65 L 47.48 76.73 L 47.41 76.84 L 47.35 76.95 Z|1",
+                "3|0|0.9|0 0 0 0 12.48 5.28|M 4.22 49.38 L 6.5 44.75 L 9.11 40.38 L 32.91 63.01 L 31.9 64.71 L 31.01 66.5 Z|1",
+                "-1|8|1|0 0 0 0 12.48 5.28|M 45.39 75.7 L 31.01 66.5",
+                "4|0|0.9|0 0 0 0 12.48 5.28|M 9.11 40.38 L 12.04 36.32 L 15.26 32.59 L 35.29 60 L 34.04 61.44 L 32.91 63.01 Z|1",
+                "-1|8|1|0 0 0 0 12.48 5.28|M 45.68 75.16 L 32.91 63.01",
+                "2|0|0.9|0 0 0 0 12.48 5.28|M 15.26 32.59 L 18.74 29.23 L 22.46 26.26 L 38.09 57.53 L 36.65 58.69 L 35.29 60 Z|1",
+                "-1|8|1|0 0 0 0 12.48 5.28|M 46.05 74.7 L 35.29 60",
+                "3|0|0.9|0 0 0 0 12.48 5.28|M 22.46 26.26 L 26.39 23.7 L 30.5 21.58 L 41.21 55.72 L 39.62 56.54 L 38.09 57.53 Z|1",
+                "-1|8|1|0 0 0 0 12.48 5.28|M 46.48 74.32 L 38.09 57.53",
+                "3|0|0.9|0 0 0 0 12.48 5.28|M 30.5 21.58 L 34.75 19.91 L 39.11 18.71 L 44.55 54.6 L 42.86 55.08 L 41.21 55.72 Z|1",
+                "-1|8|1|0 0 0 0 12.48 5.28|M 46.96 74.04 L 41.21 55.72",
+                "4|0|0.9|0 0 0 0 12.48 5.28|M 39.11 18.71 L 43.54 17.98 L 48 17.74 L 48 54.23 L 46.27 54.33 L 44.55 54.6 Z|1",
+                "-1|8|1|0 0 0 0 12.48 5.28|M 47.47 73.86 L 44.55 54.6",
+                "2|0|0.9|0 0 0 0 12.48 5.28|M 48 17.74 L 52.46 17.98 L 56.89 18.71 L 51.45 54.6 L 49.73 54.33 L 48 54.23 Z|1",
+                "-1|8|1|0 0 0 0 12.48 5.28|M 48 73.81 L 48 54.23",
+                "3|0|0.9|0 0 0 0 12.48 5.28|M 56.89 18.71 L 61.25 19.91 L 65.5 21.58 L 54.79 55.72 L 53.14 55.08 L 51.45 54.6 Z|1",
+                "-1|8|1|0 0 0 0 12.48 5.28|M 48.53 73.86 L 51.45 54.6",
+                "3|0|0.9|0 0 0 0 12.48 5.28|M 65.5 21.58 L 69.61 23.7 L 73.54 26.26 L 57.91 57.53 L 56.38 56.54 L 54.79 55.72 Z|1",
+                "-1|8|1|0 0 0 0 12.48 5.28|M 49.04 74.04 L 54.79 55.72",
+                "4|0|0.9|0 0 0 0 12.48 5.28|M 73.54 26.26 L 77.26 29.23 L 80.75 32.59 L 60.71 60 L 59.35 58.69 L 57.91 57.53 Z|1",
+                "-1|8|1|0 0 0 0 12.48 5.28|M 49.52 74.32 L 57.91 57.53",
+                "2|0|0.9|0 0 0 0 12.48 5.28|M 80.75 32.59 L 83.96 36.32 L 86.89 40.38 L 63.09 63.01 L 61.96 61.44 L 60.71 60 Z|1",
+                "-1|8|1|0 0 0 0 12.48 5.28|M 49.95 74.7 L 60.71 60",
+                "3|0|0.9|0 0 0 0 12.48 5.28|M 86.89 40.38 L 89.5 44.75 L 91.78 49.38 L 64.99 66.5 L 64.1 64.71 L 63.09 63.01 Z|1",
+                "-1|8|1|0 0 0 0 12.48 5.28|M 50.32 75.16 L 63.09 63.01",
+                "-1|8|2|0 0 0 0 12.48 5.28|M 4.22 49.38 L 8.33 41.6 L 13.38 34.69 L 19.26 28.78 L 25.82 24.04 L 32.91 20.57 L 40.36 18.45 L 48 17.74 L 55.64 18.45 L 63.09 20.57 L 70.18 24.04 L 76.74 28.78 L 82.62 34.69 L 87.67 41.6 L 91.78 49.38",
+                "-1|7|1.65|0 0 0 0 12.48 5.28|M 6.83 51.04 L 10.7 43.74 L 15.45 37.23 L 20.98 31.69 L 27.15 27.22 L 33.81 23.96 L 40.82 21.97 L 48 21.3 L 55.18 21.97 L 62.19 23.96 L 68.85 27.22 L 75.02 31.69 L 80.55 37.23 L 85.3 43.74 L 89.17 51.04",
+                "-1|8|1.6|0 0 0 0 12.48 5.28|M 31.01 66.5 L 32.61 63.49 L 34.57 60.81 L 36.85 58.51 L 39.39 56.68 L 42.15 55.32 L 45.04 54.51 L 48 54.23 L 50.96 54.51 L 53.85 55.32 L 56.61 56.68 L 59.15 58.51 L 61.43 60.81 L 63.39 63.49 L 64.99 66.5",
+                "-1|7|1.2|0 0 0 0 12.48 5.28|M 49.31 76.53 L 64.99 66.5",
+                "9|0|0.95|0 0 0 0 12.48 5.28|M 31.72 40.88 C 36.16 31.09 45.04 32.87 48 38.21 C 53.92 48 62.06 38.21 65.02 34.65 L 64.28 41.77 L 70.2 43.55 C 63.54 48 58.36 44.44 56.14 46.22 C 50.96 48.89 46.52 48 42.08 43.55 C 39.12 41.77 35.42 44.44 31.72 40.88 Z|1",
+                "10|-1|1|0 0 0 0 12.48 5.28|M 34.68 36.43 C 37.64 33.76 40.6 33.76 42.08 34.65 C 39.12 36.43 42.82 39.99 37.64 39.99 Z M 46.52 38.21 C 50.96 44.44 51.7 44.44 53.92 44.44 L 48.74 47.11 Z",
+                "0|-1|1|0 0 0 0 12.48 5.28|M 35.42 39.99 C 35.42 40.48 35.09 40.88 34.68 40.88 C 34.27 40.88 33.94 40.48 33.94 39.99 C 33.94 39.5 34.27 39.1 34.68 39.1 C 35.09 39.1 35.42 39.5 35.42 39.99 Z",
+                "8|-1|1|0 0 0 0 12.48 5.28|M 43.56 35.54 L 48.74 31.98 L 49.48 39.1 Z M 43.56 43.55 L 42.82 48.89 L 39.12 42.66 Z",
+                "-1|6|1.1|0 0 0 0 12.48 5.28|M 26.54 39.1 C 30.24 32.87 31.72 32.87 35.42 31.98 M 33.94 46.22 C 39.86 45.33 41.34 49.78 45.04 50.67 M 53.18 33.76 C 56.14 38.21 59.1 37.32 62.8 32.87",
+                "9|-1|1|0 0 0 0 12.48 5.28|M 51.96 32.87 C 51.96 33.54 51.52 34.07 50.96 34.07 C 50.41 34.07 49.96 33.54 49.96 32.87 C 49.96 32.2 50.41 31.67 50.96 31.67 C 51.52 31.67 51.96 32.2 51.96 32.87 Z M 53.92 29.31 C 53.92 29.8 53.59 30.2 53.18 30.2 C 52.77 30.2 52.44 29.8 52.44 29.31 C 52.44 28.82 52.77 28.42 53.18 28.42 C 53.59 28.42 53.92 28.82 53.92 29.31 Z M 66.39 32.87 C 66.39 33.29 66.11 33.63 65.76 33.63 C 65.41 33.63 65.13 33.29 65.13 32.87 C 65.13 32.45 65.41 32.11 65.76 32.11 C 66.11 32.11 66.39 32.45 66.39 32.87 Z M 30.3 42.66 C 30.3 43.19 29.94 43.62 29.5 43.62 C 29.06 43.62 28.7 43.19 28.7 42.66 C 28.7 42.13 29.06 41.7 29.5 41.7 C 29.94 41.7 30.3 42.13 30.3 42.66 Z",
+                "7|0|1|0 0 0 0 12.48 5.28|M 52.44 75.59 C 52.44 78.54 50.45 80.93 48 80.93 C 45.55 80.93 43.56 78.54 43.56 75.59 C 43.56 72.64 45.55 70.25 48 70.25 C 50.45 70.25 52.44 72.64 52.44 75.59 Z|1",
+                "9|-1|1|0 0 0 0 12.48 5.28|M 49.85 75.59 C 49.85 76.82 49.02 77.81 48 77.81 C 46.98 77.81 46.15 76.82 46.15 75.59 C 46.15 74.36 46.98 73.37 48 73.37 C 49.02 73.37 49.85 74.36 49.85 75.59 Z",
+                "-1|8|1.5|0 0 0 0 12.48 5.28|M 50.22 77.37 C 56.14 80.04 62.06 72.03 64.28 74.7",
+                "10|8|1|0 0 0 0 12.48 5.28|M 62.8 72.92 L 72.42 75.59 L 70.2 82.71 L 62.06 76.48 Z|1",
+                "-1|8|0.8|0 0 0 0 12.48 5.28|M 65.76 74.7 L 70.94 78.26 M 65.02 75.59 L 70.2 80.04",
+                "9|-1|1|0 0 0 3.8 22.1 31.09 0.23 0.23|M 22.1 28.24 C 22.38 30.43 22.53 30.75 24.04 31.09 C 22.53 31.43 22.38 31.75 22.1 33.94 C 21.82 31.75 21.67 31.43 20.16 31.09 C 21.67 30.75 21.82 30.43 22.1 28.24 Z",
+                "9|-1|1|0 0 0 4.43 48 16.85 0.23 0.23|M 48 13.73 C 48.31 16.14 48.47 16.48 50.12 16.85 C 48.47 17.22 48.31 17.56 48 19.96 C 47.69 17.56 47.53 17.22 45.88 16.85 C 47.53 16.48 47.69 16.14 48 13.73 Z",
+                "9|-1|1|0 0 0 5.06 74.64 31.98 0.23 0.23|M 74.64 29.31 C 74.91 31.37 75.04 31.66 76.46 31.98 C 75.04 32.3 74.91 32.59 74.64 34.65 C 74.37 32.59 74.24 32.3 72.82 31.98 C 74.24 31.66 74.37 31.37 74.64 29.31 Z"
             ]}
         case "Hotel Umbral":
-            return {nombre:nombre, paleta:"1D1027 38203C 70375B A45468 CF8C60 F2C082 FFF0C9 9F82C9", capas:[
-                "1|4|1.45|0 0 0 0 0 0|M 12 84 L 12 23 L 24 23 L 24 17 L 36 17 L 36 11 L 60 11 L 60 17 L 72 17 L 72 23 L 84 23 L 84 84 Z|1",
-                "0|5|1.4|0 0 0 0 0 0|M 24 82 L 24 42 C 24 10 72 10 72 42 L 72 82 Z|1",
-                "2|4|1.1|0 0 0 0 0 0|M 29 82 L 29 42 C 29 16 67 16 67 42 L 67 82 Z|1",
-                "0|3|1|0 0 0 0 0 0|M 34 82 L 34 43 C 34 22 62 22 62 43 L 62 82 Z|1",
-                "-1|4|1.05|0 0 0 0 0 0|M 16 27 L 16 77 L 21 77 M 20 33 L 20 68 M 31 21 L 27 21 L 27 28 M 40 15 L 42 20 M 80 27 L 80 77 L 75 77 M 76 33 L 76 68 M 65 21 L 69 21 L 69 28 M 56 15 L 54 20",
-                "3|5|1|0 0 0 0 0 0|M 34 38 L 54 45 L 54 74 L 34 82 Z|1",
-                "-1|4|0.8|0 0 0 0 0 0|M 38 43 L 50 48 L 50 70 L 38 76 Z",
-                "6|-1|1|0 0 0 0 0 0|M 51.3 60 C 51.3 60.72 50.72 61.3 50 61.3 C 49.28 61.3 48.7 60.72 48.7 60 C 48.7 59.28 49.28 58.7 50 58.7 C 50.72 58.7 51.3 59.28 51.3 60 Z",
-                "4|0|1|0 0 0 0 0 0|M 9 83 L 87 83 L 91 87 L 5 87 Z M 20 78 L 76 78 L 83 82 L 13 82 Z|1",
-                "5|6|0.85|0 -1.4 4 4.6 62 47|M 70 46 C 70 50.97 65.97 55 61 55 C 56.03 55 52 50.97 52 46 C 52 41.03 56.03 37 61 37 C 65.97 37 70 41.03 70 46 Z M 65.4 46 C 65.4 48.43 63.43 50.4 61 50.4 C 58.57 50.4 56.6 48.43 56.6 46 C 56.6 43.57 58.57 41.6 61 41.6 C 63.43 41.6 65.4 43.57 65.4 46 Z|1",
-                "5|6|0.7|0 -1.4 4 4.6 62 47|M 59 54 L 63 54 L 63 63 L 69 63 L 69 67 L 66 67 L 66 70 L 63 70 L 63 74 L 59 74 Z|1",
-                "-1|6|0.9|0 -1.4 4 4.6 62 47|M 54 43 C 55 39 62 37 65 40 M 60 56 L 60 71",
-                "6|-1|1|0 0 0 4.4 48 32 0.02 0.08|M 48 10.6 L 48.97 14.03 L 52.4 15 L 48.97 15.97 L 48 19.4 L 47.03 15.97 L 43.6 15 L 47.03 14.03 Z M 17 41.5 L 17.55 43.45 L 19.5 44 L 17.55 44.55 L 17 46.5 L 16.45 44.55 L 14.5 44 L 16.45 43.45 Z M 79 41.5 L 79.55 43.45 L 81.5 44 L 79.55 44.55 L 79 46.5 L 78.45 44.55 L 76.5 44 L 78.45 43.45 Z"
+            return {nombre:nombre, paleta:"130F23 331630 592444 873454 BB5763 DD905B F5C477 FFE4A3 FFF9D8 A46A87", capas:[
+                "5|-1|1|0 0 0 0 0 0|M 81 41 C 81 59.23 66.23 74 48 74 C 29.77 74 15 59.23 15 41 C 15 22.77 29.77 8 48 8 C 66.23 8 81 22.77 81 41 Z|1",
+                "7|-1|1|0 0 0 0 0 0|M 77 41 C 77 57.02 64.02 70 48 70 C 31.98 70 19 57.02 19 41 C 19 24.98 31.98 12 48 12 C 64.02 12 77 24.98 77 41 Z|1",
+                "-1|3|1.15|0 0 0 0 0 0|M 48 4 L 48 25 M 32 13 L 32 32 M 64 13 L 64 32",
+                "1|6|1.4|0 0 0 0 0 0|M 9 85 L 9 43 L 23 43 L 23 31 L 33 31 L 33 23 L 42 23 L 42 14 L 54 14 L 54 23 L 63 23 L 63 31 L 73 31 L 73 43 L 87 43 L 87 85 Z|1",
+                "2|-1|1|0 0 0 0 0 0|M 12 46 L 23 46 L 23 34 L 31 34 L 31 81 L 12 81 Z M 84 46 L 73 46 L 73 34 L 65 34 L 65 81 L 84 81 Z",
+                "2|5|1.25|0 0 0 0 0 0|M 34 79 L 34 27 L 48 18 L 62 27 L 62 79 Z|1",
+                "-1|6|1.1|0 0 0 0 0 0|M 33 84 L 33 23 L 42 23 M 22 84 L 22 32 L 30 32 M 9 46 L 21 46 M 25 35 L 25 82 M 63 84 L 63 23 L 54 23 M 74 84 L 74 32 L 66 32 M 87 46 L 75 46 M 71 35 L 71 82",
+                "5|-1|1|0 0 0 0 0 0|M 14 50 L 18.7 50 L 18.7 55 L 14 55 Z M 27 39 L 29.7 39 L 29.7 45 L 27 45 Z M 82 50 L 77.3 50 L 77.3 55 L 82 55 Z M 69 39 L 66.3 39 L 66.3 45 L 69 45 Z",
+                "-1|6|1|0 0 0 0 0 0|M 39 36 L 39 58 M 57 36 L 57 58",
+                "7|-1|1|0 0 0 0 0 0|M 14 58 L 18.7 58 L 18.7 63 L 14 63 Z M 27 48 L 29.7 48 L 29.7 54 L 27 54 Z M 82 58 L 77.3 58 L 77.3 63 L 82 63 Z M 69 48 L 66.3 48 L 66.3 54 L 69 54 Z",
+                "-1|6|1|0 0 0 0 0 0|M 41 36 L 41 58 M 55 36 L 55 58",
+                "5|-1|1|0 0 0 0 0 0|M 14 66 L 18.7 66 L 18.7 71 L 14 71 Z M 27 57 L 29.7 57 L 29.7 63 L 27 63 Z M 82 66 L 77.3 66 L 77.3 71 L 82 71 Z M 69 57 L 66.3 57 L 66.3 63 L 69 63 Z",
+                "-1|6|1|0 0 0 0 0 0|M 43 36 L 43 58 M 53 36 L 53 58",
+                "7|-1|1|0 0 0 0 0 0|M 14 74 L 18.7 74 L 18.7 79 L 14 79 Z M 27 66 L 29.7 66 L 29.7 72 L 27 72 Z M 82 74 L 77.3 74 L 77.3 79 L 82 79 Z M 69 66 L 66.3 66 L 66.3 72 L 69 72 Z",
+                "-1|6|1|0 0 0 0 0 0|M 45 36 L 45 58 M 51 36 L 51 58",
+                "1|6|1.15|0 0 0 0 0 0|M 55 31 C 55 34.87 51.87 38 48 38 C 44.13 38 41 34.87 41 31 C 41 27.13 44.13 24 48 24 C 51.87 24 55 27.13 55 31 Z|1",
+                "-1|8|1.4|0 0 0 0 0 0|M 48 26 L 48 31 L 51 33",
+                "4|6|1.35|0 0 0 0 0 0|M 21 57 L 75 57 L 81 63 L 15 63 Z",
+                "0|5|1.1|0 0 0 0 0 0|M 18 64 L 78 64 L 78 68 L 18 68 Z",
+                "7|-1|1|0 0 0 0 0 0|M 22.85 66 C 22.85 66.47 22.47 66.85 22 66.85 C 21.53 66.85 21.15 66.47 21.15 66 C 21.15 65.53 21.53 65.15 22 65.15 C 22.47 65.15 22.85 65.53 22.85 66 Z",
+                "7|-1|1|0 0 0 0 0 0|M 28.55 66 C 28.55 66.47 28.17 66.85 27.7 66.85 C 27.23 66.85 26.85 66.47 26.85 66 C 26.85 65.53 27.23 65.15 27.7 65.15 C 28.17 65.15 28.55 65.53 28.55 66 Z",
+                "7|-1|1|0 0 0 0 0 0|M 34.25 66 C 34.25 66.47 33.87 66.85 33.4 66.85 C 32.93 66.85 32.55 66.47 32.55 66 C 32.55 65.53 32.93 65.15 33.4 65.15 C 33.87 65.15 34.25 65.53 34.25 66 Z",
+                "7|-1|1|0 0 0 0 0 0|M 39.95 66 C 39.95 66.47 39.57 66.85 39.1 66.85 C 38.63 66.85 38.25 66.47 38.25 66 C 38.25 65.53 38.63 65.15 39.1 65.15 C 39.57 65.15 39.95 65.53 39.95 66 Z",
+                "7|-1|1|0 0 0 0 0 0|M 45.65 66 C 45.65 66.47 45.27 66.85 44.8 66.85 C 44.33 66.85 43.95 66.47 43.95 66 C 43.95 65.53 44.33 65.15 44.8 65.15 C 45.27 65.15 45.65 65.53 45.65 66 Z",
+                "7|-1|1|0 0 0 0 0 0|M 51.35 66 C 51.35 66.47 50.97 66.85 50.5 66.85 C 50.03 66.85 49.65 66.47 49.65 66 C 49.65 65.53 50.03 65.15 50.5 65.15 C 50.97 65.15 51.35 65.53 51.35 66 Z",
+                "7|-1|1|0 0 0 0 0 0|M 57.05 66 C 57.05 66.47 56.67 66.85 56.2 66.85 C 55.73 66.85 55.35 66.47 55.35 66 C 55.35 65.53 55.73 65.15 56.2 65.15 C 56.67 65.15 57.05 65.53 57.05 66 Z",
+                "7|-1|1|0 0 0 0 0 0|M 62.75 66 C 62.75 66.47 62.37 66.85 61.9 66.85 C 61.43 66.85 61.05 66.47 61.05 66 C 61.05 65.53 61.43 65.15 61.9 65.15 C 62.37 65.15 62.75 65.53 62.75 66 Z",
+                "7|-1|1|0 0 0 0 0 0|M 68.45 66 C 68.45 66.47 68.07 66.85 67.6 66.85 C 67.13 66.85 66.75 66.47 66.75 66 C 66.75 65.53 67.13 65.15 67.6 65.15 C 68.07 65.15 68.45 65.53 68.45 66 Z",
+                "7|-1|1|0 0 0 0 0 0|M 74.15 66 C 74.15 66.47 73.77 66.85 73.3 66.85 C 72.83 66.85 72.45 66.47 72.45 66 C 72.45 65.53 72.83 65.15 73.3 65.15 C 73.77 65.15 74.15 65.53 74.15 66 Z",
+                "6|0|1.35|0 0 0 0 0 0|M 36 83 L 36 68 L 60 68 L 60 83 Z",
+                "1|-1|1|0 0 0 0 0 0|M 41 83 L 41 69 L 55 69 L 55 83 Z",
+                "3|6|1.15|0 0 0 0 0 0|M 25 91 L 38 79 L 58 79 L 71 91 Z|1",
+                "-1|6|1.1|0 0 0 0 0 0|M 48 69 L 48 80 M 35 83 L 61 83 M 32 87 L 64 87 M 5 86 L 29 86 M 67 86 L 91 86",
+                "8|-1|1|0 0 0 3.8 10 31 0.23 0.23|M 10 28 C 10.36 30.31 10.54 30.64 12.46 31 C 10.54 31.36 10.36 31.69 10 34 C 9.64 31.69 9.46 31.36 7.54 31 C 9.46 30.64 9.64 30.31 10 28 Z",
+                "8|-1|1|0 0 0 4.43 48 9 0.23 0.23|M 48 5 C 48.48 8.08 48.72 8.52 51.28 9 C 48.72 9.48 48.48 9.92 48 13 C 47.52 9.92 47.28 9.48 44.72 9 C 47.28 8.52 47.52 8.08 48 5 Z",
+                "8|-1|1|0 0 0 5.06 84 35 0.23 0.23|M 84 31.2 C 84.46 34.13 84.68 34.54 87.12 35 C 84.68 35.46 84.46 35.87 84 38.8 C 83.54 35.87 83.32 35.46 80.88 35 C 83.32 34.54 83.54 34.13 84 31.2 Z"
             ]}
         case "Atlas Hundido":
-            return {nombre:nombre, paleta:"0B1C32 12375B 295484 328F9F 6AD4CD A6F1DF FFE1A0 E7FBFF", capas:[
-                "1|3|1.15|0 0 0 0 0 0|M 11 28 L 34 19 L 60 27 L 83 18 L 82 71 L 60 81 L 34 73 L 11 82 Z|1",
-                "2|4|0.75|0 0 0 0 0 0|M 34 19 L 60 27 L 60 81 L 34 73 Z|1",
-                "-1|3|0.8|0 0 0 0 0 0|M 13 40 L 34 32 L 60 40 L 82 31 M 13 63 L 34 55 L 60 63 L 82 54 M 23 25 L 23 77 M 71 24 L 71 75",
-                "-1|6|1.05|0 0 0 0 0 0|M 15 35 L 23 37 L 34 27 L 48 32 L 53 24 M 59 69 L 63 72 L 77 62",
-                "6|-1|1|0 0 0 0 0 0|M 24 34.2 L 24.62 36.38 L 26.8 37 L 24.62 37.62 L 24 39.8 L 23.38 37.62 L 21.2 37 L 23.38 36.38 Z M 34 23.6 L 34.75 26.25 L 37.4 27 L 34.75 27.75 L 34 30.4 L 33.25 27.75 L 30.6 27 L 33.25 26.25 Z M 48 29.2 L 48.62 31.38 L 50.8 32 L 48.62 32.62 L 48 34.8 L 47.38 32.62 L 45.2 32 L 47.38 31.38 Z M 76 59.1 L 76.64 61.36 L 78.9 62 L 76.64 62.64 L 76 64.9 L 75.36 62.64 L 73.1 62 L 75.36 61.36 Z",
-                "3|5|1.2|0.5 -1.4 1.5 5.4 47 49|M 6 54 C 14 37 34 36 49 45 C 64 54 70 49 72 43 C 66 41 63 35 65 29 C 73 31 76 35 77 39 C 81 31 87 30 91 31 C 90 40 86 44 79 45 C 74 66 51 74 30 68 C 16 65 7 62 6 54 Z|1",
-                "4|-1|1|0.5 -1.4 1.5 5.4 47 49|M 7 55 C 25 61 31 56 43 57 C 57 62 65 59 75 51 C 66 67 48 72 29 67 C 13 64 7 60 7 55 Z|1",
-                "-1|7|0.85|0.5 -1.4 1.5 5.4 47 49|M 9 57 C 17 60 30 60 37 58 M 16 61 L 17 58 M 21 63 L 22 59 M 26 65 L 27 59 M 31 65 L 32 59",
-                "2|4|0.85|0.5 -1.4 1.5 5.4 47 49|M 37 55 C 46 56 51 62 53 73 C 43 70 36 63 37 55 Z|1",
-                "0|-1|1|0.5 -1.4 1.5 5.4 47 49|M 27.5 51 C 27.5 52.38 26.38 53.5 25 53.5 C 23.62 53.5 22.5 52.38 22.5 51 C 22.5 49.62 23.62 48.5 25 48.5 C 26.38 48.5 27.5 49.62 27.5 51 Z",
-                "7|-1|1|0.5 -1.4 1.5 5.4 47 49|M 26.55 50.4 C 26.55 50.92 26.12 51.35 25.6 51.35 C 25.08 51.35 24.65 50.92 24.65 50.4 C 24.65 49.88 25.08 49.45 25.6 49.45 C 26.12 49.45 26.55 49.88 26.55 50.4 Z",
-                "-1|5|1.3|0.5 -1.4 1.5 5.4 47 49|M 15 47 C 22 41 32 41 37 44 M 48 49 L 51 51",
-                "-1|4|1|0.4 -1.7 0 4 42 30|M 25.5 28 C 25.5 29.38 24.38 30.5 23 30.5 C 21.62 30.5 20.5 29.38 20.5 28 C 20.5 26.62 21.62 25.5 23 25.5 C 24.38 25.5 25.5 26.62 25.5 28 Z M 30.6 17 C 30.6 17.88 29.88 18.6 29 18.6 C 28.12 18.6 27.4 17.88 27.4 17 C 27.4 16.12 28.12 15.4 29 15.4 C 29.88 15.4 30.6 16.12 30.6 17 Z M 62.4 12 C 62.4 13.33 61.33 14.4 60 14.4 C 58.67 14.4 57.6 13.33 57.6 12 C 57.6 10.67 58.67 9.6 60 9.6 C 61.33 9.6 62.4 10.67 62.4 12 Z"
+            return {nombre:nombre, paleta:"061B34 102F50 114D67 107A8A 2FB6B4 80ECD6 E1FFEF A5673F E7B46E FFE3A6", capas:[
+                "1|8|1.55|0 0 0 0 0 0|M 5 40 L 37 42 L 48 51 L 60 42 L 91 40 L 88 80 L 60 81 L 51 87 L 45 87 L 35 81 L 8 80 Z|1",
+                "7|9|1|0 0 0 0 0 0|M 8 45 L 48 55 L 48 84 C 34 77 21 79 10 77 Z M 88 45 L 48 55 L 48 84 C 62 77 75 79 86 77 Z",
+                "8|0|1.25|0 0 0 0 0 0|M 10 40 C 23 37 32 38 48 48 L 48 80 C 35 72 24 75 12 74 Z M 86 40 C 73 37 64 38 48 48 L 48 80 C 61 72 72 75 84 74 Z|1",
+                "9|-1|1|0 0 0 0 0 0|M 13 38 C 23 36 40 40 48 48 L 48 76 C 37 69 26 72 14 70 Z M 83 38 C 73 36 56 40 48 48 L 48 76 C 59 69 70 72 82 70 Z",
+                "2|3|1|0 0 0 0 0 0|M 15 42 C 23 54 33 46 43 52 L 48 54 C 65 44 74 52 81 40 L 79 59 C 68 69 58 57 48 69 C 36 58 24 68 17 58 Z|1",
+                "-1|7|0.85|0 0 0 0 0 0|M 48 51 L 48 80 M 14 73 C 31 71 40 74 44 76 M 52 77 C 63 71 73 75 81 72",
+                "-1|5|1.35|0 0 0 0 0 0|M 14 49 C 27 61 37 44 47 57 C 57 45 71 57 82 47 M 20 59 C 31 62 40 56 45 64 M 51 62 C 61 54 70 64 76 57",
+                "2|5|1.6|0.55 -0.7 2.6 6.1 48 54|M 45 55 C 45 36 32 33 25 32 C 15 30 12 21 9 10 C 18 15 34 9 48 28 C 60 10 78 16 87 8 C 84 20 80 31 68 32 C 56 33 50 43 52 55 L 47 59 Z|1",
+                "3|-1|1|0.55 -0.7 2.6 6.1 48 54|M 14 15 C 30 17 36 17 47 32 L 47 44 C 39 23 21 36 14 15 Z M 82 15 C 66 17 60 17 49 32 L 49 44 C 57 23 75 36 82 15 Z|1",
+                "4|-1|1|0.55 -0.7 2.6 6.1 48 54|M 15 17 C 22 23 35 16 45 33 C 30 21 23 31 15 17 Z M 81 17 C 74 23 61 16 51 33 C 66 21 73 31 81 17 Z",
+                "-1|6|1.15|0.55 -0.7 2.6 6.1 48 54|M 50 37 C 56 25 66 27 75 23 M 21 25 C 28 30 36 25 42 35 M 47 42 L 47 48",
+                "-1|6|1.5|0 0 0 0 0 0|M 32 52 C 40 47 43 56 49 55 C 57 54 55 48 66 50 M 38 55 L 43 57",
+                "1|8|1.5|0 0 0 0 0 0|M 83 65 C 83 71.08 78.08 76 72 76 C 65.92 76 61 71.08 61 65 C 61 58.92 65.92 54 72 54 C 78.08 54 83 58.92 83 65 Z|1",
+                "-1|5|0.7|0 0 0 0 0 0|M 80.5 65 C 80.5 69.69 76.69 73.5 72 73.5 C 67.31 73.5 63.5 69.69 63.5 65 C 63.5 60.31 67.31 56.5 72 56.5 C 76.69 56.5 80.5 60.31 80.5 65 Z",
+                "9|8|0.65|0 0 0 0 0 0|M 75 54 L 74 64 L 80 68 L 72 67 L 69 76 L 70 66 L 64 62 L 72 63 Z",
+                "6|-1|1|0 0 0 0 0 0|M 73.25 65 C 73.25 65.69 72.69 66.25 72 66.25 C 71.31 66.25 70.75 65.69 70.75 65 C 70.75 64.31 71.31 63.75 72 63.75 C 72.69 63.75 73.25 64.31 73.25 65 Z",
+                "2|-1|1|0 0 0 0 0 0|M 16 66 L 18 60 L 24 63 L 28 61 L 36 66 L 34 69 L 24 67 Z",
+                "-1|4|1|0 0 0 0 0 0|M 41 13 C 41 14.66 39.66 16 38 16 C 36.34 16 35 14.66 35 13 C 35 11.34 36.34 10 38 10 C 39.66 10 41 11.34 41 13 Z",
+                "-1|5|0.85|0 0 0 0 0 0|M 59 9 C 59 10.1 58.1 11 57 11 C 55.9 11 55 10.1 55 9 C 55 7.9 55.9 7 57 7 C 58.1 7 59 7.9 59 9 Z",
+                "6|-1|1|0 0 0 3.8 19 36 0.23 0.23|M 19 32.2 C 19.46 35.13 19.68 35.54 22.12 36 C 19.68 36.46 19.46 36.87 19 39.8 C 18.54 36.87 18.32 36.46 15.88 36 C 18.32 35.54 18.54 35.13 19 32.2 Z",
+                "6|-1|1|0 0 0 4.43 73 36 0.23 0.23|M 73 33.1 C 73.35 35.33 73.52 35.65 75.38 36 C 73.52 36.35 73.35 36.67 73 38.9 C 72.65 36.67 72.48 36.35 70.62 36 C 72.48 35.65 72.65 35.33 73 33.1 Z",
+                "6|-1|1|0 0 0 5.06 49 14 0.23 0.23|M 49 12 C 49.24 13.54 49.36 13.76 50.64 14 C 49.36 14.24 49.24 14.46 49 16 C 48.76 14.46 48.64 14.24 47.36 14 C 48.64 13.76 48.76 13.54 49 12 Z"
             ]}
         case "Corona de Polen":
             return {nombre:nombre, paleta:"202418 39532D 699642 ADC75F D8832F F8B845 FFE487 FFF6CB", capas:[
@@ -2098,16 +2347,23 @@ ModeloEmblema(nombre) {
                 "0|-1|1.4|1 0 4 4.1 50 24|M 51 27 C 57.3545 28.7222 68.7945 24.0422 73 18 C 66.8655 16.1878 54.7655 21.1378 51 27 Z|1"
             ]}
         case "Desierto":
-            return {nombre:nombre, paleta:"543A43 93594F C9885C E9B678 FFF0B4 846E6C F1D4AC", capas:[
-                "6|-1|1|0 0 0 0 0 0|M 72.00 83.00 C 72.00 84.88 61.25 86.40 48.00 86.40 C 34.75 86.40 24.00 84.88 24.00 83.00 C 24.00 81.12 34.75 79.60 48.00 79.60 C 61.25 79.60 72.00 81.12 72.00 83.00 Z",
-                "5|-1|1|0 0 0 0 0 0|M 65.00 83.50 C 65.00 84.44 57.39 85.20 48.00 85.20 C 38.61 85.20 31.00 84.44 31.00 83.50 C 31.00 82.56 38.61 81.80 48.00 81.80 C 57.39 81.80 65.00 82.56 65.00 83.50 Z",
-                "-1|5|1.85|0 0 0 0 0 0|M 9 64 L 31 46 L 44 55 L 59 41 L 88 59 L 88 79 L 9 79 Z",
-                "-1|5|2.25|0 0 0 0 0 0|M 9 73 C 36 48 49 71 87 51 L 84 69 C 56 90 40 70 13 83 Z",
-                "-1|5|2.25|1.7 -0.5 0 5 48 48|M 30 55 L 33 46 L 37 45 L 39 50 L 44 47 L 47 49 L 51 46 L 56 48 L 60 45 L 61 35 L 68 32 L 71 36 L 65 38 L 63 49 L 59 55 L 57 65 L 54 65 L 54 56 L 44 56 L 40 65 L 37 65 L 39 55 L 35 53 Z",
-                "3|6|0.45|0 0 0 0 0 0|M 79.00 29.00 C 79.00 36.18 73.18 42.00 66.00 42.00 C 58.82 42.00 53.00 36.18 53.00 29.00 C 53.00 21.82 58.82 16.00 66.00 16.00 C 73.18 16.00 79.00 21.82 79.00 29.00 Z|1",
-                "2|6|0.45|0 0 0 0 0 0|M 9 64 L 31 46 L 44 55 L 59 41 L 88 59 L 88 79 L 9 79 Z|1",
-                "1|-1|1.4|0 0 0 0 0 0|M 9 73 C 36 48 49 71 87 51 L 84 69 C 56 90 40 70 13 83 Z|1",
-                "0|-1|1.4|1.7 -0.5 0 5 48 48|M 30 55 L 33 46 L 37 45 L 39 50 L 44 47 L 47 49 L 51 46 L 56 48 L 60 45 L 61 35 L 68 32 L 71 36 L 65 38 L 63 49 L 59 55 L 57 65 L 54 65 L 54 56 L 44 56 L 40 65 L 37 65 L 39 55 L 35 53 Z|1"
+            return {nombre:nombre, paleta:"4C2222 793A27 9B4D26 C86B2D E59339 F7C167 FFDD91 FFF0C1 226572 4FA09B", capas:[
+                "5|3|1.25|0 0 0 0 0 0|M 85 45 C 85 65.99 67.99 83 47 83 C 26.01 83 9 65.99 9 45 C 9 24.01 26.01 7 47 7 C 67.99 7 85 24.01 85 45 Z|1",
+                "6|-1|1|0 0 0 0 0 0|M 80 45 C 80 63.23 65.23 78 47 78 C 28.77 78 14 63.23 14 45 C 14 26.77 28.77 12 47 12 C 65.23 12 80 26.77 80 45 Z|1",
+                "7|-1|1|0 0 0 0 0 0|M 44 31 C 44 37.63 38.63 43 32 43 C 25.37 43 20 37.63 20 31 C 20 24.37 25.37 19 32 19 C 38.63 19 44 24.37 44 31 Z|1",
+                "4|-1|1|0 0 0 0 0 0|M 5 63 C 29 55 33 36 58 55 L 89 61 L 74 75 L 29 81 Z|1",
+                "5|-1|1|0 0 0 0 0 0|M 7 64 C 27 61 38 43 55 54 C 36 52 38 66 8 68 Z",
+                "3|1|1.25|0 0 0 0 0 0|M 8 67 C 31 64 51 76 90 55 C 81 88 34 101 8 67 Z|1",
+                "5|-1|1|0 0 0 0 0 0|M 10 68 C 39 70 42 76 87 59 C 63 79 47 66 31 81 Z",
+                "1|0|1.35|0 0 0 0 0 0|M 23 56 C 19 47 22 41 31 41 C 36 40 36 31 43 31 C 51 31 50 42 58 43 C 67 44 61 24 72 24 L 75 21 L 75 25 L 83 29 L 82 33 L 75 33 C 70 33 71 52 64 55 L 63 66 L 68 72 L 61 72 L 57 65 L 56 56 L 51 56 L 50 66 L 54 70 L 48 70 L 46 57 L 35 56 L 29 64 L 30 71 L 25 71 L 25 63 L 28 55 L 23 64 L 20 68 L 23 72 L 16 72 L 16 68 Z|1",
+                "3|-1|1|0 0 0 0 0 0|M 25 47 L 33 42 C 37 41 38 32 43 33 C 49 34 48 44 55 44 L 42 46 L 30 46 Z M 58 46 C 70 48 64 29 71 27 L 75 28 C 67 31 75 50 59 51 Z",
+                "-1|0|1.3|0 0 0 0 0 0|M 24 45 C 18 44 19 54 14 56",
+                "0|-1|1|0 0 0 0 0 0|M 75.6 29.3 C 75.6 29.91 75.11 30.4 74.5 30.4 C 73.89 30.4 73.4 29.91 73.4 29.3 C 73.4 28.69 73.89 28.2 74.5 28.2 C 75.11 28.2 75.6 28.69 75.6 29.3 Z",
+                "8|0|1|0 0 0 0 0 0|M 33 44 L 52 44 L 51 52 L 42 56 L 33 52 Z|1",
+                "5|-1|1|0 0 0 0 0 0|M 36 46 L 49 46 L 42 52 Z",
+                "-1|7|0.94|0 0 0 0 0 0|M 37 53 L 37 56 M 42 55 L 42 58 M 47 54 L 47 56",
+                "-1|1|1.24|0 0 0 0 0 0|M 19 75 C 37 68 50 83 79 73 M 32 83 C 42 85 51 86 65 81 M 38 20 L 42 22 L 46 19 M 50 14 L 53 16 L 56 14",
+                "7|-1|1|0 0 0 3.7 18 42 0.23 0.23|M 18 38.9 C 18.37 41.29 18.56 41.63 20.54 42 C 18.56 42.37 18.37 42.71 18 45.1 C 17.63 42.71 17.44 42.37 15.46 42 C 17.44 41.63 17.63 41.29 18 38.9 Z"
             ]}
         case "Tropical":
             return {nombre:nombre, paleta:"173F43 147A72 23AF91 FF9A43 FFE8A0 53767A EBD5B6", capas:[
@@ -2181,22 +2437,38 @@ ModeloEmblema(nombre) {
                 "-1|0|1.65|3 -3 6 3 47 37|M 63 33 L 68 27"
             ]}
         case "Vainilla":
-            return {nombre:nombre, paleta:"71563D A68352 C8AC75 E8D6A4 FFF9E2 9C8873 F6EED5", capas:[
-                "6|-1|1|0 0 0 0 0 0|M 72.00 83.00 C 72.00 84.88 61.25 86.40 48.00 86.40 C 34.75 86.40 24.00 84.88 24.00 83.00 C 24.00 81.12 34.75 79.60 48.00 79.60 C 61.25 79.60 72.00 81.12 72.00 83.00 Z",
-                "5|-1|1|0 0 0 0 0 0|M 65.00 83.50 C 65.00 84.44 57.39 85.20 48.00 85.20 C 38.61 85.20 31.00 84.44 31.00 83.50 C 31.00 82.56 38.61 81.80 48.00 81.80 C 57.39 81.80 65.00 82.56 65.00 83.50 Z",
-                "-1|5|2.25|0 0 0 0 0 0|M 28 78 C 50 67 58 47 61 25 C 60 54 49 79 30 83 Z",
-                "-1|5|2.25|0 0 0 0 0 0|M 43 79 C 61 66 66 51 69 37 C 69 61 59 75 45 84 Z",
-                "-1|5|2.15|0 1 3 6 45 43|M 51.00 41.00 C 51.00 43.76 47.87 46.00 44.00 46.00 C 40.13 46.00 37.00 43.76 37.00 41.00 C 37.00 38.24 40.13 36.00 44.00 36.00 C 47.87 36.00 51.00 38.24 51.00 41.00 Z",
-                "0|-1|1.4|0 0 0 0 0 0|M 28 78 C 50 67 58 47 61 25 C 60 54 49 79 30 83 Z|1",
-                "1|-1|1.4|0 0 0 0 0 0|M 43 79 C 61 66 66 51 69 37 C 69 61 59 75 45 84 Z|1",
-                "3|-1|1.4|0 1 3 6 45 43|M 43 39 C 50.833 34.7698 53.0425 21.9589 47.2492 14.3638 C 39.4587 18.3476 37.1217 31.8975 43 39 Z|1",
-                "4|-1|1.4|0 1 3 6 45 43|M 43 39 C 49.4437 45.1424 62.3103 43.285 67.7435 35.4282 C 61.5473 29.2501 47.9383 31.2146 43 39 Z",
-                "3|-1|1.4|0 1 3 6 45 43|M 43 39 C 39.1494 47.0264 44.8919 58.6894 54.0432 61.4287 C 58.0041 53.6266 51.9304 41.2908 43 39 Z|1",
-                "4|-1|1.4|0 1 3 6 45 43|M 43 39 C 34.1765 37.8182 24.8589 46.8836 25.0815 56.4335 C 33.7258 57.7897 43.581 48.2012 43 39 Z",
-                "3|-1|1.4|0 1 3 6 45 43|M 43 39 C 41.3974 30.2432 29.8963 24.183 20.8826 27.3458 C 22.2641 35.986 34.4286 42.3959 43 39 Z|1",
-                "4|-1|1.3|0 1 3 6 45 43|M 47.00 39.00 C 47.00 41.21 45.21 43.00 43.00 43.00 C 40.79 43.00 39.00 41.21 39.00 39.00 C 39.00 36.79 40.79 35.00 43.00 35.00 C 45.21 35.00 47.00 36.79 47.00 39.00 Z",
-                "2|6|0.45|0 1 3 6 45 43|M 51.00 41.00 C 51.00 43.76 47.87 46.00 44.00 46.00 C 40.13 46.00 37.00 43.76 37.00 41.00 C 37.00 38.24 40.13 36.00 44.00 36.00 C 47.87 36.00 51.00 38.24 51.00 41.00 Z|1",
-                "-1|1|1.65|0 1 3 6 45 43|M 38 43 C 42 47 46 46 49 41"
+            return {nombre:nombre, paleta:"46251E 774731 A07142 D89B43 F6C959 FFE5A0 FFF2CC FFFFF4 475F35 839F53 AFBD71", capas:[
+                "8|8|1.3|0 0 0 0 0 0|M 16 73 C 9 55 18 26 6 16 C 30 19 43 41 36 61 Z M 46 59 C 48 25 86 31 90 14 C 96 44 76 63 46 59 Z|1",
+                "9|-1|1|0 0 0 0 0 0|M 17 61 C 19 42 17 31 11 22 C 26 29 32 41 31 55 Z M 54 55 C 70 39 82 40 88 23 C 86 46 65 54 54 55 Z",
+                "-1|10|1.15|0 0 0 0 0 0|M 13 25 C 27 42 20 60 26 69 M 56 54 C 71 45 80 46 86 34",
+                "1|0|1.35|0 0 1.7 6 26 66|M 19 54 C 43 60 66 66 86 78 C 90 80 89 83 84 82 C 60 77 41 60 22 62 Z|1",
+                "-1|2|1.6|0 0 1.7 6 26 66|M 29 60 C 51 63 65 77 84 80",
+                "1|0|1.35|0 0 2.45 6 26 66|M 14 61 C 38 67 61 73 81 85 C 85 87 84 90 79 89 C 55 84 36 67 17 69 Z|1",
+                "-1|2|1.6|0 0 2.45 6 26 66|M 24 67 C 46 70 60 84 79 87",
+                "6|2|1.15|0 -0.55 1.55 6 44 43|M 44.18 45.11 C 37.29 39.33 25.44 25.47 34.02 14.08 C 36.82 9.58 40.95 8.15 41.73 4.89 C 47.66 11.82 56.2 12.14 55.01 22.88 C 53.73 32.57 49.78 36.11 44.18 45.11 Z|1",
+                "7|-1|1|0 -0.55 1.55 6 44 43|M 43.72 39.83 C 39.91 32.72 31.69 23.86 36.23 14.95 L 41.04 9.21 C 46.1 18.34 45 30.14 43.72 39.83 Z",
+                "-1|5|1.4|0 -0.55 1.55 6 44 43|M 43.91 41.94 L 41.6 15.54 M 45.56 36.48 L 50.69 22.2 M 42.48 37.81 L 37.06 24.45",
+                "6|2|1.15|0 -0.55 1.55 6 44 43|M 42.34 42.16 C 49.85 39.72 65.67 37.34 70.16 49.02 C 72.21 53.2 71.34 56.93 73.41 59.03 C 65.5 60.22 61.29 66.42 53.85 60.54 C 47.24 55.09 46.44 50.51 42.34 42.16 Z|1",
+                "7|-1|1|0 -0.55 1.55 6 44 43|M 46.49 44.27 C 53.55 44.74 63.97 42.74 68.48 50.26 L 70.52 56.51 C 61.37 56.03 53.1 49.72 46.49 44.27 Z",
+                "-1|5|1.4|0 -0.55 1.55 6 44 43|M 44.83 43.42 L 65.54 53.98 M 48.13 47.19 L 56.37 57.65 M 48.57 44.28 L 61.03 46.46",
+                "6|2|1.15|0 -0.55 1.55 6 44 43|M 45.68 42.11 C 43.32 49.82 36.04 64.45 23.64 61.36 C 18.94 60.63 16.32 57.72 13.36 58.22 C 17 50.9 14.27 43.74 23.55 40.96 C 31.99 38.63 36.29 40.64 45.68 42.11 Z|1",
+                "7|-1|1|0 -0.55 1.55 6 44 43|M 41.48 44.34 C 36.95 49.98 32.52 59.86 23.58 59.24 L 17.16 57.27 C 22.92 49.9 33.04 46.67 41.48 44.34 Z",
+                "-1|5|1.4|0 -0.55 1.55 6 44 43|M 43.16 43.45 L 22.19 54.6 M 38.08 44 L 24.49 44.76 M 40.25 46.07 L 31.13 55.22",
+                "6|2|1.15|0 -0.55 1.55 6 44 43|M 41.99 43.98 C 45.08 35 54.26 18.06 68.75 22.21 C 74.25 23.26 77.22 26.8 80.73 26.33 C 76.14 34.8 79.06 43.35 68.01 46.24 C 57.97 48.65 52.99 46.09 41.99 43.98 Z|1",
+                "7|-1|1|0 -0.55 1.55 6 44 43|M 47.02 41.53 C 52.59 35.07 58.22 23.6 68.72 24.71 L 76.21 27.29 C 69.12 35.73 57.06 39.12 47.02 41.53 Z",
+                "-1|5|1.4|0 -0.55 1.55 6 44 43|M 45.01 42.51 L 70.17 30.23 M 51.02 42.07 L 67.05 41.72 M 48.54 39.54 L 59.66 29.13",
+                "6|2|1.15|0 -0.55 1.55 6 44 43|M 45.97 43.88 C 37.42 47.16 19.21 50.88 13.3 37.61 C 10.67 32.89 11.44 28.5 8.92 26.2 C 18.02 24.34 22.52 16.89 31.51 23.25 C 39.51 29.18 40.72 34.44 45.97 43.88 Z|1",
+                "7|-1|1|0 -0.55 1.55 6 44 43|M 41.04 41.68 C 32.82 41.57 20.86 44.52 15.16 36.07 L 12.43 28.94 C 23.06 28.95 33.04 35.76 41.04 41.68 Z",
+                "-1|5|1.4|0 -0.55 1.55 6 44 43|M 43.01 42.56 L 18.35 31.58 M 38.96 38.39 L 28.77 26.76 M 38.63 41.79 L 24.04 40.03",
+                "4|2|1.25|0 -0.55 1.55 6 44 43|M 34 41 C 39 37 48 36 54 42 L 51 48 C 59 54 56 65 49 64 C 44 69 36 66 36 62 C 29 59 30 53 37 47 Z|1",
+                "3|6|1.45|0 -0.55 1.55 6 44 43|M 38 43 C 45 38 53 42 50 48 L 52 57 L 42 55 L 36 58 L 39 48 Z|1",
+                "1|-1|1|0 -0.55 1.55 6 44 43|M 40 43 C 44 41 49 42 48 46 C 46 53 42 51 40 43 Z",
+                "-1|7|1.35|0 -0.55 1.55 6 44 43|M 44 48 L 44 62 M 42 50 L 38 59 M 46 51 L 50 59",
+                "7|3|1|0 -0.55 1.55 6 44 43|M 48 40 C 48 42.1 46.21 43.8 44 43.8 C 41.79 43.8 40 42.1 40 40 C 40 37.9 41.79 36.2 44 36.2 C 46.21 36.2 48 37.9 48 40 Z|1",
+                "4|-1|1|0 -0.55 1.55 6 44 43|M 45.9 41 C 45.9 42.05 45.05 42.9 44 42.9 C 42.95 42.9 42.1 42.05 42.1 41 C 42.1 39.95 42.95 39.1 44 39.1 C 45.05 39.1 45.9 39.95 45.9 41 Z",
+                "2|-1|1|0 0 0 3.8 67 14 0.23 0.23|M 67 10.6 C 67.41 13.22 67.61 13.59 69.79 14 C 67.61 14.41 67.41 14.78 67 17.4 C 66.59 14.78 66.39 14.41 64.21 14 C 66.39 13.59 66.59 13.22 67 10.6 Z",
+                "2|-1|1|0 0 0 4.43 80 60 0.23 0.23|M 80 57.6 C 80.29 59.45 80.43 59.71 81.97 60 C 80.43 60.29 80.29 60.55 80 62.4 C 79.71 60.55 79.57 60.29 78.03 60 C 79.57 59.71 79.71 59.45 80 57.6 Z",
+                "2|-1|1|0 0 0 5.06 13 81 0.23 0.23|M 13 78 C 13.36 80.31 13.54 80.64 15.46 81 C 13.54 81.36 13.36 81.69 13 84 C 12.64 81.69 12.46 81.36 10.54 81 C 12.46 80.64 12.64 80.31 13 78 Z"
             ]}
         case "Bambú":
             return {nombre:nombre, paleta:"254D36 547740 84A955 B0CF7A F0F4BF 637F6B DBE7BF", capas:[
@@ -2330,18 +2602,34 @@ ModeloEmblema(nombre) {
                 "4|-1|1|1.6 -3 0 3.8 48 48|M 49 20 L 49.92 23.12 L 53 24 L 49.92 25 L 49 28 L 48.04 24.96 L 45 24 L 48.04 23 Z"
             ]}
         case "Lila":
-            return {nombre:nombre, paleta:"503F65 805E93 B387BC DBBBDB FFF1D9 807193 E8D6F2", capas:[
-                "6|-1|1|0 0 0 0 0 0|M 72.00 83.00 C 72.00 84.88 61.25 86.40 48.00 86.40 C 34.75 86.40 24.00 84.88 24.00 83.00 C 24.00 81.12 34.75 79.60 48.00 79.60 C 61.25 79.60 72.00 81.12 72.00 83.00 Z",
-                "5|-1|1|0 0 0 0 0 0|M 65.00 83.50 C 65.00 84.44 57.39 85.20 48.00 85.20 C 38.61 85.20 31.00 84.44 31.00 83.50 C 31.00 82.56 38.61 81.80 48.00 81.80 C 57.39 81.80 65.00 82.56 65.00 83.50 Z",
-                "-1|5|2.25|0.6 -1.6 5 3.4 48 48|M 47 43 C 34 24 21 20 11 23 C 14 42 25 60 42 54 C 31 57 29 69 32 78 C 43 70 47 60 49 53 C 53 67 61 73 66 75 C 72 63 62 55 55 53 C 74 57 82 37 85 23 C 67 23 55 35 49 42 Z",
-                "-1|5|2.15|0.6 -1.6 5 3.4 48 48|M 35.00 42.00 C 35.00 43.10 33.66 44.00 32.00 44.00 C 30.34 44.00 29.00 43.10 29.00 42.00 C 29.00 40.90 30.34 40.00 32.00 40.00 C 33.66 40.00 35.00 40.90 35.00 42.00 Z",
-                "-1|5|2.15|0.6 -1.6 5 3.4 48 48|M 67.00 42.00 C 67.00 43.10 65.66 44.00 64.00 44.00 C 62.34 44.00 61.00 43.10 61.00 42.00 C 61.00 40.90 62.34 40.00 64.00 40.00 C 65.66 40.00 67.00 40.90 67.00 42.00 Z",
-                "2|1|1.4|0.6 -1.6 5 3.4 48 48|M 47 43 C 34 24 21 20 11 23 C 14 42 25 60 42 54 C 31 57 29 69 32 78 C 43 70 47 60 49 53 C 53 67 61 73 66 75 C 72 63 62 55 55 53 C 74 57 82 37 85 23 C 67 23 55 35 49 42 Z|1",
-                "3|6|0.45|0.6 -1.6 5 3.4 48 48|M 38.00 42.00 C 38.00 44.76 35.31 47.00 32.00 47.00 C 28.69 47.00 26.00 44.76 26.00 42.00 C 26.00 39.24 28.69 37.00 32.00 37.00 C 35.31 37.00 38.00 39.24 38.00 42.00 Z|1",
-                "1|6|0.45|0.6 -1.6 5 3.4 48 48|M 35.00 42.00 C 35.00 43.10 33.66 44.00 32.00 44.00 C 30.34 44.00 29.00 43.10 29.00 42.00 C 29.00 40.90 30.34 40.00 32.00 40.00 C 33.66 40.00 35.00 40.90 35.00 42.00 Z|1",
-                "3|6|0.45|0.6 -1.6 5 3.4 48 48|M 70.00 42.00 C 70.00 44.76 67.31 47.00 64.00 47.00 C 60.69 47.00 58.00 44.76 58.00 42.00 C 58.00 39.24 60.69 37.00 64.00 37.00 C 67.31 37.00 70.00 39.24 70.00 42.00 Z|1",
-                "1|6|0.45|0.6 -1.6 5 3.4 48 48|M 67.00 42.00 C 67.00 43.10 65.66 44.00 64.00 44.00 C 62.34 44.00 61.00 43.10 61.00 42.00 C 61.00 40.90 62.34 40.00 64.00 40.00 C 65.66 40.00 67.00 40.90 67.00 42.00 Z|1",
-                "-1|0|2|0.6 -1.6 5 3.4 48 48|M 48 40 L 49 60 M 49 41 L 42 29 M 49 41 L 56 28"
+            return {nombre:nombre, paleta:"331849 522574 663796 9560CC BD83E7 E3AEF4 F3D9FF FFF6FA E2A65B F9D897", capas:[
+                "2|0|1.48|0 0 0 4.9 48 48 0.04 -0.03|M 47 46 C 20 27 5 54 20 69 C 28 76 22 83 17 89 C 35 86 40 68 46 57 Z M 49 46 C 76 27 91 54 76 69 C 68 76 74 83 79 89 C 61 86 56 68 50 57 Z|1",
+                "4|1|1|0 0 0 4.9 48 48 0.04 -0.03|M 45 51 C 21 33 13 56 22 65 C 30 71 25 80 24 83 C 35 76 37 61 45 51 Z M 51 51 C 75 33 83 56 74 65 C 66 71 71 80 72 83 C 61 76 59 61 51 51 Z|1",
+                "3|0|1.7|0 0 0 4.9 48 48 0.04 -0.03|M 47 45 C 40 22 23 14 5 12 C 3 23 11 44 19 47 C 21 54 35 59 47 51 Z M 49 45 C 56 22 73 14 91 12 C 93 23 85 44 77 47 C 75 54 61 59 49 51 Z|1",
+                "5|2|1.1|0 0 0 4.9 48 48 0.04 -0.03|M 44 44 C 34 22 20 22 9 16 C 13 30 17 39 27 43 L 25 47 L 44 49 Z M 52 44 C 62 22 76 22 87 16 C 83 30 79 39 69 43 L 71 47 L 52 49 Z|1",
+                "-1|2|1|0 0 0 4.9 48 48 0.04 -0.03|M 43 46 L 23 31 L 13 21 M 23 31 L 15 30 M 29 36 L 24 25 M 34 40 L 30 28 M 40 53 L 30 70 M 53 46 L 73 31 L 83 21 M 73 31 L 81 30 M 67 36 L 72 25 M 62 40 L 66 28 M 56 53 L 66 70",
+                "0|7|1.25|0 0 0 4.9 48 48 0.04 -0.03|M 31.6 36 C 31.6 39.48 28.65 42.3 25 42.3 C 21.35 42.3 18.4 39.48 18.4 36 C 18.4 32.52 21.35 29.7 25 29.7 C 28.65 29.7 31.6 32.52 31.6 36 Z|1",
+                "8|9|1|0 0 0 4.9 48 48 0.04 -0.03|M 29 36 C 29 38.21 27.21 40 25 40 C 22.79 40 21 38.21 21 36 C 21 33.79 22.79 32 25 32 C 27.21 32 29 33.79 29 36 Z|1",
+                "1|-1|1|0 0 0 4.9 48 48 0.04 -0.03|M 27.8 36 C 27.8 37.55 26.55 38.8 25 38.8 C 23.45 38.8 22.2 37.55 22.2 36 C 22.2 34.45 23.45 33.2 25 33.2 C 26.55 33.2 27.8 34.45 27.8 36 Z",
+                "7|-1|1|0 0 0 4.9 48 48 0.04 -0.03|M 25.42 34.8 C 25.42 35.58 24.78 36.22 24 36.22 C 23.22 36.22 22.58 35.58 22.58 34.8 C 22.58 34.02 23.22 33.38 24 33.38 C 24.78 33.38 25.42 34.02 25.42 34.8 Z",
+                "2|6|1.15|0 0 0 4.9 48 48 0.04 -0.03|M 29.6 58 C 29.6 60.54 27.54 62.6 25 62.6 C 22.46 62.6 20.4 60.54 20.4 58 C 20.4 55.46 22.46 53.4 25 53.4 C 27.54 53.4 29.6 55.46 29.6 58 Z|1",
+                "9|-1|1|0 0 0 4.9 48 48 0.04 -0.03|M 27 58 C 27 59.1 26.1 60 25 60 C 23.9 60 23 59.1 23 58 C 23 56.9 23.9 56 25 56 C 26.1 56 27 56.9 27 58 Z",
+                "0|7|1.25|0 0 0 4.9 48 48 0.04 -0.03|M 77.6 36 C 77.6 39.48 74.65 42.3 71 42.3 C 67.35 42.3 64.4 39.48 64.4 36 C 64.4 32.52 67.35 29.7 71 29.7 C 74.65 29.7 77.6 32.52 77.6 36 Z|1",
+                "8|9|1|0 0 0 4.9 48 48 0.04 -0.03|M 75 36 C 75 38.21 73.21 40 71 40 C 68.79 40 67 38.21 67 36 C 67 33.79 68.79 32 71 32 C 73.21 32 75 33.79 75 36 Z|1",
+                "1|-1|1|0 0 0 4.9 48 48 0.04 -0.03|M 73.8 36 C 73.8 37.55 72.55 38.8 71 38.8 C 69.45 38.8 68.2 37.55 68.2 36 C 68.2 34.45 69.45 33.2 71 33.2 C 72.55 33.2 73.8 34.45 73.8 36 Z",
+                "7|-1|1|0 0 0 4.9 48 48 0.04 -0.03|M 71.42 34.8 C 71.42 35.58 70.78 36.22 70 36.22 C 69.22 36.22 68.58 35.58 68.58 34.8 C 68.58 34.02 69.22 33.38 70 33.38 C 70.78 33.38 71.42 34.02 71.42 34.8 Z",
+                "2|6|1.15|0 0 0 4.9 48 48 0.04 -0.03|M 75.6 58 C 75.6 60.54 73.54 62.6 71 62.6 C 68.46 62.6 66.4 60.54 66.4 58 C 66.4 55.46 68.46 53.4 71 53.4 C 73.54 53.4 75.6 55.46 75.6 58 Z|1",
+                "9|-1|1|0 0 0 4.9 48 48 0.04 -0.03|M 73 58 C 73 59.1 72.1 60 71 60 C 69.9 60 69 59.1 69 58 C 69 56.9 69.9 56 71 56 C 72.1 56 73 56.9 73 58 Z",
+                "0|1|1.5|0 0 0 0 0 0|M 48 31 C 56 34 52 60 48 69 C 44 60 40 34 48 31 Z|1",
+                "1|8|1.1|0 0 0 0 0 0|M 52.8 37 C 52.8 39.93 50.65 42.3 48 42.3 C 45.35 42.3 43.2 39.93 43.2 37 C 43.2 34.07 45.35 31.7 48 31.7 C 50.65 31.7 52.8 34.07 52.8 37 Z|1",
+                "-1|8|1.1|0 0 0 0 0 0|M 45 45 L 51 45 M 45 50 L 51 50 M 46 55 L 50 55",
+                "-1|1|1.65|0 0 0 0 0 0|M 47 34 C 47 27 42 22 38 21 M 49 34 C 49 27 54 22 58 21",
+                "2|-1|1|0 0 0 0 0 0|M 44 26 C 35 26 34 19 33 15 C 40 16 44 19 44 26 Z M 52 26 C 61 26 62 19 63 15 C 56 16 52 19 52 26 Z",
+                "2|-1|1|0 0 0 3.8 48 12 0.23 0.23|M 48 8 C 48.48 11.08 48.72 11.52 51.28 12 C 48.72 12.48 48.48 12.92 48 16 C 47.52 12.92 47.28 12.48 44.72 12 C 47.28 11.52 47.52 11.08 48 8 Z",
+                "2|-1|1|0 0 0 4.43 10 56 0.23 0.23|M 10 53 C 10.36 55.31 10.54 55.64 12.46 56 C 10.54 56.36 10.36 56.69 10 59 C 9.64 56.69 9.46 56.36 7.54 56 C 9.46 55.64 9.64 55.31 10 53 Z",
+                "2|-1|1|0 0 0 5.06 86 56 0.23 0.23|M 86 53 C 86.36 55.31 86.54 55.64 88.46 56 C 86.54 56.36 86.36 56.69 86 59 C 85.64 56.69 85.46 56.36 83.54 56 C 85.46 55.64 85.64 55.31 86 53 Z",
+                "2|-1|1|0 0 0 5.69 48 81 0.23 0.23|M 48 77 C 48.48 80.08 48.72 80.52 51.28 81 C 48.72 81.48 48.48 81.92 48 85 C 47.52 81.92 47.28 81.48 44.72 81 C 47.28 80.52 47.52 80.08 48 77 Z",
+                "7|-1|1|0 0 0 4.9 48 48 0.04 -0.03|M 17 23.4 C 17.31 25.4 17.47 25.69 19.13 26 C 17.47 26.31 17.31 26.6 17 28.6 C 16.69 26.6 16.53 26.31 14.87 26 C 16.53 25.69 16.69 25.4 17 23.4 Z M 79 23.4 C 78.69 25.4 78.53 25.69 76.87 26 C 78.53 26.31 78.69 26.6 79 28.6 C 79.31 26.6 79.47 26.31 81.13 26 C 79.47 25.69 79.31 25.4 79 23.4 Z"
             ]}
         case "Lavanda":
             return {nombre:nombre, paleta:"514762 796185 9A78AC BCA1CA EADDC7 837B91 E2D5EB", capas:[
@@ -2530,17 +2818,27 @@ ModeloEmblema(nombre) {
                 "4|-1|1|-1.4 1.4 -5 4 52 40|M 39 75 L 47 79 L 47 75 L 39 79 Z"
             ]}
         case "Magma":
-            return {nombre:nombre, paleta:"452B3B 824052 C25543 F79048 FFDB71 341F29 64381B", capas:[
-                "6|-1|1|0 0 0 0 0 0|M 72.00 83.00 C 72.00 84.88 61.25 86.40 48.00 86.40 C 34.75 86.40 24.00 84.88 24.00 83.00 C 24.00 81.12 34.75 79.60 48.00 79.60 C 61.25 79.60 72.00 81.12 72.00 83.00 Z",
-                "5|-1|1|0 0 0 0 0 0|M 65.00 83.50 C 65.00 84.44 57.39 85.20 48.00 85.20 C 38.61 85.20 31.00 84.44 31.00 83.50 C 31.00 82.56 38.61 81.80 48.00 81.80 C 57.39 81.80 65.00 82.56 65.00 83.50 Z",
-                "-1|5|1.85|0 0 0 0 0 0|M 9 78 L 30 57 L 40 37 L 51 42 L 57 37 L 75 64 L 87 75 L 87 79 L 9 79 Z",
-                "-1|5|2.25|0 0 0 0 0 0|M 41 40 L 51 44 L 57 40 L 63 52 L 58 51 L 64 61 L 54 56 L 51 69 L 46 53 L 37 59 Z",
-                "1|6|0.45|0 0 0 0 0 0|M 9 78 L 30 57 L 40 37 L 51 42 L 57 37 L 75 64 L 87 75 L 87 79 L 9 79 Z|1",
-                "2|6|0.45|0 0 0 0 0 0|M 41 40 L 51 44 L 57 40 L 63 52 L 58 51 L 64 61 L 54 56 L 51 69 L 46 53 L 37 59 Z|1",
-                "-1|4|2.4|0 0 0 0 0 0|M 49 45 L 53 53 L 49 61 L 54 72",
-                "3|-1|1.4|2 -4 6 2.9 48 48|M 48 35 C 49.2223 30.9666 46.1023 24.2066 42 22 C 40.7177 25.9034 44.0177 33.0534 48 35 Z|1",
-                "4|-1|1.4|2 -4 6 2.9 48 48|M 54 30 C 56.6088 27.5897 58.1688 20.8297 57 17 C 54.4212 19.2803 52.7712 26.4303 54 30 Z",
-                "3|6|0.45|2 -4 6 2.9 48 48|M 68.00 34.00 C 68.00 35.10 67.10 36.00 66.00 36.00 C 64.90 36.00 64.00 35.10 64.00 34.00 C 64.00 32.90 64.90 32.00 66.00 32.00 C 67.10 32.00 68.00 32.90 68.00 34.00 Z|1"
+            return {nombre:nombre, paleta:"1A0F21 34172B 652139 9B2B34 DE422A FF7621 FFBA38 FFF196 FFF5DA", capas:[
+                "2|4|1|0 0 0 0 0 0|M 85 48 C 85 68.44 68.44 85 48 85 C 27.56 85 11 68.44 11 48 C 11 27.56 27.56 11 48 11 C 68.44 11 85 27.56 85 48 Z|1",
+                "3|-1|1|0 0 0 0 0 0|M 79 48 C 79 65.12 65.12 79 48 79 C 30.88 79 17 65.12 17 48 C 17 30.88 30.88 17 48 17 C 65.12 17 79 30.88 79 48 Z|1",
+                "4|5|1.4|0.4 -1 1.5 4 48 42 0.01 0.05|M 34 44 C 36 33 23 30 27 16 C 30 23 40 22 39 29 C 46 18 37 17 42 5 C 44 13 55 10 54 28 C 59 25 65 21 65 14 C 71 27 57 33 64 42 Z|1",
+                "6|7|1|0.4 -1 1.5 4 48 42 0.01 0.05|M 38 40 C 43 29 32 30 32 24 C 42 32 48 27 47 17 C 56 25 46 36 62 25 C 55 34 61 39 59 42 Z|1",
+                "0|5|1.4|0 0 0 0 0 0|M 5 74 L 19 63 L 29 46 L 35 38 L 60 38 L 69 47 L 76 62 L 92 74 L 75 84 L 47 89 L 21 84 Z|1",
+                "2|-1|1|0 0 0 0 0 0|M 6 74 L 22 62 L 33 44 L 38 42 L 29 67 L 19 75 L 34 69 L 19 80 Z M 58 41 L 67 47 L 75 64 L 89 74 L 69 70 L 60 60 Z",
+                "4|5|0.9|0 0 0 0 0 0|M 34 39 L 63 39 L 71 60 L 58 48 L 62 58 L 53 64 L 74 76 L 64 85 L 43 88 L 53 78 L 38 65 L 47 51 L 36 58 L 40 47 L 24 61 Z|1",
+                "6|-1|1|0 0 0 0 0 0|M 36 40 L 60 40 L 64 50 L 53 45 L 55 55 L 46 65 L 63 76 L 57 85 L 49 87 L 56 77 L 41 65 L 50 53 L 50 46 L 37 53 L 43 44 L 31 51 Z",
+                "-1|7|1.8|0 0 0 0 0 0|M 52 44 L 53 54 L 44 64 L 58 76 L 54 84 M 52 54 L 59 57 M 46 66 L 35 68 L 27 77",
+                "5|7|1.55|0 0 0 0 0 0|M 62 40 C 62 42.21 55.73 44 48 44 C 40.27 44 34 42.21 34 40 C 34 37.79 40.27 36 48 36 C 55.73 36 62 37.79 62 40 Z|1",
+                "7|-1|1|0 0 0 0 0 0|M 58 39 C 58 40.33 53.52 41.4 48 41.4 C 42.48 41.4 38 40.33 38 39 C 38 37.67 42.48 36.6 48 36.6 C 53.52 36.6 58 37.67 58 39 Z|1",
+                "-1|4|1.1|0 0 0 0 0 0|M 10 73 L 23 68 L 28 62 M 64 65 L 74 72 L 83 74 M 17 78 L 23 80 M 67 52 L 77 61",
+                "5|6|0.7|0.7 -2 7 4.2 15 32|M 12.8 32 L 15 28.48 L 17.2 32 L 16 36.4 Z",
+                "5|6|0.7|0.7 -2 7 3.3 11 46|M 9.7 46 L 11 43.92 L 12.3 46 L 12 48.6 Z",
+                "5|6|0.7|0.7 -2 7 3.3 27 10|M 25.7 10 L 27 7.92 L 28.3 10 L 28 12.6 Z",
+                "5|6|0.7|0.7 -2 7 4.3 76 18|M 73.7 18 L 76 14.32 L 78.3 18 L 77 22.6 Z",
+                "5|6|0.7|0.7 -2 7 3.6 81 37|M 79.4 37 L 81 34.44 L 82.6 37 L 82 40.2 Z",
+                "5|6|0.7|0.7 -2 7 3.1 87 53|M 85.9 53 L 87 51.24 L 88.1 53 L 88 55.2 Z",
+                "5|6|0.7|0.7 -2 7 3.25 56 7|M 54.75 7 L 56 5 L 57.25 7 L 57 9.5 Z",
+                "8|-1|1|0 0 0 3.7 41 38 0.23 0.23|M 41 35 C 41.36 37.31 41.54 37.64 43.46 38 C 41.54 38.36 41.36 38.69 41 41 C 40.64 38.69 40.46 38.36 38.54 38 C 40.46 37.64 40.64 37.31 41 35 Z"
             ]}
         case "Cobre":
             return {nombre:nombre, paleta:"351B25 6B362C 9C4935 DB7542 F3A367 FFCD8F FFECCA", capas:[
@@ -2663,19 +2961,29 @@ ModeloEmblema(nombre) {
                 "-1|4|1.15|1 -1.3 25 4.5 76 18.5|M 76 16 L 76 21 M 73.5 18.5 L 78.5 18.5"
             ]}
         case "Jungla":
-            return {nombre:nombre, paleta:"1D4244 296953 52A575 B9D375 F5E097 193734 4E6135", capas:[
-                "6|-1|1|0 0 0 0 0 0|M 72.00 83.00 C 72.00 84.88 61.25 86.40 48.00 86.40 C 34.75 86.40 24.00 84.88 24.00 83.00 C 24.00 81.12 34.75 79.60 48.00 79.60 C 61.25 79.60 72.00 81.12 72.00 83.00 Z",
-                "5|-1|1|0 0 0 0 0 0|M 65.00 83.50 C 65.00 84.44 57.39 85.20 48.00 85.20 C 38.61 85.20 31.00 84.44 31.00 83.50 C 31.00 82.56 38.61 81.80 48.00 81.80 C 57.39 81.80 65.00 82.56 65.00 83.50 Z",
-                "-1|5|2.25|0 0 0 0 0 0|M 12 74 C 29.421 80.9765 66.341 74.2165 83 61 C 66.289 53.8935 27.239 61.0435 12 74 Z",
-                "-1|5|2.25|0.7 -1.5 3 3 49 62|M 26 57 C 24 44 38 40 47 43 C 48 29 59 25 65 34 C 75 33 80 42 73 49 C 69 56 57 58 51 64 L 61 67 L 58 70 L 40 66 L 34 69 L 22 68 L 33 61 Z",
-                "-1|5|2.15|0.7 -1.5 3 3 49 62|M 61.00 35.00 C 61.00 36.10 60.10 37.00 59.00 37.00 C 57.90 37.00 57.00 36.10 57.00 35.00 C 57.00 33.90 57.90 33.00 59.00 33.00 C 60.10 33.00 61.00 33.90 61.00 35.00 Z",
-                "1|-1|1.4|0 0 0 0 0 0|M 12 74 C 29.421 80.9765 66.341 74.2165 83 61 C 66.289 53.8935 27.239 61.0435 12 74 Z|1",
-                "-1|3|1|0 0 0 0 0 0|M 16 74 L 78 62",
-                "2|0|1.4|0.7 -1.5 3 3 49 62|M 26 57 C 24 44 38 40 47 43 C 48 29 59 25 65 34 C 75 33 80 42 73 49 C 69 56 57 58 51 64 L 61 67 L 58 70 L 40 66 L 34 69 L 22 68 L 33 61 Z|1",
-                "3|6|0.45|0.7 -1.5 3 3 49 62|M 64.00 35.00 C 64.00 37.76 61.76 40.00 59.00 40.00 C 56.24 40.00 54.00 37.76 54.00 35.00 C 54.00 32.24 56.24 30.00 59.00 30.00 C 61.76 30.00 64.00 32.24 64.00 35.00 Z|1",
-                "0|-1|1.3|0.7 -1.5 3 3 49 62|M 61.00 35.00 C 61.00 36.10 60.10 37.00 59.00 37.00 C 57.90 37.00 57.00 36.10 57.00 35.00 C 57.00 33.90 57.90 33.00 59.00 33.00 C 60.10 33.00 61.00 33.90 61.00 35.00 Z|1",
-                "-1|0|1.5|0.7 -1.5 3 3 49 62|M 53 48 C 58 51 68 50 72 46",
-                "4|-1|1.3|0.7 -1.5 3 3 49 62|M 42.00 47.00 C 42.00 48.10 41.10 49.00 40.00 49.00 C 38.90 49.00 38.00 48.10 38.00 47.00 C 38.00 45.90 38.90 45.00 40.00 45.00 C 41.10 45.00 42.00 45.90 42.00 47.00 Z"
+            return {nombre:nombre, paleta:"050F1A 0E2430 1B3942 2E655F 258458 63B65C BAE978 F5C249 FFF297 FFFFE4", capas:[
+                "4|5|1.3|0 0 0 0 0 0|M 45 79 C 20 82 7 61 5 41 L 18 47 L 7 31 C 24 37 34 43 33 55 L 25 52 L 35 61 L 38 55 Z M 51 79 C 76 82 89 61 91 41 L 78 47 L 89 31 C 72 37 62 43 63 55 L 71 52 L 61 61 L 58 55 Z|1",
+                "-1|6|1|0 0 0 0 0 0|M 15 44 L 38 71 M 13 57 L 29 62 M 25 42 L 26 56 M 81 44 L 58 71 M 83 57 L 67 62 M 71 42 L 70 56",
+                "1|5|1.75|0 0 0 0 0 0|M 15 40 C 8 32 10 14 18 13 C 28 11 35 20 38 28 Z M 81 40 C 88 32 86 14 78 13 C 68 11 61 20 58 28 Z|1",
+                "3|-1|1|0 0 0 0 0 0|M 18 33 C 14 17 20 14 30 26 Z M 78 33 C 82 17 76 14 66 26 Z",
+                "1|6|1.6|0 0 0 0 0 0|M 48 18 C 23 18 15 33 18 52 L 16 61 L 26 63 L 36 78 L 48 84 L 60 78 L 70 63 L 80 61 L 78 52 C 81 33 73 18 48 18 Z|1",
+                "2|-1|1|0 0 0 0 0 0|M 20 49 C 19 28 34 22 46 21 L 39 32 L 48 30 L 45 45 L 31 35 L 35 41 Z M 21 55 L 36 51 L 39 61 L 31 67 Z M 76 49 C 77 28 62 22 50 21 L 57 32 L 48 30 L 51 45 L 65 35 L 61 41 Z M 75 55 L 60 51 L 57 61 L 65 67 Z",
+                "0|-1|1|0 0 0 0 0 0|M 20 36 L 35 40 L 45 50 L 42 60 L 36 55 L 27 52 Z M 76 36 L 61 40 L 51 50 L 54 60 L 60 55 L 69 52 Z|1",
+                "7|-1|1|0 0 0 0 0 0|M 24 42 L 37 45 L 42 51 C 33 54 28 49 24 42 Z M 72 42 L 59 45 L 54 51 C 63 54 68 49 72 42 Z",
+                "0|-1|1|0 0 0 0 0 0|M 31 43 L 35 45 L 34 52 Z M 65 43 L 61 45 L 62 52 Z",
+                "9|-1|1|0 0 0 0 0 0|M 37.25 47 C 37.25 47.69 36.69 48.25 36 48.25 C 35.31 48.25 34.75 47.69 34.75 47 C 34.75 46.31 35.31 45.75 36 45.75 C 36.69 45.75 37.25 46.31 37.25 47 Z M 58.75 47 C 58.75 47.69 59.31 48.25 60 48.25 C 60.69 48.25 61.25 47.69 61.25 47 C 61.25 46.31 60.69 45.75 60 45.75 C 59.31 45.75 58.75 46.31 58.75 47 Z",
+                "-1|5|1.1|0 0 0 0 0 0|M 23 35 L 37 39 L 43 44 M 31 57 L 22 59 M 73 35 L 59 39 L 53 44 M 65 57 L 74 59",
+                "2|0|1.35|0 0 0 0 0 0|M 48 61 C 28 51 27 77 41 74 L 48 70 Z M 48 61 C 68 51 69 77 55 74 L 48 70 Z|1",
+                "0|-1|1|0 0 0 0 0 0|M 39 59 L 57 59 L 54 64 L 48 68 L 42 64 Z",
+                "-1|6|1.4|0 0 0 0 0 0|M 42 60 L 54 60",
+                "-1|0|1.5|0 0 0 0 0 0|M 48 65 L 48 70 M 39 73 C 45 70 51 70 57 73",
+                "-1|5|1|0 0 0 0 0 0|M 33 62 L 15 60 M 34 65 L 18 69 M 39 68 L 29 75 M 63 62 L 81 60 M 62 65 L 78 69 M 57 68 L 67 75",
+                "7|-1|1|0 0 0 0 0 0|M 44 76 L 52 76 L 48 79 Z",
+                "4|5|1.1|0 0 0 0 0 0|M 26 85 C 41 85 48 76 53 73 L 54 79 L 65 68 L 60 78 L 78 72 C 73 83 63 90 53 88 L 55 84 L 47 89 Z|1",
+                "-1|6|1.2|0 0 0 0 0 0|M 36 86 L 70 78",
+                "8|-1|1|0 0 0 3.8 37 10 0.23 0.23|M 37 7 C 37.36 9.31 37.54 9.64 39.46 10 C 37.54 10.36 37.36 10.69 37 13 C 36.64 10.69 36.46 10.36 34.54 10 C 36.46 9.64 36.64 9.31 37 7 Z",
+                "8|-1|1|0 0 0 4.43 65 13 0.23 0.23|M 65 10.6 C 65.29 12.45 65.43 12.71 66.97 13 C 65.43 13.29 65.29 13.55 65 15.4 C 64.71 13.55 64.57 13.29 63.03 13 C 64.57 12.71 64.71 12.45 65 10.6 Z",
+                "8|-1|1|0 0 0 5.06 87 29 0.23 0.23|M 87 25.2 C 87.46 28.13 87.68 28.54 90.12 29 C 87.68 29.46 87.46 29.87 87 32.8 C 86.54 29.87 86.32 29.46 83.88 29 C 86.32 28.54 86.54 28.13 87 25.2 Z"
             ]}
         case "Cyber":
             return {nombre:nombre, paleta:"081C26 123D48 1E6A75 17B798 2BF3BF C1FFF3 74B7FF", capas:[
@@ -2775,22 +3083,22 @@ ModeloEmblema(nombre) {
                 "-1|3|0.85|0.5 -2 0 3.8 83 60|M 88 51 C 88 52.1 87.1 53 86 53 C 84.9 53 84 52.1 84 51 C 84 49.9 84.9 49 86 49 C 87.1 49 88 49.9 88 51 Z M 82.3 58 C 82.3 58.72 81.72 59.3 81 59.3 C 80.28 59.3 79.7 58.72 79.7 58 C 79.7 57.28 80.28 56.7 81 56.7 C 81.72 56.7 82.3 57.28 82.3 58 Z M 88.7 65 C 88.7 66.49 87.49 67.7 86 67.7 C 84.51 67.7 83.3 66.49 83.3 65 C 83.3 63.51 84.51 62.3 86 62.3 C 87.49 62.3 88.7 63.51 88.7 65 Z"
             ]}
         case "Océano":
-            return {nombre:nombre, paleta:"213951 315F76 3E97A0 89D1C4 FBD899 1A2F45 395D62", capas:[
-                "6|-1|1|0 0 0 0 0 0|M 72.00 83.00 C 72.00 84.88 61.25 86.40 48.00 86.40 C 34.75 86.40 24.00 84.88 24.00 83.00 C 24.00 81.12 34.75 79.60 48.00 79.60 C 61.25 79.60 72.00 81.12 72.00 83.00 Z",
-                "5|-1|1|0 0 0 0 0 0|M 65.00 83.50 C 65.00 84.44 57.39 85.20 48.00 85.20 C 38.61 85.20 31.00 84.44 31.00 83.50 C 31.00 82.56 38.61 81.80 48.00 81.80 C 57.39 81.80 65.00 82.56 65.00 83.50 Z",
-                "-1|5|1.85|0 0 0 0 0 0|M 8 76 L 20 69 L 33 71 L 49 59 L 70 65 L 87 74 L 87 79 L 8 79 Z",
-                "-1|5|2.25|0 0 0 0 48 48|M 8 73 C 25 67 33 79 49 73 C 62 67 76 79 88 71 L 84 78 C 65 86 31 86 12 77 Z",
-                "1|6|0.45|0 0 0 0 0 0|M 8 76 L 20 69 L 33 71 L 49 59 L 70 65 L 87 74 L 87 79 L 8 79 Z|1",
-                "3|-1|1|0 0 0 0 0 0|M 45 62 L 48 32 L 58 32 L 63 64 Z|1",
-                "1|-1|1|0 0 0 0 0 0|M 47 45 L 59 40 L 60 48 L 46 53 Z|1",
-                "0|-1|1|0 0 0 0 0 0|M 45 27 L 62 27 L 62 34 L 45 34 Z|1",
-                "4|-1|1|0 0 0 0 0 0|M 49 25 L 58 25 L 58 33 L 49 33 Z",
-                "1|-1|1|0 0 0 0 0 0|M 43 24 L 53 16 L 64 24 Z|1",
-                "3|-1|1|2 0 3 5 52 28|M 47 27 L 14 22 L 13 31 Z|1",
-                "2|6|0.45|0 0 0 0 48 48|M 8 73 C 25 67 33 79 49 73 C 62 67 76 79 88 71 L 84 78 C 65 86 31 86 12 77 Z|1",
-                "-1|4|1|0 0 0 0 48 48|M 28 76 C 36 78 51 78 61 76",
-                "-1|4|1|0 0 0 0 48 48|M 32 79 C 36 81 51 81 57 79",
-                "-1|4|1|0 0 0 0 48 48|M 36 82 C 36 84 51 84 53 82"
+            return {nombre:nombre, paleta:"041C36 103C64 0D6893 099AAC 50DECD A2F7EB F4FFF4 FFCF83 E77958", capas:[
+                "7|6|1.1|0 0 0 0 0 0|M 85 34 C 85 44.49 76.49 53 66 53 C 55.51 53 47 44.49 47 34 C 47 23.51 55.51 15 66 15 C 76.49 15 85 23.51 85 34 Z|1",
+                "8|-1|1|0 0 0 0 0 0|M 47 36 L 85 36 C 82 59 51 59 47 36 Z",
+                "-1|6|1.3|0 0 0 0 0 0|M 53 39 L 86 39 M 59 44 L 79 44 M 50 32 L 61 32",
+                "2|5|1.6|0 -0.8 1.3 5.6 48 54|M 5 68 C 20 66 16 24 40 20 C 56 17 70 27 66 44 C 62 36 52 37 47 43 C 39 56 60 70 89 56 C 83 76 63 88 38 84 C 19 83 11 76 5 68 Z|1",
+                "3|-1|1|0 -0.8 1.3 5.6 48 54|M 8 68 C 28 61 19 25 46 25 C 55 25 63 31 64 37 C 45 29 32 48 45 64 C 54 73 70 69 84 61 C 66 81 49 76 37 69 C 24 63 23 76 8 68 Z|1",
+                "1|-1|1|0 -0.8 1.3 5.6 48 54|M 10 72 C 36 74 28 37 49 33 C 30 46 41 74 61 78 C 40 86 23 81 10 72 Z|1",
+                "-1|4|1.5|0 -0.8 1.3 5.6 48 54|M 17 74 C 37 70 29 48 40 40 M 23 77 C 33 76 35 65 35 61 M 39 69 C 45 78 53 79 58 79 M 51 71 C 61 76 73 69 75 68",
+                "5|6|1.2|0 -0.8 1.3 5.6 48 54|M 15 54 C 22 45 16 37 25 31 L 22 30 C 24 23 30 20 34 21 C 37 14 47 13 52 18 C 62 14 72 24 70 32 C 77 36 70 47 66 48 C 66 38 60 43 58 38 L 58 43 C 52 41 54 34 45 36 L 49 32 C 40 30 37 38 32 37 L 33 33 C 24 37 24 52 15 54 Z|1",
+                "6|-1|1|0 -0.8 1.3 5.6 48 54|M 21 43 C 23 31 29 33 30 27 C 35 29 34 20 43 21 C 50 16 54 24 59 21 C 68 22 65 32 70 35 C 62 34 62 25 55 27 C 41 23 38 31 33 30 C 23 35 29 36 21 43 Z",
+                "4|6|1|0 -0.8 1.3 5.6 48 54|M 7 68 C 20 69 22 59 23 56 C 26 63 19 73 7 68 Z M 52 61 C 67 67 74 55 81 55 L 79 59 C 85 58 91 52 93 47 C 93 60 85 65 76 65 C 69 71 59 68 52 61 Z",
+                "-1|6|1.2|0 0 0 0 0 0|M 56 59 C 68 63 74 50 86 52 M 9 61 C 13 61 16 57 16 57 M 29 81 L 23 80",
+                "5|-1|1|0 0 0 0 0 0|M 20.1 29 C 20.1 30.16 19.16 31.1 18 31.1 C 16.84 31.1 15.9 30.16 15.9 29 C 15.9 27.84 16.84 26.9 18 26.9 C 19.16 26.9 20.1 27.84 20.1 29 Z M 13.3 37 C 13.3 37.72 12.72 38.3 12 38.3 C 11.28 38.3 10.7 37.72 10.7 37 C 10.7 36.28 11.28 35.7 12 35.7 C 12.72 35.7 13.3 36.28 13.3 37 Z M 28.5 16 C 28.5 16.83 27.83 17.5 27 17.5 C 26.17 17.5 25.5 16.83 25.5 16 C 25.5 15.17 26.17 14.5 27 14.5 C 27.83 14.5 28.5 15.17 28.5 16 Z M 59.6 49 C 59.6 49.88 58.88 50.6 58 50.6 C 57.12 50.6 56.4 49.88 56.4 49 C 56.4 48.12 57.12 47.4 58 47.4 C 58.88 47.4 59.6 48.12 59.6 49 Z M 53.05 45 C 53.05 45.58 52.58 46.05 52 46.05 C 51.42 46.05 50.95 45.58 50.95 45 C 50.95 44.42 51.42 43.95 52 43.95 C 52.58 43.95 53.05 44.42 53.05 45 Z M 76.6 10 C 76.6 10.88 75.88 11.6 75 11.6 C 74.12 11.6 73.4 10.88 73.4 10 C 73.4 9.12 74.12 8.4 75 8.4 C 75.88 8.4 76.6 9.12 76.6 10 Z M 91.35 44 C 91.35 44.75 90.75 45.35 90 45.35 C 89.25 45.35 88.65 44.75 88.65 44 C 88.65 43.25 89.25 42.65 90 42.65 C 90.75 42.65 91.35 43.25 91.35 44 Z",
+                "6|-1|1|0 0 0 3.8 10 47 0.23 0.23|M 10 44 C 10.36 46.31 10.54 46.64 12.46 47 C 10.54 47.36 10.36 47.69 10 50 C 9.64 47.69 9.46 47.36 7.54 47 C 9.46 46.64 9.64 46.31 10 44 Z",
+                "6|-1|1|0 0 0 4.43 36 9 0.23 0.23|M 36 5.2 C 36.46 8.13 36.68 8.54 39.12 9 C 36.68 9.46 36.46 9.87 36 12.8 C 35.54 9.87 35.32 9.46 32.88 9 C 35.32 8.54 35.54 8.13 36 5.2 Z",
+                "6|-1|1|0 0 0 5.06 84 20 0.23 0.23|M 84 16.4 C 84.43 19.17 84.65 19.57 86.95 20 C 84.65 20.43 84.43 20.83 84 23.6 C 83.57 20.83 83.35 20.43 81.05 20 C 83.35 19.57 83.57 19.17 84 16.4 Z"
             ]}
         case "Aurora":
             return {nombre:nombre, paleta:"121E3F 304271 5468A5 7765D0 2CA4A8 51E7BC B2FFD2 E5EDFF", capas:[
@@ -2827,39 +3135,56 @@ ModeloEmblema(nombre) {
                 "-1|2|1.6|3 -2 -5 5 48 48|M 12 70 C 20 76 24 72 26 68 M 12 62 L 21 61"
             ]}
         case "Glitch":
-            return {nombre:nombre, paleta:"2A2949 664884 8E67B6 EE70AD 72E7D7 1F1E38 5B2D4A", capas:[
-                "6|-1|1|0 0 0 0 0 0|M 72.00 83.00 C 72.00 84.88 61.25 86.40 48.00 86.40 C 34.75 86.40 24.00 84.88 24.00 83.00 C 24.00 81.12 34.75 79.60 48.00 79.60 C 61.25 79.60 72.00 81.12 72.00 83.00 Z",
-                "5|-1|1|0 0 0 0 0 0|M 65.00 83.50 C 65.00 84.44 57.39 85.20 48.00 85.20 C 38.61 85.20 31.00 84.44 31.00 83.50 C 31.00 82.56 38.61 81.80 48.00 81.80 C 57.39 81.80 65.00 82.56 65.00 83.50 Z",
-                "-1|5|1.85|-1.8 0 0 1.7 48 48|M 45 44 L 15 19 L 18 43 L 37 53 L 19 57 L 32 72 L 46 56 Z",
-                "2|6|0.45|-1.8 0 0 1.7 48 48|M 45 44 L 15 19 L 18 43 L 37 53 L 19 57 L 32 72 L 46 56 Z|1",
-                "4|-1|1|2.4 0 0 2.1 48 48|M 51 42 L 78 19 L 74 44 L 58 52 L 75 59 L 62 72 L 50 55 Z",
-                "-1|3|2|0 0 0 0 48 48|M 47 39 L 49 62 M 47 40 L 41 29 M 50 40 L 58 30",
-                "3|-1|1|0 0 0 0 48 48|M 14 40 L 33 40 L 33 43 L 14 43 Z|1",
-                "1|-1|1|0 0 0 0 48 48|M 59 53 L 83 53 L 83 56 L 59 56 Z|1",
-                "4|-1|1|0 0 0 0 48 48|M 23 63 L 36 63 L 36 65 L 23 65 Z"
+            return {nombre:nombre, paleta:"09091F 161235 312262 5736A9 B369FF 12EBD9 B1FFFA FF247C FF98DE FFFFFF", capas:[
+                "7|-1|1|1.6 0 0 2.1 48 48|M 15 13 L 37 28 L 46 25 L 59 25 L 67 28 L 87 13 L 85 49 L 90 57 L 82 72 L 61 84 L 41 84 L 18 72 L 12 58 L 17 46 Z",
+                "5|-1|1|-1.45 0 0 2.1 48 48|M 9 11 L 31 26 L 40 23 L 53 23 L 61 26 L 81 11 L 79 47 L 84 55 L 76 70 L 55 82 L 35 82 L 12 70 L 6 56 L 11 44 Z",
+                "1|4|1.6|0 0 0 0 0 0|M 12 12 L 34 27 L 43 24 L 56 24 L 64 27 L 84 12 L 82 48 L 87 56 L 79 71 L 58 83 L 38 83 L 15 71 L 9 57 L 14 45 Z|1",
+                "2|-1|1|0 0 0 0 0 0|M 14 16 L 35 31 L 24 43 L 15 46 Z M 82 16 L 61 31 L 72 43 L 81 46 Z",
+                "7|-1|1|0 0 0 0 0 0|M 17 22 L 29 31 L 18 38 Z",
+                "5|-1|1|0 0 0 0 0 0|M 79 22 L 67 31 L 78 38 Z",
+                "0|3|1.4|0 0 0 0 0 0|M 14 52 L 22 42 L 74 42 L 82 52 L 79 64 L 59 75 L 38 75 L 17 65 Z|1",
+                "3|-1|1|0 0 0 0 0 0|M 28 34 L 39 28 L 52 28 L 42 37 L 51 37 L 47 41 L 33 41 Z",
+                "-1|5|4.2|0 0 0 0 0 0|M 25 49 L 37 60 M 25 60 L 37 49",
+                "7|-1|1|0 0 0 0 0 0|M 56 50 L 74 48 L 71 56 L 60 60 Z",
+                "-1|8|1.65|0 0 0 0 0 0|M 59 52 L 70 51",
+                "-1|6|1.9|0 0 0 0 0 0|M 41 65 L 45 68 L 48 65 L 52 68 L 56 65",
+                "4|-1|1|0 0 0 0 0 0|M 45 61 L 51 61 L 48 64 Z",
+                "-1|4|1.5|0 0 0 0 0 0|M 25 72 L 36 78 L 40 78 M 62 75 L 68 72",
+                "5|-1|1|3 0 0 2.1 48 48|M 4 35 L 23 35 L 23 36.8 L 4 36.8 Z",
+                "7|-1|1|-2.7 0 0 2.1 48 48|M 64 39 L 91 39 L 91 40.8 L 64 40.8 Z",
+                "7|-1|1|-2.7 0 0 2.1 48 48|M 1 61 L 18 61 L 18 62.8 L 1 62.8 Z",
+                "5|-1|1|3 0 0 2.1 48 48|M 66 67 L 90 67 L 90 68.8 L 66 68.8 Z",
+                "5|-1|1|3 0 0 2.1 48 48|M 26 80 L 43 80 L 43 81.8 L 26 81.8 Z",
+                "7|-1|1|-2.7 0 0 2.1 48 48|M 36 17 L 46 17 L 46 18.8 L 36 18.8 Z",
+                "5|-1|1|3 0 0 2.1 48 48|M 46 27 L 56 27 L 56 28.8 L 46 28.8 Z",
+                "4|-1|1|-2.7 0 0 2.1 48 48|M 4 45 L 9 45 L 9 46.8 L 4 46.8 Z",
+                "7|-1|1|-2.7 0 0 2.1 48 48|M 72 75 L 79 75 L 79 76.8 L 72 76.8 Z",
+                "6|-1|1|0 0 0 0 0 0|M 5 54 L 9 54 L 9 57 L 5 57 Z M 55 19 L 58 19 L 58 22 L 55 22 Z M 81 81 L 84 81 L 84 84 L 81 84 Z",
+                "9|-1|1|0 0 0 3.7 36 49 0.23 0.23|M 36 46 C 36.36 48.31 36.54 48.64 38.46 49 C 36.54 49.36 36.36 49.69 36 52 C 35.64 49.69 35.46 49.36 33.54 49 C 35.46 48.64 35.64 48.31 36 46 Z"
             ]}
         case "Electrico":
-            return {nombre:nombre, paleta:"343046 615288 957AB7 F8C15E FFF2A6 272539 624E33", capas:[
-                "6|-1|1|0 0 0 0 0 0|M 72.00 83.00 C 72.00 84.88 61.25 86.40 48.00 86.40 C 34.75 86.40 24.00 84.88 24.00 83.00 C 24.00 81.12 34.75 79.60 48.00 79.60 C 61.25 79.60 72.00 81.12 72.00 83.00 Z",
-                "5|-1|1|0 0 0 0 0 0|M 65.00 83.50 C 65.00 84.44 57.39 85.20 48.00 85.20 C 38.61 85.20 31.00 84.44 31.00 83.50 C 31.00 82.56 38.61 81.80 48.00 81.80 C 57.39 81.80 65.00 82.56 65.00 83.50 Z",
-                "-1|5|2.35|0 0 0 0 0 0|M 75.00 47.00 C 75.00 61.91 62.91 74.00 48.00 74.00 C 33.09 74.00 21.00 61.91 21.00 47.00 C 21.00 32.09 33.09 20.00 48.00 20.00 C 62.91 20.00 75.00 32.09 75.00 47.00 Z",
-                "1|2|1.5|0 0 0 0 0 0|M 75.00 47.00 C 75.00 61.91 62.91 74.00 48.00 74.00 C 33.09 74.00 21.00 61.91 21.00 47.00 C 21.00 32.09 33.09 20.00 48.00 20.00 C 62.91 20.00 75.00 32.09 75.00 47.00 Z|1",
-                "-1|3|1.3|0 0 0 0 0 0|M 76.00 47.00 L 79.00 47.00",
-                "-1|3|1.3|0 0 0 0 0 0|M 73.23 59.15 L 75.93 60.45",
-                "-1|3|1.3|0 0 0 0 0 0|M 65.46 68.89 L 67.33 71.24",
-                "-1|3|1.3|0 0 0 0 0 0|M 54.23 74.30 L 54.90 77.22",
-                "-1|3|1.3|0 0 0 0 0 0|M 41.77 74.30 L 41.10 77.22",
-                "-1|3|1.3|0 0 0 0 0 0|M 30.54 68.89 L 28.67 71.24",
-                "-1|3|1.3|0 0 0 0 0 0|M 22.77 59.15 L 20.07 60.45",
-                "-1|3|1.3|0 0 0 0 0 0|M 20.00 47.00 L 17.00 47.00",
-                "-1|3|1.3|0 0 0 0 0 0|M 22.77 34.85 L 20.07 33.55",
-                "-1|3|1.3|0 0 0 0 0 0|M 30.54 25.11 L 28.67 22.76",
-                "-1|3|1.3|0 0 0 0 0 0|M 41.77 19.70 L 41.10 16.78",
-                "-1|3|1.3|0 0 0 0 0 0|M 54.23 19.70 L 54.90 16.78",
-                "-1|3|1.3|0 0 0 0 0 0|M 65.46 25.11 L 67.33 22.76",
-                "-1|3|1.3|0 0 0 0 0 0|M 73.23 34.85 L 75.93 33.55",
-                "3|-1|1|0.75 -1 2 1.9 48 48|M 56 13 L 31 49 L 46 49 L 37 80 L 68 39 L 52 40 Z|1",
-                "4|-1|1|0.75 -1 2 1.9 48 48|M 55 22 L 38 46 L 50 45 L 46 58 L 60 43 L 49 44 Z"
+            return {nombre:nombre, paleta:"090F27 152458 224D99 4798EF 53E6FF E4FFFF FFA31C FFE671 FFFDE4 9464FF", capas:[
+                "-1|2|1.6|0 0 0 0 0 0|M 82 46 C 82 65.33 66.33 81 47 81 C 27.67 81 12 65.33 12 46 C 12 26.67 27.67 11 47 11 C 66.33 11 82 26.67 82 46 Z",
+                "-1|9|1.35|0 0 0 0 0 0|M 11.37 61.86 L 9.42 56.42 L 8.29 50.75 L 8.01 44.98 L 8.59 39.23 L 10.02 33.63 L 12.25 28.29 L 15.25 23.35 L 18.95 18.91 L 23.26 15.06 L 28.09 11.89 L 33.34 9.47 L 38.89 7.85 L 44.62 7.07 L 50.4 7.15",
+                "-1|4|1.8|0 0 0 0 0 0|M 76.88 20.93 L 80.39 25.86 L 83.11 31.26 L 84.95 37.03 L 85.89 43.01 L 85.88 49.06 L 84.94 55.04 L 83.08 60.8 L 80.36 66.2 L 76.83 71.12 L 72.59 75.43",
+                "1|4|1.45|0 0 0 0 0 0|M 11 68 L 29 37 L 19 39 L 44 14 L 39 24 C 51 13 67 20 73 33 L 88 43 L 73 52 L 54 51 L 42 70 L 38 59 L 20 79 L 24 61 Z|1",
+                "2|-1|1|0 0 0 0 0 0|M 15 62 L 37 32 L 28 35 L 45 25 L 42 34 C 49 25 65 24 70 34 L 53 40 L 32 55 L 35 46 Z|1",
+                "3|-1|1|0 0 0 0 0 0|M 27 63 L 49 43 L 47 49 L 61 44 L 45 57 L 42 54 Z",
+                "6|8|1.35|0 0 0 0 0 0|M 67 35 L 81 38 C 90 40 90 49 85 56 C 83 50 76 48 66 48 L 59 51 Z|1",
+                "7|-1|1|0 0 0 0 0 0|M 71 38 C 78 39 85 39 86 46 L 79 44 L 67 45 Z",
+                "0|4|1|0 0 0 0 0 0|M 39 30 L 67 35 L 57 44 L 44 41 L 48 38 Z|1",
+                "7|-1|1|0 0 0 0 0 0|M 47 34 L 62 36 C 58 42 52 42 47 34 Z",
+                "0|-1|1|0 0 0 0 0 0|M 56.65 37 C 56.65 37.91 55.91 38.65 55 38.65 C 54.09 38.65 53.35 37.91 53.35 37 C 53.35 36.09 54.09 35.35 55 35.35 C 55.91 35.35 56.65 36.09 56.65 37 Z",
+                "-1|5|1.8|0 0 0 0 0 0|M 31 22 L 49 31 L 68 34 M 32 43 L 41 40 M 56 23 L 61 25",
+                "-1|1|1.2|0 0 0 0 0 0|M 69 43 L 73 42",
+                "6|8|1.4|0 -0.7 0 3.8 56 60 0 0.03|M 55 49 L 77 49 L 64 62 L 74 62 L 41 92 L 52 70 L 41 70 Z|1",
+                "7|-1|1|0 -0.7 0 3.8 56 60 0 0.03|M 56 51 L 72 51 L 58 64 L 68 64 L 48 84 L 55 67 L 46 67 Z",
+                "-1|8|1.5|0 -0.7 0 3.8 56 60 0 0.03|M 59 53 L 51 64 M 62 67 L 54 75",
+                "-1|4|1.5|0 0 0 0 0 0|M 8 24 L 19 32 L 12 33 L 18 42 M 69 10 L 63 21 L 72 18 L 71 26 M 82 61 L 86 67 L 80 67 L 79 75 M 26 84 L 35 75",
+                "5|-1|1|0 0 0 3.8 18 18 0.23 0.23|M 18 15 C 18.36 17.31 18.54 17.64 20.46 18 C 18.54 18.36 18.36 18.69 18 21 C 17.64 18.69 17.46 18.36 15.54 18 C 17.46 17.64 17.64 17.31 18 15 Z",
+                "5|-1|1|0 0 0 4.43 48 10 0.23 0.23|M 48 7 C 48.36 9.31 48.54 9.64 50.46 10 C 48.54 10.36 48.36 10.69 48 13 C 47.64 10.69 47.46 10.36 45.54 10 C 47.46 9.64 47.64 9.31 48 7 Z",
+                "5|-1|1|0 0 0 5.06 88 30 0.23 0.23|M 88 26.8 C 88.38 29.26 88.58 29.62 90.62 30 C 88.58 30.38 88.38 30.74 88 33.2 C 87.62 30.74 87.42 30.38 85.38 30 C 87.42 29.62 87.62 29.26 88 26.8 Z",
+                "5|-1|1|0 0 0 5.69 32 65 0.23 0.23|M 32 62.4 C 32.31 64.4 32.47 64.69 34.13 65 C 32.47 65.31 32.31 65.6 32 67.6 C 31.69 65.6 31.53 65.31 29.87 65 C 31.53 64.69 31.69 64.4 32 62.4 Z"
             ]}
         case "Abismo":
             return {nombre:nombre, paleta:"090419 21133C 49348F 8250DA CA84F8 F1D8FE 747CFF", capas:[
@@ -2883,32 +3208,53 @@ ModeloEmblema(nombre) {
                 "5|-1|1|0 0 7 3.8 75 14 0.25 0.25|M 75 11.5 C 75.2 13.3 75.48 13.7 77 14 C 75.54 14.25 75.2 14.68 75 16.5 C 74.8 14.68 74.46 14.25 73 14 C 74.46 13.75 74.8 13.32 75 11.5 Z"
             ]}
         case "Vino":
-            return {nombre:nombre, paleta:"402C3C 6C3D59 9F5376 C98795 EFCCAA 34202F 593541", capas:[
-                "6|-1|1|0 0 0 0 0 0|M 72.00 83.00 C 72.00 84.88 61.25 86.40 48.00 86.40 C 34.75 86.40 24.00 84.88 24.00 83.00 C 24.00 81.12 34.75 79.60 48.00 79.60 C 61.25 79.60 72.00 81.12 72.00 83.00 Z",
-                "5|-1|1|0 0 0 0 0 0|M 65.00 83.50 C 65.00 84.44 57.39 85.20 48.00 85.20 C 38.61 85.20 31.00 84.44 31.00 83.50 C 31.00 82.56 38.61 81.80 48.00 81.80 C 57.39 81.80 65.00 82.56 65.00 83.50 Z",
-                "-1|5|2.05|0 0.8 3 5 49 31|M 44.00 40.00 C 44.00 44.42 40.42 48.00 36.00 48.00 C 31.58 48.00 28.00 44.42 28.00 40.00 C 28.00 35.58 31.58 32.00 36.00 32.00 C 40.42 32.00 44.00 35.58 44.00 40.00 Z",
-                "-1|5|2.05|0 0.8 3 5 49 31|M 58.00 38.00 C 58.00 42.42 54.42 46.00 50.00 46.00 C 45.58 46.00 42.00 42.42 42.00 38.00 C 42.00 33.58 45.58 30.00 50.00 30.00 C 54.42 30.00 58.00 33.58 58.00 38.00 Z",
-                "-1|5|2.05|0 0.8 3 5 49 31|M 70.00 42.00 C 70.00 46.42 66.42 50.00 62.00 50.00 C 57.58 50.00 54.00 46.42 54.00 42.00 C 54.00 37.58 57.58 34.00 62.00 34.00 C 66.42 34.00 70.00 37.58 70.00 42.00 Z",
-                "-1|5|2.05|0 0.8 3 5 49 31|M 49.00 51.00 C 49.00 55.42 45.42 59.00 41.00 59.00 C 36.58 59.00 33.00 55.42 33.00 51.00 C 33.00 46.58 36.58 43.00 41.00 43.00 C 45.42 43.00 49.00 46.58 49.00 51.00 Z",
-                "-1|5|2.05|0 0.8 3 5 49 31|M 62.00 53.00 C 62.00 57.42 58.42 61.00 54.00 61.00 C 49.58 61.00 46.00 57.42 46.00 53.00 C 46.00 48.58 49.58 45.00 54.00 45.00 C 58.42 45.00 62.00 48.58 62.00 53.00 Z",
-                "-1|5|2.05|0 0.8 3 5 49 31|M 53.00 63.00 C 53.00 66.87 49.87 70.00 46.00 70.00 C 42.13 70.00 39.00 66.87 39.00 63.00 C 39.00 59.13 42.13 56.00 46.00 56.00 C 49.87 56.00 53.00 59.13 53.00 63.00 Z",
-                "-1|5|2.05|0 0.8 3 5 49 31|M 51.00 73.00 C 51.00 75.21 49.21 77.00 47.00 77.00 C 44.79 77.00 43.00 75.21 43.00 73.00 C 43.00 70.79 44.79 69.00 47.00 69.00 C 49.21 69.00 51.00 70.79 51.00 73.00 Z",
-                "-1|1|3|0 0 0 0 0 0|M 20 26 C 40 34 60 11 78 20 M 50 24 L 48 37",
-                "3|-1|1.4|0 0 0 0 0 0|M 51 22 C 53.0396 28.4987 62.9196 33.1787 70 31 C 68.1504 24.5913 57.7004 19.6413 51 22 Z|1",
-                "2|1|1.2|0 0.8 3 5 49 31|M 44.00 40.00 C 44.00 44.42 40.42 48.00 36.00 48.00 C 31.58 48.00 28.00 44.42 28.00 40.00 C 28.00 35.58 31.58 32.00 36.00 32.00 C 40.42 32.00 44.00 35.58 44.00 40.00 Z|1",
-                "3|6|0.45|0 0.8 3 5 49 31|M 35.36 36.80 C 35.36 37.77 34.57 38.56 33.60 38.56 C 32.63 38.56 31.84 37.77 31.84 36.80 C 31.84 35.83 32.63 35.04 33.60 35.04 C 34.57 35.04 35.36 35.83 35.36 36.80 Z|1",
-                "2|1|1.2|0 0.8 3 5 49 31|M 58.00 38.00 C 58.00 42.42 54.42 46.00 50.00 46.00 C 45.58 46.00 42.00 42.42 42.00 38.00 C 42.00 33.58 45.58 30.00 50.00 30.00 C 54.42 30.00 58.00 33.58 58.00 38.00 Z|1",
-                "3|6|0.45|0 0.8 3 5 49 31|M 49.36 34.80 C 49.36 35.77 48.57 36.56 47.60 36.56 C 46.63 36.56 45.84 35.77 45.84 34.80 C 45.84 33.83 46.63 33.04 47.60 33.04 C 48.57 33.04 49.36 33.83 49.36 34.80 Z|1",
-                "2|1|1.2|0 0.8 3 5 49 31|M 70.00 42.00 C 70.00 46.42 66.42 50.00 62.00 50.00 C 57.58 50.00 54.00 46.42 54.00 42.00 C 54.00 37.58 57.58 34.00 62.00 34.00 C 66.42 34.00 70.00 37.58 70.00 42.00 Z|1",
-                "3|6|0.45|0 0.8 3 5 49 31|M 61.36 38.80 C 61.36 39.77 60.57 40.56 59.60 40.56 C 58.63 40.56 57.84 39.77 57.84 38.80 C 57.84 37.83 58.63 37.04 59.60 37.04 C 60.57 37.04 61.36 37.83 61.36 38.80 Z|1",
-                "2|1|1.2|0 0.8 3 5 49 31|M 49.00 51.00 C 49.00 55.42 45.42 59.00 41.00 59.00 C 36.58 59.00 33.00 55.42 33.00 51.00 C 33.00 46.58 36.58 43.00 41.00 43.00 C 45.42 43.00 49.00 46.58 49.00 51.00 Z|1",
-                "3|6|0.45|0 0.8 3 5 49 31|M 40.36 47.80 C 40.36 48.77 39.57 49.56 38.60 49.56 C 37.63 49.56 36.84 48.77 36.84 47.80 C 36.84 46.83 37.63 46.04 38.60 46.04 C 39.57 46.04 40.36 46.83 40.36 47.80 Z|1",
-                "2|1|1.2|0 0.8 3 5 49 31|M 62.00 53.00 C 62.00 57.42 58.42 61.00 54.00 61.00 C 49.58 61.00 46.00 57.42 46.00 53.00 C 46.00 48.58 49.58 45.00 54.00 45.00 C 58.42 45.00 62.00 48.58 62.00 53.00 Z|1",
-                "3|6|0.45|0 0.8 3 5 49 31|M 53.36 49.80 C 53.36 50.77 52.57 51.56 51.60 51.56 C 50.63 51.56 49.84 50.77 49.84 49.80 C 49.84 48.83 50.63 48.04 51.60 48.04 C 52.57 48.04 53.36 48.83 53.36 49.80 Z|1",
-                "2|1|1.2|0 0.8 3 5 49 31|M 53.00 63.00 C 53.00 66.87 49.87 70.00 46.00 70.00 C 42.13 70.00 39.00 66.87 39.00 63.00 C 39.00 59.13 42.13 56.00 46.00 56.00 C 49.87 56.00 53.00 59.13 53.00 63.00 Z|1",
-                "3|6|0.45|0 0.8 3 5 49 31|M 45.44 60.20 C 45.44 61.05 44.75 61.74 43.90 61.74 C 43.05 61.74 42.36 61.05 42.36 60.20 C 42.36 59.35 43.05 58.66 43.90 58.66 C 44.75 58.66 45.44 59.35 45.44 60.20 Z|1",
-                "2|1|1.2|0 0.8 3 5 49 31|M 51.00 73.00 C 51.00 75.21 49.21 77.00 47.00 77.00 C 44.79 77.00 43.00 75.21 43.00 73.00 C 43.00 70.79 44.79 69.00 47.00 69.00 C 49.21 69.00 51.00 70.79 51.00 73.00 Z|1",
-                "3|6|0.45|0 0.8 3 5 49 31|M 46.68 71.40 C 46.68 71.89 46.29 72.28 45.80 72.28 C 45.31 72.28 44.92 71.89 44.92 71.40 C 44.92 70.91 45.31 70.52 45.80 70.52 C 46.29 70.52 46.68 70.91 46.68 71.40 Z|1"
+            return {nombre:nombre, paleta:"260E23 49122C 7E1945 B63760 EA6380 FFB5AE FFE6BB A58242 E5C86A 703650", capas:[
+                "-1|7|4.2|0 0 0 0 0 0|M 47 40 C 47 27 54 22 62 14 L 74 9 M 58 19 C 45 14 37 13 25 22",
+                "-1|8|1.1|0 0 0 0 0 0|M 48 33 L 57 21 L 71 10",
+                "-1|8|1.55|0 0 0 0 0 0|M 56 23 C 70 11 85 18 82 28 C 79 37 68 30 74 26 C 76 25 78 26 77 28",
+                "7|8|1.4|0.5 0 2 6 55 23|M 52 27 L 37 11 L 33 18 L 19 11 L 22 21 L 6 23 L 13 32 L 8 40 L 21 40 L 17 49 L 31 44 L 37 48 L 41 35 Z|1",
+                "-1|6|1.12|0.5 0 2 6 55 23|M 50 27 L 15 34 M 37 30 L 27 22 M 28 31 L 22 27 M 31 32 L 26 40 M 40 29 L 36 37",
+                "7|8|1.3|0.5 0 2 6 55 23|M 54 31 L 70 23 L 68 32 L 87 36 L 80 41 L 91 51 L 73 50 L 69 59 L 60 45 Z|1",
+                "-1|8|1.15|0.5 0 2 6 55 23|M 58 33 L 81 45 M 67 39 L 68 34 M 73 42 L 71 47",
+                "2|0|1.6|0 0 0 0 0 0|M 55 80 C 55 85.25 50.97 89.5 46 89.5 C 41.03 89.5 37 85.25 37 80 C 37 74.75 41.03 70.5 46 70.5 C 50.97 70.5 55 74.75 55 80 Z|1",
+                "9|-1|1|0 0 0 0 0 0|M 38 80 C 38 70 52 68 54 78 C 49 74 43 75 38 80 Z",
+                "-1|5|1.5|0 0 0 0 0 0|M 40.7 77.18 L 41.21 76.39 L 41.83 75.68 L 42.56 75.09 L 43.37 74.61 L 44.25 74.26",
+                "6|-1|1|0 0 0 0 0 0|M 45.05 74.2 C 45.05 74.78 44.58 75.25 44 75.25 C 43.42 75.25 42.95 74.78 42.95 74.2 C 42.95 73.62 43.42 73.15 44 73.15 C 44.58 73.15 45.05 73.62 45.05 74.2 Z",
+                "3|0|1.6|0 0 0 0 0 0|M 49 67 C 49 72.8 44.52 77.5 39 77.5 C 33.48 77.5 29 72.8 29 67 C 29 61.2 33.48 56.5 39 56.5 C 44.52 56.5 49 61.2 49 67 Z|1",
+                "4|-1|1|0 0 0 0 0 0|M 31 67 C 31 57 45 55 47 65 C 42 61 36 62 31 67 Z",
+                "-1|5|1.5|0 0 0 0 0 0|M 32.82 63.71 L 33.41 62.79 L 34.14 61.96 L 34.98 61.27 L 35.93 60.71 L 36.95 60.31",
+                "6|-1|1|0 0 0 0 0 0|M 38.05 61.2 C 38.05 61.78 37.58 62.25 37 62.25 C 36.42 62.25 35.95 61.78 35.95 61.2 C 35.95 60.62 36.42 60.15 37 60.15 C 37.58 60.15 38.05 60.62 38.05 61.2 Z",
+                "2|0|1.6|0 0 0 0 0 0|M 66 67 C 66 72.8 61.52 77.5 56 77.5 C 50.48 77.5 46 72.8 46 67 C 46 61.2 50.48 56.5 56 56.5 C 61.52 56.5 66 61.2 66 67 Z|1",
+                "9|-1|1|0 0 0 0 0 0|M 48 67 C 48 57 62 55 64 65 C 59 61 53 62 48 67 Z",
+                "-1|5|1.5|0 0 0 0 0 0|M 49.82 63.71 L 50.41 62.79 L 51.14 61.96 L 51.98 61.27 L 52.93 60.71 L 53.95 60.31",
+                "6|-1|1|0 0 0 0 0 0|M 55.05 61.2 C 55.05 61.78 54.58 62.25 54 62.25 C 53.42 62.25 52.95 61.78 52.95 61.2 C 52.95 60.62 53.42 60.15 54 60.15 C 54.58 60.15 55.05 60.62 55.05 61.2 Z",
+                "2|0|1.6|0 0 0 0 0 0|M 41 54 C 41 59.8 36.52 64.5 31 64.5 C 25.48 64.5 21 59.8 21 54 C 21 48.2 25.48 43.5 31 43.5 C 36.52 43.5 41 48.2 41 54 Z|1",
+                "4|-1|1|0 0 0 0 0 0|M 23 54 C 23 44 37 42 39 52 C 34 48 28 49 23 54 Z",
+                "-1|5|1.5|0 0 0 0 0 0|M 24.82 50.71 L 25.41 49.79 L 26.14 48.96 L 26.98 48.27 L 27.93 47.71 L 28.95 47.31",
+                "6|-1|1|0 0 0 0 0 0|M 30.05 48.2 C 30.05 48.78 29.58 49.25 29 49.25 C 28.42 49.25 27.95 48.78 27.95 48.2 C 27.95 47.62 28.42 47.15 29 47.15 C 29.58 47.15 30.05 47.62 30.05 48.2 Z",
+                "3|0|1.6|0 0 0 0 0 0|M 58 51 C 58 56.8 53.52 61.5 48 61.5 C 42.48 61.5 38 56.8 38 51 C 38 45.2 42.48 40.5 48 40.5 C 53.52 40.5 58 45.2 58 51 Z|1",
+                "9|-1|1|0 0 0 0 0 0|M 40 51 C 40 41 54 39 56 49 C 51 45 45 46 40 51 Z",
+                "-1|5|1.5|0 0 0 0 0 0|M 41.82 47.71 L 42.41 46.79 L 43.14 45.96 L 43.98 45.27 L 44.93 44.71 L 45.95 44.31",
+                "6|-1|1|0 0 0 0 0 0|M 47.05 45.2 C 47.05 45.78 46.58 46.25 46 46.25 C 45.42 46.25 44.95 45.78 44.95 45.2 C 44.95 44.62 45.42 44.15 46 44.15 C 46.58 44.15 47.05 44.62 47.05 45.2 Z",
+                "3|0|1.6|0 0 0 0 0 0|M 75 52 C 75 57.8 70.52 62.5 65 62.5 C 59.48 62.5 55 57.8 55 52 C 55 46.2 59.48 41.5 65 41.5 C 70.52 41.5 75 46.2 75 52 Z|1",
+                "4|-1|1|0 0 0 0 0 0|M 57 52 C 57 42 71 40 73 50 C 68 46 62 47 57 52 Z",
+                "-1|5|1.5|0 0 0 0 0 0|M 58.82 48.71 L 59.41 47.79 L 60.14 46.96 L 60.98 46.27 L 61.93 45.71 L 62.95 45.31",
+                "6|-1|1|0 0 0 0 0 0|M 64.05 46.2 C 64.05 46.78 63.58 47.25 63 47.25 C 62.42 47.25 61.95 46.78 61.95 46.2 C 61.95 45.62 62.42 45.15 63 45.15 C 63.58 45.15 64.05 45.62 64.05 46.2 Z",
+                "3|0|1.6|0 0 0 0 0 0|M 47 39 C 47 44.8 42.52 49.5 37 49.5 C 31.48 49.5 27 44.8 27 39 C 27 33.2 31.48 28.5 37 28.5 C 42.52 28.5 47 33.2 47 39 Z|1",
+                "9|-1|1|0 0 0 0 0 0|M 29 39 C 29 29 43 27 45 37 C 40 33 34 34 29 39 Z",
+                "-1|5|1.5|0 0 0 0 0 0|M 30.82 35.71 L 31.41 34.79 L 32.14 33.96 L 32.98 33.27 L 33.93 32.71 L 34.95 32.31",
+                "6|-1|1|0 0 0 0 0 0|M 36.05 33.2 C 36.05 33.78 35.58 34.25 35 34.25 C 34.42 34.25 33.95 33.78 33.95 33.2 C 33.95 32.62 34.42 32.15 35 32.15 C 35.58 32.15 36.05 32.62 36.05 33.2 Z",
+                "2|0|1.6|0 0 0 0 0 0|M 65 38 C 65 43.8 60.52 48.5 55 48.5 C 49.48 48.5 45 43.8 45 38 C 45 32.2 49.48 27.5 55 27.5 C 60.52 27.5 65 32.2 65 38 Z|1",
+                "4|-1|1|0 0 0 0 0 0|M 47 38 C 47 28 61 26 63 36 C 58 32 52 33 47 38 Z",
+                "-1|5|1.5|0 0 0 0 0 0|M 48.82 34.71 L 49.41 33.79 L 50.14 32.96 L 50.98 32.27 L 51.93 31.71 L 52.95 31.31",
+                "6|-1|1|0 0 0 0 0 0|M 54.05 32.2 C 54.05 32.78 53.58 33.25 53 33.25 C 52.42 33.25 51.95 32.78 51.95 32.2 C 51.95 31.62 52.42 31.15 53 31.15 C 53.58 31.15 54.05 31.62 54.05 32.2 Z",
+                "3|0|1.6|0 0 0 0 0 0|M 56.5 59 C 56.5 64.52 52.25 69 47 69 C 41.75 69 37.5 64.52 37.5 59 C 37.5 53.48 41.75 49 47 49 C 52.25 49 56.5 53.48 56.5 59 Z|1",
+                "9|-1|1|0 0 0 0 0 0|M 39 59 C 39 49 53 47 55 57 C 50 53 44 54 39 59 Z",
+                "-1|5|1.5|0 0 0 0 0 0|M 41.26 55.95 L 41.81 55.09 L 42.48 54.32 L 43.27 53.68 L 44.15 53.16 L 45.1 52.78",
+                "6|-1|1|0 0 0 0 0 0|M 46.05 53.2 C 46.05 53.78 45.58 54.25 45 54.25 C 44.42 54.25 43.95 53.78 43.95 53.2 C 43.95 52.62 44.42 52.15 45 52.15 C 45.58 52.15 46.05 52.62 46.05 53.2 Z",
+                "6|-1|1|0 0 0 3.8 24 62 0.23 0.23|M 24 58.7 C 24.4 61.24 24.59 61.6 26.71 62 C 24.59 62.4 24.4 62.76 24 65.3 C 23.6 62.76 23.41 62.4 21.29 62 C 23.41 61.6 23.6 61.24 24 58.7 Z",
+                "6|-1|1|0 0 0 4.43 73 65 0.23 0.23|M 73 61.2 C 73.46 64.13 73.68 64.54 76.12 65 C 73.68 65.46 73.46 65.87 73 68.8 C 72.54 65.87 72.32 65.46 69.88 65 C 72.32 64.54 72.54 64.13 73 61.2 Z",
+                "6|-1|1|0 0 0 5.06 43 24 0.23 0.23|M 43 21.6 C 43.29 23.45 43.43 23.71 44.97 24 C 43.43 24.29 43.29 24.55 43 26.4 C 42.71 24.55 42.57 24.29 41.03 24 C 42.57 23.71 42.71 23.45 43 21.6 Z"
             ]}
         case "⚡ V O I D ⚡":
             return {nombre:nombre, paleta:"020102 290508 56070E 961422 DA2130 FF5141 FF9476 FFE0BD", capas:[
@@ -3092,19 +3438,35 @@ ModeloEmblema(nombre) {
                 "3|-1|1|0 -2 0 4 48 48|M 52 28 L 59 24 L 59 30 L 52 34 Z|1"
             ]}
         case "▣ Matrix":
-            return {nombre:nombre, paleta:"182F2B 295042 3F8B60 70C684 C7FCDD 11211E 294931", capas:[
-                "6|-1|1|0 0 0 0 0 0|M 72.00 83.00 C 72.00 84.88 61.25 86.40 48.00 86.40 C 34.75 86.40 24.00 84.88 24.00 83.00 C 24.00 81.12 34.75 79.60 48.00 79.60 C 61.25 79.60 72.00 81.12 72.00 83.00 Z",
-                "5|-1|1|0 0 0 0 0 0|M 65.00 83.50 C 65.00 84.44 57.39 85.20 48.00 85.20 C 38.61 85.20 31.00 84.44 31.00 83.50 C 31.00 82.56 38.61 81.80 48.00 81.80 C 57.39 81.80 65.00 82.56 65.00 83.50 Z",
-                "1|-1|1|0 0 0 0 0 0|M 15 25 L 76 20 L 82 61 L 19 67 Z|1",
-                "0|-1|1|0 0 0 0 0 0|M 21 29 L 71 25 L 75 56 L 24 61 Z|1",
-                "2|-1|1|0 0 0 0 0 0|M 33 68 L 65 65 L 70 71 L 27 75 Z|1",
-                "-1|2|1.3|0 0 0 0 0 0|M 27 34 L 30 34 L 30 38 M 29 42 L 32 42 L 32 47",
-                "-1|2|1.3|0 0 0 0 0 0|M 35 30 L 38 30 L 38 34 M 37 42 L 40 42 L 40 47",
-                "-1|2|1.3|0 0 0 0 0 0|M 43 34 L 46 34 L 46 38 M 45 42 L 48 42 L 48 47",
-                "-1|2|1.3|0 0 0 0 0 0|M 51 30 L 54 30 L 54 34 M 53 42 L 56 42 L 56 47",
-                "-1|2|1.3|0 0 0 0 0 0|M 59 34 L 62 34 L 62 38 M 61 42 L 64 42 L 64 47",
-                "-1|4|1.5|0 3 0 2.7 48 48|M 26 51 L 68 47",
-                "3|-1|1|0 3 0 2.7 48 48|M 58 50 L 65 50 L 65 52 L 58 52 Z|1"
+            return {nombre:nombre, paleta:"010E0B 082921 085434 119855 32ED77 A1FFB7 ECFFE7 52AF8D", capas:[
+                "-1|2|1.2|0 2 0 4 12 7|M 12 8.2 L 13.66 7 L 13.66 10.9 M 12 13 L 15.2 13 L 15.2 16.96 L 12 16.96 Z M 12 19 L 15.2 19 L 13.6 23.14 L 13.6 18.4 M 12 26.2 L 13.66 25 L 13.66 28.9 M 12 31 L 15.2 31 L 15.2 34.96 L 12 34.96 Z",
+                "-1|3|0.95|0 2 0 5 12 7|M 12 59.2 L 13.66 58 L 13.66 61.9 M 12 64 L 15.2 64 L 15.2 67.96 L 12 67.96 Z",
+                "-1|3|1.2|0 2 0 4.3 22 14|M 22 14 L 25.2 14 L 25.2 17.96 L 22 17.96 Z M 22 20 L 25.2 20 L 23.6 24.14 L 23.6 19.4 M 22 27.2 L 23.66 26 L 23.66 29.9 M 22 32 L 25.2 32 L 25.2 35.96 L 22 35.96 Z M 22 38 L 25.2 38 L 23.6 42.14 L 23.6 37.4",
+                "-1|3|0.95|0 2 0 5.2 22 14|M 22 65 L 25.2 65 L 25.2 68.96 L 22 68.96 Z M 22 71 L 25.2 71 L 23.6 75.14 L 23.6 70.4 M 22 78.2 L 23.66 77 L 23.66 80.9",
+                "-1|4|1.2|0 2 0 4.6 32 7|M 32 7 L 35.2 7 L 33.6 11.14 L 33.6 6.4 M 32 14.2 L 33.66 13 L 33.66 16.9 M 32 19 L 35.2 19 L 35.2 22.96 L 32 22.96 Z M 32 25 L 35.2 25 L 33.6 29.14 L 33.6 24.4 M 32 32.2 L 33.66 31 L 33.66 34.9",
+                "-1|3|0.95|0 2 0 5.4 32 7|M 32 58 L 35.2 58 L 33.6 62.14 L 33.6 57.4 M 32 65.2 L 33.66 64 L 33.66 67.9 M 32 70 L 35.2 70 L 35.2 73.96 L 32 73.96 Z M 32 76 L 35.2 76 L 33.6 80.14 L 33.6 75.4",
+                "-1|2|1.2|0 2 0 4.9 42 14|M 42 15.2 L 43.66 14 L 43.66 17.9 M 42 20 L 45.2 20 L 45.2 23.96 L 42 23.96 Z M 42 26 L 45.2 26 L 43.6 30.14 L 43.6 25.4 M 42 33.2 L 43.66 32 L 43.66 35.9 M 42 38 L 45.2 38 L 45.2 41.96 L 42 41.96 Z",
+                "-1|3|0.95|0 2 0 5.6 42 14|M 42 66.2 L 43.66 65 L 43.66 68.9 M 42 71 L 45.2 71 L 45.2 74.96 L 42 74.96 Z",
+                "-1|3|1.2|0 2 0 5.2 52 7|M 52 7 L 55.2 7 L 55.2 10.96 L 52 10.96 Z M 52 13 L 55.2 13 L 53.6 17.14 L 53.6 12.4 M 52 20.2 L 53.66 19 L 53.66 22.9 M 52 25 L 55.2 25 L 55.2 28.96 L 52 28.96 Z M 52 31 L 55.2 31 L 53.6 35.14 L 53.6 30.4",
+                "-1|3|0.95|0 2 0 5.8 52 7|M 52 58 L 55.2 58 L 55.2 61.96 L 52 61.96 Z M 52 64 L 55.2 64 L 53.6 68.14 L 53.6 63.4 M 52 71.2 L 53.66 70 L 53.66 73.9",
+                "-1|4|1.2|0 2 0 5.5 62 14|M 62 14 L 65.2 14 L 63.6 18.14 L 63.6 13.4 M 62 21.2 L 63.66 20 L 63.66 23.9 M 62 26 L 65.2 26 L 65.2 29.96 L 62 29.96 Z M 62 32 L 65.2 32 L 63.6 36.14 L 63.6 31.4 M 62 39.2 L 63.66 38 L 63.66 41.9",
+                "-1|3|0.95|0 2 0 6 62 14|M 62 65 L 65.2 65 L 63.6 69.14 L 63.6 64.4 M 62 72.2 L 63.66 71 L 63.66 74.9 M 62 77 L 65.2 77 L 65.2 80.96 L 62 80.96 Z M 62 83 L 65.2 83 L 63.6 87.14 L 63.6 82.4",
+                "-1|2|1.2|0 2 0 5.8 72 7|M 72 8.2 L 73.66 7 L 73.66 10.9 M 72 13 L 75.2 13 L 75.2 16.96 L 72 16.96 Z M 72 19 L 75.2 19 L 73.6 23.14 L 73.6 18.4 M 72 26.2 L 73.66 25 L 73.66 28.9 M 72 31 L 75.2 31 L 75.2 34.96 L 72 34.96 Z",
+                "-1|3|0.95|0 2 0 6.2 72 7|M 72 59.2 L 73.66 58 L 73.66 61.9 M 72 64 L 75.2 64 L 75.2 67.96 L 72 67.96 Z",
+                "-1|3|1.2|0 2 0 6.1 82 14|M 82 14 L 85.2 14 L 85.2 17.96 L 82 17.96 Z M 82 20 L 85.2 20 L 83.6 24.14 L 83.6 19.4 M 82 27.2 L 83.66 26 L 83.66 29.9 M 82 32 L 85.2 32 L 85.2 35.96 L 82 35.96 Z M 82 38 L 85.2 38 L 83.6 42.14 L 83.6 37.4",
+                "-1|3|0.95|0 2 0 6.4 82 14|M 82 65 L 85.2 65 L 85.2 68.96 L 82 68.96 Z M 82 71 L 85.2 71 L 83.6 75.14 L 83.6 70.4 M 82 78.2 L 83.66 77 L 83.66 80.9",
+                "-1|5|2.3|0 0 0 0 0 0|M 39 42 C 43 36 53 36 57 42 M 41 49 C 46 43 50 43 55 49",
+                "1|5|1|0 0 0 0 0 0|M 3 36 L 12 36 L 14 44 L 4 43 Z M 93 36 L 84 36 L 82 44 L 92 43 Z",
+                "0|4|2.25|0 0 0 0 0 0|M 8 38 C 13 30 35 29 43 39 C 47 46 38 65 26 66 C 13 67 6 54 8 38 Z M 88 38 C 83 30 61 29 53 39 C 49 46 58 65 70 66 C 83 67 90 54 88 38 Z|1",
+                "1|-1|1|0 0 0 0 0 0|M 11 40 C 18 33 32 33 40 40 C 31 38 26 56 17 59 C 13 54 11 47 11 40 Z M 85 40 C 78 33 64 33 56 40 C 65 38 70 56 79 59 C 83 54 85 47 85 40 Z",
+                "-1|3|1.05|0 0 0 0 0 0|M 15 39.88 L 16.2 39 L 16.2 41.86 M 15 43.4 L 17.3 43.4 L 17.3 46.3 L 15 46.3 Z M 15 47.8 L 17.3 47.8 L 16.15 50.84 L 16.15 47.36 M 81 39.88 L 79.8 39 L 79.8 41.86 M 81 43.4 L 78.7 43.4 L 78.7 46.3 L 81 46.3 Z M 81 47.8 L 78.7 47.8 L 79.85 50.84 L 79.85 47.36",
+                "-1|5|1.05|0 0 0 0 0 0|M 21 41 L 23.3 41 L 23.3 43.9 L 21 43.9 Z M 21 45.4 L 23.3 45.4 L 22.15 48.44 L 22.15 44.96 M 21 50.68 L 22.2 49.8 L 22.2 52.66 M 21 54.2 L 23.3 54.2 L 23.3 57.1 L 21 57.1 Z M 75 41 L 72.7 41 L 72.7 43.9 L 75 43.9 Z M 75 45.4 L 72.7 45.4 L 73.85 48.44 L 73.85 44.96 M 75 50.68 L 73.8 49.8 L 73.8 52.66 M 75 54.2 L 72.7 54.2 L 72.7 57.1 L 75 57.1 Z",
+                "-1|4|1.05|0 0 0 0 0 0|M 27 39 L 29.3 39 L 28.15 42.04 L 28.15 38.56 M 27 44.28 L 28.2 43.4 L 28.2 46.26 M 27 47.8 L 29.3 47.8 L 29.3 50.7 L 27 50.7 Z M 27 52.2 L 29.3 52.2 L 28.15 55.24 L 28.15 51.76 M 27 57.48 L 28.2 56.6 L 28.2 59.46 M 69 39 L 66.7 39 L 67.85 42.04 L 67.85 38.56 M 69 44.28 L 67.8 43.4 L 67.8 46.26 M 69 47.8 L 66.7 47.8 L 66.7 50.7 L 69 50.7 Z M 69 52.2 L 66.7 52.2 L 67.85 55.24 L 67.85 51.76 M 69 57.48 L 67.8 56.6 L 67.8 59.46",
+                "-1|3|1.05|0 0 0 0 0 0|M 33 41.88 L 34.2 41 L 34.2 43.86 M 33 45.4 L 35.3 45.4 L 35.3 48.3 L 33 48.3 Z M 33 49.8 L 35.3 49.8 L 34.15 52.84 L 34.15 49.36 M 63 41.88 L 61.8 41 L 61.8 43.86 M 63 45.4 L 60.7 45.4 L 60.7 48.3 L 63 48.3 Z M 63 49.8 L 60.7 49.8 L 61.85 52.84 L 61.85 49.36",
+                "-1|6|1.2|0 0 0 0 0 0|M 12 38 C 18 33 33 32 39 37 M 17 61 C 22 66 31 64 33 61 M 84 38 C 78 33 63 32 57 37 M 79 61 C 74 66 65 64 63 61",
+                "5|-1|1|0 0 0 0 0 0|M 21 34 L 29 34 L 14 51 L 12 47 Z M 75 34 L 67 34 L 82 51 L 84 47 Z",
+                "6|-1|1|0 0 0 3.7 75 35 0.23 0.23|M 75 31.1 C 75.47 34.1 75.7 34.53 78.2 35 C 75.7 35.47 75.47 35.9 75 38.9 C 74.53 35.9 74.3 35.47 71.8 35 C 74.3 34.53 74.53 34.1 75 31.1 Z",
+                "5|-1|1|0 0 0 3.7 20 61 0.23 0.23|M 20 58 C 20.36 60.31 20.54 60.64 22.46 61 C 20.54 61.36 20.36 61.69 20 64 C 19.64 61.69 19.46 61.36 17.54 61 C 19.46 60.64 19.64 60.31 20 58 Z"
             ]}
         case "⌖ Valorant":
             return {nombre:nombre, paleta:"45334B 754361 B45873 E97882 FFCC9C 352B3F 603C46", capas:[
@@ -3195,48 +3557,64 @@ ModeloEmblema(nombre) {
                 "0|-1|1|0 0 0 0 0 0|M 66.4605 33.6998 C 67.764 35.0857 68.865 36.819 69.762 38.8987 C 70.659 40.9793 71.208 42.9697 71.4105 44.8688 L 76.125 44.8688 L 76.125 51.0945 L 71.412 51.0945 C 71.2087 53.0258 70.659 55.0312 69.762 57.1118 C 68.865 59.1923 67.7647 60.9232 66.4605 62.3063 L 69.7905 65.649 L 65.6715 69.7365 L 62.2418 66.3697 C 60.8483 67.6388 59.1202 68.6962 57.0585 69.5408 C 54.9975 70.3852 53.0152 70.9087 51.1133 71.1105 L 51.1133 76.107 L 44.8508 76.107 L 44.8508 71.1157 C 42.9285 70.911 40.9395 70.3882 38.8837 69.546 C 36.828 68.7037 35.1015 67.6575 33.7028 66.4065 L 30.3068 69.7365 L 26.2095 65.652 L 29.5035 62.3077 C 28.194 60.9345 27.0847 59.2065 26.175 57.1245 C 25.2645 55.0425 24.708 53.0325 24.504 51.0945 L 19.875 51.0945 L 19.875 44.8688 L 24.5055 44.8688 C 24.708 42.963 25.2645 40.9688 26.175 38.8875 C 27.0847 36.8055 28.194 35.0738 29.5035 33.6923 L 26.2095 30.276 L 30.3045 26.1915 L 33.7687 29.5575 C 35.1457 28.3148 36.8573 27.2775 38.9032 26.4465 C 40.9492 25.6163 42.9323 25.1085 44.8508 24.9247 L 44.8508 19.893 L 51.1133 19.893 L 51.1133 24.93 C 52.989 25.1115 54.9578 25.6253 57.0203 26.4697 C 59.0828 27.315 60.7995 28.356 62.1713 29.5935 L 65.6745 26.1915 L 69.7905 30.2843 Z M 64.7227 47.982 C 64.7227 45.6112 64.2975 43.383 63.447 41.2973 C 62.5965 39.2115 61.4228 37.4093 59.9273 35.8905 C 58.431 34.371 56.658 33.171 54.6067 32.2905 C 52.5555 31.41 50.3407 30.969 47.964 30.969 C 45.5648 30.969 43.3485 31.4085 41.316 32.286 C 39.2835 33.1635 37.5195 34.3612 36.0255 35.8785 C 34.5307 37.3965 33.36 39.1942 32.5125 41.2732 C 31.665 43.3515 31.2405 45.588 31.2405 47.982 C 31.2405 50.4075 31.665 52.6598 32.5125 54.738 C 33.36 56.817 34.5315 58.6148 36.0262 60.1328 C 37.5203 61.65 39.2797 62.8455 41.3032 63.72 C 43.3275 64.5938 45.5475 65.031 47.964 65.031 C 50.3588 65.031 52.5772 64.5923 54.6195 63.7155 C 56.6617 62.8387 58.431 61.6402 59.9273 60.1215 C 61.4235 58.602 62.5965 56.7997 63.447 54.714 C 64.2975 52.6283 64.7227 50.3843 64.7227 47.982 Z M 47.964 52.7602 C 47.289 52.7602 46.6688 52.6328 46.1032 52.3785 C 45.5378 52.1235 45.0442 51.786 44.6235 51.3653 C 44.2027 50.9445 43.8637 50.4413 43.6073 49.857 C 43.3508 49.272 43.2218 48.6472 43.2218 47.982 C 43.2218 47.3242 43.3485 46.7078 43.6013 46.131 C 43.8547 45.555 44.196 45.045 44.625 44.6018 C 45.054 44.1585 45.5535 43.8083 46.1227 43.5517 C 46.692 43.296 47.3055 43.1677 47.964 43.1677 C 48.6135 43.1677 49.239 43.2997 49.839 43.563 C 50.4382 43.8263 50.955 44.1743 51.387 44.6063 C 51.819 45.0383 52.1655 45.5505 52.425 46.1415 C 52.6845 46.7325 52.8143 47.346 52.8143 47.982 C 52.8143 48.6247 52.6852 49.2398 52.4273 49.8263 C 52.17 50.4128 51.8197 50.9205 51.3765 51.3495 C 50.9333 51.7777 50.4202 52.1205 49.8375 52.3762 C 49.2548 52.632 48.6307 52.7602 47.964 52.7602 Z"
             ]}
         case "☀ Retrowave":
-            return {nombre:nombre, paleta:"30294D 664370 AE639B EF8E9E F8CF88 291F45 693A5B", capas:[
-                "6|-1|1|0 0 0 0 0 0|M 72.00 83.00 C 72.00 84.88 61.25 86.40 48.00 86.40 C 34.75 86.40 24.00 84.88 24.00 83.00 C 24.00 81.12 34.75 79.60 48.00 79.60 C 61.25 79.60 72.00 81.12 72.00 83.00 Z",
-                "5|-1|1|0 0 0 0 0 0|M 65.00 83.50 C 65.00 84.44 57.39 85.20 48.00 85.20 C 38.61 85.20 31.00 84.44 31.00 83.50 C 31.00 82.56 38.61 81.80 48.00 81.80 C 57.39 81.80 65.00 82.56 65.00 83.50 Z",
-                "-1|5|1.85|0 0 0 0 0 0|M 9 55 L 24 37 L 34 48 L 40 42 L 49 55 L 62 37 L 71 42 L 84 32 L 86 61 L 86 79 L 9 79 Z",
-                "3|6|0.45|0 0 0 0 0 0|M 66.00 37.00 C 66.00 46.94 57.94 55.00 48.00 55.00 C 38.06 55.00 30.00 46.94 30.00 37.00 C 30.00 27.06 38.06 19.00 48.00 19.00 C 57.94 19.00 66.00 27.06 66.00 37.00 Z|1",
-                "1|-1|1|0 0 0 0 0 0|M 28 40 L 68 40 L 68 41.5 L 28 41.5 Z|1",
-                "1|-1|1|0 0 0 0 0 0|M 28 44 L 68 44 L 68 45.85 L 28 45.85 Z|1",
-                "1|-1|1|0 0 0 0 0 0|M 28 48 L 68 48 L 68 50.2 L 28 50.2 Z|1",
-                "1|-1|1|0 0 0 0 0 0|M 28 52 L 68 52 L 68 54.55 L 28 54.55 Z|1",
-                "0|-1|1|0 0 0 0 0 0|M 9 55 L 24 37 L 34 48 L 40 42 L 49 55 L 62 37 L 71 42 L 84 32 L 86 61 L 86 79 L 9 79 Z|1",
-                "1|-1|1|0 0 0 0 0 0|M 47 55 L 52 55 L 76 79 L 19 79 Z|1",
-                "-1|3|1.2|0 0 0 0 0 0|M 46 56 L 21 78 M 52 56 L 75 78",
-                "-1|4|1.8|0 1.5 0 2.4 48 48|M 48 61 L 48 65 M 47 69 L 46 76"
+            return {nombre:nombre, paleta:"0C0D2C 201348 56236F BB318F FF458F FF9468 FFE6AA 66EEFF 5163C8 E6FEFF", capas:[
+                "2|-1|1|0 0 0 0 0 0|M 2 80 L 28 61 L 71 61 L 94 80 L 72 85 L 23 85 Z|1",
+                "-1|4|1|0 0 0 0 0 0|M 6 81 L 90 81 M 23 86 L 73 86",
+                "0|8|1.25|0 0 0 0 0 0|M 12 56 L 26 56 L 26 77 C 26 81 11 81 11 77 Z M 84 56 L 70 56 L 70 77 C 70 81 85 81 85 77 Z",
+                "2|7|1.5|0 0 0 0 0 0|M 8 54 L 19 44 L 29 27 C 35 24 61 24 67 27 L 77 44 L 88 54 L 86 69 L 74 75 L 22 75 L 10 69 Z|1",
+                "1|4|1.3|0 0 0 0 0 0|M 23 44 L 31 29 L 65 29 L 73 44 Z|1",
+                "-1|5|1.55|0 0 0 0 0 0|M 33 31 L 63 31",
+                "-1|5|1.55|0 0 0 0 0 0|M 31 34.4 L 65 34.4",
+                "-1|3|1.55|0 0 0 0 0 0|M 29 37.8 L 67 37.8",
+                "-1|3|1.55|0 0 0 0 0 0|M 27 41.2 L 69 41.2",
+                "8|-1|1|0 0 0 0 0 0|M 9 51 L 19 44 L 29 27 L 27 40 L 22 46 L 36 50 Z M 87 51 L 77 44 L 67 27 L 69 40 L 74 46 L 60 50 Z",
+                "3|7|1|0 0 0 0 0 0|M 13 44 L 5 44 L 5 48 L 13 49 Z M 83 44 L 91 44 L 91 48 L 83 49 Z",
+                "0|4|1.4|0 0 0 0 0 0|M 8 52 L 88 52 L 85 68 L 11 68 Z|1",
+                "4|5|1.1|0 0 0 0 0 0|M 12 55 L 37 55 L 38 62 L 14 62 Z M 84 55 L 59 55 L 58 62 L 82 62 Z|1",
+                "-1|2|1.3|0 0 0 0 0 0|M 17 55 L 18 62 M 79 55 L 78 62",
+                "-1|2|1.3|0 0 0 0 0 0|M 22 55 L 23 62 M 74 55 L 73 62",
+                "-1|2|1.3|0 0 0 0 0 0|M 27 55 L 28 62 M 69 55 L 68 62",
+                "-1|2|1.3|0 0 0 0 0 0|M 32 55 L 33 62 M 64 55 L 63 62",
+                "-1|6|1.35|0 0 0 0 0 0|M 14 56 L 36 56 M 16 59 L 36 59 M 82 56 L 60 56 M 80 59 L 60 59",
+                "6|0|0.8|0 0 0 0 0 0|M 42 57 L 54 57 L 54 62 L 42 62 Z",
+                "-1|0|0.8|0 0 0 0 0 0|M 45 59 L 51 59 M 46 60.5 L 50 60.5",
+                "1|8|1.2|0 0 0 0 0 0|M 10 65 L 86 65 L 83 71 L 68 76 L 28 76 L 13 71 Z|1",
+                "-1|7|1.6|0 0 0 0 0 0|M 12 66 L 84 66 M 26 73 L 70 73",
+                "0|5|1|0 0 0 0 0 0|M 17 70 L 27 70 L 29 74 L 18 74 Z M 79 70 L 69 70 L 67 74 L 78 74 Z",
+                "-1|7|1.8|0 0 0 0 0 0|M 14 46 L 82 46 M 21 49 L 75 49",
+                "8|1|0.95|0 0 0 0 0 0|M 14 43 L 82 43 L 79 46 L 17 46 Z",
+                "-1|4|2|0 0 0 0 0 0|M 13 43 L 83 43",
+                "9|-1|1|0 0 0 3.7 75 43 0.23 0.23|M 75 39 C 75.48 42.08 75.72 42.52 78.28 43 C 75.72 43.48 75.48 43.92 75 47 C 74.52 43.92 74.28 43.48 71.72 43 C 74.28 42.52 74.52 42.08 75 39 Z",
+                "9|-1|1|0 0 0 4.4 19 57 0.23 0.23|M 19 54 C 19.36 56.31 19.54 56.64 21.46 57 C 19.54 57.36 19.36 57.69 19 60 C 18.64 57.69 18.46 57.36 16.54 57 C 18.46 56.64 18.64 56.31 19 54 Z",
+                "-1|3|1.1|0 0 0 0 0 0|M 7 34 L 19 34 M 2 38 L 11 38 M 79 33 L 89 33 M 82 37 L 94 37",
+                "5|-1|1|0 0 0 3.8 12 21 0.23 0.23|M 12 18 C 12.36 20.31 12.54 20.64 14.46 21 C 12.54 21.36 12.36 21.69 12 24 C 11.64 21.69 11.46 21.36 9.54 21 C 11.46 20.64 11.64 20.31 12 18 Z",
+                "5|-1|1|0 0 0 4.43 74 17 0.23 0.23|M 74 13 C 74.48 16.08 74.72 16.52 77.28 17 C 74.72 17.48 74.48 17.92 74 21 C 73.52 17.92 73.28 17.48 70.72 17 C 73.28 16.52 73.52 16.08 74 13 Z",
+                "5|-1|1|0 0 0 5.06 84 22 0.23 0.23|M 84 20 C 84.24 21.54 84.36 21.76 85.64 22 C 84.36 22.24 84.24 22.46 84 24 C 83.76 22.46 83.64 22.24 82.36 22 C 83.64 21.76 83.76 21.54 84 20 Z",
+                "5|-1|1|0 0 0 5.69 36 12 0.23 0.23|M 36 10 C 36.24 11.54 36.36 11.76 37.64 12 C 36.36 12.24 36.24 12.46 36 14 C 35.76 12.46 35.64 12.24 34.36 12 C 35.64 11.76 35.76 11.54 36 10 Z"
             ]}
         case "◆ Cyberpunk":
-            return {nombre:nombre, paleta:"263647 43546F 7E668A E9977C 86E5D2 1E293B 5E3F41", capas:[
-                "6|-1|1|0 0 0 0 0 0|M 72.00 83.00 C 72.00 84.88 61.25 86.40 48.00 86.40 C 34.75 86.40 24.00 84.88 24.00 83.00 C 24.00 81.12 34.75 79.60 48.00 79.60 C 61.25 79.60 72.00 81.12 72.00 83.00 Z",
-                "5|-1|1|0 0 0 0 0 0|M 65.00 83.50 C 65.00 84.44 57.39 85.20 48.00 85.20 C 38.61 85.20 31.00 84.44 31.00 83.50 C 31.00 82.56 38.61 81.80 48.00 81.80 C 57.39 81.80 65.00 82.56 65.00 83.50 Z",
-                "-1|5|2.25|3 -1.4 -3 3.4 48 48|M 12 65 L 28 62 L 40 51 L 59 50 L 65 55 L 78 57 L 71 64 L 42 69 L 22 70 Z",
-                "1|-1|1|0 0 0 0 0 0|M 14 43 L 26 43 L 26 66 L 14 66 Z|1",
-                "4|-1|1|0 0 0 0 0 0|M 17 47 L 20 47 L 20 48.5 L 17 48.5 Z",
-                "3|-1|1|0 0 0 0 0 0|M 17 52 L 20 52 L 20 53.5 L 17 53.5 Z|1",
-                "4|-1|1|0 0 0 0 0 0|M 17 57 L 20 57 L 20 58.5 L 17 58.5 Z",
-                "1|-1|1|0 0 0 0 0 0|M 29 25 L 41 25 L 41 66 L 29 66 Z|1",
-                "4|-1|1|0 0 0 0 0 0|M 32 29 L 35 29 L 35 30.5 L 32 30.5 Z",
-                "3|-1|1|0 0 0 0 0 0|M 32 34 L 35 34 L 35 35.5 L 32 35.5 Z|1",
-                "4|-1|1|0 0 0 0 0 0|M 32 39 L 35 39 L 35 40.5 L 32 40.5 Z",
-                "1|-1|1|0 0 0 0 0 0|M 45 37 L 54 37 L 54 66 L 45 66 Z|1",
-                "4|-1|1|0 0 0 0 0 0|M 48 41 L 51 41 L 51 42.5 L 48 42.5 Z",
-                "3|-1|1|0 0 0 0 0 0|M 48 46 L 51 46 L 51 47.5 L 48 47.5 Z|1",
-                "4|-1|1|0 0 0 0 0 0|M 48 51 L 51 51 L 51 52.5 L 48 52.5 Z",
-                "1|-1|1|0 0 0 0 0 0|M 62 16 L 74 16 L 74 66 L 62 66 Z|1",
-                "4|-1|1|0 0 0 0 0 0|M 65 20 L 68 20 L 68 21.5 L 65 21.5 Z",
-                "3|-1|1|0 0 0 0 0 0|M 65 25 L 68 25 L 68 26.5 L 65 26.5 Z|1",
-                "4|-1|1|0 0 0 0 0 0|M 65 30 L 68 30 L 68 31.5 L 65 31.5 Z",
-                "1|-1|1|0 0 0 0 0 0|M 77 36 L 84 36 L 84 66 L 77 66 Z|1",
-                "4|-1|1|0 0 0 0 0 0|M 80 40 L 83 40 L 83 41.5 L 80 41.5 Z",
-                "3|-1|1|0 0 0 0 0 0|M 80 45 L 83 45 L 83 46.5 L 80 46.5 Z|1",
-                "4|-1|1|0 0 0 0 0 0|M 80 50 L 83 50 L 83 51.5 L 80 51.5 Z",
-                "2|0|1.4|3 -1.4 -3 3.4 48 48|M 12 65 L 28 62 L 40 51 L 59 50 L 65 55 L 78 57 L 71 64 L 42 69 L 22 70 Z|1",
-                "4|-1|1|3 -1.4 -3 3.4 48 48|M 42 54 L 55 53 L 61 57 L 36 60 Z",
-                "-1|3|1.65|3 -1.4 -3 3.4 48 48|M 17 74 L 38 71 M 28 79 L 50 74"
+            return {nombre:nombre, paleta:"090F26 191739 35225C 592D99 E63786 FF69BA E9A916 FFE548 18DDE9 B3FBFF FFF6CC", capas:[
+                "7|-1|1|0 0 0 0 0 0|M 7 17 L 45 7 L 30 15 L 73 10 L 30 26 L 26 30 L 5 31 L 21 25 Z",
+                "1|8|1.45|0 0 0 0 0 0|M 10 48 C 12 8 65 2 80 35 L 88 43 L 81 52 L 84 69 L 71 82 L 42 77 L 22 68 L 16 54 Z|1",
+                "6|0|1.5|0 0 0 0 0 0|M 12 46 C 12 13 53 5 73 25 L 81 35 L 52 33 L 43 46 L 33 47 L 28 38 Z|1",
+                "7|-1|1|0 0 0 0 0 0|M 16 39 C 22 18 47 10 66 23 L 40 23 L 31 34 Z",
+                "0|-1|1|0 0 0 0 0 0|M 41 17 L 56 17 L 70 30 L 56 28 Z",
+                "-1|10|1.2|0 0 0 0 0 0|M 18 33 C 25 22 36 18 48 18 M 56 31 L 74 33",
+                "0|5|1.55|0 0 0 0 0 0|M 44 36 L 82 36 L 90 44 L 79 57 L 53 58 L 38 50 Z|1",
+                "4|-1|1|0 0 0 0 0 0|M 48 39 L 82 39 L 86 44 L 77 53 L 54 51 L 43 46 Z|1",
+                "5|-1|1|0 0 0 0 0 0|M 52 41 L 79 41 L 75 44 L 50 45 Z",
+                "-1|9|1.3|0 0 0 0 0 0|M 45 46 L 77 48 L 84 43",
+                "2|8|1.4|0 0 0 0 0 0|M 45 50 L 66 59 L 78 57 L 84 70 L 70 84 L 50 78 L 35 62 Z",
+                "7|0|1.3|0 0 0 0 0 0|M 41 58 L 60 66 L 79 61 L 80 68 L 69 79 L 52 73 Z|1",
+                "-1|0|2.3|0 0 0 0 0 0|M 55 68 L 58 72 M 61 69 L 64 74 M 67 68 L 70 73",
+                "2|7|1.6|0 0 0 0 0 0|M 45 52 C 45 60.84 37.84 68 29 68 C 20.16 68 13 60.84 13 52 C 13 43.16 20.16 36 29 36 C 37.84 36 45 43.16 45 52 Z|1",
+                "0|4|1.3|0 0 0 0 0 0|M 41 52 C 41 58.63 35.63 64 29 64 C 22.37 64 17 58.63 17 52 C 17 45.37 22.37 40 29 40 C 35.63 40 41 45.37 41 52 Z|1",
+                "-1|8|2|0 0 0 0 0 0|M 37 52 C 37 56.42 33.42 60 29 60 C 24.58 60 21 56.42 21 52 C 21 47.58 24.58 44 29 44 C 33.42 44 37 47.58 37 52 Z",
+                "7|-1|1|0 0 0 0 0 0|M 30 46 L 24 53 L 29 53 L 27 58 L 35 50 L 30 50 Z",
+                "3|8|1.1|0 0 0 0 0 0|M 17 52 L 6 46 L 6 28 L 12 35 L 12 43 L 22 48 Z",
+                "-1|5|1.6|0 0 0 0 0 0|M 7 69 L 20 69 L 28 77 L 40 77 M 4 76 L 18 76 M 30 82 L 46 82",
+                "9|-1|1|0 0 0 3.7 72 41 0.23 0.23|M 72 37.4 C 72.43 40.17 72.65 40.57 74.95 41 C 72.65 41.43 72.43 41.83 72 44.6 C 71.57 41.83 71.35 41.43 69.05 41 C 71.35 40.57 71.57 40.17 72 37.4 Z",
+                "10|-1|1|0 0 0 3.7 24 39 0.23 0.23|M 24 36.45 C 24.31 38.41 24.46 38.69 26.09 39 C 24.46 39.31 24.31 39.59 24 41.55 C 23.69 39.59 23.54 39.31 21.91 39 C 23.54 38.69 23.69 38.41 24 36.45 Z"
             ]}
         case "⛩ King of Curses":
             return {nombre:nombre, paleta:"2A202F 5B3545 A53247 D9504D F9D6B0 201621 571E1C", capas:[
@@ -3275,6 +3653,8 @@ ModeloEmblema(nombre) {
     }
     return 0
 }
+
+
 
 GenerarDatosVisualesTema(nombre) {
     switch nombre {
@@ -3393,12 +3773,28 @@ GenerarDatosVisualesTema(nombre) {
                 ]}}
         case "Estrella Rota":
             return {id:nombre, particula:"M 12 1 L 15 7 L 22 9 L 17 14 L 19 22 L 12 18 L 5 22 L 7 14 L 2 9 L 9 7 Z", vx:[-11, 9], vy:[-18, 13], spin:0.066, sway:4.01,
-                escena:{nombre:nombre, paleta:"231837 654283 BA70B3 F39FBD FFE3B7", opacidades:[144, 157, 166, 179, 187], capas:[
-                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 90 L 16 94 L 29 86 L 44 92 L 50 85 L 61 92 L 72 84 L 81 91 L 96 89 L 96 96 Z|1",
-                "-1|2|0.75|0 0 2.3 6.62 48 96|M 0 94 L 16 95 L 30 87 L 43 94 L 51 87 L 62 94 L 73 86 L 83 94 L 96 92",
-                "3|-1|1|0 0 5 8 51 93|M 39.00 85.80 L 39.31 86.68 L 40.20 87.00 L 39.31 87.32 L 39.00 88.20 L 38.69 87.32 L 37.80 87.00 L 38.69 86.68 Z M 71.00 85.40 L 71.42 86.57 L 72.60 87.00 L 71.42 87.43 L 71.00 88.60 L 70.58 87.43 L 69.40 87.00 L 70.58 86.57 Z",
-                "-1|2|0.6|0 0 1.3 6.2 48 89|M 7 87 L 21 80 L 33 85 L 45 77 M 58 79 L 66 85 L 79 82 L 92 89",
-                "3|-1|1|0 0 1.3 6.2 48 89|M 21 78 L 22 80 L 24 81 L 21 82 L 19 84 L 19 81 Z M 45 74 L 46 77 L 49 78 L 45 79 L 44 82 L 43 78 Z M 79 80 L 81 82 L 83 82 L 80 84 L 79 86 L 77 83 Z"
+                escena:{nombre:nombre, paleta:"402556 6B327E 8E55B2 ED96D3 FFE5A2", opacidades:[95,108,124,145,166], capas:[
+                    "-1|1|0.32|0 2 1 9 48 48|M -3 85 C 18 51 74 71 100 8",
+                    "-1|2|0.32|0 2 1 10 48 48|M -3 92 C 18 58 74 78 100 15",
+                    "-1|3|0.32|0 2 1 11 48 48|M -3 99 C 18 65 74 85 100 22",
+                    "4|-1|1|0 0 0 3.8 6 23 0.23 0.23|M 6 21.7 C 6.16 22.7 6.23 22.84 7.07 23 C 6.23 23.16 6.16 23.3 6 24.3 C 5.84 23.3 5.77 23.16 4.93 23 C 5.77 22.84 5.84 22.7 6 21.7 Z",
+                    "4|-1|1|0 0 0 4.43 27 14 0.23 0.23|M 27 12.5 C 27.18 13.65 27.27 13.82 28.23 14 C 27.27 14.18 27.18 14.35 27 15.5 C 26.82 14.35 26.73 14.18 25.77 14 C 26.73 13.82 26.82 13.65 27 12.5 Z",
+                    "4|-1|1|0 0 0 5.06 69 32 0.23 0.23|M 69 30.9 C 69.13 31.75 69.2 31.87 69.9 32 C 69.2 32.13 69.13 32.25 69 33.1 C 68.87 32.25 68.8 32.13 68.1 32 C 68.8 31.87 68.87 31.75 69 30.9 Z",
+                    "4|-1|1|0 0 0 5.69 92 8 0.23 0.23|M 92 6.4 C 92.19 7.63 92.29 7.81 93.31 8 C 92.29 8.19 92.19 8.37 92 9.6 C 91.81 8.37 91.71 8.19 90.69 8 C 91.71 7.81 91.81 7.63 92 6.4 Z",
+                    "4|-1|1|0 0 0 6.32 82 21 0.23 0.23|M 82 20.25 C 82.09 20.83 82.14 20.91 82.61 21 C 82.14 21.09 82.09 21.17 82 21.75 C 81.91 21.17 81.86 21.09 81.39 21 C 81.86 20.91 81.91 20.83 82 20.25 Z",
+                    "4|-1|1|0 0 0 3.8 14 61 0.23 0.23|M 14 58.2 C 14.34 60.36 14.5 60.66 16.3 61 C 14.5 61.34 14.34 61.64 14 63.8 C 13.66 61.64 13.5 61.34 11.7 61 C 13.5 60.66 13.66 60.36 14 58.2 Z",
+                    "4|-1|1|0 0 0 4.43 34 82 0.23 0.23|M 34 80 C 34.24 81.54 34.36 81.76 35.64 82 C 34.36 82.24 34.24 82.46 34 84 C 33.76 82.46 33.64 82.24 32.36 82 C 33.64 81.76 33.76 81.54 34 80 Z",
+                    "4|-1|1|0 0 0 5.06 82 65 0.23 0.23|M 82 62.4 C 82.31 64.4 82.47 64.69 84.13 65 C 82.47 65.31 82.31 65.6 82 67.6 C 81.69 65.6 81.53 65.31 79.87 65 C 81.53 64.69 81.69 64.4 82 62.4 Z",
+                    "4|-1|1|0 0 0 5.69 79 76 0.23 0.23|M 79 74.7 C 79.16 75.7 79.23 75.84 80.07 76 C 79.23 76.16 79.16 76.3 79 77.3 C 78.84 76.3 78.77 76.16 77.93 76 C 78.77 75.84 78.84 75.7 79 74.7 Z",
+                    "4|-1|1|0 0 0 6.32 88 41 0.23 0.23|M 88 37.7 C 88.4 40.24 88.59 40.6 90.71 41 C 88.59 41.4 88.4 41.76 88 44.3 C 87.6 41.76 87.41 41.4 85.29 41 C 87.41 40.6 87.6 40.24 88 37.7 Z",
+                    "1|3|0.4|0.7 -1 7 6 4 85|M 3 85 L 4 81 L 6 87 L 4 88 Z|1",
+                    "1|3|0.4|0.7 -1 7 7 12 73.02|M 11 73.02 L 12 69.02 L 14 75.02 L 12 76.02 Z|1",
+                    "1|3|0.4|0.7 -1 7 8 24 76.14|M 23 76.14 L 24 72.14 L 26 78.14 L 24 79.14 Z|1",
+                    "1|3|0.4|0.7 -1 7 9 42 52.17|M 41 52.17 L 42 48.17 L 44 54.17 L 42 55.17 Z|1",
+                    "1|3|0.4|0.7 -1 7 10 59 61.69|M 58 61.69 L 59 57.69 L 61 63.69 L 59 64.69 Z|1",
+                    "1|3|0.4|0.7 -1 7 11 73 38.24|M 72 38.24 L 73 34.24 L 75 40.24 L 73 41.24 Z|1",
+                    "1|3|0.4|0.7 -1 7 12 81 40.43|M 80 40.43 L 81 36.43 L 83 42.43 L 81 43.43 Z|1",
+                    "1|3|0.4|0.7 -1 7 13 89 29.6|M 88 29.6 L 89 25.6 L 91 31.6 L 89 32.6 Z|1"
                 ]}}
         case "Pergamino":
             return {id:nombre, particula:"M 3 6 L 15 3 L 21 9 L 21 18 L 9 22 L 3 17 Z M 15 3 L 15 10 L 21 9 M 3 17 L 11 14", vx:[-12, 9], vy:[17, 34], spin:0.043, sway:2.1,
@@ -3500,11 +3896,15 @@ GenerarDatosVisualesTema(nombre) {
                 ]}}
         case "Arcilla Rosa":
             return {id:nombre, particula:"M 12 21 C 17 20 23 17 22 10 C 20 9 18 9 16 10 C 13 4 8 3 4 4 C 2 10 5 18 12 21 Z M 12 21 L 11 13", vx:[8, 19], vy:[15, 26], spin:0.051, sway:2.1,
-                escena:{nombre:nombre, paleta:"502E40 925969 FADDD8 E9A99E CA827D", opacidades:[120, 152, 132, 162, 174], capas:[
-                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 91 C 21 86 34 98 48 92 C 65 88 79 92 96 88 L 96 96 Z|1",
-                "-1|3|0.94|1.5 0.4 0 5.1 48 64|M 0 94 C 13 87 36 99 51 94 C 72 87 85 94 96 91 M 5 96 C 19 94 31 97 38 97",
-                "4|-1|1|0 1.8 0 4.6 48 64|M 38.00 89.80 L 38.31 90.68 L 39.20 91.00 L 38.31 91.32 L 38.00 92.20 L 37.69 91.32 L 36.80 91.00 L 37.69 90.68 Z",
-                "4|-1|1|0 1.8 0 4 48 64|M 77.00 87.65 L 77.35 88.64 L 78.35 89.00 L 77.35 89.36 L 77.00 90.35 L 76.65 89.36 L 75.65 89.00 L 76.65 88.64 Z"
+                escena:{nombre:nombre, paleta:"843940 A75360 A4626D F4B181 F4CAAC", opacidades:[95,108,124,145,166], capas:[
+                    "-1|2|0.68|0 0 0 0 0 0|M 66 81 L 66 45 C 66 33 74 33 74 45 L 74 81",
+                    "-1|2|0.68|0 0 0 0 0 0|M 77 81 L 77 25 C 77 13 85 13 85 25 L 85 81",
+                    "-1|2|0.68|0 0 0 0 0 0|M 88 81 L 88 45 C 88 33 96 33 96 45 L 96 81",
+                    "0|-1|1|0 0 0 0 0 0|M 0 68 L 45 81 L 96 81 L 96 96 L 0 96 Z",
+                    "-1|3|0.38|0 0 0 0 0 0|M 0 83 L 95 83 M 0 87 L 95 87",
+                    "4|-1|1|0 0 0 3.8 6 53 0.23 0.23|M 6 50.6 C 6.29 52.45 6.43 52.71 7.97 53 C 6.43 53.29 6.29 53.55 6 55.4 C 5.71 53.55 5.57 53.29 4.03 53 C 5.57 52.71 5.71 52.45 6 50.6 Z",
+                    "4|-1|1|0 0 0 4.43 83 25 0.23 0.23|M 83 22.7 C 83.28 24.47 83.41 24.72 84.89 25 C 83.41 25.28 83.28 25.53 83 27.3 C 82.72 25.53 82.59 25.28 81.11 25 C 82.59 24.72 82.72 24.47 83 22.7 Z",
+                    "4|-1|1|0 0 0 5.06 72 70 0.23 0.23|M 72 68.55 C 72.17 69.67 72.26 69.83 73.19 70 C 72.26 70.17 72.17 70.33 72 71.45 C 71.83 70.33 71.74 70.17 70.81 70 C 71.74 69.83 71.83 69.67 72 68.55 Z"
                 ]}}
         case "Brújula Polar":
             return {id:nombre, particula:"M 12 1 L 14 10 L 23 12 L 14 14 L 12 23 L 10 14 L 1 12 L 10 10 Z M 6 6 L 9 9 M 15 15 L 18 18", vx:[-4, 12], vy:[-20, -9], spin:0.022, sway:1.3,
@@ -3525,29 +3925,56 @@ GenerarDatosVisualesTema(nombre) {
                 ]}}
         case "Laca Turquesa":
             return {id:nombre, particula:"M 12 21 L 2 9 C 6 3 18 2 22 9 Z M 12 21 L 8 7 M 12 21 L 16 7", vx:[-25, 5], vy:[14, 31], spin:-0.035, sway:2.25,
-                escena:{nombre:nombre, paleta:"173D45 337C79 D9F3E9 98DFCE 58ABA5", opacidades:[120, 152, 132, 162, 174], capas:[
-                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 91 C 13 78 26 92 37 90 C 49 86 55 85 68 90 C 79 95 92 84 96 88 L 96 96 Z|1",
-                "-1|3|0.8|1 1 0 5.3 48 64|M 0 94 C 12 86 23 94 37 94 C 48 89 57 87 68 93 C 79 97 91 88 96 92",
-                "-1|2|0.85|0 0 0 0 0 0|M 12 96 C 21 91 27 98 38 96 M 57 94 C 66 95 74 99 83 94",
-                "4|-1|1|0 1.8 0 4.5 48 64|M 79.00 83.85 L 79.30 84.69 L 80.15 85.00 L 79.30 85.31 L 79.00 86.15 L 78.70 85.31 L 77.85 85.00 L 78.70 84.69 Z"
+                escena:{nombre:nombre, paleta:"104C52 0F686A 298987 81CDC1 E8C176", opacidades:[95,108,124,145,166], capas:[
+                    "-1|2|0.36|0 0 0 0 0 0|M -2 86 L -1.98 85.49 L -1.9 84.99 L -1.78 84.52 L -1.62 84.08 L -1.41 83.69 L -1.18 83.36 L -0.91 83.1 L -0.62 82.9 L -0.31 82.78 L 0 82.74 L 0.31 82.78 L 0.62 82.9 L 0.91 83.1 L 1.18 83.36 L 1.41 83.69 L 1.62 84.08 L 1.78 84.52 L 1.9 84.99 L 1.98 85.49 L 2 86 M 14 86 L 14.02 85.49 L 14.1 84.99 L 14.22 84.52 L 14.38 84.08 L 14.59 83.69 L 14.82 83.36 L 15.09 83.1 L 15.38 82.9 L 15.69 82.78 L 16 82.74 L 16.31 82.78 L 16.62 82.9 L 16.91 83.1 L 17.18 83.36 L 17.41 83.69 L 17.62 84.08 L 17.78 84.52 L 17.9 84.99 L 17.98 85.49 L 18 86 M 30 86 L 30.02 85.49 L 30.1 84.99 L 30.22 84.52 L 30.38 84.08 L 30.59 83.69 L 30.82 83.36 L 31.09 83.1 L 31.38 82.9 L 31.69 82.78 L 32 82.74 L 32.31 82.78 L 32.62 82.9 L 32.91 83.1 L 33.18 83.36 L 33.41 83.69 L 33.62 84.08 L 33.78 84.52 L 33.9 84.99 L 33.98 85.49 L 34 86 M 46 86 L 46.02 85.49 L 46.1 84.99 L 46.22 84.52 L 46.38 84.08 L 46.59 83.69 L 46.82 83.36 L 47.09 83.1 L 47.38 82.9 L 47.69 82.78 L 48 82.74 L 48.31 82.78 L 48.62 82.9 L 48.91 83.1 L 49.18 83.36 L 49.41 83.69 L 49.62 84.08 L 49.78 84.52 L 49.9 84.99 L 49.98 85.49 L 50 86 M 62 86 L 62.02 85.49 L 62.1 84.99 L 62.22 84.52 L 62.38 84.08 L 62.59 83.69 L 62.82 83.36 L 63.09 83.1 L 63.38 82.9 L 63.69 82.78 L 64 82.74 L 64.31 82.78 L 64.62 82.9 L 64.91 83.1 L 65.18 83.36 L 65.41 83.69 L 65.62 84.08 L 65.78 84.52 L 65.9 84.99 L 65.98 85.49 L 66 86 M 78 86 L 78.02 85.49 L 78.1 84.99 L 78.22 84.52 L 78.38 84.08 L 78.59 83.69 L 78.82 83.36 L 79.09 83.1 L 79.38 82.9 L 79.69 82.78 L 80 82.74 L 80.31 82.78 L 80.62 82.9 L 80.91 83.1 L 81.18 83.36 L 81.41 83.69 L 81.62 84.08 L 81.78 84.52 L 81.9 84.99 L 81.98 85.49 L 82 86 M 94 86 L 94.02 85.49 L 94.1 84.99 L 94.22 84.52 L 94.38 84.08 L 94.59 83.69 L 94.82 83.36 L 95.09 83.1 L 95.38 82.9 L 95.69 82.78 L 96 82.74 L 96.31 82.78 L 96.62 82.9 L 96.91 83.1 L 97.18 83.36 L 97.41 83.69 L 97.62 84.08 L 97.78 84.52 L 97.9 84.99 L 97.98 85.49 L 98 86",
+                    "-1|2|0.36|0 0 0 0 0 0|M -4 86 L -3.95 84.98 L -3.8 83.99 L -3.56 83.04 L -3.24 82.17 L -2.83 81.39 L -2.35 80.73 L -1.82 80.19 L -1.24 79.8 L -0.63 79.56 L 0 79.48 L 0.63 79.56 L 1.24 79.8 L 1.82 80.19 L 2.35 80.73 L 2.83 81.39 L 3.24 82.17 L 3.56 83.04 L 3.8 83.99 L 3.95 84.98 L 4 86 M 12 86 L 12.05 84.98 L 12.2 83.99 L 12.44 83.04 L 12.76 82.17 L 13.17 81.39 L 13.65 80.73 L 14.18 80.19 L 14.76 79.8 L 15.37 79.56 L 16 79.48 L 16.63 79.56 L 17.24 79.8 L 17.82 80.19 L 18.35 80.73 L 18.83 81.39 L 19.24 82.17 L 19.56 83.04 L 19.8 83.99 L 19.95 84.98 L 20 86 M 28 86 L 28.05 84.98 L 28.2 83.99 L 28.44 83.04 L 28.76 82.17 L 29.17 81.39 L 29.65 80.73 L 30.18 80.19 L 30.76 79.8 L 31.37 79.56 L 32 79.48 L 32.63 79.56 L 33.24 79.8 L 33.82 80.19 L 34.35 80.73 L 34.83 81.39 L 35.24 82.17 L 35.56 83.04 L 35.8 83.99 L 35.95 84.98 L 36 86 M 44 86 L 44.05 84.98 L 44.2 83.99 L 44.44 83.04 L 44.76 82.17 L 45.17 81.39 L 45.65 80.73 L 46.18 80.19 L 46.76 79.8 L 47.37 79.56 L 48 79.48 L 48.63 79.56 L 49.24 79.8 L 49.82 80.19 L 50.35 80.73 L 50.83 81.39 L 51.24 82.17 L 51.56 83.04 L 51.8 83.99 L 51.95 84.98 L 52 86 M 60 86 L 60.05 84.98 L 60.2 83.99 L 60.44 83.04 L 60.76 82.17 L 61.17 81.39 L 61.65 80.73 L 62.18 80.19 L 62.76 79.8 L 63.37 79.56 L 64 79.48 L 64.63 79.56 L 65.24 79.8 L 65.82 80.19 L 66.35 80.73 L 66.83 81.39 L 67.24 82.17 L 67.56 83.04 L 67.8 83.99 L 67.95 84.98 L 68 86 M 76 86 L 76.05 84.98 L 76.2 83.99 L 76.44 83.04 L 76.76 82.17 L 77.17 81.39 L 77.65 80.73 L 78.18 80.19 L 78.76 79.8 L 79.37 79.56 L 80 79.48 L 80.63 79.56 L 81.24 79.8 L 81.82 80.19 L 82.35 80.73 L 82.83 81.39 L 83.24 82.17 L 83.56 83.04 L 83.8 83.99 L 83.95 84.98 L 84 86 M 92 86 L 92.05 84.98 L 92.2 83.99 L 92.44 83.04 L 92.76 82.17 L 93.17 81.39 L 93.65 80.73 L 94.18 80.19 L 94.76 79.8 L 95.37 79.56 L 96 79.48 L 96.63 79.56 L 97.24 79.8 L 97.82 80.19 L 98.35 80.73 L 98.83 81.39 L 99.24 82.17 L 99.56 83.04 L 99.8 83.99 L 99.95 84.98 L 100 86",
+                    "-1|2|0.36|0 0 0 0 0 0|M -6 86 L -5.93 84.47 L -5.71 82.98 L -5.35 81.56 L -4.85 80.25 L -4.24 79.08 L -3.53 78.09 L -2.72 77.29 L -1.85 76.7 L -0.94 76.34 L 0 76.22 L 0.94 76.34 L 1.85 76.7 L 2.72 77.29 L 3.53 78.09 L 4.24 79.08 L 4.85 80.25 L 5.35 81.56 L 5.71 82.98 L 5.93 84.47 L 6 86 M 10 86 L 10.07 84.47 L 10.29 82.98 L 10.65 81.56 L 11.15 80.25 L 11.76 79.08 L 12.47 78.09 L 13.28 77.29 L 14.15 76.7 L 15.06 76.34 L 16 76.22 L 16.94 76.34 L 17.85 76.7 L 18.72 77.29 L 19.53 78.09 L 20.24 79.08 L 20.85 80.25 L 21.35 81.56 L 21.71 82.98 L 21.93 84.47 L 22 86 M 26 86 L 26.07 84.47 L 26.29 82.98 L 26.65 81.56 L 27.15 80.25 L 27.76 79.08 L 28.47 78.09 L 29.28 77.29 L 30.15 76.7 L 31.06 76.34 L 32 76.22 L 32.94 76.34 L 33.85 76.7 L 34.72 77.29 L 35.53 78.09 L 36.24 79.08 L 36.85 80.25 L 37.35 81.56 L 37.71 82.98 L 37.93 84.47 L 38 86 M 42 86 L 42.07 84.47 L 42.29 82.98 L 42.65 81.56 L 43.15 80.25 L 43.76 79.08 L 44.47 78.09 L 45.28 77.29 L 46.15 76.7 L 47.06 76.34 L 48 76.22 L 48.94 76.34 L 49.85 76.7 L 50.72 77.29 L 51.53 78.09 L 52.24 79.08 L 52.85 80.25 L 53.35 81.56 L 53.71 82.98 L 53.93 84.47 L 54 86 M 58 86 L 58.07 84.47 L 58.29 82.98 L 58.65 81.56 L 59.15 80.25 L 59.76 79.08 L 60.47 78.09 L 61.28 77.29 L 62.15 76.7 L 63.06 76.34 L 64 76.22 L 64.94 76.34 L 65.85 76.7 L 66.72 77.29 L 67.53 78.09 L 68.24 79.08 L 68.85 80.25 L 69.35 81.56 L 69.71 82.98 L 69.93 84.47 L 70 86 M 74 86 L 74.07 84.47 L 74.29 82.98 L 74.65 81.56 L 75.15 80.25 L 75.76 79.08 L 76.47 78.09 L 77.28 77.29 L 78.15 76.7 L 79.06 76.34 L 80 76.22 L 80.94 76.34 L 81.85 76.7 L 82.72 77.29 L 83.53 78.09 L 84.24 79.08 L 84.85 80.25 L 85.35 81.56 L 85.71 82.98 L 85.93 84.47 L 86 86 M 90 86 L 90.07 84.47 L 90.29 82.98 L 90.65 81.56 L 91.15 80.25 L 91.76 79.08 L 92.47 78.09 L 93.28 77.29 L 94.15 76.7 L 95.06 76.34 L 96 76.22 L 96.94 76.34 L 97.85 76.7 L 98.72 77.29 L 99.53 78.09 L 100.24 79.08 L 100.85 80.25 L 101.35 81.56 L 101.71 82.98 L 101.93 84.47 L 102 86",
+                    "-1|4|0.36|0 0 0 0 0 0|M -8 86 L -7.9 83.96 L -7.61 81.97 L -7.13 80.08 L -6.47 78.34 L -5.66 76.78 L -4.7 75.45 L -3.63 74.38 L -2.47 73.6 L -1.25 73.12 L 0 72.96 L 1.25 73.12 L 2.47 73.6 L 3.63 74.38 L 4.7 75.45 L 5.66 76.78 L 6.47 78.34 L 7.13 80.08 L 7.61 81.97 L 7.9 83.96 L 8 86 M 8 86 L 8.1 83.96 L 8.39 81.97 L 8.87 80.08 L 9.53 78.34 L 10.34 76.78 L 11.3 75.45 L 12.37 74.38 L 13.53 73.6 L 14.75 73.12 L 16 72.96 L 17.25 73.12 L 18.47 73.6 L 19.63 74.38 L 20.7 75.45 L 21.66 76.78 L 22.47 78.34 L 23.13 80.08 L 23.61 81.97 L 23.9 83.96 L 24 86 M 24 86 L 24.1 83.96 L 24.39 81.97 L 24.87 80.08 L 25.53 78.34 L 26.34 76.78 L 27.3 75.45 L 28.37 74.38 L 29.53 73.6 L 30.75 73.12 L 32 72.96 L 33.25 73.12 L 34.47 73.6 L 35.63 74.38 L 36.7 75.45 L 37.66 76.78 L 38.47 78.34 L 39.13 80.08 L 39.61 81.97 L 39.9 83.96 L 40 86 M 40 86 L 40.1 83.96 L 40.39 81.97 L 40.87 80.08 L 41.53 78.34 L 42.34 76.78 L 43.3 75.45 L 44.37 74.38 L 45.53 73.6 L 46.75 73.12 L 48 72.96 L 49.25 73.12 L 50.47 73.6 L 51.63 74.38 L 52.7 75.45 L 53.66 76.78 L 54.47 78.34 L 55.13 80.08 L 55.61 81.97 L 55.9 83.96 L 56 86 M 56 86 L 56.1 83.96 L 56.39 81.97 L 56.87 80.08 L 57.53 78.34 L 58.34 76.78 L 59.3 75.45 L 60.37 74.38 L 61.53 73.6 L 62.75 73.12 L 64 72.96 L 65.25 73.12 L 66.47 73.6 L 67.63 74.38 L 68.7 75.45 L 69.66 76.78 L 70.47 78.34 L 71.13 80.08 L 71.61 81.97 L 71.9 83.96 L 72 86 M 72 86 L 72.1 83.96 L 72.39 81.97 L 72.87 80.08 L 73.53 78.34 L 74.34 76.78 L 75.3 75.45 L 76.37 74.38 L 77.53 73.6 L 78.75 73.12 L 80 72.96 L 81.25 73.12 L 82.47 73.6 L 83.63 74.38 L 84.7 75.45 L 85.66 76.78 L 86.47 78.34 L 87.13 80.08 L 87.61 81.97 L 87.9 83.96 L 88 86 M 88 86 L 88.1 83.96 L 88.39 81.97 L 88.87 80.08 L 89.53 78.34 L 90.34 76.78 L 91.3 75.45 L 92.37 74.38 L 93.53 73.6 L 94.75 73.12 L 96 72.96 L 97.25 73.12 L 98.47 73.6 L 99.63 74.38 L 100.7 75.45 L 101.66 76.78 L 102.47 78.34 L 103.13 80.08 L 103.61 81.97 L 103.9 83.96 L 104 86",
+                    "-1|2|0.36|0 0 0 0 0 0|M 6 99 L 6.02 98.49 L 6.1 97.99 L 6.22 97.52 L 6.38 97.08 L 6.59 96.69 L 6.82 96.36 L 7.09 96.1 L 7.38 95.9 L 7.69 95.78 L 8 95.74 L 8.31 95.78 L 8.62 95.9 L 8.91 96.1 L 9.18 96.36 L 9.41 96.69 L 9.62 97.08 L 9.78 97.52 L 9.9 97.99 L 9.98 98.49 L 10 99 M 22 99 L 22.02 98.49 L 22.1 97.99 L 22.22 97.52 L 22.38 97.08 L 22.59 96.69 L 22.82 96.36 L 23.09 96.1 L 23.38 95.9 L 23.69 95.78 L 24 95.74 L 24.31 95.78 L 24.62 95.9 L 24.91 96.1 L 25.18 96.36 L 25.41 96.69 L 25.62 97.08 L 25.78 97.52 L 25.9 97.99 L 25.98 98.49 L 26 99 M 38 99 L 38.02 98.49 L 38.1 97.99 L 38.22 97.52 L 38.38 97.08 L 38.59 96.69 L 38.82 96.36 L 39.09 96.1 L 39.38 95.9 L 39.69 95.78 L 40 95.74 L 40.31 95.78 L 40.62 95.9 L 40.91 96.1 L 41.18 96.36 L 41.41 96.69 L 41.62 97.08 L 41.78 97.52 L 41.9 97.99 L 41.98 98.49 L 42 99 M 54 99 L 54.02 98.49 L 54.1 97.99 L 54.22 97.52 L 54.38 97.08 L 54.59 96.69 L 54.82 96.36 L 55.09 96.1 L 55.38 95.9 L 55.69 95.78 L 56 95.74 L 56.31 95.78 L 56.62 95.9 L 56.91 96.1 L 57.18 96.36 L 57.41 96.69 L 57.62 97.08 L 57.78 97.52 L 57.9 97.99 L 57.98 98.49 L 58 99 M 70 99 L 70.02 98.49 L 70.1 97.99 L 70.22 97.52 L 70.38 97.08 L 70.59 96.69 L 70.82 96.36 L 71.09 96.1 L 71.38 95.9 L 71.69 95.78 L 72 95.74 L 72.31 95.78 L 72.62 95.9 L 72.91 96.1 L 73.18 96.36 L 73.41 96.69 L 73.62 97.08 L 73.78 97.52 L 73.9 97.99 L 73.98 98.49 L 74 99 M 86 99 L 86.02 98.49 L 86.1 97.99 L 86.22 97.52 L 86.38 97.08 L 86.59 96.69 L 86.82 96.36 L 87.09 96.1 L 87.38 95.9 L 87.69 95.78 L 88 95.74 L 88.31 95.78 L 88.62 95.9 L 88.91 96.1 L 89.18 96.36 L 89.41 96.69 L 89.62 97.08 L 89.78 97.52 L 89.9 97.99 L 89.98 98.49 L 90 99 M 102 99 L 102.02 98.49 L 102.1 97.99 L 102.22 97.52 L 102.38 97.08 L 102.59 96.69 L 102.82 96.36 L 103.09 96.1 L 103.38 95.9 L 103.69 95.78 L 104 95.74 L 104.31 95.78 L 104.62 95.9 L 104.91 96.1 L 105.18 96.36 L 105.41 96.69 L 105.62 97.08 L 105.78 97.52 L 105.9 97.99 L 105.98 98.49 L 106 99",
+                    "-1|2|0.36|0 0 0 0 0 0|M 4 99 L 4.05 97.98 L 4.2 96.99 L 4.44 96.04 L 4.76 95.17 L 5.17 94.39 L 5.65 93.73 L 6.18 93.19 L 6.76 92.8 L 7.37 92.56 L 8 92.48 L 8.63 92.56 L 9.24 92.8 L 9.82 93.19 L 10.35 93.73 L 10.83 94.39 L 11.24 95.17 L 11.56 96.04 L 11.8 96.99 L 11.95 97.98 L 12 99 M 20 99 L 20.05 97.98 L 20.2 96.99 L 20.44 96.04 L 20.76 95.17 L 21.17 94.39 L 21.65 93.73 L 22.18 93.19 L 22.76 92.8 L 23.37 92.56 L 24 92.48 L 24.63 92.56 L 25.24 92.8 L 25.82 93.19 L 26.35 93.73 L 26.83 94.39 L 27.24 95.17 L 27.56 96.04 L 27.8 96.99 L 27.95 97.98 L 28 99 M 36 99 L 36.05 97.98 L 36.2 96.99 L 36.44 96.04 L 36.76 95.17 L 37.17 94.39 L 37.65 93.73 L 38.18 93.19 L 38.76 92.8 L 39.37 92.56 L 40 92.48 L 40.63 92.56 L 41.24 92.8 L 41.82 93.19 L 42.35 93.73 L 42.83 94.39 L 43.24 95.17 L 43.56 96.04 L 43.8 96.99 L 43.95 97.98 L 44 99 M 52 99 L 52.05 97.98 L 52.2 96.99 L 52.44 96.04 L 52.76 95.17 L 53.17 94.39 L 53.65 93.73 L 54.18 93.19 L 54.76 92.8 L 55.37 92.56 L 56 92.48 L 56.63 92.56 L 57.24 92.8 L 57.82 93.19 L 58.35 93.73 L 58.83 94.39 L 59.24 95.17 L 59.56 96.04 L 59.8 96.99 L 59.95 97.98 L 60 99 M 68 99 L 68.05 97.98 L 68.2 96.99 L 68.44 96.04 L 68.76 95.17 L 69.17 94.39 L 69.65 93.73 L 70.18 93.19 L 70.76 92.8 L 71.37 92.56 L 72 92.48 L 72.63 92.56 L 73.24 92.8 L 73.82 93.19 L 74.35 93.73 L 74.83 94.39 L 75.24 95.17 L 75.56 96.04 L 75.8 96.99 L 75.95 97.98 L 76 99 M 84 99 L 84.05 97.98 L 84.2 96.99 L 84.44 96.04 L 84.76 95.17 L 85.17 94.39 L 85.65 93.73 L 86.18 93.19 L 86.76 92.8 L 87.37 92.56 L 88 92.48 L 88.63 92.56 L 89.24 92.8 L 89.82 93.19 L 90.35 93.73 L 90.83 94.39 L 91.24 95.17 L 91.56 96.04 L 91.8 96.99 L 91.95 97.98 L 92 99 M 100 99 L 100.05 97.98 L 100.2 96.99 L 100.44 96.04 L 100.76 95.17 L 101.17 94.39 L 101.65 93.73 L 102.18 93.19 L 102.76 92.8 L 103.37 92.56 L 104 92.48 L 104.63 92.56 L 105.24 92.8 L 105.82 93.19 L 106.35 93.73 L 106.83 94.39 L 107.24 95.17 L 107.56 96.04 L 107.8 96.99 L 107.95 97.98 L 108 99",
+                    "-1|2|0.36|0 0 0 0 0 0|M 2 99 L 2.07 97.47 L 2.29 95.98 L 2.65 94.56 L 3.15 93.25 L 3.76 92.08 L 4.47 91.09 L 5.28 90.29 L 6.15 89.7 L 7.06 89.34 L 8 89.22 L 8.94 89.34 L 9.85 89.7 L 10.72 90.29 L 11.53 91.09 L 12.24 92.08 L 12.85 93.25 L 13.35 94.56 L 13.71 95.98 L 13.93 97.47 L 14 99 M 18 99 L 18.07 97.47 L 18.29 95.98 L 18.65 94.56 L 19.15 93.25 L 19.76 92.08 L 20.47 91.09 L 21.28 90.29 L 22.15 89.7 L 23.06 89.34 L 24 89.22 L 24.94 89.34 L 25.85 89.7 L 26.72 90.29 L 27.53 91.09 L 28.24 92.08 L 28.85 93.25 L 29.35 94.56 L 29.71 95.98 L 29.93 97.47 L 30 99 M 34 99 L 34.07 97.47 L 34.29 95.98 L 34.65 94.56 L 35.15 93.25 L 35.76 92.08 L 36.47 91.09 L 37.28 90.29 L 38.15 89.7 L 39.06 89.34 L 40 89.22 L 40.94 89.34 L 41.85 89.7 L 42.72 90.29 L 43.53 91.09 L 44.24 92.08 L 44.85 93.25 L 45.35 94.56 L 45.71 95.98 L 45.93 97.47 L 46 99 M 50 99 L 50.07 97.47 L 50.29 95.98 L 50.65 94.56 L 51.15 93.25 L 51.76 92.08 L 52.47 91.09 L 53.28 90.29 L 54.15 89.7 L 55.06 89.34 L 56 89.22 L 56.94 89.34 L 57.85 89.7 L 58.72 90.29 L 59.53 91.09 L 60.24 92.08 L 60.85 93.25 L 61.35 94.56 L 61.71 95.98 L 61.93 97.47 L 62 99 M 66 99 L 66.07 97.47 L 66.29 95.98 L 66.65 94.56 L 67.15 93.25 L 67.76 92.08 L 68.47 91.09 L 69.28 90.29 L 70.15 89.7 L 71.06 89.34 L 72 89.22 L 72.94 89.34 L 73.85 89.7 L 74.72 90.29 L 75.53 91.09 L 76.24 92.08 L 76.85 93.25 L 77.35 94.56 L 77.71 95.98 L 77.93 97.47 L 78 99 M 82 99 L 82.07 97.47 L 82.29 95.98 L 82.65 94.56 L 83.15 93.25 L 83.76 92.08 L 84.47 91.09 L 85.28 90.29 L 86.15 89.7 L 87.06 89.34 L 88 89.22 L 88.94 89.34 L 89.85 89.7 L 90.72 90.29 L 91.53 91.09 L 92.24 92.08 L 92.85 93.25 L 93.35 94.56 L 93.71 95.98 L 93.93 97.47 L 94 99 M 98 99 L 98.07 97.47 L 98.29 95.98 L 98.65 94.56 L 99.15 93.25 L 99.76 92.08 L 100.47 91.09 L 101.28 90.29 L 102.15 89.7 L 103.06 89.34 L 104 89.22 L 104.94 89.34 L 105.85 89.7 L 106.72 90.29 L 107.53 91.09 L 108.24 92.08 L 108.85 93.25 L 109.35 94.56 L 109.71 95.98 L 109.93 97.47 L 110 99",
+                    "-1|4|0.36|0 0 0 0 0 0|M 0 99 L 0.1 96.96 L 0.39 94.97 L 0.87 93.08 L 1.53 91.34 L 2.34 89.78 L 3.3 88.45 L 4.37 87.38 L 5.53 86.6 L 6.75 86.12 L 8 85.96 L 9.25 86.12 L 10.47 86.6 L 11.63 87.38 L 12.7 88.45 L 13.66 89.78 L 14.47 91.34 L 15.13 93.08 L 15.61 94.97 L 15.9 96.96 L 16 99 M 16 99 L 16.1 96.96 L 16.39 94.97 L 16.87 93.08 L 17.53 91.34 L 18.34 89.78 L 19.3 88.45 L 20.37 87.38 L 21.53 86.6 L 22.75 86.12 L 24 85.96 L 25.25 86.12 L 26.47 86.6 L 27.63 87.38 L 28.7 88.45 L 29.66 89.78 L 30.47 91.34 L 31.13 93.08 L 31.61 94.97 L 31.9 96.96 L 32 99 M 32 99 L 32.1 96.96 L 32.39 94.97 L 32.87 93.08 L 33.53 91.34 L 34.34 89.78 L 35.3 88.45 L 36.37 87.38 L 37.53 86.6 L 38.75 86.12 L 40 85.96 L 41.25 86.12 L 42.47 86.6 L 43.63 87.38 L 44.7 88.45 L 45.66 89.78 L 46.47 91.34 L 47.13 93.08 L 47.61 94.97 L 47.9 96.96 L 48 99 M 48 99 L 48.1 96.96 L 48.39 94.97 L 48.87 93.08 L 49.53 91.34 L 50.34 89.78 L 51.3 88.45 L 52.37 87.38 L 53.53 86.6 L 54.75 86.12 L 56 85.96 L 57.25 86.12 L 58.47 86.6 L 59.63 87.38 L 60.7 88.45 L 61.66 89.78 L 62.47 91.34 L 63.13 93.08 L 63.61 94.97 L 63.9 96.96 L 64 99 M 64 99 L 64.1 96.96 L 64.39 94.97 L 64.87 93.08 L 65.53 91.34 L 66.34 89.78 L 67.3 88.45 L 68.37 87.38 L 69.53 86.6 L 70.75 86.12 L 72 85.96 L 73.25 86.12 L 74.47 86.6 L 75.63 87.38 L 76.7 88.45 L 77.66 89.78 L 78.47 91.34 L 79.13 93.08 L 79.61 94.97 L 79.9 96.96 L 80 99 M 80 99 L 80.1 96.96 L 80.39 94.97 L 80.87 93.08 L 81.53 91.34 L 82.34 89.78 L 83.3 88.45 L 84.37 87.38 L 85.53 86.6 L 86.75 86.12 L 88 85.96 L 89.25 86.12 L 90.47 86.6 L 91.63 87.38 L 92.7 88.45 L 93.66 89.78 L 94.47 91.34 L 95.13 93.08 L 95.61 94.97 L 95.9 96.96 L 96 99 M 96 99 L 96.1 96.96 L 96.39 94.97 L 96.87 93.08 L 97.53 91.34 L 98.34 89.78 L 99.3 88.45 L 100.37 87.38 L 101.53 86.6 L 102.75 86.12 L 104 85.96 L 105.25 86.12 L 106.47 86.6 L 107.63 87.38 L 108.7 88.45 L 109.66 89.78 L 110.47 91.34 L 111.13 93.08 L 111.61 94.97 L 111.9 96.96 L 112 99",
+                    "-1|4|0.4|0 0 0 0 0 0|M 72 1 C 70 14 79 22 89 20 C 96 19 95 6 89 9 C 83 11 88 16 90 14",
+                    "3|-1|1|0 0 0 3.8 6 49 0.23 0.23|M 6 46.4 C 6.31 48.4 6.47 48.69 8.13 49 C 6.47 49.31 6.31 49.6 6 51.6 C 5.69 49.6 5.53 49.31 3.87 49 C 5.53 48.69 5.69 48.4 6 46.4 Z",
+                    "3|-1|1|0 0 0 4.43 83 36 0.23 0.23|M 83 32.9 C 83.37 35.29 83.56 35.63 85.54 36 C 83.56 36.37 83.37 36.71 83 39.1 C 82.63 36.71 82.44 36.37 80.46 36 C 82.44 35.63 82.63 35.29 83 32.9 Z",
+                    "3|-1|1|0 0 0 5.06 75 30 0.23 0.23|M 75 28.5 C 75.18 29.66 75.27 29.82 76.23 30 C 75.27 30.18 75.18 30.34 75 31.5 C 74.82 30.34 74.73 30.18 73.77 30 C 74.73 29.82 74.82 29.66 75 28.5 Z"
                 ]}}
         case "Hotel Umbral":
             return {id:nombre, particula:"M 8 2 C 1 2 1 12 8 12 C 14 12 14 2 8 2 Z M 8 12 L 21 22 M 15 17 L 18 14 M 19 20 L 22 17", vx:[-10, 15], vy:[-25, -9], spin:0.047, sway:2.2,
-                escena:{nombre:nombre, paleta:"21132E 643552 D28D63 FFDB94 FFF0D7", opacidades:[130, 145, 170, 180, 180], capas:[
-                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 78 L 33 88 L 43 82 L 53 82 L 64 88 L 96 78 L 96 96 Z|1",
-                "0|2|0.65|0 0 0 0 0 0|M 2 94 L 2 80 L 8 81 L 8 93 Z M 15 91 L 15 84 L 19 85 L 19 91 Z M 77 91 L 77 85 L 81 84 L 81 91 Z M 88 93 L 88 81 L 94 80 L 94 94 Z",
-                "0|3|0.8|0 0 0 0 0 0|M 44 89 L 44 82 L 48 78 L 52 82 L 52 89 Z",
-                "2|-1|1|0 0 0 0 0 0|M 47 87 L 49 87 L 67 96 L 29 96 Z|1",
-                "-1|3|0.55|0 0 0 0 0 0|M 0 96 L 42 88 M 96 96 L 54 88 M 33 94 L 63 94",
-                "3|-1|1|0 0.65 0 4.2 48 64|M 48.00 81.40 L 48.42 82.57 L 49.60 83.00 L 48.42 83.43 L 48.00 84.60 L 47.58 83.43 L 46.40 83.00 L 47.58 82.57 Z"
+                escena:{nombre:nombre, paleta:"472038 662C49 995263 D28D5F FFD590", opacidades:[95,108,124,145,166], capas:[
+                    "-1|2|0.43|0 0 0 0 0 0|M 3 0 L 3 68 L 13 83 L 13 96 M 3 33 L 10 22 L 10 0 M 93 0 L 93 68 L 83 83 L 83 96 M 93 33 L 86 22 L 86 0",
+                    "-1|3|0.43|0 0 0 0 0 0|M 6 0 L 6 68 L 16 83 L 16 96 M 6 33 L 13 22 L 13 0 M 90 0 L 90 68 L 80 83 L 80 96 M 90 33 L 83 22 L 83 0",
+                    "-1|4|0.43|0 0 0 0 0 0|M 9 0 L 9 68 L 19 83 L 19 96 M 9 33 L 16 22 L 16 0 M 87 0 L 87 68 L 77 83 L 77 96 M 87 33 L 80 22 L 80 0",
+                    "-1|2|0.44|0 0 0 0 0 0|M 21 96 L 21 69 C 21 19 75 19 75 69 L 75 96",
+                    "-1|3|0.44|0 0 0 0 0 0|M 24 96 L 24 69 C 24 19 72 19 72 69 L 72 96",
+                    "-1|4|0.44|0 0 0 0 0 0|M 27 96 L 27 69 C 27 19 69 19 69 69 L 69 96",
+                    "3|4|0.47|0 0 0 0 0 0|M 13 38 L 17 48 L 13 58 L 9 48 Z M 83 38 L 79 48 L 83 58 L 87 48 Z",
+                    "4|-1|1|0 0 0 3.8 13 48 0.23 0.23|M 13 45 C 13.36 47.31 13.54 47.64 15.46 48 C 13.54 48.36 13.36 48.69 13 51 C 12.64 48.69 12.46 48.36 10.54 48 C 12.46 47.64 12.64 47.31 13 45 Z",
+                    "4|-1|1|0 0 0 4.43 83 48 0.23 0.23|M 83 45 C 83.36 47.31 83.54 47.64 85.46 48 C 83.54 48.36 83.36 48.69 83 51 C 82.64 48.69 82.46 48.36 80.54 48 C 82.46 47.64 82.64 47.31 83 45 Z",
+                    "4|-1|1|0 0 0 5.06 48 27 0.23 0.23|M 48 25 C 48.24 26.54 48.36 26.76 49.64 27 C 48.36 27.24 48.24 27.46 48 29 C 47.76 27.46 47.64 27.24 46.36 27 C 47.64 26.76 47.76 26.54 48 25 Z"
                 ]}}
         case "Atlas Hundido":
             return {id:nombre, particula:"M 2 7 L 8 4 L 15 7 L 22 4 L 22 17 L 15 20 L 8 17 L 2 20 Z M 8 4 L 8 17 M 15 7 L 15 20", vx:[-12, 9], vy:[-30, -14], spin:0.053, sway:3.75,
-                escena:{nombre:nombre, paleta:"101F3E 31476F 4B91AC 69E2CB DAF9EC", opacidades:[124, 147, 153, 167, 175], capas:[
-                "1|-1|1|0 0 0 0 0 0|M 0 96 L 0 87 L 13 83 L 24 92 L 36 88 L 49 96 L 63 89 L 72 91 L 85 80 L 96 84 L 96 96 Z|1",
-                "2|3|0.6|0 0 0 0 0 0|M 8 95 L 8 86 L 11 82 L 14 86 L 14 95 Z M 17 95 L 17 89 L 19 86 L 21 89 L 21 95 Z M 76 95 L 76 86 L 79 82 L 82 86 L 82 95 Z M 85 94 L 85 82 L 89 77 L 92 82 L 92 94 Z|1",
-                "-1|3|0.8|1.3 0.65 0 6 48 64|M 0 92 C 16 84 25 97 41 92 C 57 86 66 96 83 89 C 88 87 92 87 96 86",
-                "4|-1|1|0.5 1.3 0 5.5 48 64|M 32.00 83.90 L 32.29 84.70 L 33.10 85.00 L 32.29 85.30 L 32.00 86.10 L 31.71 85.30 L 30.90 85.00 L 31.71 84.70 Z M 65.00 80.65 L 65.35 81.64 L 66.35 82.00 L 65.35 82.36 L 65.00 83.35 L 64.65 82.36 L 63.65 82.00 L 64.65 81.64 Z"
+                escena:{nombre:nombre, paleta:"1A4565 18607A 2A848E 79DAC8 E6BA77", opacidades:[95,108,124,145,166], capas:[
+                    "-1|0|0.53|0 0.8 0 9 40 77|M -3 52 C 8 93 16 48 26 72 C 36 94 49 75 61 98",
+                    "-1|1|0.53|0 0.8 0 10 40 77|M -4.3 58 C 6.7 99 14.7 54 24.7 78 C 34.7 100 47.7 81 59.7 104",
+                    "-1|2|0.53|0 0.8 0 11 40 77|M -5.6 64 C 5.4 105 13.4 60 23.4 84 C 33.4 106 46.4 87 58.4 110",
+                    "-1|0|0.53|0 0.8 0 12 40 77|M -6.9 70 C 4.1 111 12.1 66 22.1 90 C 32.1 112 45.1 93 57.1 116",
+                    "-1|1|0.53|0 0.8 0 13 40 77|M -8.2 76 C 2.8 117 10.8 72 20.8 96 C 30.8 118 43.8 99 55.8 122",
+                    "-1|2|0.36|0 0 0 0 0 0|M 89 29 C 89 36.19 85.87 42.02 82 42.02 C 78.13 42.02 75 36.19 75 29 C 75 21.81 78.13 15.98 82 15.98 C 85.87 15.98 89 21.81 89 29 Z",
+                    "-1|3|0.36|0 0 0 0 0 0|M 92 29 C 92 39.27 87.52 47.6 82 47.6 C 76.48 47.6 72 39.27 72 29 C 72 18.73 76.48 10.4 82 10.4 C 87.52 10.4 92 18.73 92 29 Z",
+                    "-1|2|0.36|0 0 0 0 0 0|M 95 29 C 95 42.35 89.18 53.18 82 53.18 C 74.82 53.18 69 42.35 69 29 C 69 15.65 74.82 4.82 82 4.82 C 89.18 4.82 95 15.65 95 29 Z",
+                    "-1|4|0.45|0 0 0 0 0 0|M 82 0 L 84 26 L 97 29 L 84 32 L 82 57 L 80 32 L 67 29 L 80 26 Z",
+                    "-1|3|0.3|0 0 0 0 0 0|M 72 10 L 92 48 M 72 48 L 92 10",
+                    "4|-1|1|0 0 0 0 0 0|M 48.45 72 C 48.45 72.25 48.25 72.45 48 72.45 C 47.75 72.45 47.55 72.25 47.55 72 C 47.55 71.75 47.75 71.55 48 71.55 C 48.25 71.55 48.45 71.75 48.45 72 Z",
+                    "4|-1|1|0 0 0 0 0 0|M 52.95 67.76 C 52.95 68.01 52.75 68.21 52.5 68.21 C 52.25 68.21 52.05 68.01 52.05 67.76 C 52.05 67.52 52.25 67.31 52.5 67.31 C 52.75 67.31 52.95 67.52 52.95 67.76 Z",
+                    "4|-1|1|0 0 0 0 0 0|M 57.45 65.26 C 57.45 65.5 57.25 65.71 57 65.71 C 56.75 65.71 56.55 65.5 56.55 65.26 C 56.55 65.01 56.75 64.81 57 64.81 C 57.25 64.81 57.45 65.01 57.45 65.26 Z",
+                    "4|-1|1|0 0 0 0 0 0|M 61.95 65.5 C 61.95 65.75 61.75 65.95 61.5 65.95 C 61.25 65.95 61.05 65.75 61.05 65.5 C 61.05 65.25 61.25 65.05 61.5 65.05 C 61.75 65.05 61.95 65.25 61.95 65.5 Z",
+                    "4|-1|1|0 0 0 0 0 0|M 66.45 68.39 C 66.45 68.64 66.25 68.84 66 68.84 C 65.75 68.84 65.55 68.64 65.55 68.39 C 65.55 68.14 65.75 67.94 66 67.94 C 66.25 67.94 66.45 68.14 66.45 68.39 Z",
+                    "4|-1|1|0 0 0 0 0 0|M 70.95 72.76 C 70.95 73.01 70.75 73.21 70.5 73.21 C 70.25 73.21 70.05 73.01 70.05 72.76 C 70.05 72.51 70.25 72.31 70.5 72.31 C 70.75 72.31 70.95 72.51 70.95 72.76 Z",
+                    "4|-1|1|0 0 0 0 0 0|M 75.45 76.81 C 75.45 77.06 75.25 77.26 75 77.26 C 74.75 77.26 74.55 77.06 74.55 76.81 C 74.55 76.57 74.75 76.36 75 76.36 C 75.25 76.36 75.45 76.57 75.45 76.81 Z",
+                    "4|-1|1|0 0 0 0 0 0|M 79.95 78.91 C 79.95 79.16 79.75 79.36 79.5 79.36 C 79.25 79.36 79.05 79.16 79.05 78.91 C 79.05 78.66 79.25 78.46 79.5 78.46 C 79.75 78.46 79.95 78.66 79.95 78.91 Z",
+                    "4|-1|1|0 0 0 0 0 0|M 84.45 78.18 C 84.45 78.43 84.25 78.63 84 78.63 C 83.75 78.63 83.55 78.43 83.55 78.18 C 83.55 77.94 83.75 77.73 84 77.73 C 84.25 77.73 84.45 77.94 84.45 78.18 Z"
                 ]}}
         case "Corona de Polen":
             return {id:nombre, particula:"M 12 3 L 20 7 L 22 14 L 17 21 L 8 21 L 2 15 L 4 7 Z M 12 7 L 15 12 L 12 17 L 9 12 Z", vx:[-8, 20], vy:[-37, -17], spin:0.031, sway:4.35,
@@ -3647,16 +4074,12 @@ GenerarDatosVisualesTema(nombre) {
                 ]}}
         case "Desierto":
             return {id:nombre, particula:"M 1 17 C 7 17 10 5 15 7 C 18 8 19 14 23 14 M 2 21 C 10 20 12 13 16 13", vx:[29, 63], vy:[-9, 4], spin:0.009, sway:1,
-                escena:{nombre:nombre, paleta:"CCAB97 DBAF8A EECB9D A57F5F 946948", capas:[
-                    "0|-1|1|0 0 0 0 0 0|M -9 78 C 13 68.0 24 88.0 48 78 C 65 68.0 89 85.0 108 76 L 108 103 L -9 103 Z",
-                    "-1|3|0.34|0 0 0 0 0 0|M -9 78 C 13 68.0 24 88.0 48 78 C 65 68.0 89 85.0 108 76",
-                    "1|-1|1|2.43 0.6 0 6.03 48 48|M -9 87 C 13 79.2 31 94.8 48 87 C 65 79.2 89 92.5 108 85 L 108 103 L -9 103 Z",
-                    "-1|4|0.34|2.43 0.6 0 6.03 48 48|M -9 87 C 13 79.2 31 94.8 48 87 C 65 79.2 89 92.5 108 85",
-                    "2|-1|1|0 0 0 0 0 0|M -9 93 C 13 87.4 27 98.6 48 93 C 65 87.4 89 96.9 108 91 L 108 103 L -9 103 Z",
-                    "-1|3|0.34|0 0 0 0 0 0|M -9 93 C 13 87.4 27 98.6 48 93 C 65 87.4 89 96.9 108 91",
-                    "2|-1|1|0 0 0 0 0 0|M 10.80 20.50 C 10.80 22.38 9.55 23.90 8.00 23.90 C 6.45 23.90 5.20 22.38 5.20 20.50 C 5.20 18.62 6.45 17.10 8.00 17.10 C 9.55 17.10 10.80 18.62 10.80 20.50 Z",
-                    "-1|4|0.44|2.43 0.6 0 6.03 48 48|M 5.47 14.15 C 6.85 14.15 7.54 11.39 8.69 11.85 C 9.38 12.08 9.61 13.46 10.53 13.46 M 5.70 15.07 C 7.54 14.84 8.00 13.23 8.92 13.23",
-                    "-1|2|0.44|0 0 0 0 0 0|M 84.70 83.50 C 86.50 83.50 87.40 79.90 88.90 80.50 C 89.80 80.80 90.10 82.60 91.30 82.60 M 85.00 84.70 C 87.40 84.40 88.00 82.30 89.20 82.30"
+                escena:{nombre:nombre, paleta:"BF7133 C98045 D59543 E6AF56 A55B2B", opacidades:[68,86,94,105,116], capas:[
+                    "3|-1|1|0 0 0 0 0 0|M 90 22 C 90 30.84 85.97 38 81 38 C 76.03 38 72 30.84 72 22 C 72 13.16 76.03 6 81 6 C 85.97 6 90 13.16 90 22 Z|1",
+                    "3|4|0.3|1.5 1 0 9 48 48|M -3 72 C 19 33 47 106 69 69 C 81 52 93 66 99 68 L 99 100 L -3 100 Z|1",
+                    "2|4|0.3|1.5 1 0 10 48 48|M -3 81 C 19 42 47 115 69 78 C 81 61 93 75 99 77 L 99 100 L -3 100 Z|1",
+                    "1|4|0.3|1.5 1 0 11 48 48|M -3 90 C 19 51 47 124 69 87 C 81 70 93 84 99 86 L 99 100 L -3 100 Z|1",
+                    "-1|4|0.4|0 0 0 0 0 0|M 69 27 L 90 27 M 75 31 L 93 31 M 7 44 L 23 44 M 14 48 L 19 48 M 34 81 L 38 81 M 44 87 L 55 87"
                 ]}}
         case "Tropical":
             return {id:nombre, particula:"M 3 22 C 1 10 10 2 22 2 C 21 12 15 19 3 22 Z M 3 22 L 18 6 M 9 16 L 8 11 M 11 14 L 17 15", vx:[-15, 17], vy:[12, 32], spin:0.035, sway:3,
@@ -3716,17 +4139,17 @@ GenerarDatosVisualesTema(nombre) {
                 ]}}
         case "Vainilla":
             return {id:nombre, particula:"M 12 11 C 4 2 20 0 12 11 C 20 2 25 15 12 11 C 26 17 14 24 12 11 C 13 25 0 19 12 11 C 0 17 0 5 12 11", vx:[-15, 17], vy:[12, 32], spin:0.035, sway:3,
-                escena:{nombre:nombre, paleta:"DAC9AF DFCDA8 F2E7C6 A99B84 97866E", capas:[
-                    "-1|2|1|0 0 0 0 0 0|M 0 99 C 10 80 14 96 27 79",
-                    "1|3|0.32|0 0 0 0 0 0|M 6 92 C 9 80 16 85 14 80 C 14 88 10 92 6 92 Z",
-                    "2|3|0.32|1.19 0.6 0 7.14 48 48|M 13 90 C 16 78 23 83 21 78 C 21 86 17 90 13 90 Z",
-                    "1|3|0.32|0 0 0 0 0 0|M 20 88 C 23 76 30 81 28 76 C 28 84 24 88 20 88 Z",
-                    "-1|2|1|0 0 0 0 0 0|M 96 27 C 86 8 82 24 69 7",
-                    "1|3|0.32|0 0 0 0 0 0|M 90 20 C 87 8 80 13 82 8 C 82 16 86 20 90 20 Z",
-                    "2|3|0.32|1.19 0.6 0 7.14 48 48|M 83 18 C 80 6 73 11 75 6 C 75 14 79 18 83 18 Z",
-                    "1|3|0.32|0 0 0 0 0 0|M 76 16 C 73 4 66 9 68 4 C 68 12 72 16 76 16 Z",
-                    "-1|4|0.44|1.19 0.6 0 7.14 48 48|M 15.00 12.77 C 13.16 10.70 16.84 10.24 15.00 12.77 C 16.84 10.70 17.99 13.69 15.00 12.77 C 18.22 14.15 15.46 15.76 15.00 12.77 C 15.23 15.99 12.24 14.61 15.00 12.77 C 12.24 14.15 12.24 11.39 15.00 12.77",
-                    "-1|2|0.44|0 0 0 0 0 0|M 81.00 81.70 C 78.60 79.00 83.40 78.40 81.00 81.70 C 83.40 79.00 84.90 82.90 81.00 81.70 C 85.20 83.50 81.60 85.60 81.00 81.70 C 81.30 85.90 77.40 84.10 81.00 81.70 C 77.40 83.50 77.40 79.90 81.00 81.70"
+                escena:{nombre:nombre, paleta:"A5AE5A B5B861 D69D47 E0B451 FFFDF0", opacidades:[84,82,80,96,167], capas:[
+                    "-1|0|0.55|0 0 0 0 0 0|M -3 37 C 18 51 4 87 27 101 M 13 82 C 11 63 24 65 23 48 M 99 37 C 78 51 92 87 69 101 M 83 82 C 85 63 72 65 73 48",
+                    "0|-1|1|0.56 -0.52 0 8 48 70|M 11 70 C 10 58 2 62 1 43 C 11 44 11 58 11 70 Z M 16 79 C 18 65 25 78 30 58 C 31 71 26 79 16 79 Z M 85 70 C 86 58 94 62 95 43 C 85 44 85 58 85 70 Z M 80 79 C 78 65 71 78 66 58 C 65 71 70 79 80 79 Z|1",
+                    "1|-1|1|0.56 -0.52 0 9 48 70|M 15 83 C 14 71 6 75 5 56 C 15 57 15 71 15 83 Z M 20 92 C 22 78 29 91 34 71 C 35 84 30 92 20 92 Z M 81 83 C 82 71 90 75 91 56 C 81 57 81 71 81 83 Z M 76 92 C 74 78 67 91 62 71 C 61 84 66 92 76 92 Z|1",
+                    "0|-1|1|0.56 -0.52 0 10 48 70|M 19 96 C 18 84 10 88 9 69 C 19 70 19 84 19 96 Z M 24 105 C 26 91 33 104 38 84 C 39 97 34 105 24 105 Z M 77 96 C 78 84 86 88 87 69 C 77 70 77 84 77 96 Z M 72 105 C 70 91 63 104 58 84 C 57 97 62 105 72 105 Z|1",
+                    "4|3|0.26|0 0.6 3 7 78 16|M 78 16 C 74 12 81.6 9.6 78 16 Z M 78 16 C 80.57 10.96 85.2 17.45 78 16 Z M 78 16 C 83.59 16.88 78.85 23.29 78 16 Z M 78 16 C 78.88 21.59 71.33 19.06 78 16 Z M 78 16 C 72.96 18.57 73.03 10.6 78 16 Z",
+                    "2|-1|1|0 0 0 0 0 0|M 78.76 16 C 78.76 16.42 78.42 16.76 78 16.76 C 77.58 16.76 77.24 16.42 77.24 16 C 77.24 15.58 77.58 15.24 78 15.24 C 78.42 15.24 78.76 15.58 78.76 16 Z",
+                    "4|3|0.26|0 0.6 3 7 86 27|M 86 27 C 82 23 89.6 20.6 86 27 Z M 86 27 C 88.57 21.96 93.2 28.45 86 27 Z M 86 27 C 91.59 27.88 86.85 34.29 86 27 Z M 86 27 C 86.88 32.59 79.33 30.06 86 27 Z M 86 27 C 80.96 29.57 81.03 21.6 86 27 Z",
+                    "2|-1|1|0 0 0 0 0 0|M 86.76 27 C 86.76 27.42 86.42 27.76 86 27.76 C 85.58 27.76 85.24 27.42 85.24 27 C 85.24 26.58 85.58 26.24 86 26.24 C 86.42 26.24 86.76 26.58 86.76 27 Z",
+                    "4|3|0.26|0 0.6 3 7 9 73|M 9 73 C 5 69 12.6 66.6 9 73 Z M 9 73 C 11.57 67.96 16.2 74.45 9 73 Z M 9 73 C 14.59 73.88 9.85 80.29 9 73 Z M 9 73 C 9.88 78.59 2.33 76.06 9 73 Z M 9 73 C 3.96 75.57 4.03 67.6 9 73 Z",
+                    "2|-1|1|0 0 0 0 0 0|M 9.76 73 C 9.76 73.42 9.42 73.76 9 73.76 C 8.58 73.76 8.24 73.42 8.24 73 C 8.24 72.58 8.58 72.24 9 72.24 C 9.42 72.24 9.76 72.58 9.76 73 Z"
                 ]}}
         case "Bambú":
             return {id:nombre, particula:"M 2 21 L 21 3 M 7 16 C 4 6 6 3 8 2 C 10 7 10 12 7 16 M 13 11 C 15 11 22 9 23 13 C 19 16 15 14 13 11", vx:[-26, -7], vy:[5, 23], spin:0.025, sway:2.1,
@@ -3825,22 +4248,18 @@ GenerarDatosVisualesTema(nombre) {
                 ]}}
         case "Lila":
             return {id:nombre, particula:"M 12 9 C 5 0 0 2 2 12 C 4 20 9 20 12 12 C 15 20 21 18 22 10 C 23 2 18 1 12 9 Z M 12 5 L 12 21", vx:[-13, 9], vy:[-7, 11], spin:0.013, sway:3.1,
-                escena:{nombre:nombre, paleta:"C0ADD2 CCAED7 E4CEEB 7B6A9B 635086", capas:[
-                    "1|-1|1|0 0 0 0 0 0|M 15.20 15.00 C 15.20 20.14 11.98 24.30 8.00 24.30 C 4.02 24.30 0.80 20.14 0.80 15.00 C 0.80 9.86 4.02 5.70 8.00 5.70 C 11.98 5.70 15.20 9.86 15.20 15.00 Z",
-                    "-1|2|0.37|0 0 0 0 0 0|M 0 15 C 0 10.04 16 10.04 16 15 C 16 19.96 0 19.96 0 15",
-                    "-1|3|0.37|0 0 0 0 0 0|M -5 15 C -5 6.94 21 6.94 21 15 C 21 23.06 -5 23.06 -5 15",
-                    "-1|2|0.37|0 0 8 7.06 8 15|M -12 15 C -12 2.60 28 2.60 28 15 C 28 27.40 -12 27.40 -12 15",
-                    "-1|3|0.37|0 0 0 0 0 0|M -20 15 C -20 -2.36 36 -2.36 36 15 C 36 32.36 -20 32.36 -20 15",
-                    "-1|3|0.57|1.25 0.6 0 7.06 48 48|M 76 83 C 83 77 96 97 103 83",
-                    "2|-1|1|0 0 0 0 0 0|M 15.82 38.16 C 15.82 38.52 15.65 38.82 15.43 38.82 C 15.21 38.82 15.03 38.52 15.03 38.16 C 15.03 37.79 15.21 37.49 15.43 37.49 C 15.65 37.49 15.82 37.79 15.82 38.16 Z",
-                    "3|-1|1|0 0 0 0 0 0|M 86.50 60.30 C 86.50 60.53 86.28 60.72 86.02 60.72 C 85.76 60.72 85.54 60.53 85.54 60.30 C 85.54 60.06 85.76 59.87 86.02 59.87 C 86.28 59.87 86.50 60.06 86.50 60.30 Z",
-                    "4|-1|1|0 0 0 0 0 0|M 78.68 63.04 C 78.68 63.31 78.48 63.53 78.22 63.53 C 77.96 63.53 77.75 63.31 77.75 63.04 C 77.75 62.77 77.96 62.55 78.22 62.55 C 78.48 62.55 78.68 62.77 78.68 63.04 Z",
-                    "2|-1|1|0 0 0 0 0 0|M 8.69 49.67 C 8.69 49.95 8.48 50.18 8.21 50.18 C 7.95 50.18 7.73 49.95 7.73 49.67 C 7.73 49.38 7.95 49.15 8.21 49.15 C 8.48 49.15 8.69 49.38 8.69 49.67 Z",
-                    "3|-1|1|0 0 0 0 0 0|M 4.91 74.69 C 4.91 74.98 4.74 75.21 4.54 75.21 C 4.34 75.21 4.18 74.98 4.18 74.69 C 4.18 74.40 4.34 74.16 4.54 74.16 C 4.74 74.16 4.91 74.40 4.91 74.69 Z",
-                    "4|-1|1|0 0 0 0 0 0|M 77.69 60.41 C 77.69 60.82 77.31 61.14 76.85 61.14 C 76.39 61.14 76.01 60.82 76.01 60.41 C 76.01 60.01 76.39 59.68 76.85 59.68 C 77.31 59.68 77.69 60.01 77.69 60.41 Z",
-                    "2|-1|1|0 0 0 0 0 0|M 22.11 11.46 C 22.11 11.90 21.78 12.25 21.36 12.25 C 20.95 12.25 20.62 11.90 20.62 11.46 C 20.62 11.02 20.95 10.67 21.36 10.67 C 21.78 10.67 22.11 11.02 22.11 11.46 Z",
-                    "-1|4|0.44|1.25 0.6 0 7.06 48 48|M 8.00 41.31 C 6.39 39.24 5.24 39.70 5.70 42.00 C 6.16 43.84 7.31 43.84 8.00 42.00 C 8.69 43.84 10.07 43.38 10.30 41.54 C 10.53 39.70 9.38 39.47 8.00 41.31 Z M 8.00 40.39 L 8.00 44.07",
-                    "-1|2|0.44|0 0 0 0 0 0|M 88.00 81.10 C 85.90 78.40 84.40 79.00 85.00 82.00 C 85.60 84.40 87.10 84.40 88.00 82.00 C 88.90 84.40 90.70 83.80 91.00 81.40 C 91.30 79.00 89.80 78.70 88.00 81.10 Z M 88.00 79.90 L 88.00 84.70"
+                escena:{nombre:nombre, paleta:"BAA1E6 C2A1D7 926CC6 7953AD 643586", opacidades:[87,101,93,76,108], capas:[
+                    "-1|3|0.5|0 0 0 0 0 0|M 2 96 C 11 73 4 58 15 44 M 94 96 C 85 73 92 58 81 44",
+                    "0|-1|1|0 0 0 0 0 0|M 7 77 C 8 67 18 65 19 58 C 21 68 12 75 7 77 Z M 8 70 C 5 67 1 65 2 57 C 7 58 10 62 8 70 Z M 89 77 C 88 67 78 65 77 58 C 75 68 84 75 89 77 Z M 88 70 C 91 67 95 65 94 57 C 89 58 86 62 88 70 Z",
+                    "-1|3|0.5|0 0 0 0 0 0|M 8 108 C 17 85 10 70 21 56 M 88 108 C 79 85 86 70 75 56",
+                    "1|-1|1|0 0 0 0 0 0|M 13 89 C 14 79 24 77 25 70 C 27 80 18 87 13 89 Z M 14 82 C 11 79 7 77 8 69 C 13 70 16 74 14 82 Z M 83 89 C 82 79 72 77 71 70 C 69 80 78 87 83 89 Z M 82 82 C 85 79 89 77 88 69 C 83 70 80 74 82 82 Z",
+                    "-1|3|0.5|0 0 0 0 0 0|M 14 120 C 23 97 16 82 27 68 M 82 120 C 73 97 80 82 69 68",
+                    "2|-1|1|0 0 0 0 0 0|M 19 101 C 20 91 30 89 31 82 C 33 92 24 99 19 101 Z M 20 94 C 17 91 13 89 14 81 C 19 82 22 86 20 94 Z M 77 101 C 76 91 66 89 65 82 C 63 92 72 99 77 101 Z M 76 94 C 79 91 83 89 82 81 C 77 82 74 86 76 94 Z",
+                    "4|-1|1|0 0 0 3.8 9 22 0.23 0.23|M 9 20 C 9.24 21.54 9.36 21.76 10.64 22 C 9.36 22.24 9.24 22.46 9 24 C 8.76 22.46 8.64 22.24 7.36 22 C 8.64 21.76 8.76 21.54 9 20 Z",
+                    "4|-1|1|0 0 0 4.43 77 21 0.23 0.23|M 77 17.4 C 77.43 20.17 77.65 20.57 79.95 21 C 77.65 21.43 77.43 21.83 77 24.6 C 76.57 21.83 76.35 21.43 74.05 21 C 76.35 20.57 76.57 20.17 77 17.4 Z",
+                    "4|-1|1|0 0 0 5.06 83 14 0.23 0.23|M 83 12.5 C 83.18 13.65 83.27 13.82 84.23 14 C 83.27 14.18 83.18 14.35 83 15.5 C 82.82 14.35 82.73 14.18 81.77 14 C 82.73 13.82 82.82 13.65 83 12.5 Z",
+                    "4|-1|1|0 0 0 5.69 63 68 0.23 0.23|M 63 66.4 C 63.19 67.63 63.29 67.81 64.31 68 C 63.29 68.19 63.19 68.37 63 69.6 C 62.81 68.37 62.71 68.19 61.69 68 C 62.71 67.81 62.81 67.63 63 66.4 Z",
+                    "4|-1|1|0 0 0 6.32 38 83 0.23 0.23|M 38 80.4 C 38.31 82.4 38.47 82.69 40.13 83 C 38.47 83.31 38.31 83.6 38 85.6 C 37.69 83.6 37.53 83.31 35.87 83 C 37.53 82.69 37.69 82.4 38 80.4 Z"
                 ]}}
         case "Lavanda":
             return {id:nombre, particula:"M 6 23 L 16 3 M 8 18 L 4 12 M 10 15 L 16 15 M 12 12 L 8 8 M 14 8 L 20 8 M 15 5 L 13 2", vx:[-17, 15], vy:[14, 34], spin:0.035, sway:3,
@@ -3971,21 +4390,20 @@ GenerarDatosVisualesTema(nombre) {
                 ]}}
         case "Magma":
             return {id:nombre, particula:"M 5 4 L 15 1 L 22 7 L 21 16 L 13 23 L 2 20 L 1 11 Z M 5 4 L 12 10 L 9 15 L 17 17 L 21 16", vx:[-20, 14], vy:[-49, -18], spin:0.036, sway:1.9,
-                escena:{nombre:nombre, paleta:"3F1D22 783428 905228 9A5B35 B79A4F", capas:[
-                    "0|-1|1|0 0 0 0 0 0|M -3.00 96.00 L -3.00 71.00 L 4.00 73.67 L 11.00 76.51 L 18.00 75.78 L 25.00 85.92 L 32.00 86.77 L 39.00 82.61 L 46.00 83.56 L 53.00 87.16 L 60.00 82.26 L 67.00 86.25 L 74.00 76.66 L 81.00 76.17 L 88.00 77.69 L 95.00 84.10 L 102.00 79.00 L 103.00 98.00 Z",
-                    "-1|3|0.46|0 0 0 0 0 0|M -3.00 71.00 L 4.00 73.67 L 11.00 76.51 L 18.00 75.78 L 25.00 85.92 L 32.00 86.77 L 39.00 82.61 L 46.00 83.56 L 53.00 87.16 L 60.00 82.26 L 67.00 86.25 L 74.00 76.66 L 81.00 76.17 L 88.00 77.69 L 95.00 84.10 L 102.00 79.00",
-                    "1|-1|1|0 0 0 0 0 0|M -3.00 96.00 L -3.00 84.00 L 4.00 73.40 L 11.00 90.41 L 18.00 88.44 L 25.00 84.01 L 32.00 86.63 L 39.00 93.06 L 46.00 93.19 L 53.00 92.53 L 60.00 89.04 L 67.00 89.80 L 74.00 89.75 L 81.00 79.05 L 88.00 83.69 L 95.00 80.37 L 102.00 76.00 L 103.00 98.00 Z",
-                    "-1|3|0.46|0 0 0 0 0 0|M -3.00 84.00 L 4.00 73.40 L 11.00 90.41 L 18.00 88.44 L 25.00 84.01 L 32.00 86.63 L 39.00 93.06 L 46.00 93.19 L 53.00 92.53 L 60.00 89.04 L 67.00 89.80 L 74.00 89.75 L 81.00 79.05 L 88.00 83.69 L 95.00 80.37 L 102.00 76.00",
-                    "2|3|0.42|0 0 0 0 0 0|M 2.97 84.00 L 7.00 70.00 L 11.03 81.00 L 8.00 85.00 Z",
-                    "-1|4|0.34|0 0 0 0 0 0|M 7 70 L 8 85",
-                    "2|3|0.42|0 0 0 0 0 0|M 10.56 84.00 L 15.00 70.00 L 19.44 81.00 L 16.00 85.00 Z",
-                    "-1|4|0.34|0 0 0 0 0 0|M 15 70 L 16 85",
-                    "2|3|0.42|0 0 0 0 0 0|M 80.14 97.00 L 83.00 83.00 L 85.86 94.00 L 84.00 98.00 Z",
-                    "-1|4|0.34|0 0 0 0 0 0|M 83 83 L 84 98",
-                    "2|3|0.42|0 0 0 0 0 0|M 86.83 92.00 L 91.00 78.00 L 95.17 89.00 L 92.00 93.00 Z",
-                    "-1|4|0.34|0 0 0 0 0 0|M 91 78 L 92 93",
-                    "-1|4|0.44|1.86 0.6 0 7.81 48 48|M 78.39 11.16 L 80.69 10.47 L 82.30 11.85 L 82.07 13.92 L 80.23 15.53 L 77.70 14.84 L 77.47 12.77 Z M 78.39 11.16 L 80.00 12.54 L 79.31 13.69 L 81.15 14.15 L 82.07 13.92",
-                    "-1|2|0.44|0 0 0 0 0 0|M 13.90 79.60 L 16.90 78.70 L 19.00 80.50 L 18.70 83.20 L 16.30 85.30 L 13.00 84.40 L 12.70 81.70 Z M 13.90 79.60 L 16.00 81.40 L 15.10 82.90 L 17.50 83.50 L 18.70 83.20"
+                escena:{nombre:nombre, paleta:"4E192A 72222A AD3024 F25822 FFB646", opacidades:[95,108,124,145,166], capas:[
+                    "-1|1|3|0 0 0 0 0 0|M 0 64 L 9 73 L 18 70 L 21 82 L 32 88 L 34 96 M 21 82 L 14 88 L 13 96 M 9 73 L 7 80 L 0 84",
+                    "-1|2|1.45|0 0 0 0 0 0|M 0 64 L 9 73 L 18 70 L 21 82 L 32 88 L 34 96 M 21 82 L 14 88 L 13 96 M 9 73 L 7 80 L 0 84",
+                    "-1|3|0.41|0 0 0 0 0 0|M 0 64 L 9 73 L 18 70 L 21 82 L 32 88 L 34 96 M 21 82 L 14 88 L 13 96 M 9 73 L 7 80 L 0 84",
+                    "-1|1|3|0 0 0 0 0 0|M 73 0 L 75 14 L 82 24 L 77 39 L 87 48 L 92 66 L 99 72 M 82 24 L 87 20 L 94 28 L 97 25 M 87 48 L 90 39 L 97 44",
+                    "-1|2|1.45|0 0 0 0 0 0|M 73 0 L 75 14 L 82 24 L 77 39 L 87 48 L 92 66 L 99 72 M 82 24 L 87 20 L 94 28 L 97 25 M 87 48 L 90 39 L 97 44",
+                    "-1|3|0.41|0 0 0 0 0 0|M 73 0 L 75 14 L 82 24 L 77 39 L 87 48 L 92 66 L 99 72 M 82 24 L 87 20 L 94 28 L 97 25 M 87 48 L 90 39 L 97 44",
+                    "-1|1|3|0 0 0 0 0 0|M 44 97 L 56 83 L 70 81 L 74 74 L 83 78 L 91 72 L 98 77 M 70 81 L 78 94 L 87 97",
+                    "-1|2|1.45|0 0 0 0 0 0|M 44 97 L 56 83 L 70 81 L 74 74 L 83 78 L 91 72 L 98 77 M 70 81 L 78 94 L 87 97",
+                    "-1|3|0.41|0 0 0 0 0 0|M 44 97 L 56 83 L 70 81 L 74 74 L 83 78 L 91 72 L 98 77 M 70 81 L 78 94 L 87 97",
+                    "4|-1|1|0 0 0 3.8 21 82 0.23 0.23|M 21 80.1 C 21.23 81.56 21.34 81.77 22.56 82 C 21.34 82.23 21.23 82.44 21 83.9 C 20.77 82.44 20.66 82.23 19.44 82 C 20.66 81.77 20.77 81.56 21 80.1 Z",
+                    "4|-1|1|0 0 0 4.43 77 39 0.23 0.23|M 77 36.7 C 77.28 38.47 77.41 38.72 78.89 39 C 77.41 39.28 77.28 39.53 77 41.3 C 76.72 39.53 76.59 39.28 75.11 39 C 76.59 38.72 76.72 38.47 77 36.7 Z",
+                    "4|-1|1|0 0 0 5.06 70 81 0.23 0.23|M 70 79.1 C 70.23 80.56 70.34 80.77 71.56 81 C 70.34 81.23 70.23 81.44 70 82.9 C 69.77 81.44 69.66 81.23 68.44 81 C 69.66 80.77 69.77 80.56 70 79.1 Z",
+                    "4|-1|1|0 0 0 5.69 87 48 0.23 0.23|M 87 46.6 C 87.17 47.68 87.25 47.83 88.15 48 C 87.25 48.17 87.17 48.32 87 49.4 C 86.83 48.32 86.75 48.17 85.85 48 C 86.75 47.83 86.83 47.68 87 46.6 Z"
                 ]}}
         case "Cobre":
             return {id:nombre, particula:"M 5 4 C 22 -2 28 16 14 22 C 0 26 -2 11 8 7 C 20 3 23 16 13 18 C 6 19 5 11 11 11", vx:[6, 28], vy:[-3, 10], spin:0.008, sway:0.7,
@@ -4107,18 +4525,19 @@ GenerarDatosVisualesTema(nombre) {
                     "-1|2|0.44|0 0 0 0 0 0|M 7.70 83.80 L 8.90 83.80 L 10.10 80.20 L 11.60 83.80 L 12.80 80.20 L 14.30 80.20 M 8.30 85.00 L 13.70 85.00"
                 ]}}
         case "Jungla":
-            return {id:nombre, particula:"M 2 19 L 6 15 L 4 11 L 7 7 L 10 10 L 14 10 L 17 7 L 20 11 L 18 15 L 22 19 L 15 19 L 12 16 L 9 19 Z", vx:[-19, 13], vy:[16, 36], spin:0.035, sway:3,
-                escena:{nombre:nombre, paleta:"1A3E2C 376E4B 6E8348 947E22 B0A66E", capas:[
-                    "-1|2|1|0 0 0 0 0 0|M 0 86 C 10 67 14 83 27 66",
-                    "1|3|0.32|0 0 0 0 0 0|M 6 79 C 9 67 16 72 14 67 C 14 75 10 79 6 79 Z",
-                    "2|3|0.32|2.34 0.6 0 7.67 48 48|M 13 77 C 16 65 23 70 21 65 C 21 73 17 77 13 77 Z",
-                    "1|3|0.32|0 0 0 0 0 0|M 20 75 C 23 63 30 68 28 63 C 28 71 24 75 20 75 Z",
-                    "-1|2|1|0 0 0 0 0 0|M 96 18 C 86 -1 82 15 69 -2",
-                    "1|3|0.32|0 0 0 0 0 0|M 90 11 C 87 -1 80 4 82 -1 C 82 7 86 11 90 11 Z",
-                    "2|3|0.32|2.34 0.6 0 7.67 48 48|M 83 9 C 80 -3 73 2 75 -3 C 75 5 79 9 83 9 Z",
-                    "1|3|0.32|0 0 0 0 0 0|M 76 7 C 73 -5 66 0 68 -5 C 68 3 72 7 76 7 Z",
-                    "-1|4|0.44|2.34 0.6 0 7.67 48 48|M 88.70 14.61 L 89.62 13.69 L 89.16 12.77 L 89.85 11.85 L 90.54 12.54 L 91.46 12.54 L 92.15 11.85 L 92.84 12.77 L 92.38 13.69 L 93.30 14.61 L 91.69 14.61 L 91.00 13.92 L 90.31 14.61 Z",
-                    "-1|2|0.44|0 0 0 0 0 0|M 2.00 84.10 L 3.20 82.90 L 2.60 81.70 L 3.50 80.50 L 4.40 81.40 L 5.60 81.40 L 6.50 80.50 L 7.40 81.70 L 6.80 82.90 L 8.00 84.10 L 5.90 84.10 L 5.00 83.20 L 4.10 84.10 Z"
+            return {id:nombre, particula:"M 3 21 C 3 8 8 4 22 2 C 21 14 17 20 3 21 Z M 2 22 L 17 7 M 10 14 L 10 9 M 12 12 L 18 12", vx:[-19, 13], vy:[16, 36], spin:0.035, sway:3,
+                escena:{nombre:nombre, paleta:"0C482F 116141 34934E 85B853 F8D46B", opacidades:[95,108,124,145,166], capas:[
+                    "-1|1|0.65|0.55 0 0.7 7 49 0|M 2 -1 C 0 25 6 45 13 29 C 17 21 18 9 18 -1 M 94 -1 C 96 25 90 45 83 29 C 79 21 78 9 78 -1",
+                    "-1|1|0.65|0.55 0 0.7 8 49 0|M 7 3 C 5 29 11 49 18 33 C 22 25 23 13 23 3 M 89 3 C 91 29 85 49 78 33 C 74 25 73 13 73 3",
+                    "-1|1|0.65|0.55 0 0.7 9 49 0|M 12 7 C 10 33 16 53 23 37 C 27 29 28 17 28 7 M 84 7 C 86 33 80 53 73 37 C 69 29 68 17 68 7",
+                    "0|3|0.31|0 0 1.5 8 48 96|M 20 97 C 5 99.85 -2.8 79.9 -4 60.9 L 3.8 66.6 L -2.8 51.4 C 7.4 57.1 13.4 62.8 12.8 74.2 L 8 71.35 L 14 79.9 L 15.8 74.2 Z M 76 97 C 91 99.85 98.8 79.9 100 60.9 L 92.2 66.6 L 98.8 51.4 C 88.6 57.1 82.6 62.8 83.2 74.2 L 88 71.35 L 82 79.9 L 80.2 74.2 Z|1",
+                    "1|3|0.31|0 0 1.5 9 48 96|M 24 97 C 9 99.43 1.2 82.42 0 66.22 L 7.8 71.08 L 1.2 58.12 C 11.4 62.98 17.4 67.84 16.8 77.56 L 12 75.13 L 18 82.42 L 19.8 77.56 Z M 72 97 C 87 99.43 94.8 82.42 96 66.22 L 88.2 71.08 L 94.8 58.12 C 84.6 62.98 78.6 67.84 79.2 77.56 L 84 75.13 L 78 82.42 L 76.2 77.56 Z|1",
+                    "2|3|0.31|0 0 1.5 10 48 96|M 28 97 C 13 99.01 5.2 84.94 4 71.54 L 11.8 75.56 L 5.2 64.84 C 15.4 68.86 21.4 72.88 20.8 80.92 L 16 78.91 L 22 84.94 L 23.8 80.92 Z M 68 97 C 83 99.01 90.8 84.94 92 71.54 L 84.2 75.56 L 90.8 64.84 C 80.6 68.86 74.6 72.88 75.2 80.92 L 80 78.91 L 74 84.94 L 72.2 80.92 Z|1",
+                    "0|3|0.31|0 0 1.5 11 48 96|M 32 97 C 17 98.59 9.2 87.46 8 76.86 L 15.8 80.04 L 9.2 71.56 C 19.4 74.74 25.4 77.92 24.8 84.28 L 20 82.69 L 26 87.46 L 27.8 84.28 Z M 64 97 C 79 98.59 86.8 87.46 88 76.86 L 80.2 80.04 L 86.8 71.56 C 76.6 74.74 70.6 77.92 71.2 84.28 L 76 82.69 L 70 87.46 L 68.2 84.28 Z|1",
+                    "4|-1|1|0 0 0 3.8 6 53 0.23 0.23|M 6 50.9 C 6.25 52.52 6.38 52.75 7.72 53 C 6.38 53.25 6.25 53.48 6 55.1 C 5.75 53.48 5.62 53.25 4.28 53 C 5.62 52.75 5.75 52.52 6 50.9 Z",
+                    "4|-1|1|0 0 0 4.43 16 74 0.23 0.23|M 16 72.6 C 16.17 73.68 16.25 73.83 17.15 74 C 16.25 74.17 16.17 74.32 16 75.4 C 15.83 74.32 15.75 74.17 14.85 74 C 15.75 73.83 15.83 73.68 16 72.6 Z",
+                    "4|-1|1|0 0 0 5.06 74 21 0.23 0.23|M 74 19.6 C 74.17 20.68 74.25 20.83 75.15 21 C 74.25 21.17 74.17 21.32 74 22.4 C 73.83 21.32 73.75 21.17 72.85 21 C 73.75 20.83 73.83 20.68 74 19.6 Z",
+                    "4|-1|1|0 0 0 5.69 83 62 0.23 0.23|M 83 60.1 C 83.23 61.56 83.34 61.77 84.56 62 C 83.34 62.23 83.23 62.44 83 63.9 C 82.77 62.44 82.66 62.23 81.44 62 C 82.66 61.77 82.77 61.56 83 60.1 Z"
                 ]}}
         case "Cyber":
             return {id:nombre, particula:"M 2 21 L 2 14 L 9 14 L 9 5 L 14 5 L 14 16 L 22 16 L 22 2 M 5 22 L 20 22", vx:[9, 31], vy:[-6, 7], spin:0.008, sway:0.7,
@@ -4214,16 +4633,18 @@ GenerarDatosVisualesTema(nombre) {
                 ]}}
         case "Océano":
             return {id:nombre, particula:"M 2 19 C 8 20 6 6 15 4 C 20 3 24 8 20 12 C 20 7 15 8 15 12 C 15 16 19 17 23 15 M 3 22 L 21 22", vx:[-15, 15], vy:[-14, 6], spin:0.014, sway:1.8,
-                escena:{nombre:nombre, paleta:"1A3649 29636F 518080 3B8F8D B39F77", capas:[
-                    "0|-1|1|0 0 0 0 0 0|M -9 78 C 13 69.0 31 87.0 48 78 C 65 69.0 89 84.3 108 76 L 108 103 L -9 103 Z",
-                    "-1|3|0.34|0 0 0 0 0 0|M -9 78 C 13 69.0 31 87.0 48 78 C 65 69.0 89 84.3 108 76",
-                    "1|-1|1|2.5 0.6 0 8.38 48 48|M -9 87 C 13 80.0 27 94.0 48 87 C 65 80.0 89 91.9 108 85 L 108 103 L -9 103 Z",
-                    "-1|4|0.34|2.5 0.6 0 8.38 48 48|M -9 87 C 13 80.0 27 94.0 48 87 C 65 80.0 89 91.9 108 85",
-                    "2|-1|1|0 0 0 0 0 0|M -9 93 C 13 88.0 24 98.0 48 93 C 65 88.0 89 96.5 108 91 L 108 103 L -9 103 Z",
-                    "-1|3|0.34|0 0 0 0 0 0|M -9 93 C 13 88.0 24 98.0 48 93 C 65 88.0 89 96.5 108 91",
-                    "2|-1|1|0 0 0 0 0 0|M 10.52 20.95 C 10.52 22.64 9.39 24.01 8.00 24.01 C 6.61 24.01 5.48 22.64 5.48 20.95 C 5.48 19.26 6.61 17.89 8.00 17.89 C 9.39 17.89 10.52 19.26 10.52 20.95 Z",
-                    "-1|4|0.44|2.5 0.6 0 8.38 48 48|M 5.70 14.61 C 7.08 14.84 6.62 11.62 8.69 11.16 C 9.84 10.93 10.76 12.08 9.84 13.00 C 9.84 11.85 8.69 12.08 8.69 13.00 C 8.69 13.92 9.61 14.15 10.53 13.69 M 5.93 15.30 L 10.07 15.30",
-                    "-1|2|0.44|0 0 0 0 0 0|M 85.00 36.10 C 86.80 36.40 86.20 32.20 88.90 31.60 C 90.40 31.30 91.60 32.80 90.40 34.00 C 90.40 32.50 88.90 32.80 88.90 34.00 C 88.90 35.20 90.10 35.50 91.30 34.90 M 85.30 37.00 L 90.70 37.00"
+                escena:{nombre:nombre, paleta:"13456A 166682 138C99 4ED5C6 BAFBE6", opacidades:[95,108,124,145,166], capas:[
+                    "0|-1|1|3 1 0 9 48 80|M -8 71 C 18 62 37 92 62 76 C 78 66 84 54 106 64 L 106 105 L -8 105 Z|1",
+                    "-1|2|0.49|3 1 0 9 48 80|M -8 71 C 18 62 37 92 62 76 C 78 66 84 54 106 64",
+                    "1|-1|1|2 1 0 8 48 80|M -8 79 C 18 70 37 100 62 84 C 78 74 84 62 106 72 L 106 105 L -8 105 Z|1",
+                    "-1|3|0.49|2 1 0 8 48 80|M -8 79 C 18 70 37 100 62 84 C 78 74 84 62 106 72",
+                    "2|-1|1|1 1 0 7 48 80|M -8 87 C 18 78 37 108 62 92 C 78 82 84 70 106 80 L 106 105 L -8 105 Z|1",
+                    "-1|4|0.49|1 1 0 7 48 80|M -8 87 C 18 78 37 108 62 92 C 78 82 84 70 106 80",
+                    "3|-1|1|0 0 0 0 0 0|M 89 22 C 89 27.52 86.31 32 83 32 C 79.69 32 77 27.52 77 22 C 77 16.48 79.69 12 83 12 C 86.31 12 89 16.48 89 22 Z|1",
+                    "-1|4|0.46|0 0 0 0 0 0|M 73 25 L 91 25 M 76 28 L 89 28 M 80 31 L 86 31",
+                    "-1|3|0.47|1 0.9 1 6 70 12|M 61 11 C 62 10 63 10 64 12 C 65 10 66 10 67 11",
+                    "-1|3|0.47|1 0.9 1 7 70 12|M 65 18 C 66 17 67 17 68 19 C 69 17 70 17 71 18",
+                    "-1|3|0.47|1 0.9 1 8 70 12|M 69 11 C 70 10 71 10 72 12 C 73 10 74 10 75 11"
                 ]}}
         case "Aurora":
             return {id:nombre, particula:"M 2 16 C 5 1 10 23 14 9 C 17 0 19 10 23 4 M 3 20 C 9 9 9 25 17 12 C 19 8 21 11 22 9", vx:[-21,19], vy:[-10,3], spin:0.015, sway:3.5,
@@ -4269,61 +4690,50 @@ GenerarDatosVisualesTema(nombre) {
                 ]}}
         case "Glitch":
             return {id:nombre, particula:"M 1 3 L 17 3 L 17 8 L 6 8 L 6 12 L 23 12 M 1 14 L 12 14 L 12 21 L 21 21 M 20 3 L 23 3", vx:[-7, 3], vy:[21, 44], spin:0.005, sway:0.9,
-                escena:{nombre:nombre, paleta:"2E2141 563F72 874168 02969B 51A39B", capas:[
-                    "-1|1|0.72|0 0 0 0 0 0|M 0 13 L 3 13 L 8 10 L 13 10",
-                    "4|-1|1|0 0 0 0 0 0|M 13.47 10.00 C 13.47 10.47 13.26 10.86 13.00 10.86 C 12.74 10.86 12.53 10.47 12.53 10.00 C 12.53 9.53 12.74 9.14 13.00 9.14 C 13.26 9.14 13.47 9.53 13.47 10.00 Z",
-                    "-1|4|0.68|3.27 0.6 0 5.5 48 48|M 5 13 L 6.30 13",
-                    "-1|2|0.72|0 0 0 0 0 0|M 0 25 L 6 25 L 11 18 L 16 18",
-                    "4|-1|1|0 0 0 0 0 0|M 16.47 18.00 C 16.47 18.47 16.26 18.86 16.00 18.86 C 15.74 18.86 15.53 18.47 15.53 18.00 C 15.53 17.53 15.74 17.14 16.00 17.14 C 16.26 17.14 16.47 17.53 16.47 18.00 Z",
-                    "-1|3|0.72|0 0 0 0 0 0|M 0 91 L 9 91 L 14 88 L 19 88",
-                    "4|-1|1|0 0 0 0 0 0|M 19.47 88.00 C 19.47 88.47 19.26 88.86 19.00 88.86 C 18.74 88.86 18.53 88.47 18.53 88.00 C 18.53 87.53 18.74 87.14 19.00 87.14 C 19.26 87.14 19.47 87.53 19.47 88.00 Z",
-                    "-1|4|0.68|3.27 0.6 0 5.5 48 48|M 11 91 L 12.30 91",
-                    "-1|1|0.72|0 0 0 0 0 0|M 0 97 L 12 97 L 17 92 L 22 92",
-                    "4|-1|1|0 0 0 0 0 0|M 22.47 92.00 C 22.47 92.47 22.26 92.86 22.00 92.86 C 21.74 92.86 21.53 92.47 21.53 92.00 C 21.53 91.53 21.74 91.14 22.00 91.14 C 22.26 91.14 22.47 91.53 22.47 92.00 Z",
-                    "-1|2|0.72|0 0 0 0 0 0|M 0 82 L 15 82 L 20 77 L 25 77",
-                    "4|-1|1|0 0 0 0 0 0|M 25.47 77.00 C 25.47 77.47 25.26 77.86 25.00 77.86 C 24.74 77.86 24.53 77.47 24.53 77.00 C 24.53 76.53 24.74 76.14 25.00 76.14 C 25.26 76.14 25.47 76.53 25.47 77.00 Z",
-                    "-1|4|0.68|3.27 0.6 0 5.5 48 48|M 17 82 L 18.30 82",
-                    "0|-1|1|0 0 0 0 0 0|M 0.00 87.00 L 2.70 87.00 L 2.70 96.00 L 0.00 96.00 Z",
-                    "1|-1|1|0 0 0 0 0 0|M 3.20 81.00 L 5.90 81.00 L 5.90 96.00 L 3.20 96.00 Z",
-                    "2|-1|1|0 0 0 0 0 0|M 6.40 78.00 L 9.10 78.00 L 9.10 96.00 L 6.40 96.00 Z",
-                    "0|-1|1|0 0 0 0 0 0|M 9.60 79.00 L 12.30 79.00 L 12.30 96.00 L 9.60 96.00 Z",
-                    "-1|1|0.72|0 0 0 0 0 0|M 96 21 L 93 21 L 88 14 L 83 14",
-                    "4|-1|1|0 0 0 0 0 0|M 83.47 14.00 C 83.47 14.47 83.26 14.86 83.00 14.86 C 82.74 14.86 82.53 14.47 82.53 14.00 C 82.53 13.53 82.74 13.14 83.00 13.14 C 83.26 13.14 83.47 13.53 83.47 14.00 Z",
-                    "-1|4|0.68|3.27 0.6 0 5.5 48 48|M 91 21 L 89.70 21",
-                    "-1|2|0.72|0 0 0 0 0 0|M 96 20 L 90 20 L 85 15 L 80 15",
-                    "4|-1|1|0 0 0 0 0 0|M 80.47 15.00 C 80.47 15.47 80.26 15.86 80.00 15.86 C 79.74 15.86 79.53 15.47 79.53 15.00 C 79.53 14.53 79.74 14.14 80.00 14.14 C 80.26 14.14 80.47 14.53 80.47 15.00 Z",
-                    "-1|3|0.72|0 0 0 0 0 0|M 96 88 L 87 88 L 82 83 L 77 83",
-                    "4|-1|1|0 0 0 0 0 0|M 77.47 83.00 C 77.47 83.47 77.26 83.86 77.00 83.86 C 76.74 83.86 76.53 83.47 76.53 83.00 C 76.53 82.53 76.74 82.14 77.00 82.14 C 77.26 82.14 77.47 82.53 77.47 83.00 Z",
-                    "-1|4|0.68|3.27 0.6 0 5.5 48 48|M 85 88 L 83.70 88",
-                    "-1|1|0.72|0 0 0 0 0 0|M 96 100 L 84 100 L 79 93 L 74 93",
-                    "4|-1|1|0 0 0 0 0 0|M 74.47 93.00 C 74.47 93.47 74.26 93.86 74.00 93.86 C 73.74 93.86 73.53 93.47 73.53 93.00 C 73.53 92.53 73.74 92.14 74.00 92.14 C 74.26 92.14 74.47 92.53 74.47 93.00 Z",
-                    "-1|2|0.72|0 0 0 0 0 0|M 96 95 L 81 95 L 76 90 L 71 90",
-                    "4|-1|1|0 0 0 0 0 0|M 71.47 90.00 C 71.47 90.47 71.26 90.86 71.00 90.86 C 70.74 90.86 70.53 90.47 70.53 90.00 C 70.53 89.53 70.74 89.14 71.00 89.14 C 71.26 89.14 71.47 89.53 71.47 90.00 Z",
-                    "-1|4|0.68|3.27 0.6 0 5.5 48 48|M 79 95 L 77.70 95",
-                    "0|-1|1|0 0 0 0 0 0|M 96.00 83.00 L 93.30 83.00 L 93.30 96.00 L 96.00 96.00 Z",
-                    "1|-1|1|0 0 0 0 0 0|M 92.80 79.00 L 90.10 79.00 L 90.10 96.00 L 92.80 96.00 Z",
-                    "2|-1|1|0 0 0 0 0 0|M 89.60 80.00 L 86.90 80.00 L 86.90 96.00 L 89.60 96.00 Z",
-                    "0|-1|1|0 0 0 0 0 0|M 86.40 83.00 L 83.70 83.00 L 83.70 96.00 L 86.40 96.00 Z",
-                    "-1|4|0.44|3.27 0.6 0 5.5 48 48|M 5.47 10.93 L 9.15 10.93 L 9.15 12.08 L 6.62 12.08 L 6.62 13.00 L 10.53 13.00 M 5.47 13.46 L 8.00 13.46 L 8.00 15.07 L 10.07 15.07 M 9.84 10.93 L 10.53 10.93",
-                    "-1|2|0.44|0 0 0 0 0 0|M 84.70 79.30 L 89.50 79.30 L 89.50 80.80 L 86.20 80.80 L 86.20 82.00 L 91.30 82.00 M 84.70 82.60 L 88.00 82.60 L 88.00 84.70 L 90.70 84.70 M 90.40 79.30 L 91.30 79.30"
+                escena:{nombre:nombre, paleta:"311559 581953 713C91 13CFDF FF3987", opacidades:[60,54,57,79,86], capas:[
+                    "0|-1|1|-3 0 0 4 0 0|M -6 4 L 6 4 L 6 7.7 L -6 7.7 Z",
+                    "-1|3|0.45|4 0 0 2 0 0|M -6 4 L 2.76 4",
+                    "1|-1|1|3 0 0 5 0 0|M 67 10 L 86 10 L 86 13.7 L 67 13.7 Z",
+                    "-1|4|0.45|-4 0 0 3 0 0|M 67 10 L 80.87 10",
+                    "2|-1|1|-3 0 0 6 0 0|M -6 16 L 20 16 L 20 19.7 L -6 19.7 Z",
+                    "-1|3|0.45|4 0 0 4 0 0|M -6 16 L 12.98 16",
+                    "0|-1|1|3 0 0 7 0 0|M 61 22 L 94 22 L 94 25.7 L 61 25.7 Z",
+                    "-1|4|0.45|-4 0 0 5 0 0|M 61 22 L 85.09 22",
+                    "1|-1|1|-3 0 0 4 0 0|M -6 28 L 12 28 L 12 31.7 L -6 31.7 Z",
+                    "-1|3|0.45|4 0 0 2 0 0|M -6 28 L 7.14 28",
+                    "2|-1|1|3 0 0 5 0 0|M 67 34 L 92 34 L 92 37.7 L 67 37.7 Z",
+                    "-1|4|0.45|-4 0 0 3 0 0|M 67 34 L 85.25 34",
+                    "0|-1|1|-3 0 0 6 0 0|M -6 40 L 26 40 L 26 43.7 L -6 43.7 Z",
+                    "-1|3|0.45|4 0 0 4 0 0|M -6 40 L 17.36 40",
+                    "1|-1|1|3 0 0 7 0 0|M 61 46 L 78 46 L 78 49.7 L 61 49.7 Z",
+                    "-1|4|0.45|-4 0 0 5 0 0|M 61 46 L 73.41 46",
+                    "2|-1|1|-3 0 0 4 0 0|M -6 52 L 18 52 L 18 55.7 L -6 55.7 Z",
+                    "-1|3|0.45|4 0 0 2 0 0|M -6 52 L 11.52 52",
+                    "0|-1|1|3 0 0 5 0 0|M 67 58 L 98 58 L 98 61.7 L 67 61.7 Z",
+                    "-1|4|0.45|-4 0 0 3 0 0|M 67 58 L 89.63 58",
+                    "1|-1|1|-3 0 0 6 0 0|M -6 64 L 10 64 L 10 67.7 L -6 67.7 Z",
+                    "-1|3|0.45|4 0 0 4 0 0|M -6 64 L 5.68 64",
+                    "2|-1|1|3 0 0 7 0 0|M 61 70 L 84 70 L 84 73.7 L 61 73.7 Z",
+                    "-1|4|0.45|-4 0 0 5 0 0|M 61 70 L 77.79 70",
+                    "0|-1|1|-3 0 0 4 0 0|M -6 76 L 24 76 L 24 79.7 L -6 79.7 Z",
+                    "-1|3|0.45|4 0 0 2 0 0|M -6 76 L 15.9 76",
+                    "1|-1|1|3 0 0 5 0 0|M 67 82 L 82 82 L 82 85.7 L 67 85.7 Z",
+                    "-1|4|0.45|-4 0 0 3 0 0|M 67 82 L 77.95 82",
+                    "2|-1|1|-3 0 0 6 0 0|M -6 88 L 16 88 L 16 91.7 L -6 91.7 Z",
+                    "-1|3|0.45|4 0 0 4 0 0|M -6 88 L 10.06 88"
                 ]}}
         case "Electrico":
             return {id:nombre, particula:"M 16 1 L 6 12 L 13 13 L 9 23 L 22 10 L 15 9 Z M 9 9 L 3 7 L 1 11", vx:[-15, 19], vy:[-54, -23], spin:0.036, sway:1.9,
-                escena:{nombre:nombre, paleta:"2F2848 5C4C77 8F7040 86299C B6AC7C", capas:[
-                    "0|-1|1|0 0 0 0 0 0|M -3.00 96.00 L -3.00 73.00 L 4.00 79.94 L 11.00 83.69 L 18.00 83.56 L 25.00 85.92 L 32.00 84.31 L 39.00 84.72 L 46.00 85.38 L 53.00 84.42 L 60.00 83.83 L 67.00 85.20 L 74.00 82.80 L 81.00 80.53 L 88.00 76.11 L 95.00 81.18 L 102.00 77.00 L 103.00 98.00 Z",
-                    "-1|3|0.46|0 0 0 0 0 0|M -3.00 73.00 L 4.00 79.94 L 11.00 83.69 L 18.00 83.56 L 25.00 85.92 L 32.00 84.31 L 39.00 84.72 L 46.00 85.38 L 53.00 84.42 L 60.00 83.83 L 67.00 85.20 L 74.00 82.80 L 81.00 80.53 L 88.00 76.11 L 95.00 81.18 L 102.00 77.00",
-                    "1|-1|1|0 0 0 0 0 0|M -3.00 96.00 L -3.00 77.00 L 4.00 85.04 L 11.00 81.79 L 18.00 86.78 L 25.00 86.51 L 32.00 91.24 L 39.00 90.01 L 46.00 91.58 L 53.00 90.63 L 60.00 90.35 L 67.00 88.75 L 74.00 90.22 L 81.00 83.41 L 88.00 85.28 L 95.00 85.24 L 102.00 79.00 L 103.00 98.00 Z",
-                    "-1|3|0.46|0 0 0 0 0 0|M -3.00 77.00 L 4.00 85.04 L 11.00 81.79 L 18.00 86.78 L 25.00 86.51 L 32.00 91.24 L 39.00 90.01 L 46.00 91.58 L 53.00 90.63 L 60.00 90.35 L 67.00 88.75 L 74.00 90.22 L 81.00 83.41 L 88.00 85.28 L 95.00 85.24 L 102.00 79.00",
-                    "2|3|0.42|0 0 0 0 0 0|M 2.73 93.00 L 7.00 79.00 L 11.27 90.00 L 8.00 94.00 Z",
-                    "-1|4|0.34|0 0 0 0 0 0|M 7 79 L 8 94",
-                    "2|3|0.42|0 0 0 0 0 0|M 11.21 91.00 L 15.00 77.00 L 18.79 88.00 L 16.00 92.00 Z",
-                    "-1|4|0.34|0 0 0 0 0 0|M 15 77 L 16 92",
-                    "2|3|0.42|0 0 0 0 0 0|M 80.54 97.00 L 83.00 83.00 L 85.46 94.00 L 84.00 98.00 Z",
-                    "-1|4|0.34|0 0 0 0 0 0|M 83 83 L 84 98",
-                    "2|3|0.42|0 0 0 0 0 0|M 87.26 86.00 L 91.00 72.00 L 94.74 83.00 L 92.00 87.00 Z",
-                    "-1|4|0.34|0 0 0 0 0 0|M 91 72 L 92 87",
-                    "-1|4|0.44|3.5 0.6 0 5.63 48 48|M 15.92 10.47 L 13.62 13.00 L 15.23 13.23 L 14.31 15.53 L 17.30 12.54 L 15.69 12.31 Z M 14.31 12.31 L 12.93 11.85 L 12.47 12.77",
-                    "-1|2|0.44|0 0 0 0 0 0|M 82.20 78.70 L 79.20 82.00 L 81.30 82.30 L 80.10 85.30 L 84.00 81.40 L 81.90 81.10 Z M 80.10 81.10 L 78.30 80.50 L 77.70 81.70"
+                escena:{nombre:nombre, paleta:"23376B 3F4580 4773C6 66D9FA FFF08F", opacidades:[95,108,124,145,166], capas:[
+                    "0|-1|1|0 0 0 0 0 0|M -2 0 L 100 0 L 100 28 C 82 9 70 21 42 11 C 24 6 10 21 -2 18 Z|1",
+                    "1|-1|1|0 0 0 0 0 0|M -2 0 L 100 0 L 100 21 C 82 6 70 21 42 11 C 24 6 10 21 -2 13 Z|1",
+                    "2|-1|1|0 0 0 0 0 0|M -2 0 L 100 0 L 100 14 C 82 3 70 21 42 11 C 24 6 10 21 -2 8 Z|1",
+                    "-1|2|1.6|0 0 0 0 0 0|M 85 12 L 74 34 L 82 32 L 68 64 L 84 38 L 79 40 L 91 16 M 0 60 L 8 68 L 6 75 L 23 94",
+                    "-1|3|0.46|0 0 0 0 0 0|M 85 12 L 74 34 L 82 32 L 68 64 M 76 28 L 72 29 L 67 41 M 79 38 L 84 45 L 83 55 L 91 70 M 0 60 L 8 68 L 6 75 L 23 94",
+                    "4|-1|1|0 0 0 3.8 73 34 0.23 0.23|M 73 31 C 73.36 33.31 73.54 33.64 75.46 34 C 73.54 34.36 73.36 34.69 73 37 C 72.64 34.69 72.46 34.36 70.54 34 C 72.46 33.64 72.64 33.31 73 31 Z",
+                    "4|-1|1|0 0 0 4.43 8 68 0.23 0.23|M 8 65.6 C 8.29 67.45 8.43 67.71 9.97 68 C 8.43 68.29 8.29 68.55 8 70.4 C 7.71 68.55 7.57 68.29 6.03 68 C 7.57 67.71 7.71 67.45 8 65.6 Z",
+                    "4|-1|1|0 0 0 5.06 83 55 0.23 0.23|M 83 53 C 83.24 54.54 83.36 54.76 84.64 55 C 83.36 55.24 83.24 55.46 83 57 C 82.76 55.46 82.64 55.24 81.36 55 C 82.64 54.76 82.76 54.54 83 53 Z",
+                    "4|-1|1|0 0 0 5.69 60 13 0.23 0.23|M 60 11 C 60.24 12.54 60.36 12.76 61.64 13 C 60.36 13.24 60.24 13.46 60 15 C 59.76 13.46 59.64 13.24 58.36 13 C 59.64 12.76 59.76 12.54 60 11 Z"
                 ]}}
         case "Abismo":
             return {id:nombre, particula:"M 2 13 C 5 6 16 2 22 6 C 22 14 10 22 4 22 M 3 19 C 1 12 10 4 18 2 M 11 14 L 16 11", vx:[-10,6], vy:[-6,10], spin:0.026, sway:3.4,
@@ -4346,17 +4756,20 @@ GenerarDatosVisualesTema(nombre) {
                 ]}}
         case "Vino":
             return {id:nombre, particula:"M 12 1 C 12 5 17 2 20 4 M 4 9 C 4 4 12 4 12 9 C 12 13 4 13 4 9 Z M 13 9 C 13 4 22 5 22 9 C 22 13 13 13 13 9 Z M 8 17 C 8 12 17 12 17 17 C 17 24 8 24 8 17 Z", vx:[-13, 19], vy:[10, 30], spin:0.035, sway:3,
-                escena:{nombre:nombre, paleta:"3B1D2F 68334C 7B4E5A 916C7D AE907C", capas:[
-                    "-1|2|1|0 0 0 0 0 0|M 0 92 C 10 73 14 89 27 72",
-                    "1|3|0.32|0 0 0 0 0 0|M 6 85 C 9 73 16 78 14 73 C 14 81 10 85 6 85 Z",
-                    "2|3|0.32|2.09 0.6 0 7.43 48 48|M 13 83 C 16 71 23 76 21 71 C 21 79 17 83 13 83 Z",
-                    "1|3|0.32|0 0 0 0 0 0|M 20 81 C 23 69 30 74 28 69 C 28 77 24 81 20 81 Z",
-                    "-1|2|1|0 0 0 0 0 0|M 96 22 C 86 3 82 19 69 2",
-                    "1|3|0.32|0 0 0 0 0 0|M 90 15 C 87 3 80 8 82 3 C 82 11 86 15 90 15 Z",
-                    "2|3|0.32|2.09 0.6 0 7.43 48 48|M 83 13 C 80 1 73 6 75 1 C 75 9 79 13 83 13 Z",
-                    "1|3|0.32|0 0 0 0 0 0|M 76 11 C 73 -1 66 4 68 -1 C 68 7 72 11 76 11 Z",
-                    "-1|4|0.44|2.09 0.6 0 7.43 48 48|M 80.00 10.47 C 80.00 11.39 81.15 10.70 81.84 11.16 M 78.16 12.31 C 78.16 11.16 80.00 11.16 80.00 12.31 C 80.00 13.23 78.16 13.23 78.16 12.31 Z M 80.23 12.31 C 80.23 11.16 82.30 11.39 82.30 12.31 C 82.30 13.23 80.23 13.23 80.23 12.31 Z M 79.08 14.15 C 79.08 13.00 81.15 13.00 81.15 14.15 C 81.15 15.76 79.08 15.76 79.08 14.15 Z",
-                    "-1|2|0.44|0 0 0 0 0 0|M 16.00 78.70 C 16.00 79.90 17.50 79.00 18.40 79.60 M 13.60 81.10 C 13.60 79.60 16.00 79.60 16.00 81.10 C 16.00 82.30 13.60 82.30 13.60 81.10 Z M 16.30 81.10 C 16.30 79.60 19.00 79.90 19.00 81.10 C 19.00 82.30 16.30 82.30 16.30 81.10 Z M 14.80 83.50 C 14.80 82.00 17.50 82.00 17.50 83.50 C 17.50 85.60 14.80 85.60 14.80 83.50 Z"
+                escena:{nombre:nombre, paleta:"47122C 762042 9B4564 C57E78 E9B576", opacidades:[95,108,124,145,166], capas:[
+                    "0|-1|1|0 0 0 0 0 0|M -1 75 C 32 45 62 101 98 50 L 98 98 L -1 98 Z|1",
+                    "-1|1|1.7|0 0 0 0 0 0|M -9 98 C 13 80 63 72 72 67",
+                    "-1|2|1.7|0 0 0 0 0 0|M 6 98 C 23 80 63 72 72 67",
+                    "-1|1|1.7|0 0 0 0 0 0|M 21 98 C 33 80 63 72 72 67",
+                    "-1|2|1.7|0 0 0 0 0 0|M 36 98 C 43 80 63 72 72 67",
+                    "-1|1|1.7|0 0 0 0 0 0|M 51 98 C 53 80 63 72 72 67",
+                    "-1|2|1.7|0 0 0 0 0 0|M 66 98 C 63 80 63 72 72 67",
+                    "-1|1|1.7|0 0 0 0 0 0|M 81 98 C 73 80 63 72 72 67",
+                    "-1|3|0.64|0 0 0 0 0 0|M 60 -3 C 67 22 96 10 87 40 C 83 51 75 41 79 35 C 81 32 84 35 82 37 M 0 49 C 4 70 10 56 16 75",
+                    "2|-1|1|0 0 0 0 0 0|M 78 14 C 61 17 71 36 60 33 C 59 25 64 11 78 14 Z M 85 22 C 92 23 96 33 97 41 C 91 38 84 37 85 22 Z",
+                    "4|-1|1|0 0 0 3.8 73 16 0.23 0.23|M 73 14 C 73.24 15.54 73.36 15.76 74.64 16 C 73.36 16.24 73.24 16.46 73 18 C 72.76 16.46 72.64 16.24 71.36 16 C 72.64 15.76 72.76 15.54 73 14 Z",
+                    "4|-1|1|0 0 0 4.43 8 63 0.23 0.23|M 8 61 C 8.24 62.54 8.36 62.76 9.64 63 C 8.36 63.24 8.24 63.46 8 65 C 7.76 63.46 7.64 63.24 6.36 63 C 7.64 62.76 7.76 62.54 8 61 Z",
+                    "4|-1|1|0 0 0 5.06 86 42 0.23 0.23|M 86 40.4 C 86.19 41.63 86.29 41.81 87.31 42 C 86.29 42.19 86.19 42.37 86 43.6 C 85.81 42.37 85.71 42.19 84.69 42 C 85.71 41.81 85.81 41.63 86 40.4 Z"
                 ]}}
         case "⚡ V O I D ⚡":
             return {id:nombre, particula:"M 1 2 L 11 5 L 10 11 L 4 14 Z M 14 5 L 23 12 L 16 22 L 12 15 Z M 2 19 L 8 17 L 10 21", vx:[-11,5], vy:[-5,11], spin:0.026, sway:3.4,
@@ -4563,44 +4976,25 @@ GenerarDatosVisualesTema(nombre) {
                     "-1|2|0.44|0 0 0 0 0 0|M 84.00 78.70 L 87.00 80.20 L 87.00 83.50 L 84.00 85.30 L 81.00 83.50 L 81.00 80.20 Z M 81.00 80.20 L 84.00 82.00 L 87.00 80.20 M 84.00 82.00 L 84.00 85.30"
                 ]}}
         case "▣ Matrix":
-            return {id:nombre, particula:"M 3 3 L 12 3 L 12 13 L 3 13 Z M 19 1 L 19 13 M 15 13 L 22 13 M 3 21 L 22 21", vx:[-2, 8], vy:[16, 39], spin:0.005, sway:0.9,
-                escena:{nombre:nombre, paleta:"11221C 255239 3F6F4A 009400 8BB09B", capas:[
-                    "-1|1|0.72|0 0 0 0 0 0|M 0 27 L 3 27 L 8 22 L 13 22",
-                    "4|-1|1|0 0 0 0 0 0|M 13.47 22.00 C 13.47 22.47 13.26 22.86 13.00 22.86 C 12.74 22.86 12.53 22.47 12.53 22.00 C 12.53 21.53 12.74 21.14 13.00 21.14 C 13.26 21.14 13.47 21.53 13.47 22.00 Z",
-                    "-1|4|0.68|1.78 0.6 0 5.88 48 48|M 5 27 L 6.30 27",
-                    "-1|2|0.72|0 0 0 0 0 0|M 0 15 L 6 15 L 11 10 L 16 10",
-                    "4|-1|1|0 0 0 0 0 0|M 16.47 10.00 C 16.47 10.47 16.26 10.86 16.00 10.86 C 15.74 10.86 15.53 10.47 15.53 10.00 C 15.53 9.53 15.74 9.14 16.00 9.14 C 16.26 9.14 16.47 9.53 16.47 10.00 Z",
-                    "-1|3|0.72|0 0 0 0 0 0|M 0 94 L 9 94 L 14 87 L 19 87",
-                    "4|-1|1|0 0 0 0 0 0|M 19.47 87.00 C 19.47 87.47 19.26 87.86 19.00 87.86 C 18.74 87.86 18.53 87.47 18.53 87.00 C 18.53 86.53 18.74 86.14 19.00 86.14 C 19.26 86.14 19.47 86.53 19.47 87.00 Z",
-                    "-1|4|0.68|1.78 0.6 0 5.88 48 48|M 11 94 L 12.30 94",
-                    "-1|1|0.72|0 0 0 0 0 0|M 0 87 L 12 87 L 17 82 L 22 82",
-                    "4|-1|1|0 0 0 0 0 0|M 22.47 82.00 C 22.47 82.47 22.26 82.86 22.00 82.86 C 21.74 82.86 21.53 82.47 21.53 82.00 C 21.53 81.53 21.74 81.14 22.00 81.14 C 22.26 81.14 22.47 81.53 22.47 82.00 Z",
-                    "-1|2|0.72|0 0 0 0 0 0|M 0 100 L 15 100 L 20 93 L 25 93",
-                    "4|-1|1|0 0 0 0 0 0|M 25.47 93.00 C 25.47 93.47 25.26 93.86 25.00 93.86 C 24.74 93.86 24.53 93.47 24.53 93.00 C 24.53 92.53 24.74 92.14 25.00 92.14 C 25.26 92.14 25.47 92.53 25.47 93.00 Z",
-                    "-1|4|0.68|1.78 0.6 0 5.88 48 48|M 17 100 L 18.30 100",
-                    "0|-1|1|0 0 0 0 0 0|M 0.00 82.00 L 2.70 82.00 L 2.70 96.00 L 0.00 96.00 Z",
-                    "1|-1|1|0 0 0 0 0 0|M 3.20 83.00 L 5.90 83.00 L 5.90 96.00 L 3.20 96.00 Z",
-                    "2|-1|1|0 0 0 0 0 0|M 6.40 77.00 L 9.10 77.00 L 9.10 96.00 L 6.40 96.00 Z",
-                    "0|-1|1|0 0 0 0 0 0|M 9.60 90.00 L 12.30 90.00 L 12.30 96.00 L 9.60 96.00 Z",
-                    "-1|1|0.72|0 0 0 0 0 0|M 96 10 L 93 10 L 88 7 L 83 7",
-                    "4|-1|1|0 0 0 0 0 0|M 83.47 7.00 C 83.47 7.47 83.26 7.86 83.00 7.86 C 82.74 7.86 82.53 7.47 82.53 7.00 C 82.53 6.53 82.74 6.14 83.00 6.14 C 83.26 6.14 83.47 6.53 83.47 7.00 Z",
-                    "-1|4|0.68|1.78 0.6 0 5.88 48 48|M 91 10 L 89.70 10",
-                    "-1|2|0.72|0 0 0 0 0 0|M 96 17 L 90 17 L 85 10 L 80 10",
-                    "4|-1|1|0 0 0 0 0 0|M 80.47 10.00 C 80.47 10.47 80.26 10.86 80.00 10.86 C 79.74 10.86 79.53 10.47 79.53 10.00 C 79.53 9.53 79.74 9.14 80.00 9.14 C 80.26 9.14 80.47 9.53 80.47 10.00 Z",
-                    "-1|3|0.72|0 0 0 0 0 0|M 96 95 L 87 95 L 82 88 L 77 88",
-                    "4|-1|1|0 0 0 0 0 0|M 77.47 88.00 C 77.47 88.47 77.26 88.86 77.00 88.86 C 76.74 88.86 76.53 88.47 76.53 88.00 C 76.53 87.53 76.74 87.14 77.00 87.14 C 77.26 87.14 77.47 87.53 77.47 88.00 Z",
-                    "-1|4|0.68|1.78 0.6 0 5.88 48 48|M 85 95 L 83.70 95",
-                    "-1|1|0.72|0 0 0 0 0 0|M 96 95 L 84 95 L 79 88 L 74 88",
-                    "4|-1|1|0 0 0 0 0 0|M 74.47 88.00 C 74.47 88.47 74.26 88.86 74.00 88.86 C 73.74 88.86 73.53 88.47 73.53 88.00 C 73.53 87.53 73.74 87.14 74.00 87.14 C 74.26 87.14 74.47 87.53 74.47 88.00 Z",
-                    "-1|2|0.72|0 0 0 0 0 0|M 96 83 L 81 83 L 76 80 L 71 80",
-                    "4|-1|1|0 0 0 0 0 0|M 71.47 80.00 C 71.47 80.47 71.26 80.86 71.00 80.86 C 70.74 80.86 70.53 80.47 70.53 80.00 C 70.53 79.53 70.74 79.14 71.00 79.14 C 71.26 79.14 71.47 79.53 71.47 80.00 Z",
-                    "-1|4|0.68|1.78 0.6 0 5.88 48 48|M 79 83 L 77.70 83",
-                    "0|-1|1|0 0 0 0 0 0|M 96.00 85.00 L 93.30 85.00 L 93.30 96.00 L 96.00 96.00 Z",
-                    "1|-1|1|0 0 0 0 0 0|M 92.80 83.00 L 90.10 83.00 L 90.10 96.00 L 92.80 96.00 Z",
-                    "2|-1|1|0 0 0 0 0 0|M 89.60 84.00 L 86.90 84.00 L 86.90 96.00 L 89.60 96.00 Z",
-                    "0|-1|1|0 0 0 0 0 0|M 86.40 81.00 L 83.70 81.00 L 83.70 96.00 L 86.40 96.00 Z",
-                    "-1|4|0.44|1.78 0.6 0 5.88 48 48|M 77.93 10.93 L 80.00 10.93 L 80.00 13.23 L 77.93 13.23 Z M 81.61 10.47 L 81.61 13.23 M 80.69 13.23 L 82.30 13.23 M 77.93 15.07 L 82.30 15.07",
-                    "-1|2|0.44|0 0 0 0 0 0|M 13.30 79.30 L 16.00 79.30 L 16.00 82.30 L 13.30 82.30 Z M 18.10 78.70 L 18.10 82.30 M 16.90 82.30 L 19.00 82.30 M 13.30 84.70 L 19.00 84.70"
+            return {id:nombre, particula:"M 4 3 L 12 3 L 12 11 L 4 11 Z M 16 12 L 19 9 L 19 21 M 5 16 L 10 16 L 7 22", vx:[-2, 8], vy:[16, 39], spin:0.005, sway:0.9,
+                escena:{nombre:nombre, paleta:"0E5B36 067744 0FAD54 3ADA78 ADFEBF", flujo:"lluvia", opacidades:[65,72,67,86,109], capas:[
+                    "-1|0|0.4|0 0 0 0 0 0|M 2 -13.2 L 2.6 -14 L 2.6 -11.4 M 2 -10 L 3.15 -10 L 3.15 -7.36 L 2 -7.36 Z M 2 -6 L 3.15 -6 L 2.58 -3.24 L 2.58 -6.4 M 2 -1.2 L 2.6 -2 L 2.6 0.6 M 2 2 L 3.15 2 L 3.15 4.64 L 2 4.64 Z M 2 6 L 3.15 6 L 2.58 8.76 L 2.58 5.6 M 2 10.8 L 2.6 10 L 2.6 12.6 M 2 14 L 3.15 14 L 3.15 16.64 L 2 16.64 Z M 2 18 L 3.15 18 L 2.58 20.76 L 2.58 17.6 M 2 22.8 L 2.6 22 L 2.6 24.6 M 2 26 L 3.15 26 L 3.15 28.64 L 2 28.64 Z M 2 30 L 3.15 30 L 2.58 32.76 L 2.58 29.6 M 2 34.8 L 2.6 34 L 2.6 36.6 M 2 38 L 3.15 38 L 3.15 40.64 L 2 40.64 Z M 2 42 L 3.15 42 L 2.58 44.76 L 2.58 41.6 M 2 46.8 L 2.6 46 L 2.6 48.6 M 2 50 L 3.15 50 L 3.15 52.64 L 2 52.64 Z M 2 54 L 3.15 54 L 2.58 56.76 L 2.58 53.6 M 2 58.8 L 2.6 58 L 2.6 60.6 M 2 62 L 3.15 62 L 3.15 64.64 L 2 64.64 Z M 2 66 L 3.15 66 L 2.58 68.76 L 2.58 65.6 M 2 70.8 L 2.6 70 L 2.6 72.6 M 2 74 L 3.15 74 L 3.15 76.64 L 2 76.64 Z M 2 78 L 3.15 78 L 2.58 80.76 L 2.58 77.6 M 2 82.8 L 2.6 82 L 2.6 84.6 M 2 86 L 3.15 86 L 3.15 88.64 L 2 88.64 Z",
+                    "-1|1|0.4|0 0 0 0 0 0|M 7.7 3 L 8.85 3 L 8.85 5.64 L 7.7 5.64 Z M 7.7 7 L 8.85 7 L 8.28 9.76 L 8.28 6.6 M 7.7 11.8 L 8.3 11 L 8.3 13.6 M 7.7 15 L 8.85 15 L 8.85 17.64 L 7.7 17.64 Z M 7.7 19 L 8.85 19 L 8.28 21.76 L 8.28 18.6 M 7.7 23.8 L 8.3 23 L 8.3 25.6 M 7.7 27 L 8.85 27 L 8.85 29.64 L 7.7 29.64 Z M 7.7 31 L 8.85 31 L 8.28 33.76 L 8.28 30.6 M 7.7 35.8 L 8.3 35 L 8.3 37.6 M 7.7 39 L 8.85 39 L 8.85 41.64 L 7.7 41.64 Z M 7.7 43 L 8.85 43 L 8.28 45.76 L 8.28 42.6 M 7.7 47.8 L 8.3 47 L 8.3 49.6 M 7.7 51 L 8.85 51 L 8.85 53.64 L 7.7 53.64 Z M 7.7 55 L 8.85 55 L 8.28 57.76 L 8.28 54.6 M 7.7 59.8 L 8.3 59 L 8.3 61.6 M 7.7 63 L 8.85 63 L 8.85 65.64 L 7.7 65.64 Z M 7.7 67 L 8.85 67 L 8.28 69.76 L 8.28 66.6 M 7.7 71.8 L 8.3 71 L 8.3 73.6 M 7.7 75 L 8.85 75 L 8.85 77.64 L 7.7 77.64 Z M 7.7 79 L 8.85 79 L 8.28 81.76 L 8.28 78.6 M 7.7 83.8 L 8.3 83 L 8.3 85.6 M 7.7 87 L 8.85 87 L 8.85 89.64 L 7.7 89.64 Z M 7.7 91 L 8.85 91 L 8.28 93.76 L 8.28 90.6 M 7.7 95.8 L 8.3 95 L 8.3 97.6 M 7.7 99 L 8.85 99 L 8.85 101.64 L 7.7 101.64 Z M 7.7 103 L 8.85 103 L 8.28 105.76 L 8.28 102.6",
+                    "-1|2|0.4|0 0 0 0 0 0|M 13.4 -9 L 14.55 -9 L 13.97 -6.24 L 13.97 -9.4 M 13.4 -4.2 L 14 -5 L 14 -2.4 M 13.4 -1 L 14.55 -1 L 14.55 1.64 L 13.4 1.64 Z M 13.4 3 L 14.55 3 L 13.97 5.76 L 13.97 2.6 M 13.4 7.8 L 14 7 L 14 9.6 M 13.4 11 L 14.55 11 L 14.55 13.64 L 13.4 13.64 Z M 13.4 15 L 14.55 15 L 13.97 17.76 L 13.97 14.6 M 13.4 19.8 L 14 19 L 14 21.6 M 13.4 23 L 14.55 23 L 14.55 25.64 L 13.4 25.64 Z M 13.4 27 L 14.55 27 L 13.97 29.76 L 13.97 26.6 M 13.4 31.8 L 14 31 L 14 33.6 M 13.4 35 L 14.55 35 L 14.55 37.64 L 13.4 37.64 Z M 13.4 39 L 14.55 39 L 13.97 41.76 L 13.97 38.6 M 13.4 43.8 L 14 43 L 14 45.6 M 13.4 47 L 14.55 47 L 14.55 49.64 L 13.4 49.64 Z M 13.4 51 L 14.55 51 L 13.97 53.76 L 13.97 50.6 M 13.4 55.8 L 14 55 L 14 57.6 M 13.4 59 L 14.55 59 L 14.55 61.64 L 13.4 61.64 Z M 13.4 63 L 14.55 63 L 13.97 65.76 L 13.97 62.6 M 13.4 67.8 L 14 67 L 14 69.6 M 13.4 71 L 14.55 71 L 14.55 73.64 L 13.4 73.64 Z M 13.4 75 L 14.55 75 L 13.97 77.76 L 13.97 74.6 M 13.4 79.8 L 14 79 L 14 81.6 M 13.4 83 L 14.55 83 L 14.55 85.64 L 13.4 85.64 Z M 13.4 87 L 14.55 87 L 13.97 89.76 L 13.97 86.6 M 13.4 91.8 L 14 91 L 14 93.6",
+                    "-1|0|0.4|0 0 0 0 0 0|M 19.1 8.8 L 19.7 8 L 19.7 10.6 M 19.1 12 L 20.25 12 L 20.25 14.64 L 19.1 14.64 Z M 19.1 16 L 20.25 16 L 19.68 18.76 L 19.68 15.6 M 19.1 20.8 L 19.7 20 L 19.7 22.6 M 19.1 24 L 20.25 24 L 20.25 26.64 L 19.1 26.64 Z M 19.1 28 L 20.25 28 L 19.68 30.76 L 19.68 27.6 M 19.1 32.8 L 19.7 32 L 19.7 34.6 M 19.1 36 L 20.25 36 L 20.25 38.64 L 19.1 38.64 Z M 19.1 40 L 20.25 40 L 19.68 42.76 L 19.68 39.6 M 19.1 44.8 L 19.7 44 L 19.7 46.6 M 19.1 48 L 20.25 48 L 20.25 50.64 L 19.1 50.64 Z M 19.1 52 L 20.25 52 L 19.68 54.76 L 19.68 51.6 M 19.1 56.8 L 19.7 56 L 19.7 58.6 M 19.1 60 L 20.25 60 L 20.25 62.64 L 19.1 62.64 Z M 19.1 64 L 20.25 64 L 19.68 66.76 L 19.68 63.6 M 19.1 68.8 L 19.7 68 L 19.7 70.6 M 19.1 72 L 20.25 72 L 20.25 74.64 L 19.1 74.64 Z M 19.1 76 L 20.25 76 L 19.68 78.76 L 19.68 75.6 M 19.1 80.8 L 19.7 80 L 19.7 82.6 M 19.1 84 L 20.25 84 L 20.25 86.64 L 19.1 86.64 Z M 19.1 88 L 20.25 88 L 19.68 90.76 L 19.68 87.6 M 19.1 92.8 L 19.7 92 L 19.7 94.6 M 19.1 96 L 20.25 96 L 20.25 98.64 L 19.1 98.64 Z M 19.1 100 L 20.25 100 L 19.68 102.76 L 19.68 99.6 M 19.1 104.8 L 19.7 104 L 19.7 106.6 M 19.1 108 L 20.25 108 L 20.25 110.64 L 19.1 110.64 Z",
+                    "-1|1|0.4|0 0 0 0 0 0|M 24.8 -4 L 25.95 -4 L 25.95 -1.36 L 24.8 -1.36 Z M 24.8 0 L 25.95 0 L 25.38 2.76 L 25.38 -0.4 M 24.8 4.8 L 25.4 4 L 25.4 6.6 M 24.8 8 L 25.95 8 L 25.95 10.64 L 24.8 10.64 Z M 24.8 12 L 25.95 12 L 25.38 14.76 L 25.38 11.6 M 24.8 16.8 L 25.4 16 L 25.4 18.6 M 24.8 20 L 25.95 20 L 25.95 22.64 L 24.8 22.64 Z M 24.8 24 L 25.95 24 L 25.38 26.76 L 25.38 23.6 M 24.8 28.8 L 25.4 28 L 25.4 30.6 M 24.8 32 L 25.95 32 L 25.95 34.64 L 24.8 34.64 Z M 24.8 36 L 25.95 36 L 25.38 38.76 L 25.38 35.6 M 24.8 40.8 L 25.4 40 L 25.4 42.6 M 24.8 44 L 25.95 44 L 25.95 46.64 L 24.8 46.64 Z M 24.8 48 L 25.95 48 L 25.38 50.76 L 25.38 47.6 M 24.8 52.8 L 25.4 52 L 25.4 54.6 M 24.8 56 L 25.95 56 L 25.95 58.64 L 24.8 58.64 Z M 24.8 60 L 25.95 60 L 25.38 62.76 L 25.38 59.6 M 24.8 64.8 L 25.4 64 L 25.4 66.6 M 24.8 68 L 25.95 68 L 25.95 70.64 L 24.8 70.64 Z M 24.8 72 L 25.95 72 L 25.38 74.76 L 25.38 71.6 M 24.8 76.8 L 25.4 76 L 25.4 78.6 M 24.8 80 L 25.95 80 L 25.95 82.64 L 24.8 82.64 Z M 24.8 84 L 25.95 84 L 25.38 86.76 L 25.38 83.6 M 24.8 88.8 L 25.4 88 L 25.4 90.6 M 24.8 92 L 25.95 92 L 25.95 94.64 L 24.8 94.64 Z M 24.8 96 L 25.95 96 L 25.38 98.76 L 25.38 95.6",
+                    "-1|2|0.4|0 0 0 0 0 0|M 30.5 13 L 31.65 13 L 31.07 15.76 L 31.07 12.6 M 30.5 17.8 L 31.1 17 L 31.1 19.6 M 30.5 21 L 31.65 21 L 31.65 23.64 L 30.5 23.64 Z M 30.5 25 L 31.65 25 L 31.07 27.76 L 31.07 24.6 M 30.5 29.8 L 31.1 29 L 31.1 31.6 M 30.5 33 L 31.65 33 L 31.65 35.64 L 30.5 35.64 Z M 30.5 37 L 31.65 37 L 31.07 39.76 L 31.07 36.6 M 30.5 41.8 L 31.1 41 L 31.1 43.6 M 30.5 45 L 31.65 45 L 31.65 47.64 L 30.5 47.64 Z M 30.5 49 L 31.65 49 L 31.07 51.76 L 31.07 48.6 M 30.5 53.8 L 31.1 53 L 31.1 55.6 M 30.5 57 L 31.65 57 L 31.65 59.64 L 30.5 59.64 Z M 30.5 61 L 31.65 61 L 31.07 63.76 L 31.07 60.6 M 30.5 65.8 L 31.1 65 L 31.1 67.6 M 30.5 69 L 31.65 69 L 31.65 71.64 L 30.5 71.64 Z M 30.5 73 L 31.65 73 L 31.07 75.76 L 31.07 72.6 M 30.5 77.8 L 31.1 77 L 31.1 79.6 M 30.5 81 L 31.65 81 L 31.65 83.64 L 30.5 83.64 Z M 30.5 85 L 31.65 85 L 31.07 87.76 L 31.07 84.6 M 30.5 89.8 L 31.1 89 L 31.1 91.6 M 30.5 93 L 31.65 93 L 31.65 95.64 L 30.5 95.64 Z M 30.5 97 L 31.65 97 L 31.07 99.76 L 31.07 96.6 M 30.5 101.8 L 31.1 101 L 31.1 103.6 M 30.5 105 L 31.65 105 L 31.65 107.64 L 30.5 107.64 Z M 30.5 109 L 31.65 109 L 31.07 111.76 L 31.07 108.6 M 30.5 113.8 L 31.1 113 L 31.1 115.6",
+                    "-1|0|0.4|0 0 0 0 0 0|M 36.2 1.8 L 36.8 1 L 36.8 3.6 M 36.2 5 L 37.35 5 L 37.35 7.64 L 36.2 7.64 Z M 36.2 9 L 37.35 9 L 36.78 11.76 L 36.78 8.6 M 36.2 13.8 L 36.8 13 L 36.8 15.6 M 36.2 17 L 37.35 17 L 37.35 19.64 L 36.2 19.64 Z M 36.2 21 L 37.35 21 L 36.78 23.76 L 36.78 20.6 M 36.2 25.8 L 36.8 25 L 36.8 27.6 M 36.2 29 L 37.35 29 L 37.35 31.64 L 36.2 31.64 Z M 36.2 33 L 37.35 33 L 36.78 35.76 L 36.78 32.6 M 36.2 37.8 L 36.8 37 L 36.8 39.6 M 36.2 41 L 37.35 41 L 37.35 43.64 L 36.2 43.64 Z M 36.2 45 L 37.35 45 L 36.78 47.76 L 36.78 44.6 M 36.2 49.8 L 36.8 49 L 36.8 51.6 M 36.2 53 L 37.35 53 L 37.35 55.64 L 36.2 55.64 Z M 36.2 57 L 37.35 57 L 36.78 59.76 L 36.78 56.6 M 36.2 61.8 L 36.8 61 L 36.8 63.6 M 36.2 65 L 37.35 65 L 37.35 67.64 L 36.2 67.64 Z M 36.2 69 L 37.35 69 L 36.78 71.76 L 36.78 68.6 M 36.2 73.8 L 36.8 73 L 36.8 75.6 M 36.2 77 L 37.35 77 L 37.35 79.64 L 36.2 79.64 Z M 36.2 81 L 37.35 81 L 36.78 83.76 L 36.78 80.6 M 36.2 85.8 L 36.8 85 L 36.8 87.6 M 36.2 89 L 37.35 89 L 37.35 91.64 L 36.2 91.64 Z M 36.2 93 L 37.35 93 L 36.78 95.76 L 36.78 92.6 M 36.2 97.8 L 36.8 97 L 36.8 99.6 M 36.2 101 L 37.35 101 L 37.35 103.64 L 36.2 103.64 Z",
+                    "-1|1|0.4|0 0 0 0 0 0|M 41.9 -11 L 43.05 -11 L 43.05 -8.36 L 41.9 -8.36 Z M 41.9 -7 L 43.05 -7 L 42.48 -4.24 L 42.48 -7.4 M 41.9 -2.2 L 42.5 -3 L 42.5 -0.4 M 41.9 1 L 43.05 1 L 43.05 3.64 L 41.9 3.64 Z M 41.9 5 L 43.05 5 L 42.48 7.76 L 42.48 4.6 M 41.9 9.8 L 42.5 9 L 42.5 11.6 M 41.9 13 L 43.05 13 L 43.05 15.64 L 41.9 15.64 Z M 41.9 17 L 43.05 17 L 42.48 19.76 L 42.48 16.6 M 41.9 21.8 L 42.5 21 L 42.5 23.6 M 41.9 25 L 43.05 25 L 43.05 27.64 L 41.9 27.64 Z M 41.9 29 L 43.05 29 L 42.48 31.76 L 42.48 28.6 M 41.9 33.8 L 42.5 33 L 42.5 35.6 M 41.9 37 L 43.05 37 L 43.05 39.64 L 41.9 39.64 Z M 41.9 41 L 43.05 41 L 42.48 43.76 L 42.48 40.6 M 41.9 45.8 L 42.5 45 L 42.5 47.6 M 41.9 49 L 43.05 49 L 43.05 51.64 L 41.9 51.64 Z M 41.9 53 L 43.05 53 L 42.48 55.76 L 42.48 52.6 M 41.9 57.8 L 42.5 57 L 42.5 59.6 M 41.9 61 L 43.05 61 L 43.05 63.64 L 41.9 63.64 Z M 41.9 65 L 43.05 65 L 42.48 67.76 L 42.48 64.6 M 41.9 69.8 L 42.5 69 L 42.5 71.6 M 41.9 73 L 43.05 73 L 43.05 75.64 L 41.9 75.64 Z M 41.9 77 L 43.05 77 L 42.48 79.76 L 42.48 76.6 M 41.9 81.8 L 42.5 81 L 42.5 83.6 M 41.9 85 L 43.05 85 L 43.05 87.64 L 41.9 87.64 Z M 41.9 89 L 43.05 89 L 42.48 91.76 L 42.48 88.6",
+                    "-1|2|0.4|0 0 0 0 0 0|M 47.6 6 L 48.75 6 L 48.18 8.76 L 48.18 5.6 M 47.6 10.8 L 48.2 10 L 48.2 12.6 M 47.6 14 L 48.75 14 L 48.75 16.64 L 47.6 16.64 Z M 47.6 18 L 48.75 18 L 48.18 20.76 L 48.18 17.6 M 47.6 22.8 L 48.2 22 L 48.2 24.6 M 47.6 26 L 48.75 26 L 48.75 28.64 L 47.6 28.64 Z M 47.6 30 L 48.75 30 L 48.18 32.76 L 48.18 29.6 M 47.6 34.8 L 48.2 34 L 48.2 36.6 M 47.6 38 L 48.75 38 L 48.75 40.64 L 47.6 40.64 Z M 47.6 42 L 48.75 42 L 48.18 44.76 L 48.18 41.6 M 47.6 46.8 L 48.2 46 L 48.2 48.6 M 47.6 50 L 48.75 50 L 48.75 52.64 L 47.6 52.64 Z M 47.6 54 L 48.75 54 L 48.18 56.76 L 48.18 53.6 M 47.6 58.8 L 48.2 58 L 48.2 60.6 M 47.6 62 L 48.75 62 L 48.75 64.64 L 47.6 64.64 Z M 47.6 66 L 48.75 66 L 48.18 68.76 L 48.18 65.6 M 47.6 70.8 L 48.2 70 L 48.2 72.6 M 47.6 74 L 48.75 74 L 48.75 76.64 L 47.6 76.64 Z M 47.6 78 L 48.75 78 L 48.18 80.76 L 48.18 77.6 M 47.6 82.8 L 48.2 82 L 48.2 84.6 M 47.6 86 L 48.75 86 L 48.75 88.64 L 47.6 88.64 Z M 47.6 90 L 48.75 90 L 48.18 92.76 L 48.18 89.6 M 47.6 94.8 L 48.2 94 L 48.2 96.6 M 47.6 98 L 48.75 98 L 48.75 100.64 L 47.6 100.64 Z M 47.6 102 L 48.75 102 L 48.18 104.76 L 48.18 101.6 M 47.6 106.8 L 48.2 106 L 48.2 108.6",
+                    "-1|0|0.4|0 0 0 0 0 0|M 53.3 -5.2 L 53.9 -6 L 53.9 -3.4 M 53.3 -2 L 54.45 -2 L 54.45 0.64 L 53.3 0.64 Z M 53.3 2 L 54.45 2 L 53.88 4.76 L 53.88 1.6 M 53.3 6.8 L 53.9 6 L 53.9 8.6 M 53.3 10 L 54.45 10 L 54.45 12.64 L 53.3 12.64 Z M 53.3 14 L 54.45 14 L 53.88 16.76 L 53.88 13.6 M 53.3 18.8 L 53.9 18 L 53.9 20.6 M 53.3 22 L 54.45 22 L 54.45 24.64 L 53.3 24.64 Z M 53.3 26 L 54.45 26 L 53.88 28.76 L 53.88 25.6 M 53.3 30.8 L 53.9 30 L 53.9 32.6 M 53.3 34 L 54.45 34 L 54.45 36.64 L 53.3 36.64 Z M 53.3 38 L 54.45 38 L 53.88 40.76 L 53.88 37.6 M 53.3 42.8 L 53.9 42 L 53.9 44.6 M 53.3 46 L 54.45 46 L 54.45 48.64 L 53.3 48.64 Z M 53.3 50 L 54.45 50 L 53.88 52.76 L 53.88 49.6 M 53.3 54.8 L 53.9 54 L 53.9 56.6 M 53.3 58 L 54.45 58 L 54.45 60.64 L 53.3 60.64 Z M 53.3 62 L 54.45 62 L 53.88 64.76 L 53.88 61.6 M 53.3 66.8 L 53.9 66 L 53.9 68.6 M 53.3 70 L 54.45 70 L 54.45 72.64 L 53.3 72.64 Z M 53.3 74 L 54.45 74 L 53.88 76.76 L 53.88 73.6 M 53.3 78.8 L 53.9 78 L 53.9 80.6 M 53.3 82 L 54.45 82 L 54.45 84.64 L 53.3 84.64 Z M 53.3 86 L 54.45 86 L 53.88 88.76 L 53.88 85.6 M 53.3 90.8 L 53.9 90 L 53.9 92.6 M 53.3 94 L 54.45 94 L 54.45 96.64 L 53.3 96.64 Z",
+                    "-1|1|0.4|0 0 0 0 0 0|M 59 11 L 60.15 11 L 60.15 13.64 L 59 13.64 Z M 59 15 L 60.15 15 L 59.58 17.76 L 59.58 14.6 M 59 19.8 L 59.6 19 L 59.6 21.6 M 59 23 L 60.15 23 L 60.15 25.64 L 59 25.64 Z M 59 27 L 60.15 27 L 59.58 29.76 L 59.58 26.6 M 59 31.8 L 59.6 31 L 59.6 33.6 M 59 35 L 60.15 35 L 60.15 37.64 L 59 37.64 Z M 59 39 L 60.15 39 L 59.58 41.76 L 59.58 38.6 M 59 43.8 L 59.6 43 L 59.6 45.6 M 59 47 L 60.15 47 L 60.15 49.64 L 59 49.64 Z M 59 51 L 60.15 51 L 59.58 53.76 L 59.58 50.6 M 59 55.8 L 59.6 55 L 59.6 57.6 M 59 59 L 60.15 59 L 60.15 61.64 L 59 61.64 Z M 59 63 L 60.15 63 L 59.58 65.76 L 59.58 62.6 M 59 67.8 L 59.6 67 L 59.6 69.6 M 59 71 L 60.15 71 L 60.15 73.64 L 59 73.64 Z M 59 75 L 60.15 75 L 59.58 77.76 L 59.58 74.6 M 59 79.8 L 59.6 79 L 59.6 81.6 M 59 83 L 60.15 83 L 60.15 85.64 L 59 85.64 Z M 59 87 L 60.15 87 L 59.58 89.76 L 59.58 86.6 M 59 91.8 L 59.6 91 L 59.6 93.6 M 59 95 L 60.15 95 L 60.15 97.64 L 59 97.64 Z M 59 99 L 60.15 99 L 59.58 101.76 L 59.58 98.6 M 59 103.8 L 59.6 103 L 59.6 105.6 M 59 107 L 60.15 107 L 60.15 109.64 L 59 109.64 Z M 59 111 L 60.15 111 L 59.58 113.76 L 59.58 110.6",
+                    "-1|2|0.4|0 0 0 0 0 0|M 64.7 -1 L 65.85 -1 L 65.28 1.76 L 65.28 -1.4 M 64.7 3.8 L 65.3 3 L 65.3 5.6 M 64.7 7 L 65.85 7 L 65.85 9.64 L 64.7 9.64 Z M 64.7 11 L 65.85 11 L 65.28 13.76 L 65.28 10.6 M 64.7 15.8 L 65.3 15 L 65.3 17.6 M 64.7 19 L 65.85 19 L 65.85 21.64 L 64.7 21.64 Z M 64.7 23 L 65.85 23 L 65.28 25.76 L 65.28 22.6 M 64.7 27.8 L 65.3 27 L 65.3 29.6 M 64.7 31 L 65.85 31 L 65.85 33.64 L 64.7 33.64 Z M 64.7 35 L 65.85 35 L 65.28 37.76 L 65.28 34.6 M 64.7 39.8 L 65.3 39 L 65.3 41.6 M 64.7 43 L 65.85 43 L 65.85 45.64 L 64.7 45.64 Z M 64.7 47 L 65.85 47 L 65.28 49.76 L 65.28 46.6 M 64.7 51.8 L 65.3 51 L 65.3 53.6 M 64.7 55 L 65.85 55 L 65.85 57.64 L 64.7 57.64 Z M 64.7 59 L 65.85 59 L 65.28 61.76 L 65.28 58.6 M 64.7 63.8 L 65.3 63 L 65.3 65.6 M 64.7 67 L 65.85 67 L 65.85 69.64 L 64.7 69.64 Z M 64.7 71 L 65.85 71 L 65.28 73.76 L 65.28 70.6 M 64.7 75.8 L 65.3 75 L 65.3 77.6 M 64.7 79 L 65.85 79 L 65.85 81.64 L 64.7 81.64 Z M 64.7 83 L 65.85 83 L 65.28 85.76 L 65.28 82.6 M 64.7 87.8 L 65.3 87 L 65.3 89.6 M 64.7 91 L 65.85 91 L 65.85 93.64 L 64.7 93.64 Z M 64.7 95 L 65.85 95 L 65.28 97.76 L 65.28 94.6 M 64.7 99.8 L 65.3 99 L 65.3 101.6",
+                    "-1|0|0.4|0 0 0 0 0 0|M 70.4 -12.2 L 71 -13 L 71 -10.4 M 70.4 -9 L 71.55 -9 L 71.55 -6.36 L 70.4 -6.36 Z M 70.4 -5 L 71.55 -5 L 70.98 -2.24 L 70.98 -5.4 M 70.4 -0.2 L 71 -1 L 71 1.6 M 70.4 3 L 71.55 3 L 71.55 5.64 L 70.4 5.64 Z M 70.4 7 L 71.55 7 L 70.98 9.76 L 70.98 6.6 M 70.4 11.8 L 71 11 L 71 13.6 M 70.4 15 L 71.55 15 L 71.55 17.64 L 70.4 17.64 Z M 70.4 19 L 71.55 19 L 70.98 21.76 L 70.98 18.6 M 70.4 23.8 L 71 23 L 71 25.6 M 70.4 27 L 71.55 27 L 71.55 29.64 L 70.4 29.64 Z M 70.4 31 L 71.55 31 L 70.98 33.76 L 70.98 30.6 M 70.4 35.8 L 71 35 L 71 37.6 M 70.4 39 L 71.55 39 L 71.55 41.64 L 70.4 41.64 Z M 70.4 43 L 71.55 43 L 70.98 45.76 L 70.98 42.6 M 70.4 47.8 L 71 47 L 71 49.6 M 70.4 51 L 71.55 51 L 71.55 53.64 L 70.4 53.64 Z M 70.4 55 L 71.55 55 L 70.98 57.76 L 70.98 54.6 M 70.4 59.8 L 71 59 L 71 61.6 M 70.4 63 L 71.55 63 L 71.55 65.64 L 70.4 65.64 Z M 70.4 67 L 71.55 67 L 70.98 69.76 L 70.98 66.6 M 70.4 71.8 L 71 71 L 71 73.6 M 70.4 75 L 71.55 75 L 71.55 77.64 L 70.4 77.64 Z M 70.4 79 L 71.55 79 L 70.98 81.76 L 70.98 78.6 M 70.4 83.8 L 71 83 L 71 85.6 M 70.4 87 L 71.55 87 L 71.55 89.64 L 70.4 89.64 Z",
+                    "-1|1|0.4|0 0 0 0 0 0|M 76.1 4 L 77.25 4 L 77.25 6.64 L 76.1 6.64 Z M 76.1 8 L 77.25 8 L 76.68 10.76 L 76.68 7.6 M 76.1 12.8 L 76.7 12 L 76.7 14.6 M 76.1 16 L 77.25 16 L 77.25 18.64 L 76.1 18.64 Z M 76.1 20 L 77.25 20 L 76.68 22.76 L 76.68 19.6 M 76.1 24.8 L 76.7 24 L 76.7 26.6 M 76.1 28 L 77.25 28 L 77.25 30.64 L 76.1 30.64 Z M 76.1 32 L 77.25 32 L 76.68 34.76 L 76.68 31.6 M 76.1 36.8 L 76.7 36 L 76.7 38.6 M 76.1 40 L 77.25 40 L 77.25 42.64 L 76.1 42.64 Z M 76.1 44 L 77.25 44 L 76.68 46.76 L 76.68 43.6 M 76.1 48.8 L 76.7 48 L 76.7 50.6 M 76.1 52 L 77.25 52 L 77.25 54.64 L 76.1 54.64 Z M 76.1 56 L 77.25 56 L 76.68 58.76 L 76.68 55.6 M 76.1 60.8 L 76.7 60 L 76.7 62.6 M 76.1 64 L 77.25 64 L 77.25 66.64 L 76.1 66.64 Z M 76.1 68 L 77.25 68 L 76.68 70.76 L 76.68 67.6 M 76.1 72.8 L 76.7 72 L 76.7 74.6 M 76.1 76 L 77.25 76 L 77.25 78.64 L 76.1 78.64 Z M 76.1 80 L 77.25 80 L 76.68 82.76 L 76.68 79.6 M 76.1 84.8 L 76.7 84 L 76.7 86.6 M 76.1 88 L 77.25 88 L 77.25 90.64 L 76.1 90.64 Z M 76.1 92 L 77.25 92 L 76.68 94.76 L 76.68 91.6 M 76.1 96.8 L 76.7 96 L 76.7 98.6 M 76.1 100 L 77.25 100 L 77.25 102.64 L 76.1 102.64 Z M 76.1 104 L 77.25 104 L 76.68 106.76 L 76.68 103.6",
+                    "-1|2|0.4|0 0 0 0 0 0|M 81.8 -8 L 82.95 -8 L 82.38 -5.24 L 82.38 -8.4 M 81.8 -3.2 L 82.4 -4 L 82.4 -1.4 M 81.8 0 L 82.95 0 L 82.95 2.64 L 81.8 2.64 Z M 81.8 4 L 82.95 4 L 82.38 6.76 L 82.38 3.6 M 81.8 8.8 L 82.4 8 L 82.4 10.6 M 81.8 12 L 82.95 12 L 82.95 14.64 L 81.8 14.64 Z M 81.8 16 L 82.95 16 L 82.38 18.76 L 82.38 15.6 M 81.8 20.8 L 82.4 20 L 82.4 22.6 M 81.8 24 L 82.95 24 L 82.95 26.64 L 81.8 26.64 Z M 81.8 28 L 82.95 28 L 82.38 30.76 L 82.38 27.6 M 81.8 32.8 L 82.4 32 L 82.4 34.6 M 81.8 36 L 82.95 36 L 82.95 38.64 L 81.8 38.64 Z M 81.8 40 L 82.95 40 L 82.38 42.76 L 82.38 39.6 M 81.8 44.8 L 82.4 44 L 82.4 46.6 M 81.8 48 L 82.95 48 L 82.95 50.64 L 81.8 50.64 Z M 81.8 52 L 82.95 52 L 82.38 54.76 L 82.38 51.6 M 81.8 56.8 L 82.4 56 L 82.4 58.6 M 81.8 60 L 82.95 60 L 82.95 62.64 L 81.8 62.64 Z M 81.8 64 L 82.95 64 L 82.38 66.76 L 82.38 63.6 M 81.8 68.8 L 82.4 68 L 82.4 70.6 M 81.8 72 L 82.95 72 L 82.95 74.64 L 81.8 74.64 Z M 81.8 76 L 82.95 76 L 82.38 78.76 L 82.38 75.6 M 81.8 80.8 L 82.4 80 L 82.4 82.6 M 81.8 84 L 82.95 84 L 82.95 86.64 L 81.8 86.64 Z M 81.8 88 L 82.95 88 L 82.38 90.76 L 82.38 87.6 M 81.8 92.8 L 82.4 92 L 82.4 94.6",
+                    "-1|0|0.4|0 0 0 0 0 0|M 87.5 9.8 L 88.1 9 L 88.1 11.6 M 87.5 13 L 88.65 13 L 88.65 15.64 L 87.5 15.64 Z M 87.5 17 L 88.65 17 L 88.08 19.76 L 88.08 16.6 M 87.5 21.8 L 88.1 21 L 88.1 23.6 M 87.5 25 L 88.65 25 L 88.65 27.64 L 87.5 27.64 Z M 87.5 29 L 88.65 29 L 88.08 31.76 L 88.08 28.6 M 87.5 33.8 L 88.1 33 L 88.1 35.6 M 87.5 37 L 88.65 37 L 88.65 39.64 L 87.5 39.64 Z M 87.5 41 L 88.65 41 L 88.08 43.76 L 88.08 40.6 M 87.5 45.8 L 88.1 45 L 88.1 47.6 M 87.5 49 L 88.65 49 L 88.65 51.64 L 87.5 51.64 Z M 87.5 53 L 88.65 53 L 88.08 55.76 L 88.08 52.6 M 87.5 57.8 L 88.1 57 L 88.1 59.6 M 87.5 61 L 88.65 61 L 88.65 63.64 L 87.5 63.64 Z M 87.5 65 L 88.65 65 L 88.08 67.76 L 88.08 64.6 M 87.5 69.8 L 88.1 69 L 88.1 71.6 M 87.5 73 L 88.65 73 L 88.65 75.64 L 87.5 75.64 Z M 87.5 77 L 88.65 77 L 88.08 79.76 L 88.08 76.6 M 87.5 81.8 L 88.1 81 L 88.1 83.6 M 87.5 85 L 88.65 85 L 88.65 87.64 L 87.5 87.64 Z M 87.5 89 L 88.65 89 L 88.08 91.76 L 88.08 88.6 M 87.5 93.8 L 88.1 93 L 88.1 95.6 M 87.5 97 L 88.65 97 L 88.65 99.64 L 87.5 99.64 Z M 87.5 101 L 88.65 101 L 88.08 103.76 L 88.08 100.6 M 87.5 105.8 L 88.1 105 L 88.1 107.6 M 87.5 109 L 88.65 109 L 88.65 111.64 L 87.5 111.64 Z",
+                    "-1|1|0.4|0 0 0 0 0 0|M 93.2 -3 L 94.35 -3 L 94.35 -0.36 L 93.2 -0.36 Z M 93.2 1 L 94.35 1 L 93.78 3.76 L 93.78 0.6 M 93.2 5.8 L 93.8 5 L 93.8 7.6 M 93.2 9 L 94.35 9 L 94.35 11.64 L 93.2 11.64 Z M 93.2 13 L 94.35 13 L 93.78 15.76 L 93.78 12.6 M 93.2 17.8 L 93.8 17 L 93.8 19.6 M 93.2 21 L 94.35 21 L 94.35 23.64 L 93.2 23.64 Z M 93.2 25 L 94.35 25 L 93.78 27.76 L 93.78 24.6 M 93.2 29.8 L 93.8 29 L 93.8 31.6 M 93.2 33 L 94.35 33 L 94.35 35.64 L 93.2 35.64 Z M 93.2 37 L 94.35 37 L 93.78 39.76 L 93.78 36.6 M 93.2 41.8 L 93.8 41 L 93.8 43.6 M 93.2 45 L 94.35 45 L 94.35 47.64 L 93.2 47.64 Z M 93.2 49 L 94.35 49 L 93.78 51.76 L 93.78 48.6 M 93.2 53.8 L 93.8 53 L 93.8 55.6 M 93.2 57 L 94.35 57 L 94.35 59.64 L 93.2 59.64 Z M 93.2 61 L 94.35 61 L 93.78 63.76 L 93.78 60.6 M 93.2 65.8 L 93.8 65 L 93.8 67.6 M 93.2 69 L 94.35 69 L 94.35 71.64 L 93.2 71.64 Z M 93.2 73 L 94.35 73 L 93.78 75.76 L 93.78 72.6 M 93.2 77.8 L 93.8 77 L 93.8 79.6 M 93.2 81 L 94.35 81 L 94.35 83.64 L 93.2 83.64 Z M 93.2 85 L 94.35 85 L 93.78 87.76 L 93.78 84.6 M 93.2 89.8 L 93.8 89 L 93.8 91.6 M 93.2 93 L 94.35 93 L 94.35 95.64 L 93.2 95.64 Z M 93.2 97 L 94.35 97 L 93.78 99.76 L 93.78 96.6"
                 ]}}
         case "⌖ Valorant":
             return {id:nombre, particula:"M 2 5 L 12 15 L 22 5 M 5 13 L 12 20 L 19 13 M 10 4 L 14 4", vx:[-16, 9], vy:[-21, 1], spin:0.013, sway:2,
@@ -4755,83 +5149,79 @@ GenerarDatosVisualesTema(nombre) {
                 ]}}
         case "☀ Retrowave":
             return {id:nombre, particula:"M 2 11 C 3 0 21 0 22 11 Z M 3 14 L 21 14 M 6 18 L 18 18 M 9 21 L 15 21", vx:[-6, 4], vy:[20, 43], spin:0.005, sway:0.9,
-                escena:{nombre:nombre, paleta:"3A214D 713E70 91536F 9F5344 B5936E", capas:[
-                    "-1|1|0.72|0 0 0 0 0 0|M 0 11 L 3 11 L 8 8 L 13 8",
-                    "4|-1|1|0 0 0 0 0 0|M 13.47 8.00 C 13.47 8.47 13.26 8.86 13.00 8.86 C 12.74 8.86 12.53 8.47 12.53 8.00 C 12.53 7.53 12.74 7.14 13.00 7.14 C 13.26 7.14 13.47 7.53 13.47 8.00 Z",
-                    "-1|4|0.68|2.56 0.6 0 7.63 48 48|M 5 11 L 6.30 11",
-                    "-1|2|0.72|0 0 0 0 0 0|M 0 10 L 6 10 L 11 7 L 16 7",
-                    "4|-1|1|0 0 0 0 0 0|M 16.47 7.00 C 16.47 7.47 16.26 7.86 16.00 7.86 C 15.74 7.86 15.53 7.47 15.53 7.00 C 15.53 6.53 15.74 6.14 16.00 6.14 C 16.26 6.14 16.47 6.53 16.47 7.00 Z",
-                    "-1|3|0.72|0 0 0 0 0 0|M 0 86 L 9 86 L 14 79 L 19 79",
-                    "4|-1|1|0 0 0 0 0 0|M 19.47 79.00 C 19.47 79.47 19.26 79.86 19.00 79.86 C 18.74 79.86 18.53 79.47 18.53 79.00 C 18.53 78.53 18.74 78.14 19.00 78.14 C 19.26 78.14 19.47 78.53 19.47 79.00 Z",
-                    "-1|4|0.68|2.56 0.6 0 7.63 48 48|M 11 86 L 12.30 86",
-                    "-1|1|0.72|0 0 0 0 0 0|M 0 82 L 12 82 L 17 79 L 22 79",
-                    "4|-1|1|0 0 0 0 0 0|M 22.47 79.00 C 22.47 79.47 22.26 79.86 22.00 79.86 C 21.74 79.86 21.53 79.47 21.53 79.00 C 21.53 78.53 21.74 78.14 22.00 78.14 C 22.26 78.14 22.47 78.53 22.47 79.00 Z",
-                    "-1|2|0.72|0 0 0 0 0 0|M 0 86 L 15 86 L 20 81 L 25 81",
-                    "4|-1|1|0 0 0 0 0 0|M 25.47 81.00 C 25.47 81.47 25.26 81.86 25.00 81.86 C 24.74 81.86 24.53 81.47 24.53 81.00 C 24.53 80.53 24.74 80.14 25.00 80.14 C 25.26 80.14 25.47 80.53 25.47 81.00 Z",
-                    "-1|4|0.68|2.56 0.6 0 7.63 48 48|M 17 86 L 18.30 86",
-                    "0|-1|1|0 0 0 0 0 0|M 0.00 90.00 L 2.70 90.00 L 2.70 96.00 L 0.00 96.00 Z",
-                    "1|-1|1|0 0 0 0 0 0|M 3.20 90.00 L 5.90 90.00 L 5.90 96.00 L 3.20 96.00 Z",
-                    "2|-1|1|0 0 0 0 0 0|M 6.40 80.00 L 9.10 80.00 L 9.10 96.00 L 6.40 96.00 Z",
-                    "0|-1|1|0 0 0 0 0 0|M 9.60 81.00 L 12.30 81.00 L 12.30 96.00 L 9.60 96.00 Z",
-                    "-1|1|0.72|0 0 0 0 0 0|M 96 15 L 93 15 L 88 10 L 83 10",
-                    "4|-1|1|0 0 0 0 0 0|M 83.47 10.00 C 83.47 10.47 83.26 10.86 83.00 10.86 C 82.74 10.86 82.53 10.47 82.53 10.00 C 82.53 9.53 82.74 9.14 83.00 9.14 C 83.26 9.14 83.47 9.53 83.47 10.00 Z",
-                    "-1|4|0.68|2.56 0.6 0 7.63 48 48|M 91 15 L 89.70 15",
-                    "-1|2|0.72|0 0 0 0 0 0|M 96 14 L 90 14 L 85 7 L 80 7",
-                    "4|-1|1|0 0 0 0 0 0|M 80.47 7.00 C 80.47 7.47 80.26 7.86 80.00 7.86 C 79.74 7.86 79.53 7.47 79.53 7.00 C 79.53 6.53 79.74 6.14 80.00 6.14 C 80.26 6.14 80.47 6.53 80.47 7.00 Z",
-                    "-1|3|0.72|0 0 0 0 0 0|M 96 92 L 87 92 L 82 89 L 77 89",
-                    "4|-1|1|0 0 0 0 0 0|M 77.47 89.00 C 77.47 89.47 77.26 89.86 77.00 89.86 C 76.74 89.86 76.53 89.47 76.53 89.00 C 76.53 88.53 76.74 88.14 77.00 88.14 C 77.26 88.14 77.47 88.53 77.47 89.00 Z",
-                    "-1|4|0.68|2.56 0.6 0 7.63 48 48|M 85 92 L 83.70 92",
-                    "-1|1|0.72|0 0 0 0 0 0|M 96 97 L 84 97 L 79 90 L 74 90",
-                    "4|-1|1|0 0 0 0 0 0|M 74.47 90.00 C 74.47 90.47 74.26 90.86 74.00 90.86 C 73.74 90.86 73.53 90.47 73.53 90.00 C 73.53 89.53 73.74 89.14 74.00 89.14 C 74.26 89.14 74.47 89.53 74.47 90.00 Z",
-                    "-1|2|0.72|0 0 0 0 0 0|M 96 81 L 81 81 L 76 76 L 71 76",
-                    "4|-1|1|0 0 0 0 0 0|M 71.47 76.00 C 71.47 76.47 71.26 76.86 71.00 76.86 C 70.74 76.86 70.53 76.47 70.53 76.00 C 70.53 75.53 70.74 75.14 71.00 75.14 C 71.26 75.14 71.47 75.53 71.47 76.00 Z",
-                    "-1|4|0.68|2.56 0.6 0 7.63 48 48|M 79 81 L 77.70 81",
-                    "0|-1|1|0 0 0 0 0 0|M 96.00 85.00 L 93.30 85.00 L 93.30 96.00 L 96.00 96.00 Z",
-                    "1|-1|1|0 0 0 0 0 0|M 92.80 88.00 L 90.10 88.00 L 90.10 96.00 L 92.80 96.00 Z",
-                    "2|-1|1|0 0 0 0 0 0|M 89.60 76.00 L 86.90 76.00 L 86.90 96.00 L 89.60 96.00 Z",
-                    "0|-1|1|0 0 0 0 0 0|M 86.40 87.00 L 83.70 87.00 L 83.70 96.00 L 86.40 96.00 Z",
-                    "-1|4|0.44|2.56 0.6 0 7.63 48 48|M 82.70 12.77 C 82.93 10.24 87.07 10.24 87.30 12.77 Z M 82.93 13.46 L 87.07 13.46 M 83.62 14.38 L 86.38 14.38 M 84.31 15.07 L 85.69 15.07",
-                    "-1|2|0.44|0 0 0 0 0 0|M 8.00 81.70 C 8.30 78.40 13.70 78.40 14.00 81.70 Z M 8.30 82.60 L 13.70 82.60 M 9.20 83.80 L 12.80 83.80 M 10.10 84.70 L 11.90 84.70"
+                escena:{nombre:nombre, paleta:"66368F F582B8 FF467F FFA051 FFDD88 1A1045 3B1A68 9940A5 58D4FF F637C3", flujo:"carretera", opacidades:[43,49,96,108,127,101,93,119,124,128], capas:[
+                    "0|-1|1|0 0 0 0 0 0|M 71 35 C 71 57.64 60.7 76 48 76 C 35.3 76 25 57.64 25 35 C 25 12.36 35.3 -6 48 -6 C 60.7 -6 71 12.36 71 35 Z|1",
+                    "1|-1|1|0 0 0 0 0 0|M 66 35 C 66 53.23 57.94 68 48 68 C 38.06 68 30 53.23 30 35 C 30 16.77 38.06 2 48 2 C 57.94 2 66 16.77 66 35 Z|1",
+                    "4|-1|1|0 0 0 0 0 0|M 48 12 L 44.67 12.81 L 43.34 13.61 L 42.35 14.42 L 41.54 15.23 L 40.84 16.03 L 40.24 16.84 L 55.76 16.84 L 55.16 16.03 L 54.46 15.23 L 53.65 14.42 L 52.66 13.61 L 51.33 12.81 L 48 12 Z",
+                    "4|-1|1|0 0 0 0 0 0|M 40.2 16.9 L 39.67 17.71 L 39.19 18.51 L 38.76 19.32 L 38.38 20.13 L 38.02 20.93 L 37.7 21.74 L 58.3 21.74 L 57.98 20.93 L 57.62 20.13 L 57.24 19.32 L 56.81 18.51 L 56.33 17.71 L 55.8 16.9 Z",
+                    "3|-1|1|0 0 0 0 0 0|M 37.68 21.8 L 37.39 22.61 L 37.13 23.41 L 36.89 24.22 L 36.68 25.03 L 36.49 25.83 L 36.31 26.64 L 59.69 26.64 L 59.51 25.83 L 59.32 25.03 L 59.11 24.22 L 58.87 23.41 L 58.61 22.61 L 58.32 21.8 Z",
+                    "3|-1|1|0 0 0 0 0 0|M 36.3 26.7 L 36.16 27.45 L 36.04 28.2 L 35.93 28.95 L 35.84 29.7 L 35.76 30.45 L 35.7 31.2 L 60.3 31.2 L 60.24 30.45 L 60.16 29.7 L 60.07 28.95 L 59.96 28.2 L 59.84 27.45 L 59.7 26.7 Z",
+                    "3|-1|1|0 0 0 0 0 0|M 35.67 31.6 L 35.64 32.29 L 35.61 32.99 L 35.6 33.68 L 35.6 34.37 L 35.61 35.07 L 35.64 35.76 L 60.36 35.76 L 60.39 35.07 L 60.4 34.37 L 60.4 33.68 L 60.39 32.99 L 60.36 32.29 L 60.33 31.6 Z",
+                    "2|-1|1|0 0 0 0 0 0|M 35.68 36.5 L 35.73 37.14 L 35.78 37.77 L 35.85 38.41 L 35.93 39.05 L 36.02 39.68 L 36.12 40.32 L 59.88 40.32 L 59.98 39.68 L 60.07 39.05 L 60.15 38.41 L 60.22 37.77 L 60.27 37.14 L 60.32 36.5 Z",
+                    "2|-1|1|0 0 0 0 0 0|M 36.32 41.4 L 36.44 41.98 L 36.58 42.56 L 36.72 43.14 L 36.88 43.72 L 37.04 44.3 L 37.22 44.88 L 58.78 44.88 L 58.96 44.3 L 59.12 43.72 L 59.28 43.14 L 59.42 42.56 L 59.56 41.98 L 59.68 41.4 Z",
+                    "2|-1|1|0 0 0 0 0 0|M 37.72 46.3 L 37.92 46.82 L 38.14 47.35 L 38.37 47.87 L 38.62 48.39 L 38.89 48.92 L 39.17 49.44 L 56.83 49.44 L 57.11 48.92 L 57.38 48.39 L 57.63 47.87 L 57.86 47.35 L 58.08 46.82 L 58.28 46.3 Z",
+                    "2|-1|1|0 0 0 0 0 0|M 40.27 51.2 L 40.61 51.67 L 40.98 52.13 L 41.38 52.6 L 41.81 53.07 L 42.3 53.53 L 42.83 54 L 53.17 54 L 53.7 53.53 L 54.19 53.07 L 54.62 52.6 L 55.02 52.13 L 55.39 51.67 L 55.73 51.2 Z",
+                    "6|-1|1|0 0 0 0 0 0|M 0 55 L 0 41 L 10 29 L 14 34 L 20 27 L 34 46 L 38 43 L 45 55 L 56 53 L 63 39 L 66 44 L 79 24 L 87 39 L 93 35 L 96 39 L 96 57 Z",
+                    "5|-1|1|0 0 0 0 0 0|M 0 57 L 0 23 L 10 38 L 15 34 L 25 50 L 32 44 L 44 57 Z M 50 57 L 64 48 L 73 38 L 77 41 L 89 21 L 96 34 L 96 57 Z|1",
+                    "-1|7|0.6|0 0 0 0 0 0|M 0 23 L 10 38 L 15 34 L 25 50 L 32 44 L 44 57 M 50 57 L 64 48 L 73 38 L 77 41 L 89 21 L 96 34 M 20 27 L 34 46 M 66 44 L 79 24",
+                    "-1|2|0.38|0 0 0 0 0 0|M 0 23 L 4 48 L 10 38 L 7 55 M 15 34 L 18 51 L 23 56 M 89 21 L 87 41 L 80 54 M 89 21 L 94 55 M 73 38 L 68 55",
+                    "5|-1|1|0 0 0 0 0 0|M 0 57 L 96 57 L 96 96 L 0 96 Z",
+                    "-1|9|0.83|0 0 0 0 0 0|M 0 57 L 96 57",
+                    "-1|7|0.38|0 0 0 0 0 0|M 48 57 L -48 96 M 48 57 L -36 96 M 48 57 L -24 96 M 48 57 L -12 96 M 48 57 L 0 96 M 48 57 L 12 96 M 48 57 L 24 96 M 48 57 L 36 96 M 48 57 L 48 96 M 48 57 L 60 96 M 48 57 L 72 96 M 48 57 L 84 96 M 48 57 L 96 96 M 48 57 L 108 96 M 48 57 L 120 96 M 48 57 L 132 96 M 48 57 L 144 96",
+                    "-1|8|0.72|0 0 0 0 0 0|M 48 57 L 12 96 M 48 57 L 84 96",
+                    "-1|9|0.57|0 0 0 0 0 0|M 48 57 L 18 96 M 48 57 L 78 96",
+                    "4|-1|1|0 0 0 3.8 6 23 0.23 0.23|M 6 21.7 C 6.16 22.7 6.23 22.84 7.07 23 C 6.23 23.16 6.16 23.3 6 24.3 C 5.84 23.3 5.77 23.16 4.93 23 C 5.77 22.84 5.84 22.7 6 21.7 Z",
+                    "4|-1|1|0 0 0 4.43 27 14 0.23 0.23|M 27 12.5 C 27.18 13.65 27.27 13.82 28.23 14 C 27.27 14.18 27.18 14.35 27 15.5 C 26.82 14.35 26.73 14.18 25.77 14 C 26.73 13.82 26.82 13.65 27 12.5 Z",
+                    "4|-1|1|0 0 0 5.06 69 32 0.23 0.23|M 69 30.9 C 69.13 31.75 69.2 31.87 69.9 32 C 69.2 32.13 69.13 32.25 69 33.1 C 68.87 32.25 68.8 32.13 68.1 32 C 68.8 31.87 68.87 31.75 69 30.9 Z",
+                    "4|-1|1|0 0 0 5.69 92 8 0.23 0.23|M 92 6.4 C 92.19 7.63 92.29 7.81 93.31 8 C 92.29 8.19 92.19 8.37 92 9.6 C 91.81 8.37 91.71 8.19 90.69 8 C 91.71 7.81 91.81 7.63 92 6.4 Z",
+                    "4|-1|1|0 0 0 6.32 82 21 0.23 0.23|M 82 20.25 C 82.09 20.83 82.14 20.91 82.61 21 C 82.14 21.09 82.09 21.17 82 21.75 C 81.91 21.17 81.86 21.09 81.39 21 C 81.86 20.91 81.91 20.83 82 20.25 Z",
+                    "8|-1|1|0 0 0 3.7 32 24 0.23 0.23|M 32 21.7 C 32.28 23.47 32.41 23.72 33.89 24 C 32.41 24.28 32.28 24.53 32 26.3 C 31.72 24.53 31.59 24.28 30.11 24 C 31.59 23.72 31.72 23.47 32 21.7 Z",
+                    "4|-1|1|0 0 0 3.7 68 14 0.23 0.23|M 68 11.8 C 68.26 13.49 68.4 13.74 69.8 14 C 68.4 14.26 68.26 14.51 68 16.2 C 67.74 14.51 67.6 14.26 66.2 14 C 67.6 13.74 67.74 13.49 68 11.8 Z"
                 ]}}
         case "◆ Cyberpunk":
             return {id:nombre, particula:"M 2 4 L 14 4 L 17 9 L 22 9 M 2 9 L 8 9 L 12 15 L 22 15 M 8 17 L 3 22 M 13 22 L 22 22", vx:[-6, 4], vy:[20, 43], spin:0.005, sway:0.9,
-                escena:{nombre:nombre, paleta:"242A41 50415E 885953 99990D 62A49C", capas:[
-                    "-1|1|0.72|0 0 0 0 0 0|M 0 19 L 3 19 L 8 12 L 13 12",
-                    "4|-1|1|0 0 0 0 0 0|M 13.47 12.00 C 13.47 12.47 13.26 12.86 13.00 12.86 C 12.74 12.86 12.53 12.47 12.53 12.00 C 12.53 11.53 12.74 11.14 13.00 11.14 C 13.26 11.14 13.47 11.53 13.47 12.00 Z",
-                    "-1|4|0.68|2.09 0.6 0 7.52 48 48|M 5 19 L 6.30 19",
-                    "-1|2|0.72|0 0 0 0 0 0|M 0 23 L 6 23 L 11 20 L 16 20",
-                    "4|-1|1|0 0 0 0 0 0|M 16.47 20.00 C 16.47 20.47 16.26 20.86 16.00 20.86 C 15.74 20.86 15.53 20.47 15.53 20.00 C 15.53 19.53 15.74 19.14 16.00 19.14 C 16.26 19.14 16.47 19.53 16.47 20.00 Z",
-                    "-1|3|0.72|0 0 0 0 0 0|M 0 95 L 9 95 L 14 88 L 19 88",
-                    "4|-1|1|0 0 0 0 0 0|M 19.47 88.00 C 19.47 88.47 19.26 88.86 19.00 88.86 C 18.74 88.86 18.53 88.47 18.53 88.00 C 18.53 87.53 18.74 87.14 19.00 87.14 C 19.26 87.14 19.47 87.53 19.47 88.00 Z",
-                    "-1|4|0.68|2.09 0.6 0 7.52 48 48|M 11 95 L 12.30 95",
-                    "-1|1|0.72|0 0 0 0 0 0|M 0 96 L 12 96 L 17 93 L 22 93",
-                    "4|-1|1|0 0 0 0 0 0|M 22.47 93.00 C 22.47 93.47 22.26 93.86 22.00 93.86 C 21.74 93.86 21.53 93.47 21.53 93.00 C 21.53 92.53 21.74 92.14 22.00 92.14 C 22.26 92.14 22.47 92.53 22.47 93.00 Z",
-                    "-1|2|0.72|0 0 0 0 0 0|M 0 91 L 15 91 L 20 84 L 25 84",
-                    "4|-1|1|0 0 0 0 0 0|M 25.47 84.00 C 25.47 84.47 25.26 84.86 25.00 84.86 C 24.74 84.86 24.53 84.47 24.53 84.00 C 24.53 83.53 24.74 83.14 25.00 83.14 C 25.26 83.14 25.47 83.53 25.47 84.00 Z",
-                    "-1|4|0.68|2.09 0.6 0 7.52 48 48|M 17 91 L 18.30 91",
-                    "0|-1|1|0 0 0 0 0 0|M 0.00 79.00 L 2.70 79.00 L 2.70 96.00 L 0.00 96.00 Z",
-                    "1|-1|1|0 0 0 0 0 0|M 3.20 85.00 L 5.90 85.00 L 5.90 96.00 L 3.20 96.00 Z",
-                    "2|-1|1|0 0 0 0 0 0|M 6.40 85.00 L 9.10 85.00 L 9.10 96.00 L 6.40 96.00 Z",
-                    "0|-1|1|0 0 0 0 0 0|M 9.60 76.00 L 12.30 76.00 L 12.30 96.00 L 9.60 96.00 Z",
-                    "-1|1|0.72|0 0 0 0 0 0|M 96 22 L 93 22 L 88 15 L 83 15",
-                    "4|-1|1|0 0 0 0 0 0|M 83.47 15.00 C 83.47 15.47 83.26 15.86 83.00 15.86 C 82.74 15.86 82.53 15.47 82.53 15.00 C 82.53 14.53 82.74 14.14 83.00 14.14 C 83.26 14.14 83.47 14.53 83.47 15.00 Z",
-                    "-1|4|0.68|2.09 0.6 0 7.52 48 48|M 91 22 L 89.70 22",
-                    "-1|2|0.72|0 0 0 0 0 0|M 96 14 L 90 14 L 85 7 L 80 7",
-                    "4|-1|1|0 0 0 0 0 0|M 80.47 7.00 C 80.47 7.47 80.26 7.86 80.00 7.86 C 79.74 7.86 79.53 7.47 79.53 7.00 C 79.53 6.53 79.74 6.14 80.00 6.14 C 80.26 6.14 80.47 6.53 80.47 7.00 Z",
-                    "-1|3|0.72|0 0 0 0 0 0|M 96 82 L 87 82 L 82 75 L 77 75",
-                    "4|-1|1|0 0 0 0 0 0|M 77.47 75.00 C 77.47 75.47 77.26 75.86 77.00 75.86 C 76.74 75.86 76.53 75.47 76.53 75.00 C 76.53 74.53 76.74 74.14 77.00 74.14 C 77.26 74.14 77.47 74.53 77.47 75.00 Z",
-                    "-1|4|0.68|2.09 0.6 0 7.52 48 48|M 85 82 L 83.70 82",
-                    "-1|1|0.72|0 0 0 0 0 0|M 96 88 L 84 88 L 79 81 L 74 81",
-                    "4|-1|1|0 0 0 0 0 0|M 74.47 81.00 C 74.47 81.47 74.26 81.86 74.00 81.86 C 73.74 81.86 73.53 81.47 73.53 81.00 C 73.53 80.53 73.74 80.14 74.00 80.14 C 74.26 80.14 74.47 80.53 74.47 81.00 Z",
-                    "-1|2|0.72|0 0 0 0 0 0|M 96 85 L 81 85 L 76 78 L 71 78",
-                    "4|-1|1|0 0 0 0 0 0|M 71.47 78.00 C 71.47 78.47 71.26 78.86 71.00 78.86 C 70.74 78.86 70.53 78.47 70.53 78.00 C 70.53 77.53 70.74 77.14 71.00 77.14 C 71.26 77.14 71.47 77.53 71.47 78.00 Z",
-                    "-1|4|0.68|2.09 0.6 0 7.52 48 48|M 79 85 L 77.70 85",
-                    "0|-1|1|0 0 0 0 0 0|M 96.00 77.00 L 93.30 77.00 L 93.30 96.00 L 96.00 96.00 Z",
-                    "1|-1|1|0 0 0 0 0 0|M 92.80 82.00 L 90.10 82.00 L 90.10 96.00 L 92.80 96.00 Z",
-                    "2|-1|1|0 0 0 0 0 0|M 89.60 87.00 L 86.90 87.00 L 86.90 96.00 L 89.60 96.00 Z",
-                    "0|-1|1|0 0 0 0 0 0|M 86.40 78.00 L 83.70 78.00 L 83.70 96.00 L 86.40 96.00 Z",
-                    "-1|4|0.44|2.09 0.6 0 7.52 48 48|M 12.70 11.16 L 15.46 11.16 L 16.15 12.31 L 17.30 12.31 M 12.70 12.31 L 14.08 12.31 L 15.00 13.69 L 17.30 13.69 M 14.08 14.15 L 12.93 15.30 M 15.23 15.30 L 17.30 15.30",
-                    "-1|2|0.44|0 0 0 0 0 0|M 78.00 79.60 L 81.60 79.60 L 82.50 81.10 L 84.00 81.10 M 78.00 81.10 L 79.80 81.10 L 81.00 82.90 L 84.00 82.90 M 79.80 83.50 L 78.30 85.00 M 81.30 85.00 L 84.00 85.00"
+                escena:{nombre:nombre, paleta:"251741 3B236A 70338E E7529C 25D9DC", opacidades:[95,108,124,145,166], capas:[
+                    "0|-1|1|0 0 0 0 0 0|M 0 72 L 7.7 72 L 7.7 96 L 0 96 Z",
+                    "-1|3|0.45|0 0 0 0 0 0|M 0.8 74 L 0.8 77",
+                    "3|-1|1|0 0 0 0 0 0|M 2 76 L 4 76 L 4 77 L 2 77 Z M 2 79 L 5 79 L 5 80 L 2 80 Z M 2 82 L 4 82 L 4 83 L 2 83 Z M 2 85 L 5 85 L 5 86 L 2 86 Z M 2 88 L 4 88 L 4 89 L 2 89 Z",
+                    "1|-1|1|0 0 0 0 0 0|M 7.7 53 L 15.4 53 L 15.4 96 L 7.7 96 Z",
+                    "-1|4|0.45|0 0 0 0 0 0|M 8.5 55 L 8.5 67.5",
+                    "4|-1|1|0 0 0 0 0 0|M 9.7 57 L 11.7 57 L 11.7 58 L 9.7 58 Z M 9.7 60 L 12.7 60 L 12.7 61 L 9.7 61 Z M 9.7 63 L 11.7 63 L 11.7 64 L 9.7 64 Z M 9.7 66 L 12.7 66 L 12.7 67 L 9.7 67 Z M 9.7 69 L 11.7 69 L 11.7 70 L 9.7 70 Z",
+                    "2|-1|1|0 0 0 0 0 0|M 15.4 34 L 23.1 34 L 23.1 96 L 15.4 96 Z",
+                    "-1|3|0.45|0 0 0 0 0 0|M 16.2 36 L 16.2 58",
+                    "3|-1|1|0 0 0 0 0 0|M 17.4 38 L 19.4 38 L 19.4 39 L 17.4 39 Z M 17.4 41 L 20.4 41 L 20.4 42 L 17.4 42 Z M 17.4 44 L 19.4 44 L 19.4 45 L 17.4 45 Z M 17.4 47 L 20.4 47 L 20.4 48 L 17.4 48 Z M 17.4 50 L 19.4 50 L 19.4 51 L 17.4 51 Z",
+                    "0|-1|1|0 0 0 0 0 0|M 23.1 68 L 30.8 68 L 30.8 96 L 23.1 96 Z",
+                    "-1|4|0.45|0 0 0 0 0 0|M 23.9 70 L 23.9 75",
+                    "4|-1|1|0 0 0 0 0 0|M 25.1 72 L 27.1 72 L 27.1 73 L 25.1 73 Z M 25.1 75 L 28.1 75 L 28.1 76 L 25.1 76 Z M 25.1 78 L 27.1 78 L 27.1 79 L 25.1 79 Z M 25.1 81 L 28.1 81 L 28.1 82 L 25.1 82 Z M 25.1 84 L 27.1 84 L 27.1 85 L 25.1 85 Z",
+                    "1|-1|1|0 0 0 0 0 0|M 30.8 49 L 38.5 49 L 38.5 96 L 30.8 96 Z",
+                    "-1|3|0.45|0 0 0 0 0 0|M 31.6 51 L 31.6 65.5",
+                    "3|-1|1|0 0 0 0 0 0|M 32.8 53 L 34.8 53 L 34.8 54 L 32.8 54 Z M 32.8 56 L 35.8 56 L 35.8 57 L 32.8 57 Z M 32.8 59 L 34.8 59 L 34.8 60 L 32.8 60 Z M 32.8 62 L 35.8 62 L 35.8 63 L 32.8 63 Z M 32.8 65 L 34.8 65 L 34.8 66 L 32.8 66 Z",
+                    "2|-1|1|0 0 0 0 0 0|M 38.5 30 L 46.2 30 L 46.2 96 L 38.5 96 Z",
+                    "-1|4|0.45|0 0 0 0 0 0|M 39.3 32 L 39.3 56",
+                    "4|-1|1|0 0 0 0 0 0|M 40.5 34 L 42.5 34 L 42.5 35 L 40.5 35 Z M 40.5 37 L 43.5 37 L 43.5 38 L 40.5 38 Z M 40.5 40 L 42.5 40 L 42.5 41 L 40.5 41 Z M 40.5 43 L 43.5 43 L 43.5 44 L 40.5 44 Z M 40.5 46 L 42.5 46 L 42.5 47 L 40.5 47 Z",
+                    "0|-1|1|0 0 0 0 0 0|M 46.2 64 L 53.9 64 L 53.9 96 L 46.2 96 Z",
+                    "-1|3|0.45|0 0 0 0 0 0|M 47 66 L 47 73",
+                    "3|-1|1|0 0 0 0 0 0|M 48.2 68 L 50.2 68 L 50.2 69 L 48.2 69 Z M 48.2 71 L 51.2 71 L 51.2 72 L 48.2 72 Z M 48.2 74 L 50.2 74 L 50.2 75 L 48.2 75 Z M 48.2 77 L 51.2 77 L 51.2 78 L 48.2 78 Z M 48.2 80 L 50.2 80 L 50.2 81 L 48.2 81 Z",
+                    "1|-1|1|0 0 0 0 0 0|M 53.9 45 L 61.6 45 L 61.6 96 L 53.9 96 Z",
+                    "-1|4|0.45|0 0 0 0 0 0|M 54.7 47 L 54.7 63.5",
+                    "4|-1|1|0 0 0 0 0 0|M 55.9 49 L 57.9 49 L 57.9 50 L 55.9 50 Z M 55.9 52 L 58.9 52 L 58.9 53 L 55.9 53 Z M 55.9 55 L 57.9 55 L 57.9 56 L 55.9 56 Z M 55.9 58 L 58.9 58 L 58.9 59 L 55.9 59 Z M 55.9 61 L 57.9 61 L 57.9 62 L 55.9 62 Z",
+                    "2|-1|1|0 0 0 0 0 0|M 61.6 26 L 69.3 26 L 69.3 96 L 61.6 96 Z",
+                    "-1|3|0.45|0 0 0 0 0 0|M 62.4 28 L 62.4 54",
+                    "3|-1|1|0 0 0 0 0 0|M 63.6 30 L 65.6 30 L 65.6 31 L 63.6 31 Z M 63.6 33 L 66.6 33 L 66.6 34 L 63.6 34 Z M 63.6 36 L 65.6 36 L 65.6 37 L 63.6 37 Z M 63.6 39 L 66.6 39 L 66.6 40 L 63.6 40 Z M 63.6 42 L 65.6 42 L 65.6 43 L 63.6 43 Z",
+                    "0|-1|1|0 0 0 0 0 0|M 69.3 60 L 77 60 L 77 96 L 69.3 96 Z",
+                    "-1|4|0.45|0 0 0 0 0 0|M 70.1 62 L 70.1 71",
+                    "4|-1|1|0 0 0 0 0 0|M 71.3 64 L 73.3 64 L 73.3 65 L 71.3 65 Z M 71.3 67 L 74.3 67 L 74.3 68 L 71.3 68 Z M 71.3 70 L 73.3 70 L 73.3 71 L 71.3 71 Z M 71.3 73 L 74.3 73 L 74.3 74 L 71.3 74 Z M 71.3 76 L 73.3 76 L 73.3 77 L 71.3 77 Z",
+                    "1|-1|1|0 0 0 0 0 0|M 77 41 L 84.7 41 L 84.7 96 L 77 96 Z",
+                    "-1|3|0.45|0 0 0 0 0 0|M 77.8 43 L 77.8 61.5",
+                    "3|-1|1|0 0 0 0 0 0|M 79 45 L 81 45 L 81 46 L 79 46 Z M 79 48 L 82 48 L 82 49 L 79 49 Z M 79 51 L 81 51 L 81 52 L 79 52 Z M 79 54 L 82 54 L 82 55 L 79 55 Z M 79 57 L 81 57 L 81 58 L 79 58 Z",
+                    "2|-1|1|0 0 0 0 0 0|M 84.7 22 L 92.4 22 L 92.4 96 L 84.7 96 Z",
+                    "-1|4|0.45|0 0 0 0 0 0|M 85.5 24 L 85.5 52",
+                    "4|-1|1|0 0 0 0 0 0|M 86.7 26 L 88.7 26 L 88.7 27 L 86.7 27 Z M 86.7 29 L 89.7 29 L 89.7 30 L 86.7 30 Z M 86.7 32 L 88.7 32 L 88.7 33 L 86.7 33 Z M 86.7 35 L 89.7 35 L 89.7 36 L 86.7 36 Z M 86.7 38 L 88.7 38 L 88.7 39 L 86.7 39 Z",
+                    "0|-1|1|0 0 0 0 0 0|M 92.4 56 L 100.1 56 L 100.1 96 L 92.4 96 Z",
+                    "-1|3|0.45|0 0 0 0 0 0|M 93.2 58 L 93.2 69",
+                    "3|-1|1|0 0 0 0 0 0|M 94.4 60 L 96.4 60 L 96.4 61 L 94.4 61 Z M 94.4 63 L 97.4 63 L 97.4 64 L 94.4 64 Z M 94.4 66 L 96.4 66 L 96.4 67 L 94.4 67 Z M 94.4 69 L 97.4 69 L 97.4 70 L 94.4 70 Z M 94.4 72 L 96.4 72 L 96.4 73 L 94.4 73 Z",
+                    "-1|4|0.61|0 0 0 0 0 0|M -2 64 L 15 64 L 20 71 L 58 71 L 68 59 L 98 59",
+                    "-1|3|0.7|0 0 0 0 0 0|M -2 67 L 14 67 L 19 74 L 59 74 L 69 62 L 98 62"
                 ]}}
         case "⛩ King of Curses":
             return {id:nombre, particula:"M 1 17 L 18 4 L 11 13 L 4 20 Z M 9 22 L 23 8 L 17 18 Z", vx:[-19, 15], vy:[-50, -19], spin:0.036, sway:1.9,
@@ -4853,22 +5243,26 @@ GenerarDatosVisualesTema(nombre) {
                 ]}}
         case "♾ The Honored One":
             return {id:nombre, particula:"M 12 12 C 8 4 1 4 1 12 C 1 20 8 20 12 12 C 16 4 23 4 23 12 C 23 20 16 20 12 12 Z", vx:[-5, 11], vy:[-11, 5], spin:0.026, sway:3.4,
-                escena:{nombre:nombre, paleta:"18263F 505F83 657893 989AA1 ADB2BC", capas:[
-                    "1|-1|1|0 0 0 0 0 0|M 92.20 15.00 C 92.20 20.14 88.98 24.30 85.00 24.30 C 81.02 24.30 77.80 20.14 77.80 15.00 C 77.80 9.86 81.02 5.70 85.00 5.70 C 88.98 5.70 92.20 9.86 92.20 15.00 Z",
-                    "-1|2|0.37|0 0 0 0 0 0|M 77 15 C 77 10.04 93 10.04 93 15 C 93 19.96 77 19.96 77 15",
-                    "-1|3|0.37|0 0 0 0 0 0|M 72 15 C 72 6.94 98 6.94 98 15 C 98 23.06 72 23.06 72 15",
-                    "-1|2|0.37|0 0 8 5.82 85 15|M 65 15 C 65 2.60 105 2.60 105 15 C 105 27.40 65 27.40 65 15",
-                    "-1|3|0.37|0 0 0 0 0 0|M 57 15 C 57 -2.36 113 -2.36 113 15 C 113 32.36 57 32.36 57 15",
-                    "-1|3|0.57|2.7 0.6 0 5.82 48 48|M -1 83 C 6 77 19 97 26 83",
-                    "2|-1|1|0 0 0 0 0 0|M 2.33 40.25 C 2.33 40.69 2.17 41.05 1.96 41.05 C 1.76 41.05 1.59 40.69 1.59 40.25 C 1.59 39.80 1.76 39.44 1.96 39.44 C 2.17 39.44 2.33 39.80 2.33 40.25 Z",
-                    "3|-1|1|0 0 0 0 0 0|M 95.44 15.01 C 95.44 15.50 95.07 15.90 94.61 15.90 C 94.15 15.90 93.78 15.50 93.78 15.01 C 93.78 14.52 94.15 14.12 94.61 14.12 C 95.07 14.12 95.44 14.52 95.44 15.01 Z",
-                    "4|-1|1|0 0 0 0 0 0|M 80.45 57.20 C 80.45 57.67 80.26 58.04 80.03 58.04 C 79.79 58.04 79.61 57.67 79.61 57.20 C 79.61 56.74 79.79 56.36 80.03 56.36 C 80.26 56.36 80.45 56.74 80.45 57.20 Z",
-                    "2|-1|1|0 0 0 0 0 0|M 87.41 62.34 C 87.41 62.77 87.04 63.11 86.58 63.11 C 86.13 63.11 85.76 62.77 85.76 62.34 C 85.76 61.92 86.13 61.58 86.58 61.58 C 87.04 61.58 87.41 61.92 87.41 62.34 Z",
-                    "3|-1|1|0 0 0 0 0 0|M 81.37 85.30 C 81.37 85.69 81.13 86.00 80.82 86.00 C 80.52 86.00 80.28 85.69 80.28 85.30 C 80.28 84.91 80.52 84.60 80.82 84.60 C 81.13 84.60 81.37 84.91 81.37 85.30 Z",
-                    "4|-1|1|0 0 0 0 0 0|M 13.21 8.30 C 13.21 8.51 12.85 8.67 12.41 8.67 C 11.98 8.67 11.62 8.51 11.62 8.30 C 11.62 8.10 11.98 7.94 12.41 7.94 C 12.85 7.94 13.21 8.10 13.21 8.30 Z",
-                    "2|-1|1|0 0 0 0 0 0|M 78.65 68.87 C 78.65 69.12 78.26 69.32 77.80 69.32 C 77.33 69.32 76.95 69.12 76.95 68.87 C 76.95 68.63 77.33 68.43 77.80 68.43 C 78.26 68.43 78.65 68.63 78.65 68.87 Z",
-                    "-1|4|0.44|2.7 0.6 0 5.82 48 48|M 85.00 42.00 C 84.08 40.16 82.47 40.16 82.47 42.00 C 82.47 43.84 84.08 43.84 85.00 42.00 C 85.92 40.16 87.53 40.16 87.53 42.00 C 87.53 43.84 85.92 43.84 85.00 42.00 Z",
-                    "-1|2|0.44|0 0 0 0 0 0|M 11.00 82.00 C 9.80 79.60 7.70 79.60 7.70 82.00 C 7.70 84.40 9.80 84.40 11.00 82.00 C 12.20 79.60 14.30 79.60 14.30 82.00 C 14.30 84.40 12.20 84.40 11.00 82.00 Z"
+                escena:{nombre:nombre, paleta:"134986 296CCC 318DDF 5ACBFF C3F9FF", opacidades:[54,64,71,98,148], capas:[
+                    "-1|1|0.38|0 2 2 7 48 48|M -3 61 C 19 99 66 104 101 10",
+                    "-1|2|0.38|0 2 2 8 48 48|M -3 66 C 19 104 66 99 101 15",
+                    "-1|1|0.38|0 2 2 9 48 48|M -3 71 C 19 109 66 94 101 20",
+                    "-1|2|0.38|0 2 2 10 48 48|M -3 76 C 19 114 66 89 101 25",
+                    "0|-1|1|0 0 0 0 0 0|M 60 -3 C 76 9 68 45 97 55 L 100 -3 Z|1",
+                    "-1|3|0.48|0 0 0 0 0 0|M 92 0 C 93 22 73 35 65 35 M 61 36 C 44 39 28 31 25 23",
+                    "-1|1|0.5|0 0.8 4 8 87 21|M 91.6 28.07 L 90.94 29.29 L 90.19 30.32 L 89.36 31.11 L 88.48 31.66 L 87.56 31.95 L 86.62 31.98 L 85.69 31.74 L 84.8 31.23 L 83.96 30.48 L 83.19 29.5 L 82.52 28.32 L 81.95 26.95 L 81.51 25.44 L 81.2 23.82 L 81.03 22.14 L 81.01 20.42 L 81.13 18.72 L 81.39 17.08 L 81.79 15.53 L 82.32 14.11 L 82.96 12.87 L 83.7 11.81 L 84.52 10.99 L 85.4 10.4 L 86.31 10.07 L 87.25 10.01 L 88.18 10.21 L 89.08 10.68 L 89.93 11.4 L 90.7 12.35 L 91.39 13.51 L 91.97 14.85",
+                    "-1|2|0.5|0 0.8 4 9 87 21|M 93.89 31.61 L 92.91 33.44 L 91.79 34.97 L 90.54 36.17 L 89.22 36.99 L 87.83 37.43 L 86.43 37.47 L 85.04 37.1 L 83.7 36.35 L 82.44 35.23 L 81.29 33.75 L 80.28 31.97 L 79.43 29.93 L 78.77 27.66 L 78.3 25.24 L 78.05 22.71 L 78.01 20.14 L 78.19 17.59 L 78.59 15.12 L 79.19 12.8 L 79.98 10.67 L 80.94 8.8 L 82.05 7.22 L 83.28 5.98 L 84.59 5.1 L 85.97 4.61 L 87.37 4.51 L 88.77 4.82 L 90.12 5.52 L 91.39 6.6 L 92.56 8.02 L 93.59 9.76 L 94.46 11.77",
+                    "-1|3|0.5|0 0.8 4 10 87 21|M 96.19 35.14 L 94.88 37.59 L 93.38 39.63 L 91.72 41.22 L 89.95 42.32 L 88.11 42.91 L 86.24 42.96 L 84.39 42.47 L 82.6 41.47 L 80.92 39.97 L 79.39 38.01 L 78.04 35.63 L 76.91 32.9 L 76.02 29.88 L 75.4 26.65 L 75.06 23.28 L 75.02 19.85 L 75.26 16.45 L 75.79 13.16 L 76.59 10.06 L 77.64 7.23 L 78.92 4.73 L 80.4 2.63 L 82.04 0.97 L 83.79 -0.2 L 85.63 -0.86 L 87.5 -0.98 L 89.35 -0.57 L 91.15 0.36 L 92.85 1.79 L 94.41 3.69 L 95.79 6.01 L 96.95 8.7",
+                    "4|-1|1|0 0 0 3.8 6 23 0.23 0.23|M 6 21.7 C 6.16 22.7 6.23 22.84 7.07 23 C 6.23 23.16 6.16 23.3 6 24.3 C 5.84 23.3 5.77 23.16 4.93 23 C 5.77 22.84 5.84 22.7 6 21.7 Z",
+                    "4|-1|1|0 0 0 4.43 27 14 0.23 0.23|M 27 12.5 C 27.18 13.65 27.27 13.82 28.23 14 C 27.27 14.18 27.18 14.35 27 15.5 C 26.82 14.35 26.73 14.18 25.77 14 C 26.73 13.82 26.82 13.65 27 12.5 Z",
+                    "4|-1|1|0 0 0 5.06 69 32 0.23 0.23|M 69 30.9 C 69.13 31.75 69.2 31.87 69.9 32 C 69.2 32.13 69.13 32.25 69 33.1 C 68.87 32.25 68.8 32.13 68.1 32 C 68.8 31.87 68.87 31.75 69 30.9 Z",
+                    "4|-1|1|0 0 0 5.69 92 8 0.23 0.23|M 92 6.4 C 92.19 7.63 92.29 7.81 93.31 8 C 92.29 8.19 92.19 8.37 92 9.6 C 91.81 8.37 91.71 8.19 90.69 8 C 91.71 7.81 91.81 7.63 92 6.4 Z",
+                    "4|-1|1|0 0 0 6.32 82 21 0.23 0.23|M 82 20.25 C 82.09 20.83 82.14 20.91 82.61 21 C 82.14 21.09 82.09 21.17 82 21.75 C 81.91 21.17 81.86 21.09 81.39 21 C 81.86 20.91 81.91 20.83 82 20.25 Z",
+                    "4|-1|1|0 0 0 3.8 71 78 0.23 0.23|M 71 75.6 C 71.29 77.45 71.43 77.71 72.97 78 C 71.43 78.29 71.29 78.55 71 80.4 C 70.71 78.55 70.57 78.29 69.03 78 C 70.57 77.71 70.71 77.45 71 75.6 Z",
+                    "4|-1|1|0 0 0 4.43 9 73 0.23 0.23|M 9 69.8 C 9.38 72.26 9.58 72.62 11.62 73 C 9.58 73.38 9.38 73.74 9 76.2 C 8.62 73.74 8.42 73.38 6.38 73 C 8.42 72.62 8.62 72.26 9 69.8 Z",
+                    "4|-1|1|0 0 0 5.06 32 86 0.23 0.23|M 32 84.4 C 32.19 85.63 32.29 85.81 33.31 86 C 32.29 86.19 32.19 86.37 32 87.6 C 31.81 86.37 31.71 86.19 30.69 86 C 31.71 85.81 31.81 85.63 32 84.4 Z",
+                    "4|-1|1|0 0 0 5.69 78 13 0.23 0.23|M 78 9.5 C 78.42 12.2 78.63 12.58 80.87 13 C 78.63 13.42 78.42 13.8 78 16.5 C 77.58 13.8 77.37 13.42 75.13 13 C 77.37 12.58 77.58 12.2 78 9.5 Z",
+                    "4|-1|1|0 0 0 6.32 84 44 0.23 0.23|M 84 41.2 C 84.34 43.36 84.5 43.66 86.3 44 C 84.5 44.34 84.34 44.64 84 46.8 C 83.66 44.64 83.5 44.34 81.7 44 C 83.5 43.66 83.66 43.36 84 41.2 Z"
                 ]}}
         case "Personalizado":
             return {id:nombre, particula:"M 12 1 L 23 12 L 12 23 L 1 12 Z M 12 1 L 8 12 L 12 23 L 16 12 Z M 1 12 L 23 12", vx:[-8, 14], vy:[1, 13], spin:0.037, sway:1.1,
@@ -4891,6 +5285,7 @@ GenerarDatosVisualesTema(nombre) {
     }
     return {id:"", particula:""}
 }
+
 class LienzoOverlay {
     regionTema := 0
     areaTema := 0
