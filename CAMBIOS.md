@@ -1,5 +1,61 @@
 # Cambios de BrawlMacro
 
+## 50.6.19
+
+- Refinamos los emblemas y fondos de 28 temas. Las siete páginas siguientes al resumen de Parches detallan los cambios.
+- Mejoramos el contraste del texto en la barra y los botones de Bambú, Rosa, Atardecer, Monocromo, Grafito, Melocotón y Naranja.
+- En **Rojo**, el fondo del botón se oscurece al pasar el cursor para que se lea mejor el texto blanco.
+- La galería compara estos 28 temas con la versión 50.6.18. El filtro **Anteriores** reúne los 22 diseños de la tanda previa. **Todos** muestra los 105 temas.
+
+### Flor y jardín
+
+- **Corona de Polen**  Una gema de jade entre dos rombos de oro adorna la base de la corona. Los pétalos tienen bordes dorados y el polen flota sobre las flores del fondo.
+- **Plantas vs Zombis**  El centro de ámbar y los pétalos naranjas destacan junto a la lápida agrietada. La luna se alza sobre la valla y las casillas del jardín.
+- **Bambú**  Las cañas son más gruesas y las hojas se mecen a distintas alturas. El texto verde oscuro se lee mejor en la barra y los botones.
+- **Rosa**  Las gotas reflejan la luz en los pétalos de la rosa. Oscurecimos el tono frambuesa de la barra y los botones para que destaque el texto blanco.
+
+### Bloques y sonido
+
+- **Minecraft**  Sobre la isla flotan un pequeño cubo azul y nubes escalonadas. El agua baja junto al árbol desde la hierba hasta la base de tierra.
+- **Spotify**  Los reflejos giran sobre los surcos del vinilo. El brazo termina en una aguja verde y las diez barras del ecualizador se mueven a ritmos distintos.
+- **Discord**  La señal alterna luz blanca y verde menta. Los auriculares tienen reflejos y la voz se extiende en ondas a ambos lados.
+- **Brawl**  El borde dorado separa la estrella del escudo azul. Las alas tienen reflejos celestes y dos destellos acompañan el movimiento de la insignia.
+
+### Cielos y brasas
+
+- **Cosmos**  La luz violeta perfila el planeta. El anillo pasa del oro al rosa y dos lunas se mueven entre constelaciones.
+- **King of Curses**  El santuario se recorta contra una luna roja. Dos faroles iluminan los pilares, con talismanes bajo el travesaño y cortes de luz en diagonal.
+- **Cobre Orbital**  Una franja turquesa cruza el planeta de cobre. Un satélite pequeño y dos puntos de luz marcan la trayectoria del anillo.
+- **Ascua**  La llama pasa del amarillo claro al granate. Las brasas se elevan a distintas alturas sobre dos lenguas de fuego.
+
+### Luz de costa
+
+- **Atardecer**  Una bandera corona el mástil y los reflejos se mecen bajo el casco. La barra y los botones llevan texto ciruela sobre coral.
+- **Sal Marina**  Varias líneas de espuma siguen la curva de la ola y las gotas saltan sobre la cresta. Dos aves cruzan el horizonte.
+- **Faro de Sal**  El faro ilumina la barandilla y las rocas. Los haces se abren a ambos lados y la luna se refleja entre las olas.
+- **One Piece**  La punta roja de la aguja gira sobre una rosa de ocho puntas. Una ruta y una cruz aparecen en la carta de navegación del fondo.
+
+### Trazos y piedra
+
+- **Monocromo**  Las líneas de la crin resaltan sobre un tablero en perspectiva, entre dos torres. Los botones y la barra en gris oscuro conservan las letras blancas.
+- **Grafito**  El plumín termina en un trazo curvo con dos gotas de tinta. El azul de los botones y de la barra es más oscuro para facilitar la lectura.
+- **Caliza**  Los bordes de la espiral tienen más profundidad. Los pequeños poros del fósil y los estratos del fondo le dan textura a la piedra.
+- **Pizarra**  La montaña se distingue mejor sobre la pizarra azul oscuro. Aparecen estrellas junto a la luna y siluetas de pinos a los lados.
+
+### Bruma y montaña
+
+- **Nube**  El sol tiene un halo cálido y la nube refleja tonos celestes en la base. Dos ráfagas recorren el cielo del fondo.
+- **Bosque**  Dos reflejos iluminan la mirada del ciervo. Un arco verde enmarca las astas sobre varias filas de abetos.
+- **Estación Niebla**  Los dos faros del tren brillan sobre las vías. Las farolas se alejan en perspectiva y la niebla cruza la estación.
+- **Barranco Índigo**  Los reflejos bajan por la cascada y se dispersan en gotas al llegar al río. El fondo tiene dos filas de acantilados.
+
+### Fruta y viento
+
+- **Melocotón**  La piel del fruto pasa del amarillo al coral y tiene pequeñas motas. La barra y los botones ahora usan letras marrones sobre melocotón.
+- **Naranja**  Cada gajo recoge la luz junto a la corteza. La hoja verde contrasta con la rodaja y el texto oscuro resalta en la barra y los botones.
+- **Siroco**  Dos aves pasan frente al sol. Los granos de arena siguen el viento sobre dunas de color azafrán y cobre.
+- **Brújula Polar**  La aguja gira sobre una escala de 24 marcas, con un centro turquesa. Una aurora ondula detrás de las cumbres heladas.
+
 ## 50.6.18
 
 - Parches incluye un resumen por tema y un acceso directo a la galería. Las seis páginas siguientes explican los cambios visuales de la versión 50.6.17.
