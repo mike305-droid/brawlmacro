@@ -1,5 +1,10 @@
 # Cambios de BrawlMacro
 
+## 50.6.17
+
+- 22 emblemas refinados. Azul y Rojo estrenan aros con estelas de luz. Los otros 20 temas incorporan fondos renovados y mayor contraste en los botones claros.
+- La galería permite comparar los 22 temas con la versión 50.6.16. Se conservan las ediciones anteriores y los 105 temas.
+
 ## 50.6.16
 
 - 22 emblemas y fondos revisados. Nuevos degradados para cristal, metal y luz. Los aros de Azul y Rojo y las aspas de Mostaza completan vueltas continuas.
