@@ -1,5 +1,67 @@
 # Cambios de BrawlMacro
 
+## 50.6.20
+
+- Renovamos los emblemas y fondos de 32 temas. Las ocho páginas que siguen al resumen de Parches explican los cambios de cada uno.
+- La galería abre con las 32 comparaciones frente a la versión 50.6.19. Los filtros **50.6.19** y **50.6.18** reúnen los 28 y 22 diseños anteriores. **Todos** conserva los 105 temas.
+- Los botones, los requisitos de desbloqueo y la configuración de Personalizado se mantienen.
+
+### Papel y tinta
+
+- **Pergamino**  Un aro dorado perfila el sello rojo. La luz marca los pliegues del papel y las esquinas llevan adornos de tinta.
+- **Tinta Azul**  La pluma tiene barbas más finas y un trazo dorado al pie del tintero. Dos gotas flotan junto al cristal sobre un fondo de papel pautado.
+- **Ceniza**  Una brasa ilumina el cañón de la pluma. Las chispas suben desde las grietas del terreno y los tonos grises se oscurecen hacia la base.
+- **Tinta Lunar**  La luna muestra pequeños cráteres y un borde de luz. La punta de la pluma brilla sobre el agua y aparecen constelaciones a ambos lados.
+
+### Agua y nácar
+
+- **Nácar**  La perla central refleja tonos azules y lilas. Dos perlas pequeñas descansan a sus lados mientras suben burbujas entre los corales.
+- **Agua**  La gota central recoge un reflejo blanco en la base. Dos gotas pequeñas se mueven a distinta altura y el agua forma círculos a los lados.
+- **Nenúfar**  Los pétalos pasan de rosa pálido a frambuesa alrededor de los estambres dorados. Dos flores más se mecen sobre sus hojas en el estanque.
+- **Porcelana**  Un tallo en espiral completa la flor azul del jarrón. Dos filetes dorados y un reflejo blanco destacan sobre el esmalte.
+
+### Hielo y refugio
+
+- **Escarcha**  Una estrella blanca pulsa dentro del cristal central. Seis puntas de hielo rodean el copo y una cordillera nevada recorre el fondo.
+- **Polar**  Las orejas y las mejillas tienen mechones azules, con bigotes finos a ambos lados del hocico. Al fondo cae nieve sobre los abetos.
+- **Malva**  La luz cálida de las ventanas contrasta con la fachada lila. Un sendero sale de la puerta y dos vallas bordean el jardín.
+- **Menta**  Dos hilos de vapor suben junto a las hojas de la taza. Una gota refleja la luz y las ramas de menta enmarcan la escena.
+
+### Huerto y café
+
+- **Limón**  La piel del limón tiene poros diminutos y una gota de zumo flota sobre la rodaja. Dos ramas cargadas de fruta se balancean en el fondo.
+- **Mandarina**  Los gajos alternan tonos de ámbar y naranja, con cuatro semillas claras. Las ramas del huerto destacan sobre las colinas oscuras.
+- **Café**  Las caras de la cafetera reflejan distintas franjas de luz. Dos granos descansan en la base y un tercer hilo de vapor sale de la tapa.
+- **Jardín de Jade**  La luna ilumina dos puentes sobre el estanque. El bonsái luce hojas en varios tonos de jade y la maceta lleva un rombo dorado.
+
+### Metal y cristal
+
+- **Cobre Verde**  La rosa de los vientos oscila dentro de un bisel de cobre con ocho remaches. Dos escalas curvas y líneas de rumbo rodean la esfera.
+- **Vitral Ámbar**  El rombo central refleja la luz entre paneles de color miel y cobre. Dos arcos de vidrio repiten el dibujo en los laterales.
+- **Esmeralda**  Los bordes dorados y los reflejos blancos perfilan la gema. El centro alterna verdes claros y oscuros sobre un fondo de cristales.
+- **Obsidiana**  Los cristales negros reflejan la luz de la luna en los bordes. Las vetas violetas vuelven a aparecer en los riscos del fondo.
+
+### Luces nocturnas
+
+- **Luciérnaga**  Las alas se abren más y el abdomen emite una luz cálida. Ocho puntos giran alrededor de la luciérnaga y otras luces brillan entre la hierba.
+- **Invernadero**  Los reflejos perfilan el techo de vidrio y una luz cálida destaca la flor central. Las enredaderas trepan por los paneles laterales.
+- **Veneno**  Una gema verde adorna el cuello del frasco. El borde claro del líquido y las burbujas que ascienden detrás destacan sobre un fondo oscuro.
+- **Profundo**  El señuelo tiene un halo turquesa y una fila de puntos de luz recorre el pez. Los rayos que llegan de la superficie iluminan las algas.
+
+### Pulso digital
+
+- **Neón**  Dos cables sostienen el rótulo verde. Un rayo corona las letras y las líneas de luz del fondo se prolongan en el suelo.
+- **Cyber**  Cuatro puntos de luz recorren las pistas del chip. El cubo tiene tres caras de distinto color y dos nodos hexagonales aparecen en el fondo.
+- **TikTok**  Dos luces de color cian y rosa giran alrededor de la nota. Las barras a ambos lados cambian de altura a ritmos distintos.
+- **Premium**  El engranaje conserva su tamaño y su giro. Un aro de cuatro rombos gira en sentido contrario, mientras ocho puntos rodean el eje.
+
+### Cielo y fuego
+
+- **Naruto**  Las bandas de luz cruzan la placa metálica y los seis remaches tienen pequeños reflejos. El viento arrastra hojas sobre las montañas.
+- **Fénix**  El arco del sol enmarca las alas. Las plumas combinan oro, naranja y granate, con pequeñas brasas que se elevan a los lados.
+- **Eclipse**  Las marcas doradas y los arcos exteriores giran en sentidos opuestos alrededor del disco. Un destello pulsa en el borde de la sombra.
+- **Void**  El disco rojo tiene un borde incandescente y dos destellos. Tres arcos giran alrededor del agujero negro y las estelas se curvan hacia el centro.
+
 ## 50.6.19
 
 - Refinamos los emblemas y fondos de 28 temas. Las siete páginas siguientes al resumen de Parches detallan los cambios.
