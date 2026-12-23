@@ -1,9 +1,55 @@
 # Cambios de BrawlMacro
 
+## 50.6.18
+
+- Parches incluye un resumen por tema y un acceso directo a la galería. Las seis páginas siguientes explican los cambios visuales de la versión 50.6.17.
+- La galería abre con los 22 temas refinados. Selecciona una miniatura para comparar el emblema, el fondo y los colores de los botones con la versión 50.6.16.
+- El filtro Todos mantiene los 105 temas. El selector Edición conserva las comparaciones anteriores.
+
 ## 50.6.17
 
 - 22 emblemas refinados. Azul y Rojo estrenan aros con estelas de luz. Los otros 20 temas incorporan fondos renovados y mayor contraste en los botones claros.
 - La galería permite comparar los 22 temas con la versión 50.6.16. Se conservan las ediciones anteriores y los 105 temas.
+
+### Luz y órbitas
+
+- **Valorant**  El cristal flota sobre una plataforma de luz roja. Los reflejos separan sus caras y las marcas turquesa se acercan y se alejan del centro.
+- **Sol Negro**  Los rayos y la corona giran en sentidos opuestos. Un destello dorado ilumina el borde inferior del eclipse y deja el centro a oscuras.
+- **Azul**  Las estelas se afinan detrás de dos puntos de luz. Las marcas del aro interior giran en sentido contrario, alrededor del mismo planeador.
+- **Rojo**  Dos estelas rojas con puntas doradas giran alrededor de la cometa. El aro interior gira en sentido contrario y deja espacio para la cola.
+
+### Agua y hielo
+
+- **Submarino**  Los tres ojos de buey reflejan la luz del agua. Aparecen peces y algas en el fondo, y las burbujas sustituyen a los ecos de sonar.
+- **Tundra**  La liebre mueve las orejas sobre un bloque de hielo con nuevas facetas. Detrás se ven cumbres nevadas y ráfagas de viento.
+- **Hielo**  Las caras de los cristales alternan azul, violeta y blanco. Los destellos del centro también se ven en los bordes del fondo.
+- **Aurora**  Las cortinas verdes y violetas ondulan a distinto ritmo. El lago recoge sus colores bajo las cumbres nevadas.
+
+### Flores y hojas
+
+- **Sakura**  Las ramas se extienden por las esquinas. Los bordes rosados, los centros dorados y los puntos de luz distinguen las flores de los pétalos que caen.
+- **Lavanda**  El lazo dorado tiene pliegues y un broche brillante. Las espigas se mecen sobre un campo de lavanda con varias hileras.
+- **Verde**  Las gotas se mueven con el helecho y reflejan la luz sobre las nervaduras de las hojas. Por el fondo caen pequeñas hojas enteras.
+- **Tropical**  El tucán tiene reflejos en el pico y líneas turquesa en las alas. Al fondo aparecen flores, hojas de palmera y un sol anaranjado.
+
+### Dulces y espigas
+
+- **Chicle**  Cada caramelo de la máquina tiene un reflejo redondeado. La manivela oscila y las burbujas de tres colores flotan a distintas alturas.
+- **Miel**  El reflejo sigue a la gota cuando se estira. Las alas de la abeja se mueven en pareja y las celdas del panal tienen más relieve.
+- **Mostaza**  El molino conserva el giro continuo. La luz perfila las aspas y la ventana mientras las espigas se balancean delante de las colinas.
+
+### Sol y luna
+
+- **Noche**  La mirada del búho se desplaza suavemente. La luna ilumina las plumas y una estrella fugaz cruza el cielo por encima de los pinos.
+- **Alba**  Las montañas se separan en planos de color rosa y cobre. La luz del sol se refleja en el agua y las aves cruzan el cielo.
+- **Nika**  La sonrisa se ensancha y se relaja. Los rayos giran alrededor de un halo cálido y las nubes tienen reflejos en espiral.
+
+### Cristal y metal
+
+- **Sangre**  Las facetas del corazón laten junto a la línea del pulso. Dos puntos de luz marcan sus extremos y las gotas tienen un reflejo propio.
+- **Abismo**  Los brazos del remolino alternan violeta y azul. Los arcos luminosos del centro giran en sentido opuesto a los brazos.
+- **Dorado**  Un reflejo recorre el bisel grabado. La pequeña esfera turquesa sigue su órbita sobre la rosa de los vientos.
+- **Pokémon**  La lupa tiene un reflejo en el cristal y un borde metálico. El mapa incorpora una brújula, una bandera y un sendero punteado.
 
 ## 50.6.16
 

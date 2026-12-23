@@ -1,4 +1,4 @@
-﻿global VERSION_ACTUAL := "50.6.17"
+﻿global VERSION_ACTUAL := "50.6.18"
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 CoordMode("Pixel", "Screen")
@@ -8632,7 +8632,7 @@ TutorialPaginas() {
          . "Puedes activar o desactivar cada tipo de aviso por separado." },
 
     { ico: Chr(0x1F3A8), tit: "Galería de temas",
-      txt: "Abre Personalizar → Herramientas → Galería · Antes y después para comparar los logos, fondos y partículas de los 67 temas." },
+      txt: "Abre Personalizar → Herramientas → Galería · Antes y después para comparar los emblemas, fondos y partículas de los 105 temas. En Parches también puedes abrir los 22 temas refinados." },
 
     { ico: Chr(0x1F3C6), tit: "Logros y estadísticas",
       txt: "• 📊 Stats: horas totales, secuencias, destrucciones y el ORO y XP estimados que llevas farmeados (calculado por secuencias: cada partida de ~3 min da ~23 monedas y ~93 XP; se ajusta en el config, sección [Estimador]).`n`n"
@@ -8740,12 +8740,48 @@ CerrarTutorial(*) {
 
 ; ═══════════════════════════════════════════════════════════════
 ; PARCHES — libro separado (📋 a la derecha de la barra del historial)
-; Una página por versión, resumen en puntos sin explicar mucho.
+; Los parches con muchos temas se reparten en páginas cortas.
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     paginas := [
-    { ico: Chr(0x1F306), tit: "MacroSmart v50.6.17",
-      txt: "22 emblemas refinados. Azul y Rojo estrenan aros con estelas de luz. Los otros 20 temas incorporan fondos renovados y mayor contraste en los botones claros." },
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.18", galeria:true,
+      txt: "Ahora puedes abrir la galería desde Parches y comparar los 22 temas renovados.`n`n"
+         . "Azul y Rojo estrenan aros con estelas. Los otros 20 temas tienen nuevos fondos y paletas.`n`n"
+         . "Pulsa Siguiente para ver qué cambió en cada tema." },
+
+    { ico: Chr(0x1F306), tit: "v50.6.17 · Luz y órbitas (1/6)", galeria:true,
+      txt: "• El cristal de Valorant tiene un núcleo luminoso.`n`n"
+         . "• Sol Negro suma un destello en el eclipse.`n`n"
+         . "• Azul rodea el planeador con estelas turquesa.`n`n"
+         . "• Rojo rodea la cometa con luz roja y dorada." },
+
+    { ico: Chr(0x1F306), tit: "v50.6.17 · Agua y hielo (2/6)", galeria:true,
+      txt: "• Submarino añade peces, algas y burbujas.`n`n"
+         . "• Tundra estrena montañas y hielo facetado.`n`n"
+         . "• Hielo refleja tonos azules y violetas.`n`n"
+         . "• Aurora refleja las luces boreales en el lago." },
+
+    { ico: Chr(0x1F306), tit: "v50.6.17 · Flores y hojas (3/6)", galeria:true,
+      txt: "• Sakura suma flores en las ramas del fondo.`n`n"
+         . "• Lavanda renueva el lazo y las espigas.`n`n"
+         . "• Verde detalla las hojas y las gotas de rocío.`n`n"
+         . "• Tropical realza el pico y las plumas del tucán." },
+
+    { ico: Chr(0x1F306), tit: "v50.6.17 · Dulces y espigas (4/6)", galeria:true,
+      txt: "• Chicle da brillo a los caramelos y las burbujas.`n`n"
+         . "• En Miel, el brillo acompaña a la gota.`n`n"
+         . "• Mostaza añade espigas y luz en las aspas." },
+
+    { ico: Chr(0x1F306), tit: "v50.6.17 · Sol y luna (5/6)", galeria:true,
+      txt: "• El búho de Noche mueve la mirada.`n`n"
+         . "• Alba refleja el amanecer en el agua.`n`n"
+         . "• Nika anima la sonrisa y suaviza las nubes." },
+
+    { ico: Chr(0x1F306), tit: "v50.6.17 · Cristal y metal (6/6)", galeria:true,
+      txt: "• Sangre ilumina los extremos del pulso.`n`n"
+         . "• Abismo añade aros que giran en sentido inverso.`n`n"
+         . "• Dorado ilumina el bisel y la esfera del reloj.`n`n"
+         . "• Pokémon renueva la lupa y el mapa." },
 
     { ico: Chr(0x1F306), tit: "MacroSmart v50.6.16",
       txt: "22 emblemas y fondos revisados. Nuevos degradados para cristal, metal y luz. Los aros de Azul y Rojo y las aspas de Mostaza completan vueltas continuas." },
@@ -9101,6 +9137,13 @@ AbrirParches(*) {
     lblTxt := PanelAgregar(parchesGui, "Text", "x20 y82 w" (W - 40) " h188 Background" colorFondoPrincipal " c" colorTextoPrincipal)
     lblTxt.SetFont("s10", "Segoe UI")
 
+    btnGaleria := PanelAgregar(parchesGui, "Text", "x20 y239 w360 h30 Hidden +0x201 Background" colorBotonNormal " c" colorBtnTexto,
+                                "Comparar los 22 temas  " Chr(0x2197))
+    btnGaleria.SetFont("s10 Bold", "Segoe UI Semibold")
+    btnGaleria.OnEvent("Click", (*) => (CerrarParches(), AbrirGaleriaTemas()))
+    RegistrarHover(btnGaleria, () => colorBotonNormal)
+    parchesGui._btnGaleria := btnGaleria
+
     PanelAgregar(parchesGui, "Text", "x20 y276 w" (W - 40) " h1 Background" colorBarra, "")
 
     btnPrev := PanelAgregar(parchesGui, "Text", "x20 y286 w120 h30 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
@@ -9137,6 +9180,9 @@ ParchesRender() {
     if (parchesPagina > pgs.Length)
         parchesPagina := pgs.Length
     p := pgs[parchesPagina]
+    conGaleria := p.HasProp("galeria") && p.galeria
+    parchesGui._lblTxt.Move(, , , conGaleria ? 151 : 188)
+    parchesGui._btnGaleria.Visible := conGaleria
     try {
         parchesGui._lblTit.Value   := p.ico "  " p.tit
         parchesGui._lblTxt.Value   := p.txt
