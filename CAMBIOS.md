@@ -1,5 +1,17 @@
 # Cambios de BrawlMacro
 
+## 50.6.28
+
+### Cyberpunk, Retrowave y Void
+
+Los tres temas conservan sus desbloqueos y estrenan logos, fondos, paletas y partículas. Pulsa el logo en la ventana grande o mini con **Decoraciones** activadas en **Medio** o **Ultra**. Cada escena dura 3,5 segundos.
+
+- **Cyberpunk · Halcón de neón**  El casco dorado refleja las luces de la ciudad en el visor. La lluvia cruza los rascacielos entre carteles de neón. Un barrido enciende la visera. El halcón abre las alas placa a placa, activa los propulsores y despega.
+- **Retrowave · Turbo al ocaso**  El deportivo estrena alerón, seis pilotos y dos escapes. Las palmeras enmarcan el sol a franjas y la carretera animada. El coche cambia de carril entre palmeras. Dos chorros azules encienden la pista y el coche se pierde en el horizonte.
+- **Void · Singularidad**  El disco rojo se curva alrededor del agujero negro. Dos lunas iluminan las líneas del campo gravitatorio. Una luna pierde fragmentos mientras cae hacia el centro. El anillo de luz se contrae y libera una onda roja.
+
+La [galería](Galeria-BrawlMacro.html) compara los tres diseños con la versión 50.6.27 e incluye las 19 escenas de clic, Púrpura, Cortes y Rastro.
+
 ## 50.6.27
 
 ### Detección y pausa
