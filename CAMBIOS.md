@@ -1,5 +1,28 @@
 # Cambios de BrawlMacro
 
+## 50.6.25
+
+### Pack Bee
+
+En **Miel**, haz **Ctrl + clic** en el logo grande y pulsa **Empezar el reto**. Memoriza las luces y espera a que aparezca **Tu turno**. Repite el orden sin límite de tiempo.
+
+- Hay tres rondas de **4, 6 y 8 pasos**. Las luces duran cada vez menos. A partir de la segunda ronda puede repetirse una abeja.
+- Empiezas con dos vidas para todo el reto. Al primer fallo cambia la ruta de esa ronda. Si pierdes las dos vidas, vuelves al principio.
+- El nuevo panel muestra las vidas, la abeja activa y el avance. El rastro del ratón deja libres las tarjetas.
+- Al ganar puedes elegir Spicy Bee, Precise Bee, Buoyant Bee o Vector Bee. Si ya tenías el pack, lo conservas y puedes repetir el reto cuando quieras.
+
+### Efectos de los logos
+
+Activa **Decoraciones** en **Optimización** con el modo **Medio** o **Ultra**. Pulsa el logo de uno de estos cinco temas en la ventana grande o en la mini.
+
+- **The Honored One** abre el Vacío Ilimitado con seis luces, anillos y estrellas en movimiento. El Púrpura automático une el rojo y el azul en una espiral y libera dos ondas violetas.
+- **King of Curses** invoca el Santuario Malevolente. Una luna roja se eleva sobre las puertas mientras las atraviesan seis tajos. Los cuatro cortes normales aparecen por turnos. Con **Arañazo del ratón**, el filo sigue el recorrido del cursor y se apaga al detenerlo.
+- **Kitsune** despliega nueve colas de fuego detrás de la máscara.
+- **Leviatán** emerge de un remolino entre burbujas.
+- **Sol Negro** cubre el sol y deja una corona encendida con un destello en movimiento.
+
+En la [galería](Galeria-BrawlMacro.html) puedes reproducir las ocho animaciones, detenerlas en un fotograma y verlas a cámara lenta. En Pack Bee encontrarás las capturas del reto y del premio.
+
 ## 50.6.24
 
 ### Pack Bee

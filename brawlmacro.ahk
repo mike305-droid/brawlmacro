@@ -1,4 +1,4 @@
-﻿global VERSION_ACTUAL := "50.6.24"
+﻿global VERSION_ACTUAL := "50.6.25"
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 CoordMode("Pixel", "Screen")
@@ -549,10 +549,7 @@ global eggSukunaClicks := 0, eggSukunaUltimo := 0   ; 4 clicks (cuatro brazos) e
 
 ; ── Decoraciones tematicas (overlay topmost) ──
 global overlayDecoraciones := "", overlayDecoSubclassCb := 0
-global sukunaSlashFrame := 0     ; > 0 = pintando cortes Sukuna
-global sukunaCortesActuales := []  ; trayectorias aleatorias del slash actual (se regeneran por secuencia)
-global gojoAuraFrame := 0        ; > 0 = pintando anillo Gojo (Hollow Purple)
-global gojoDominioFrame := 0     ; > 0 = Expansión de Dominio: Vacío Ilimitado (無量空処)
+global escenaLogo := 0     ; como máximo una animación temporal sobre el cuerpo del macro
 global DECO_COLORKEY_HEX := "010203"
 global DECO_COLORKEY_BGR := 0x030201
 global temaPremiumActivo := false
@@ -1673,6 +1670,7 @@ ToggleMiniMode(*) {
     global overlayPartMain, overlayPartHist
     global overlayPartMini, particulasMini, overlayDecoMini, overlayDecoraciones, configPath
 
+    DetenerEscenaLogo()
     if (modoMini) {
         ; ── Salir de mini mode ──
         modoMini := false
@@ -1760,6 +1758,7 @@ CrearMiniGui(posX, posY) {
     logoMacroMini := miniGui.Add("Text", "x15 y" BAR_H " w80 h80 Center BackgroundTrans c" colorLogoMacro " +0x1", Chr(9881))
     logoMacroMini.SetFont("s48 c" colorLogoMacro " Bold", "Segoe UI Symbol")
     InstalarSubclassMiniLogo()
+    logoMacroMini.OnEvent("Click", ClicEscenaLogo)
 
     ; ── 2 botones pequeños centrados: ▶ Iniciar · ■ Parar ──
     btnMiniIniciar := miniGui.Add("Text", "x27 y114 w30 h18 +0x201 Center Background" colorBotonNormal " c" colorBtnTexto, Chr(9654))
@@ -1791,7 +1790,7 @@ CrearMiniGui(posX, posY) {
     InicializarParticulas(particulasMini, MINI_W, MINI_OVL_H, 15)
     RefrescarTimersVisuales()
 
-    ; ── Overlay de decoraciones (Sukuna slashes / Gojo aura) para mini ──
+    ; ── Overlay de decoraciones para mini ──
     overlayDecoMini := Gui("+AlwaysOnTop -Caption +ToolWindow -DPIScale +E0x80020")
     overlayDecoMini.Opt("+Owner" miniGui.Hwnd)
     overlayDecoMini.BackColor := DECO_COLORKEY_HEX
@@ -5700,6 +5699,7 @@ TrailPoll() {
 }
 
 TrailVentanaBajoCursor(x, y) {
+    global panalBee
     punto := (y << 32) | (x & 0xFFFFFFFF)
     hwnd := DllCall("WindowFromPoint", "Int64", punto, "Ptr")
     if !hwnd
@@ -5720,7 +5720,7 @@ TrailVentanaBajoCursor(x, y) {
             if !(estilo & 0x20) {
                 pid := 0
                 DllCall("GetWindowThreadProcessId", "Ptr", raiz, "UInt*", &pid)
-                return pid = pidMacro ? raiz : 0
+                return pid = pidMacro && !(IsObject(panalBee) && raiz = panalBee.gui.Hwnd) ? raiz : 0
             }
         }
         raiz := DllCall("GetWindow", "Ptr", raiz, "UInt", 2, "Ptr")
@@ -5734,6 +5734,7 @@ TrailVentanaBajoCursor(x, y) {
 ; verdad. Respeta la forma redondeada (GetWindowRgn) si la ventana la tiene.
 ; El que la recibe es responsable de liberarla con DeleteObject.
 TrailRegionVentanas(offX, offY) {
+    global panalBee
     ventanas := WinGetList("ahk_pid " DllCall("GetCurrentProcessId"))
     rgn := DllCall("CreateRectRgn", "Int", 0, "Int", 0, "Int", 0, "Int", 0, "Ptr")
     if !rgn
@@ -5756,6 +5757,19 @@ TrailRegionVentanas(offX, offY) {
         } finally {
             if tmp
                 DllCall("DeleteObject", "Ptr", tmp)
+        }
+    }
+    ; El rastro de una ventana situada detrás tampoco atraviesa el panal.
+    if IsObject(panalBee) {
+        hueco := 0
+        try {
+            WinGetPos(&bx,&by,&bw,&bh,panalBee.gui.Hwnd)
+            hueco := DllCall("CreateRectRgn","Int",bx-offX,"Int",by-offY,"Int",bx-offX+bw,"Int",by-offY+bh,"Ptr")
+            if hueco
+                DllCall("CombineRgn","Ptr",rgn,"Ptr",rgn,"Ptr",hueco,"Int",4)
+        } finally {
+            if hueco
+                DllCall("DeleteObject","Ptr",hueco)
         }
     }
     return rgn
@@ -5864,6 +5878,12 @@ TrailSpawn(x0, y0, x1, y1, ux, uy, dist) {
     }
     if (InStr(tema.nombre, "Miel"))
         estilo := "abejas"
+    if estilo="sukuna" {
+        if dist>0
+            trailParticles.Push({tipo:"corteSukuna",x:x1,y:y1,dx:x1-x0,dy:y1-y0,len:dist,
+                life:1.0,dec:.066,bgr:0xFFFFFF})
+        return
+    }
     base := HexToBGR(tema.barra)
     firma := TrailFirmaTema(tema)
     loop k {
@@ -5921,11 +5941,8 @@ TrailSpawnUna(estilo, base, px, py, ux, uy, lleno, firma) {
             if (acento)
                 trailParticles.Push({ tipo:"gojoOrbe", x:px, y:py, rad:2.0,
                     life:1.0, dec:Random(45, 65)/1000.0, bgr:HexToBGR("4FC3F7") })
-        case "sukuna":    ; ⛩ cortes de katana: filo blanco + halo rojo a lo largo del arrastre
-            ang := (ux != 0 || uy != 0) ? (ATan2Segura(uy, ux) + Random(-35, 35)/100.0) : Random(0.0, 6.28)
-            trailParticles.Push({ tipo:"corteSukuna", x:px, y:py, ang:ang,
-                len:((acento ? Random(20, 30) : Random(10, 18)) * fTam),
-                life:1.0, dec:Random(55, 85)/1000.0, bgr:0xFFFFFF })
+
+
         case "brasas":    ; brasas + llamaradas que suben + volutas de humo
             if (acento && Random(1, 2) = 1)
                 trailParticles.Push({ tipo:"llama", x:px, y:py, vy:-Random(12, 24)/10.0*fVel,
@@ -6123,10 +6140,55 @@ PintarTrail(hdc0, w, h) {
     }
 }
 
+; Cada muestra empieza exactamente donde terminó la anterior, incluso al girar.
+PintarRastroSukuna(hdc,muestras,offX,offY) {
+    ; Pintar el núcleo al final evita que el borde de un tramo tape el anterior.
+    loop 3 {
+        banda := A_Index
+        for p in muestras
+            if p.tipo="corteSukuna"
+                PintarFiloRastro(hdc,p.x-offX,p.y-offY,p,p.life,banda)
+    }
+}
+
+PintarFiloRastro(hdc,x,y,p,fade,banda) {
+    dx := p.dx, dy := p.dy, a := x-dx, b := y-dy
+    nx := -dy/p.len, ny := dx/p.len
+    grueso := (4+Min(4,p.len/9))*fade
+    if banda=1 {
+        LineaGDI(hdc,a,b,x,y,grueso,EscalarBGR(0x1C038E,.35+.65*fade))
+        return
+    }
+    rojo := EscalarBGR(0x3022FF,.22+.78*fade)
+    if banda=2 {
+        LineaGDI(hdc,a,b,x,y,grueso*.59,rojo)
+        return
+    }
+    if fade>.25
+        LineaGDI(hdc,a,b,x,y,Max(1,grueso*.29),EscalarBGR(0xEBFAFF,fade))
+    if p.len>=9 && Mod(Round(x+y),3) {
+        k := 4+9*(1-fade)
+        PoligonoGDI(hdc,[[a+nx*k,b+ny*k],[x+nx*k*.66,y+ny*k*.66],
+            [x-.39*dx+nx*(k+1),y-.39*dy+ny*(k+1)]],rojo)
+        r := (1-fade)*19+3
+        LineaGDI(hdc,a-nx*r,b-ny*r,a-nx*(r+4*fade)+ny*2,b-ny*(r+4*fade)-nx*2,1,EscalarBGR(0x93CAFF,fade))
+    }
+    if fade>.91 {
+        r := 4+Min(6,p.len/6)
+        PoligonoGDI(hdc,[[x-r,y],[x-1,y-1],[x,y-r],[x+1,y-1],[x+r,y],[x+1,y+1],[x,y+r],[x-1,y+1]],0xD4FFFF)
+    }
+}
+
 DibujarRastro(memDC, w, h) {
     global trailParticles, trailOffX, trailOffY
     nullBrush := DllCall("GetStockObject", "Int", 5, "Ptr")
     global trailFrame
+    for muestra in trailParticles {
+        if muestra.tipo="corteSukuna" {
+            PintarRastroSukuna(memDC,trailParticles,trailOffX,trailOffY)
+            break
+        }
+    }
     for p in trailParticles {
         x := p.x - trailOffX, y := p.y - trailOffY
         if (x < -40 || y < -40 || x > w + 40 || y > h + 40)
@@ -6145,12 +6207,8 @@ DibujarRastro(memDC, w, h) {
                 AnilloGDI(memDC, x, y, Max(1, p.rad), 1.6, bgr)
                 AnilloGDI(memDC, x, y, Max(1, p.rad*0.62), 1.0, EscalarBGR(HexToBGR("8A2BE2"), fade))
 
-            case "corteSukuna": ; filo blanco incandescente + halo rojo (marca del corte)
-                dx := Cos(p.ang) * p.len, dy := Sin(p.ang) * p.len
-                haloC := EscalarBGR(HexToBGR("FF2A2A"), 0.5 + 0.5*fade)
-                coreC := EscalarBGR(0xFFFFFF, 0.6 + 0.4*fade)
-                LineaGDI(memDC, x - dx, y - dy, x + dx, y + dy, Max(1, Round(3.2*fade)), haloC)
-                LineaGDI(memDC, x - dx*0.85, y - dy*0.85, x + dx*0.85, y + dy*0.85, Max(1, Round(1.6*fade)), coreC)
+            case "corteSukuna":
+                continue  ; los tres trazos se pintan de una sola pasada por banda
 
             case "ember":
                 DibujarBolaSolida(memDC, x, y, Max(0.7, p.r*fade), bgr, nullBrush)
@@ -6857,7 +6915,7 @@ AplicarPreset(presetRendimiento)
 InstalarSubclassBarras()
 InstalarSubclassParticulas()
 RefrescarTimersVisuales()
-CrearOverlayDecoraciones()   ; overlay topmost para slashes Sukuna + aura Gojo
+CrearOverlayDecoraciones()   ; nombre de Sukuna y efectos de acción
 ; AnimarBarras, ActualizarTrayIcon y VerificarLogros los configura AplicarPreset
 ; (intervalos variables segun el preset Eco/Ligero/Normal/Ultra)
 EstablecerTrayIcon("888888")
@@ -7310,55 +7368,198 @@ FormatearTiempoCorto(seg) {
 
 ; El pack comparte una sola clave de desbloqueo. Ningún clic del reto
 ; alimenta los contadores de los secretos clásicos del logo.
+; Herramientas de dibujo compartidas por el panal y las escenas temporales.
+; Cada lienzo reutiliza su pluma, relleno, trazado y formatos de texto.
+class TintaMacro {
+    pluma := 0
+    brocha := 0
+    trazo := 0
+    familia := 0
+    formato := 0
+    fuentes := Map()
+    puntos := Buffer(2048)
+    alfa := 1.0
+
+    __New(g) {
+        this.g := g
+        p := 0, b := 0, r := 0
+        DllCall("gdiplus\GdipCreatePen1", "UInt", 0xFFFFFFFF, "Float", 1, "Int", 0, "Ptr*", &p)
+        this.pluma := p
+        DllCall("gdiplus\GdipSetPenLineCap197819", "Ptr", p, "Int", 2, "Int", 2, "Int", 0)
+        DllCall("gdiplus\GdipSetPenLineJoin", "Ptr", p, "Int", 2)
+        DllCall("gdiplus\GdipCreateSolidFill", "UInt", 0xFFFFFFFF, "Ptr*", &b)
+        this.brocha := b
+        DllCall("gdiplus\GdipCreatePath", "Int", 0, "Ptr*", &r)
+        this.trazo := r
+        if !p || !b || !r
+            throw Error("No se pudo preparar el dibujo.")
+    }
+    __Delete() {
+        for llave, fuente in this.fuentes
+            DllCall("gdiplus\GdipDeleteFont","Ptr",fuente)
+        if this.familia
+            DllCall("gdiplus\GdipDeleteFontFamily","Ptr",this.familia)
+        if this.formato
+            DllCall("gdiplus\GdipDeleteStringFormat","Ptr",this.formato)
+        if this.brocha
+            DllCall("gdiplus\GdipDeleteBrush","Ptr",this.brocha)
+        if this.pluma
+            DllCall("gdiplus\GdipDeletePen","Ptr",this.pluma)
+        if this.trazo
+            DllCall("gdiplus\GdipDeletePath","Ptr",this.trazo)
+    }
+    Tono(c, a) => (Min(255, Max(0, Round(this.alfa * a))) << 24) | c
+    Pigmento(c,a) {
+        DllCall("gdiplus\GdipSetSolidFillColor","Ptr",this.brocha,"UInt",this.Tono(c,a))
+        return this.brocha
+    }
+    Filo(c,a,w) {
+        DllCall("gdiplus\GdipSetPenWidth","Ptr",this.pluma,"Float",Max(0.25,w))
+        DllCall("gdiplus\GdipSetPenColor","Ptr",this.pluma,"UInt",this.Tono(c,a))
+        return this.pluma
+    }
+    Linea(c,a,w,x,y,u,v) {
+        DllCall("gdiplus\GdipDrawLine","Ptr",this.g,"Ptr",this.Filo(c,a,w),"Float",x,"Float",y,"Float",u,"Float",v)
+    }
+    Arco(c,a,w,x,y,rx,ry,ini:=0,ang:=360) {
+        if rx>0 && ry>0
+            DllCall("gdiplus\GdipDrawArc","Ptr",this.g,"Ptr",this.Filo(c,a,w),"Float",x-rx,"Float",y-ry,"Float",rx*2,"Float",ry*2,"Float",ini,"Float",ang)
+    }
+    Disco(c,a,x,y,r,ry:=0) {
+        ry := ry ? ry : r
+        if r>0 && ry>0
+            DllCall("gdiplus\GdipFillEllipse","Ptr",this.g,"Ptr",this.Pigmento(c,a),"Float",x-r,"Float",y-ry,"Float",r*2,"Float",ry*2)
+    }
+    Luz(c,a,x,y,r,ry:=0) {
+        if r<0.5 || a<1
+            return
+        ry := ry ? ry : r
+        p := this.trazo, grad := 0
+        DllCall("gdiplus\GdipResetPath","Ptr",p)
+        DllCall("gdiplus\GdipAddPathEllipse","Ptr",p,"Float",x-r,"Float",y-ry,"Float",r*2,"Float",ry*2)
+        if DllCall("gdiplus\GdipCreatePathGradientFromPath","Ptr",p,"Ptr*",&grad)
+            return
+        try {
+            n := 1, borde := c & 0xFFFFFF
+            DllCall("gdiplus\GdipSetPathGradientCenterColor","Ptr",grad,"UInt",this.Tono(c,a))
+            DllCall("gdiplus\GdipSetPathGradientSurroundColorsWithCount","Ptr",grad,"UInt*",&borde,"Int*",&n)
+            DllCall("gdiplus\GdipFillPath","Ptr",this.g,"Ptr",grad,"Ptr",p)
+        } finally {
+            DllCall("gdiplus\GdipDeleteBrush","Ptr",grad)
+        }
+    }
+    Poligono(c,a,xy*) {
+        if xy.Length*4>this.puntos.Size
+            this.puntos := Buffer(4*xy.Length)
+        for i,v in xy
+            NumPut("Float",v,this.puntos,(i-1)*4)
+        DllCall("gdiplus\GdipFillPolygon","Ptr",this.g,"Ptr",this.Pigmento(c,a),"Ptr",this.puntos,"Int",xy.Length//2,"Int",0)
+    }
+    Estrella(c,a,x,y,r,h:=0) {
+        h := h ? h : r
+        k := Min(r,h)*.22
+        this.Poligono(c,a,x-r,y,x-k,y-k,x,y-h,x+k,y-k,x+r,y,x+k,y+k,x,y+h,x-k,y+k)
+    }
+    Caja(c,a,x,y,w,h,r:=0,grosor:=0,clip:=false) {
+        if !r {
+            DllCall("gdiplus\GdipFillRectangle","Ptr",this.g,"Ptr",this.Pigmento(c,a),"Float",x,"Float",y,"Float",w,"Float",h)
+            return
+        }
+        p := this.trazo, d := Min(r*2,w,h)
+        DllCall("gdiplus\GdipResetPath","Ptr",p)
+        loop 4 {
+            j := A_Index-1
+            DllCall("gdiplus\GdipAddPathArc","Ptr",p,"Float",x+(j=1||j=2?w-d:0),"Float",y+(j>1?h-d:0),
+                "Float",d,"Float",d,"Float",180+90*j,"Float",90)
+        }
+        DllCall("gdiplus\GdipClosePathFigure","Ptr",p)
+        if grosor
+            DllCall("gdiplus\GdipDrawPath","Ptr",this.g,"Ptr",this.Filo(c,a,grosor),"Ptr",p)
+        else
+            DllCall("gdiplus\GdipFillPath","Ptr",this.g,"Ptr",this.Pigmento(c,a),"Ptr",p)
+        if clip
+            DllCall("gdiplus\GdipSetClipPath","Ptr",this.g,"Ptr",p,"Int",1)
+    }
+    Texto(txt,c,tam,x,y,w,h,negrita:=false,centrar:=false) {
+        if !this.familia {
+            f := 0, fmt := 0
+            DllCall("gdiplus\GdipCreateFontFamilyFromName","WStr","Segoe UI","Ptr",0,"Ptr*",&f)
+            this.familia := f
+            DllCall("gdiplus\GdipCreateStringFormat","Int",0x1000,"Int",0,"Ptr*",&fmt)
+            this.formato := fmt
+            DllCall("gdiplus\GdipSetStringFormatLineAlign","Ptr",fmt,"Int",1)
+        }
+        DllCall("gdiplus\GdipSetTextRenderingHint","Ptr",this.g,"Int",4)
+        llave := tam*2+negrita
+        if !this.fuentes.Has(llave) {
+            fuente := 0
+            DllCall("gdiplus\GdipCreateFont","Ptr",this.familia,"Float",tam,"Int",negrita,"Int",2,"Ptr*",&fuente)
+            this.fuentes[llave] := fuente
+        }
+        DllCall("gdiplus\GdipSetStringFormatAlign","Ptr",this.formato,"Int",centrar)
+        NumPut("Float",x,"Float",y,"Float",w,"Float",h,this.puntos)
+        DllCall("gdiplus\GdipDrawString","Ptr",this.g,"WStr",txt,"Int",-1,"Ptr",this.fuentes[llave],
+            "Ptr",this.puntos,"Ptr",this.formato,"Ptr",this.Pigmento(c,255))
+    }
+    Guardar(x:=0,y:=0,s:=1) {
+        estado := 0
+        DllCall("gdiplus\GdipSaveGraphics","Ptr",this.g,"UInt*",&estado)
+        DllCall("gdiplus\GdipTranslateWorldTransform","Ptr",this.g,"Float",x,"Float",y,"Int",0)
+        if s!=1
+            DllCall("gdiplus\GdipScaleWorldTransform","Ptr",this.g,"Float",s,"Float",s,"Int",0)
+        return estado
+    }
+    Girar(angulo) {
+        DllCall("gdiplus\GdipRotateWorldTransform","Ptr",this.g,"Float",angulo,"Int",0)
+    }
+    Volver(estado) {
+        DllCall("gdiplus\GdipRestoreGraphics","Ptr",this.g,"UInt",estado)
+    }
+}
+
+; Ruta del néctar. Un solo lienzo mantiene juntas la tarjeta, su nombre y su área pulsable.
 AbrirPanalBee(*) {
     global panalBee, temas, temaActual, temaEnTransicion
+    Critical("On")
     if temaEnTransicion || temas[temaActual].nombre != "Miel"
         return
     if IsObject(panalBee) {
         panalBee.gui.Show()
         return
     }
-    ventana := Gui("+AlwaysOnTop +ToolWindow -MinimizeBox -MaximizeBox", "MacroSmart · Pack Bee")
-    ventana.BackColor := "211824"
-    ventana.SetFont("s10 cFFF3D7", "Segoe UI")
-    estado := {gui:ventana, tarjetas:[], ruta:[], fase:"inicio", paso:0}
-    panalBee := estado
-    ventana.OnEvent("Close", CerrarPanalBee)
-    ventana.OnEvent("Escape", CerrarPanalBee)
+    MonitorGetWorkArea(MonitorGetPrimary(), &izq, &arriba, &derecha, &abajo)
+    escala := Min(A_ScreenDPI/96,(derecha-izq-24)/500,(abajo-arriba-32)/540)
+    w := Round(500*escala), h := Round(540*escala)
+    ventana := Gui("+AlwaysOnTop -Caption -DPIScale +ToolWindow", "MacroSmart · Pack Bee")
+    ventana.BackColor := "13131C"
+    p := {gui:ventana, tarjetas:[], ruta:[], fase:"inicio", ronda:1, vidas:2, paso:0, luz:0,
+        sobre:0, pulso:0, instante:0, hbm:0, escala:escala, ganado:SecretosNuevos().Get("bee",false)}
+    panalBee := p
     try {
-        ventana.Add("Text", "x0 y0 w376 h4 BackgroundFFBD41")
-        ventana.Add("Text", "x18 y15 w222 h28", "Ruta del néctar").SetFont("s15 Bold", "Segoe UI")
-        ventana.Add("Text", "x254 y18 w104 h20 Right cFFCB68", "PACK  BEE").SetFont("s9 Bold", "Segoe UI")
-        estado.pista := ventana.Add("Text", "x18 y48 w340 h39 cF3DABA")
-        for idx, t in temas {
+        p.lienzo := LienzoOverlay(w,h,true)
+        if !p.lienzo.g
+            throw Error("No se pudo crear el panel Bee.")
+        p.tinta := TintaMacro(p.lienzo.g)
+        p.vista := ventana.Add("Picture","x0 y0 w" w " h" h " +0x100")
+        ventana.OnEvent("Close", CerrarPanalBee)
+        ventana.OnEvent("Escape", CerrarPanalBee)
+        p.vista.OnEvent("Click", ClicPanalBee)
+        p.vista.OnEvent("DoubleClick", ClicPanalBee)
+        for idx,t in temas {
             if !t.HasProp("unlock") || t.unlock != "bee"
                 continue
-            n := estado.tarjetas.Length + 1
-            x := 18 + Mod(n-1,2)*176, y := 91 + ((n-1)//2)*115
-            imagen := ventana.Add("Picture", "x" x " y" y " w164 h76 +0x100")
-            rotulo := ventana.Add("Text", "x" x " y" (y+76) " w164 h28 +0x201 Background" t.panel " c" t.texto, t.nombre)
-            rotulo.SetFont("s10 Bold", "Segoe UI")
-            tarjeta := {idx:idx, nombre:t.nombre, tema:t, rotulo:rotulo, imagen:imagen, hbm:0}
-            estado.tarjetas.Push(tarjeta)
-            hbm := 0
-            if EditorTemaCambiarBitmap(imagen, EditorTemaBitmap(t), &hbm)
-                tarjeta.hbm := hbm
-            for control in [imagen, rotulo]
-                control.OnEvent("Click", PulsarAbeja.Bind(n))
+            n := p.tarjetas.Length
+            modelo := ModeloEmblema(t.nombre), fondo := DatosVisualesTema(t.nombre).escena
+            p.tarjetas.Push({idx:idx,tema:t,nombre:t.nombre,x:24+Mod(n,2)*232,y:137+(n//2)*153,
+                logo:EmblemaTema(modelo,modelo.paleta),escena:EmblemaTema(fondo,fondo.paleta,fondo.opacidades)})
         }
-        estado.aviso := ventana.Add("Text", "x18 y323 w340 h23 Center cFFCF70", "Cuatro abejas · Cuatro temas")
-        estado.accion := ventana.Add("Text", "x18 y354 w340 h34 +0x201 BackgroundFFBE46 c311920", "Ver secuencia")
-        estado.accion.SetFont("s10 Bold", "Segoe UI")
-        estado.accion.OnEvent("Click", AccionPanalBee)
-        if SecretosNuevos().Get("bee", false)
-            MostrarPackBee(estado)
-        else {
-            estado.pista.Text := "Mira qué abeja se ilumina en cada paso. Después, pulsa las cuatro en el mismo orden."
-            pendientes := [1,2,3,4]
-            while pendientes.Length
-                estado.ruta.Push(pendientes.RemoveAt(Random(1, pendientes.Length)))
-        }
-        ventana.Show("w376 h406")
+        p.fase := p.ganado ? "premio" : "inicio"
+        ventana.Show("Hide w" w " h" h " Center")
+        PintarPanalBee(p)
+        ventana.Show()
+        RedondearVentana(ventana.Hwnd,Round(32*escala))
+        OnMessage(0x201, ArrastrarPanalBee)
+        SetTimer(HoverPanalBee, 50)
     } catch Error as err {
         CerrarPanalBee()
         throw err
@@ -7367,33 +7568,82 @@ AbrirPanalBee(*) {
 
 CerrarPanalBee(*) {
     global panalBee
+    antes := Critical("On")
+    try {
+        SetTimer(HoverPanalBee,0)
+        SetTimer(AvanzarPanalBee,0)
+        try OnMessage(0x201, ArrastrarPanalBee,0)
+        if !IsObject(panalBee)
+            return
+        p := panalBee, panalBee := 0
+        p.gui.Destroy()
+        if p.hbm
+            DllCall("DeleteObject","Ptr",p.hbm)
+    } finally {
+        Critical(antes)
+    }
+}
+
+ArrastrarPanalBee(wParam,lParam,msg,hwnd) {
+    global panalBee
+    if IsObject(panalBee) && hwnd = panalBee.vista.Hwnd
+        && (lParam & 0xFFFF)<436*panalBee.escala && ((lParam>>16)&0xFFFF)<60*panalBee.escala {
+        ArrastrarGenerico(panalBee.gui)
+        return 0
+    }
+}
+
+ZonaPanalBee(p,x,y) {
+    if x>=440 && x<=482 && y>=12 && y<=54
+        return 5
+    for n,t in p.tarjetas
+        if x>=t.x && x<t.x+220 && y>=t.y && y<t.y+141
+            return n
+    if y>=476 && y<=518 && x>=24 && x<=476
+        return x<216 ? 6 : (x>=228 ? 7 : 0)
+    return 0
+}
+
+PunteroPanalBee(p) {
+    punto := Buffer(8)
+    DllCall("GetCursorPos","Ptr",punto)
+    DllCall("ScreenToClient","Ptr",p.gui.Hwnd,"Ptr",punto)
+    return ZonaPanalBee(p,NumGet(punto,0,"Int")/p.escala,NumGet(punto,4,"Int")/p.escala)
+}
+
+HoverPanalBee() {
+    global panalBee
     Critical("On")
-    SetTimer(AvanzarPanalBee, 0)
     if !IsObject(panalBee)
         return
-    p := panalBee, panalBee := 0
-    p.gui.Destroy()
-    for t in p.tarjetas {
-        if t.hbm
-            DllCall("DeleteObject", "Ptr", t.hbm)
+    p := panalBee
+    zona := PunteroPanalBee(p)
+    if zona!=p.sobre || (p.pulso && A_TickCount-p.instante>165) {
+        p.sobre := zona
+        if A_TickCount-p.instante>165
+            p.pulso := 0
+        PintarPanalBee(p)
     }
 }
 
-MarcarPanalBee(p, encendida := 0) {
-    for n, t in p.tarjetas {
-        acierto := (p.fase = "turno" && p.paso && PosicionEnRutaBee(p.ruta, n) <= p.paso)
-        color := n = encendida ? "FFC34E" : acierto ? "89EDC4" : t.tema.panel
-        t.rotulo.Opt("Background" color " c" (acierto || n = encendida ? "211824" : t.tema.texto))
-        t.rotulo.Text := (acierto ? "✓  " : n = encendida ? "◆  " : "") t.nombre
-        t.rotulo.Redraw()
-    }
-}
-
-PosicionEnRutaBee(ruta, n) {
-    for i, valor in ruta
-        if valor = n
-            return i
-    return 0
+ClicPanalBee(*) {
+    global panalBee
+    if !IsObject(panalBee)
+        return
+    p := panalBee, n := PunteroPanalBee(p)
+    if n=5
+        CerrarPanalBee()
+    else if n=6 {
+        if p.ganado && p.fase!="premio" {
+            SetTimer(AvanzarPanalBee,0)
+            p.fase := "premio", p.luz := 0, p.pulso := 0
+            PintarPanalBee(p)
+        } else
+            CerrarPanalBee()
+    } else if n=7
+        AccionPanalBee()
+    else if n
+        PulsarAbeja(n)
 }
 
 AccionPanalBee(*) {
@@ -7402,41 +7652,59 @@ AccionPanalBee(*) {
     if !IsObject(panalBee)
         return
     p := panalBee
-    if p.fase = "premio" {
-        CerrarPanalBee()
+    if p.fase="premio" || p.fase="fin" || p.fase="inicio"
+        p.ronda := 1, p.vidas := 2
+    else if p.fase="superada"
+        p.ronda += 1
+    else if p.fase!="fallo"
         return
+    ; Las cuatro aparecen en cada ronda. Desde la segunda puede repetirse una.
+    anterior := p.ruta
+    p.ruta := [1,2,3,4]
+    loop 2*(p.ronda-1)
+        p.ruta.Push(Random(1,4))
+    loop p.ruta.Length-1 {
+        i := p.ruta.Length+1-A_Index, j := Random(1,i)
+        tmp := p.ruta[i], p.ruta[i] := p.ruta[j], p.ruta[j] := tmp
     }
-    if p.fase = "muestra"
-        return
-    p.paso := 0, p.fase := "muestra"
-    p.pista.Text := "Memoriza el orden de las cuatro abejas. Espera a que termine la secuencia."
-    p.accion.Text := "Observa las luces…"
-    AvanzarPanalBee()
+    ; Al reintentar, la primera señal también cambia.
+    if anterior.Length=p.ruta.Length && anterior[1]=p.ruta[1] {
+        for i,valor in p.ruta {
+            if valor!=anterior[1] {
+                p.ruta[i] := p.ruta[1], p.ruta[1] := valor
+                break
+            }
+        }
+    }
+    p.paso := 0, p.luz := 0, p.pulso := 0, p.fase := "muestra"
+    PintarPanalBee(p)
+    SetTimer(AvanzarPanalBee,-550)
 }
 
 AvanzarPanalBee() {
     global panalBee, temas, temaActual
     Critical("On")
-    if !IsObject(panalBee) || panalBee.fase != "muestra"
+    if !IsObject(panalBee) || panalBee.fase!="muestra"
         return
-    if temas[temaActual].nombre != "Miel" {
+    if temas[temaActual].nombre!="Miel" {
         CerrarPanalBee()
         return
     }
     p := panalBee
-    if p.paso < p.ruta.Length {
+    if p.luz {
+        p.luz := 0
+        espera := 150
+    } else if p.paso<p.ruta.Length {
         p.paso += 1
-        n := p.ruta[p.paso]
-        MarcarPanalBee(p, n)
-        p.aviso.Text := p.paso " de 4    ·    " p.tarjetas[n].nombre
-        SetTimer(AvanzarPanalBee, -1050)
+        p.luz := p.ruta[p.paso]
+        espera := [760,590,440][p.ronda]
     } else {
         p.paso := 0, p.fase := "turno"
-        MarcarPanalBee(p)
-        p.pista.Text := "Tu turno. Pulsa las abejas en el mismo orden. Puedes volver a ver la secuencia cuando quieras."
-        p.aviso.Text := "0 de 4   ·   Sin límite de tiempo"
-        p.accion.Text := "Repetir secuencia"
+        espera := 0
     }
+    PintarPanalBee(p)
+    if espera
+        SetTimer(AvanzarPanalBee,-espera)
 }
 
 PulsarAbeja(n, *) {
@@ -7444,12 +7712,12 @@ PulsarAbeja(n, *) {
     Critical("On")
     if !IsObject(panalBee) || temaEnTransicion
         return
-    if temas[temaActual].nombre != "Miel" {
+    if temas[temaActual].nombre!="Miel" {
         CerrarPanalBee()
         return
     }
     p := panalBee
-    if p.fase = "premio" {
+    if p.fase="premio" {
         tarjeta := p.tarjetas[n]
         if PuedeUsarTema(tarjeta.tema) {
             CerrarPanalBee()
@@ -7457,40 +7725,150 @@ PulsarAbeja(n, *) {
         }
         return
     }
-    if p.fase != "turno"
+    if p.fase!="turno"
         return
-    if n != p.ruta[p.paso+1] {
-        p.paso := 0
-        MarcarPanalBee(p)
-        p.aviso.Text := "Prueba de nuevo desde la primera abeja."
-        return
-    }
-    if p.paso+1 < p.ruta.Length {
+    p.pulso := n, p.instante := A_TickCount
+    if n!=p.ruta[p.paso+1] {
+        p.vidas -= 1
+        p.fase := p.vidas ? "fallo" : "fin"
+    } else if p.paso+1<p.ruta.Length
         p.paso += 1
-        MarcarPanalBee(p)
-        p.aviso.Text := p.paso " de 4   ·   " p.tarjetas[n].nombre
-        return
+    else if p.ronda<3
+        p.paso += 1, p.fase := "superada"
+    else {
+        if !p.ganado {
+            try IniWrite(1,configPath,"SecretosTemas","bee")
+            catch {
+                p.fase := "fallo"
+                PintarPanalBee(p)
+                ToolTip("No se pudo guardar el pack. Comprueba el archivo de configuración.")
+                SetTimer(() => ToolTip(),-2300)
+                return
+            }
+            SecretosNuevos()["bee"] := true
+            p.ganado := true
+            GuardarEggsBackup()
+            AgregarHistorial("Pack Bee desbloqueado · 4 temas nuevos", "F0AD33")
+            ActualizarPanelTemas()
+            SetTimer(VerificarLogros,-1)
+        }
+        p.fase := "premio", p.pulso := 0
     }
-    try IniWrite(1, configPath, "SecretosTemas", "bee")
-    catch {
-        p.aviso.Text := "No se pudo guardar. Repite el último toque."
-        return
-    }
-    SecretosNuevos()["bee"] := true
-    GuardarEggsBackup()
-    MostrarPackBee(p)
-    AgregarHistorial("Pack Bee desbloqueado · 4 temas nuevos", "F0AD33")
-    ActualizarPanelTemas()
-    SetTimer(VerificarLogros, -1)
+    PintarPanalBee(p)
 }
 
-MostrarPackBee(p) {
-    p.fase := "premio"
-    MarcarPanalBee(p)
-    p.pista.Text := "Las cuatro abejas ya están en Temas. Elige una aquí para usarla o cierra para seguir con Miel."
-    p.aviso.Text := "✓   Pack Bee desbloqueado"
-    p.accion.Text := "Seguir con Miel"
+PintarPanalBee(p) {
+    f := p.fase, d := p.tinta, g := d.g, premio := f="premio"
+    n := p.ruta.Length, fallo := f="fallo" || f="fin"
+    oro := 0xFFCA64, blanco := 0xFFF9EF, gris := 0xC0BFCC
+    tit := "Ruta del néctar", accion := "Empezar el reto"
+    info := "Memoriza tres rutas de 4, 6 y 8 pasos. Tienes dos vidas."
+    switch f {
+        case "muestra":
+            tit := "Memoriza la ruta", accion := p.luz ? p.tarjetas[p.luz].nombre : "Observa…"
+            info := p.ronda=1 ? "Mira el orden de las luces. Espera a que termine la ruta." : "Fíjate en cada destello. Una abeja puede repetirse."
+        case "turno":
+            tit := "Tu turno", accion := p.paso " de " n " aciertos"
+            info := "Pulsa las abejas en el mismo orden. No hay límite de tiempo."
+        case "superada":
+            tit := "¡Ruta completada!", accion := "Siguiente ronda"
+            info := "La próxima ruta tiene " (n+2) " pasos y las luces cambian más rápido."
+        case "fallo":
+            tit := "Te queda una vida", accion := "Reintentar ronda"
+            info := "Conservas las rondas superadas. La siguiente ruta será distinta."
+        case "fin":
+            tit := "Se acabaron las vidas", accion := "Volver a empezar"
+            info := "Llegaste a la ronda " p.ronda " de 3. Puedes intentarlo de nuevo."
+        case "premio":
+            tit := "Elige tu abeja", accion := "Repetir el reto"
+            info := "Pulsa una tarjeta para aplicar su tema. Las cuatro son tuyas."
+    }
+    DllCall("gdiplus\GdipGraphicsClear","Ptr",g,"UInt",0xFF111119)
+    estado := d.Guardar(0,0,p.escala)
+    try {
+        d.Luz(0xAC5A15,55,56,-23,303,197)
+        d.Luz(0x7552CC,24,430,449,244,235)
+        d.Caja(0x65564D,165,1,1,498,538,16,1.3)
+        ; Tres celdas del panal.
+        for celda in [[32,29],[46,29],[39,41]] {
+            x := celda[1], y := celda[2]
+            d.Poligono(oro, y=41 ? 177 : 255,x,y-7,x+6,y-3.5,x+6,y+3.5,x,y+7,x-6,y+3.5,x-6,y-3.5)
+            d.Disco(0x231A17,255,x,y,2.4)
+        }
+        d.Texto("PACK BEE",oro,13,60,19,114,30,true)
+        d.Caja(premio ? 0x17372E : 0x33262A,255,300,20,126,27,13)
+        if premio {
+            d.Linea(0x7DEABB,255,1.7,313,33,316,36)
+            d.Linea(0x7DEABB,255,1.7,316,36,322,29)
+            d.Texto("Desbloqueado",0x91EAC3,12,328,18,98,30,true)
+        } else {
+            d.Texto("Ronda " p.ronda " / 3",0xF5D4C0,12,311,18,83,30,true)
+            loop 2 {
+                x := 395+(A_Index-1)*15, c := A_Index<=p.vidas ? 0xFF776C : 0x63424A
+                d.Disco(c,255,x-2.7,31.8,3.3), d.Disco(c,255,x+2.7,31.8,3.3)
+                d.Poligono(c,255,x-5.8,32.7,x+5.8,32.7,x,39.2)
+            }
+        }
+        d.Disco(p.sobre=5 ? 0x713439 : 0x2A2932,255,461,33,15.5)
+        d.Linea(blanco,220,1.6,457,29,465,37), d.Linea(blanco,220,1.6,457,37,465,29)
+        d.Texto(tit,blanco,28,20,55,469,39,true)
+        d.Texto(info,gris,14,22,92,462,28)
+        for i,t in p.tarjetas {
+            x := t.x, y := t.y
+            c := Integer("0x" t.tema.logo)
+            activa := p.luz=i || p.pulso=i
+            hover := (premio || f="turno") && p.sobre=i
+            borde := activa ? (fallo ? 0xFF655D : p.pulso ? 0x75F3B9 : oro) : c
+            if activa || hover
+                d.Luz(borde,115,x+110,y+70,158,103)
+            localEstado := d.Guardar(x,y)
+            d.Caja(Integer("0x" t.tema.fondo),255,0,0,220,141,14,0,true)
+            t.escena.Pintar(g,220,103,1.6)
+            lado := activa ? 102 : hover ? 100 : 94
+            if activa
+                d.Luz(borde,229,110,52,124,80)
+            a := d.Guardar((220-lado)/2,(104-lado)/2)
+            t.logo.Pintar(g,lado,lado,1.6)
+            d.Volver(a)
+            d.Caja(activa ? borde : 0x1D1D29,255,0,103,220,38)
+            d.Texto(t.nombre,activa ? 0x17131D : blanco,15,12,103,168,38,true)
+            if premio {
+                d.Linea(c,255,1.8,190,122,203,122)
+                d.Linea(c,255,1.8,198,117,203,122)
+                d.Linea(c,255,1.8,198,127,203,122)
+            } else {
+                d.Disco(activa ? 0x17131D : c,255,197,122,activa ? 5 : 3.7)
+            }
+            if f="muestra" && p.luz && !activa
+                d.Caja(0x0B0B16,130,0,0,220,141)
+            d.Volver(localEstado)
+            d.Caja(borde,activa || hover ? 255 : 86,x,y,220,141,14,activa ? 3.6 : hover ? 2 : 1)
+        }
+        if premio
+            d.Texto("4 de 4 temas  ·  Guardados en tu colección",gris,13,20,440,460,24,false,true)
+        else if f="inicio"
+            d.Texto("Cada ronda es más rápida. Si fallas, la ruta cambia.",gris,13,20,440,460,24,false,true)
+        else {
+            loop n {
+                x := 250+(A_Index-(n+1)/2)*27
+                d.Caja(A_Index<=p.paso ? (f="muestra" ? oro : 0x78EAB9) : 0x44434F,255,x-10,449,20,6,3)
+            }
+        }
+        izquierda := p.ganado && !premio ? "Volver a mis abejas" : "Seguir con Miel"
+        d.Caja(p.sobre=6 ? 0x363544 : 0x23232F,255,24,476,192,42,11)
+        d.Texto(izquierda,blanco,14,24,476,192,42,true,true)
+        espera := f="muestra" || f="turno"
+        d.Caja(espera ? 0x352C25 : p.sobre=7 ? 0xFFE5A4 : oro,255,228,476,248,42,11)
+        d.Texto(accion,espera ? oro : 0x281C0A,14,228,476,248,42,true,true)
+    } finally {
+        d.Volver(estado)
+    }
+    nuevo := 0, anterior := p.hbm
+    if !DllCall("gdiplus\GdipCreateHBITMAPFromBitmap","Ptr",p.lienzo.imagen,"Ptr*",&nuevo,"UInt",0xFF111119)
+        && EditorTemaCambiarBitmap(p.vista,nuevo,&anterior)
+        p.hbm := anterior
 }
+
 
 ClickLogo(*) {
     global eggClicks, eggUltimo, eggDesbloqueado, logoMacro, colorLogoMacro
@@ -7504,12 +7882,9 @@ ClickLogo(*) {
         return
     }
 
-    ; ── GOJO: con el tema Gojo activo, un click en el ∞ DESPLIEGA su Expansión de
-    ;    Dominio (Vacío Ilimitado). Shift+click se reserva para el egg de los Six Eyes. ──
-    if (!GetKeyState("Shift", "P") && temas[temaActual].HasProp("unlock") && temas[temaActual].unlock = "gojo") {
-        LanzarDominioGojo()
+    ; Los atajos de desbloqueo con Shift conservan su propio recorrido.
+    if ClicEscenaLogo()
         return
-    }
 
     ; ═════════════════════════════════════════════════════════════════
     ; EGG GOJO: SHIFT + 6 clicks en el logo. Cada click "abre" uno de
@@ -8625,7 +9000,7 @@ AbrirPanelOptimizacion(*) {
         {var: "optPulsoBarra",    label: "Pulso Detección",      desc: "Onda en barra al detectar"},
         {var: "optPulsoLogo",     label: "Pulso Logo",           desc: "Pulso de brillo del logo"},
         {var: "optLogoGiratorio", label: "Logo Giratorio",       desc: "Movimiento de los emblemas"},
-        {var: "optDecoraciones",  label: "Decoraciones",         desc: "Efectos los temas"},
+        {var: "optDecoraciones",  label: "Decoraciones",         desc: "Efectos y clics en logos secretos"},
         {var: "optConfeti",       label: "Confeti",              desc: "Confeti en milestones"},
         {var: "optTypeReveal",    label: "Type Reveal",          desc: "Revelado progresivo de texto"},
         {var: "optEscena",        label: "Decoración del tema",   desc: "Decorado del borde según el tema"},
@@ -9006,12 +9381,32 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     paginas := [
+    { ico: Chr(0x2728), tit: "MacroSmart v50.6.25", galeria:true,
+      txt: "Cinco logos secretos tienen efectos al pulsarlos. El pack Bee estrena panel y reto.`n`n"
+         . "Activa Decoraciones en Optimización con el modo Medio o Ultra.`n`n"
+         . "Abre la galería para ver las ocho animaciones y el nuevo panel." },
+
+    { ico: Chr(0x1F41D), tit: "Pack Bee · Tres rondas", galeria:true,
+      txt: "En Miel, haz Ctrl + clic en el logo grande. Memoriza y repite rutas de 4, 6 y 8 pasos.`n`n"
+         . "Tienes dos vidas. Si fallas, cambia la ruta. Al perder las dos vuelves a la primera ronda.`n`n"
+         . "Si ya tienes el pack, puedes repetir el reto sin perder tus temas." },
+
+    { ico: Chr(0x267E), tit: "Gojo y Sukuna", galeria:true,
+      txt: "Gojo une el rojo y el azul en un núcleo violeta. Pulsa su logo para abrir el Vacío Ilimitado.`n`n"
+         . "Sukuna encadena cuatro cortes. Pulsa su logo para invocar el Santuario Malevolente.`n`n"
+         . "Activa Arañazo del ratón para trazar un filo al mover el cursor." },
+
+    { ico: Chr(0x2726), tit: "Tres logos secretos", galeria:true,
+      txt: "Kitsune abre nueve colas de fuego detrás de su máscara.`n`n"
+         . "Leviatán emerge en espiral entre burbujas y Sol Negro cubre el sol con un eclipse.`n`n"
+         . "Pulsa el logo en la ventana grande o en la mini para ver el efecto." },
+
     { ico: Chr(0x1F41D), tit: "MacroSmart v50.6.24", galeria:true,
       txt: "El pack Bee trae cuatro temas secretos. También renovamos seis logos y sus fondos.`n`n"
          . "Activa Miel y haz Ctrl + clic en el logo grande para abrir la Ruta del néctar.`n`n"
          . "Pulsa Siguiente para ver cómo conseguir las cuatro abejas." },
 
-    { ico: Chr(0x1F36F), tit: "Pack Bee · Ruta del néctar", galeria:true,
+    { ico: Chr(0x1F36F), tit: "v50.6.24 · Ruta del néctar", galeria:true,
       txt: "Pulsa Ver secuencia y memoriza el orden en que se iluminan las cuatro abejas.`n`n"
          . "Cuando sea tu turno, tócalas en ese orden. Puedes repetir la pista sin límite de tiempo.`n`n"
          . "Al acertar desbloqueas las cuatro. Elige una o sigue con Miel." },
@@ -10781,6 +11176,7 @@ ActualizarCapaFijaTema(restaurar := false) {
 
 TransicionTema(tema, guardar := true) {
     global panalBee
+    DetenerEscenaLogo()
     if IsSet(panalBee) && IsObject(panalBee) && tema.nombre != "Miel"
         CerrarPanalBee()
     global escenasFundido
@@ -11913,7 +12309,7 @@ InterpolarHex(hexA, hexB, t) {
 ; ════════════════════════════════════════════════════════════════════════
 ; OVERLAY DE DECORACIONES TEMÁTICAS — encima de toda la GUI del macro
 ; Window topmost + layered + transparent + color-key. Click-through.
-; Comparte para Sukuna (slashes) y Gojo (aura del Limitless).
+; Nombre de Sukuna y efectos de acción. Los dominios tienen su propia capa con alfa.
 ; (Las globals se declaran en el auto-execute al inicio del script)
 ; ════════════════════════════════════════════════════════════════════════
 CrearOverlayDecoraciones() {
@@ -11972,7 +12368,7 @@ DecoOverlaySubclassProc(hWnd, uMsg, wParam, lParam, idSubclass, refData) {
 }
 
 PintarDecoracionesEnHDC(hdc, w, h, esMini := false) {
-    global sukunaSlashFrame, gojoAuraFrame, efAccionFrame, efAccionMaxFrame, gojoDominioFrame
+    global efAccionFrame, efAccionMaxFrame
 
     tema := TemaDeDecoracionFija()
     unlock := tema.HasProp("unlock") ? tema.unlock : ""
@@ -12000,16 +12396,6 @@ PintarDecoracionesEnHDC(hdc, w, h, esMini := false) {
             PintarNombreSukuna(hdc, w, h)
     }
 
-    ; ── ANIMACIONES PUNTUALES (al detectar) ──
-    if (unlock = "sukuna" && sukunaSlashFrame > 0) {
-        PintarSlashSukunaEnHDC(hdc, w, h, sukunaSlashFrame)
-    } else if (unlock = "gojo" && gojoAuraFrame > 0) {
-        PintarAuraGojoEnHDC(hdc, lcx, lcy, gojoAuraFrame, 14)
-    }
-
-    ; ── EXPANSIÓN DE DOMINIO GOJO: Vacío Ilimitado (無量空処) — se pinta encima de todo ──
-    if (unlock = "gojo" && gojoDominioFrame > 0)
-        PintarDominioGojoEnHDC(hdc, w, h, lcx, lcy, gojoDominioFrame, 30)
 }
 
 ; ═══════════════════ DECORACIONES PERMANENTES SUKUNA ═══════════════════
@@ -12098,173 +12484,388 @@ PintarAnilloSukuna(hdc, w, h) {
     DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
 }
 
-PintarSlashSukunaEnHDC(hdc, w, h, frame) {
-    ; ═══════════════════════════════════════════════════════════════════
-    ; CORTES SUKUNA — barridos curvos tipo katana en posiciones, ángulos y
-    ; curvaturas ALEATORIAS (generadas por GenerarCortesSukunaAleatorios al
-    ; inicio de cada secuencia). Curvas bezier rasterizadas como SEGMENTOS DE
-    ; LÍNEA continuos (no ellipses dotted, no sparks circulares, no halos en
-    ; la punta — eso parecía "explosión"). Solo la trayectoria del filo +
-    ; marcas perpendiculares cortas (las cicatrices del corte).
-    ; ═══════════════════════════════════════════════════════════════════
-    global sukunaCortesActuales
-    static MAX_FRAME := 8
-    t := (MAX_FRAME - frame + 1) / MAX_FRAME   ; 0.125 → 1.0 (tiempo normalizado)
-
-    cortes := sukunaCortesActuales
-    if (!IsObject(cortes) || cortes.Length = 0)
-        return
-    nCortes := cortes.Length
-
-    g := 0
-    DllCall("gdiplus\GdipCreateFromHDC", "Ptr", hdc, "Ptr*", &g)
-    if (!g)
-        return
-    DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", g, "Int", 4)
-
-    ; Cada corte se rasteriza como segmentos de línea consecutivos a lo largo
-    ; de la curva bezier — visualmente continuo, sin "puntitos" tipo explosión.
-    Loop nCortes {
-        c := cortes[A_Index]
-        pasos := 26
-        ; Calculamos todos los puntos de la curva una vez
-        pts := []
-        Loop pasos {
-            tc := (A_Index - 1) / (pasos - 1)
-            u := 1.0 - tc
-            x := u*u*c.sx + 2*u*tc*c.cx + tc*tc*c.ex
-            y := u*u*c.sy + 2*u*tc*c.cy + tc*tc*c.ey
-            pts.Push({ x: x, y: y, t: tc })
-        }
-
-        ; Dibujamos los segmentos solo hasta el progreso t (avance del filo).
-        ; Alpha más alto en la PUNTA del barrido (donde el filo está cortando ahora),
-        ; degradado hacia la cola. Grosor también afina hacia la cola.
-        Loop pasos - 1 {
-            p1 := pts[A_Index]
-            p2 := pts[A_Index + 1]
-            if (p1.t > t)
-                break
-            distDesdePunta := t - p1.t
-            alphaF := 1.0 - distDesdePunta * 1.8
-            if (alphaF <= 0)
-                continue
-            grosorCore := 2.5 - p1.t * 1.3   ; filo más grueso, cola más fina
-            ; ── HALO rojo translúcido (filo de sangre) ──
-            alphaHalo := Round(255 * alphaF * 0.45)
-            if (alphaHalo >= 25) {
-                argbHalo := (alphaHalo << 24) | 0xFFFF2A2A
-                penHalo := 0
-                DllCall("gdiplus\GdipCreatePen1", "UInt", argbHalo, "Float", grosorCore + 2.0, "Int", 2, "Ptr*", &penHalo)
-                DllCall("gdiplus\GdipDrawLine", "Ptr", g, "Ptr", penHalo,
-                    "Float", p1.x, "Float", p1.y, "Float", p2.x, "Float", p2.y)
-                DllCall("gdiplus\GdipDeletePen", "Ptr", penHalo)
-            }
-            ; ── NÚCLEO BLANCO INCANDESCENTE (nitidez del filo) ──
-            alphaCore := Round(255 * alphaF)
-            argbCore := (alphaCore << 24) | 0xFFFFFFFF
-            penCore := 0
-            DllCall("gdiplus\GdipCreatePen1", "UInt", argbCore, "Float", grosorCore, "Int", 2, "Ptr*", &penCore)
-            DllCall("gdiplus\GdipDrawLine", "Ptr", g, "Ptr", penCore,
-                "Float", p1.x, "Float", p1.y, "Float", p2.x, "Float", p2.y)
-            DllCall("gdiplus\GdipDeletePen", "Ptr", penCore)
-        }
-    }
-
-    ; ── MARCAS PERPENDICULARES en el trazo (las "cicatrices" que deja el
-    ;    katana al morder la superficie) — perpendiculares a la dirección del
-    ;    filo en cada punto. La derivada de la bezier da la dirección. ──
-    if (frame <= 5 && frame > 0) {
-        Loop nCortes {
-            c := cortes[A_Index]
-            Loop 3 {
-                ti := 0.30 + (A_Index - 1) * 0.20
-                if (ti > t)
-                    continue
-                u2 := 1.0 - ti
-                mpx := u2*u2*c.sx + 2*u2*ti*c.cx + ti*ti*c.ex
-                mpy := u2*u2*c.sy + 2*u2*ti*c.cy + ti*ti*c.ey
-                dx := 2*u2*(c.cx - c.sx) + 2*ti*(c.ex - c.cx)
-                dy := 2*u2*(c.cy - c.sy) + 2*ti*(c.ey - c.cy)
-                lenD := Sqrt(dx*dx + dy*dy)
-                if (lenD < 0.01)
-                    continue
-                px := -dy / lenD
-                py := dx / lenD
-                marcaLen := 3.0 + frame * 0.4
-                alphaMarca := Round(170 * (frame / 5.0))
-                if (alphaMarca < 30)
-                    continue
-                argbMarca := (alphaMarca << 24) | 0xFF1A1A
-                penMarca := 0
-                DllCall("gdiplus\GdipCreatePen1", "UInt", argbMarca, "Float", 1.0, "Int", 2, "Ptr*", &penMarca)
-                DllCall("gdiplus\GdipDrawLine", "Ptr", g, "Ptr", penMarca,
-                    "Float", mpx - px * marcaLen, "Float", mpy - py * marcaLen,
-                    "Float", mpx + px * marcaLen, "Float", mpy + py * marcaLen)
-                DllCall("gdiplus\GdipDeletePen", "Ptr", penMarca)
-            }
-        }
-    }
-
-    DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
+; Escenas del logo • tiempo normalizado, coordenadas en píxeles lógicos.
+PasoLogo(t) {
+    t := Min(1,Max(0,t))
+    return t*t*(3-2*t)
 }
 
-PintarAuraGojoEnHDC(hdc, cx, cy, frame, maxFrame) {
-    ; ANIMACION HOLLOW PURPLE de Gojo. La técnica más icónica.
-    ; Aka (rojo, atracción) + Aoi (azul, repulsión) chocan → Murasaki (morado).
-    ; cx, cy = centro del logo EN COORDENADAS DEL OVERLAY (lo pasa el llamador
-    ; según sea GUI principal o mini).
-    ;
-    ; Fases (frame va de maxFrame=14 → 0):
-    ;   Fase 1 (14-11): aparecen Aka y Aoi en lados opuestos del logo
-    ;   Fase 2 (10-7):  Aka y Aoi se acercan al centro
-    ;   Fase 3 (6-5):   colisionan en el centro → flash blanco
-    ;   Fase 4 (4-0):   onda Hollow Purple expande hacia afuera
-    static AKA_BGR  := 0x3030FF   ; FF3030 — rojo Aka (Reverse Cursed Technique)
-    static AOI_BGR  := 0xFF8030   ; 3080FF — azul Aoi (Cursed Technique)
-    static MOR_BGR  := 0xE22B8A   ; 8A2BE2 — morado Hollow Purple
-    static WHT_BGR  := 0xFFFFFF
-    nullBrush := DllCall("GetStockObject", "Int", 5, "Ptr")
+OpacidadLogo(tipo,t) {
+    entrada := tipo="cortes" ? .055 : .13
+    salida := tipo="cortes" ? .16 : .2
+    return PasoLogo(t/entrada)*PasoLogo((1-t)/salida)
+}
 
-    if (frame >= 11) {
-        ; Fase 1: Aka y Aoi aparecen y crecen
-        crece := (14 - frame) / 3.0  ; 0 → 1
-        radio := Round(3 + crece * 6)  ; 3 → 9
-        offsetXMax := 38               ; distancia inicial del centro
-        ; Aka a la izquierda
-        DibujarBolaSolida(hdc, cx - offsetXMax, cy, radio, AKA_BGR, nullBrush)
-        ; Aoi a la derecha
-        DibujarBolaSolida(hdc, cx + offsetXMax, cy, radio, AOI_BGR, nullBrush)
-    } else if (frame >= 7) {
-        ; Fase 2: Aka y Aoi convergen al centro
-        avance := (10 - frame) / 3.0  ; 0 → 1
-        offset := Round(38 * (1 - avance))  ; 38 → 0
-        radio := 9
-        DibujarBolaSolida(hdc, cx - offset, cy, radio, AKA_BGR, nullBrush)
-        DibujarBolaSolida(hdc, cx + offset, cy, radio, AOI_BGR, nullBrush)
-    } else if (frame >= 5) {
-        ; Fase 3: colisión → flash blanco grande
-        radio := 18 + (6 - frame) * 5  ; 18 → 23
-        DibujarBolaSolida(hdc, cx, cy, radio, WHT_BGR, nullBrush)
-    } else {
-        ; Fase 4: onda Hollow Purple expandiéndose hacia afuera
-        avance := (4 - frame) / 4.0   ; 0 → 1
-        radio := Round(22 + avance * 50)  ; 22 → 72
-        ; Anillo morado con grosor decreciente
-        grosor := Max(2, Round(5 * (1 - avance)))
-        hPen := DllCall("CreatePen", "Int", 0, "Int", grosor, "UInt", MOR_BGR, "Ptr")
-        oldPen := DllCall("SelectObject", "Ptr", hdc, "Ptr", hPen)
-        oldBrush := DllCall("SelectObject", "Ptr", hdc, "Ptr", nullBrush)
-        DllCall("Ellipse", "Ptr", hdc, "Int", cx - radio, "Int", cy - radio, "Int", cx + radio, "Int", cy + radio)
-        DllCall("SelectObject", "Ptr", hdc, "Ptr", oldPen)
-        DllCall("SelectObject", "Ptr", hdc, "Ptr", oldBrush)
-        DllCall("DeleteObject", "Ptr", hPen)
-        ; Núcleo morado denso en el centro que se desvanece
-        if (frame >= 2) {
-            radioCentro := Max(4, 14 - (4 - frame) * 4)
-            DibujarBolaSolida(hdc, cx, cy, radioCentro, MOR_BGR, nullBrush)
+DibujarEscenaLogo(d,tipo,t,mini:=false,semilla:=0) {
+    x := mini ? 55 : 66.5, y := mini ? 40 : 53.5
+    w := mini ? 120 : 400, h := mini ? 85 : 215
+    if tipo="cortes" {
+        BarridoSukuna(d,t,w,h,semilla)
+        return
+    }
+    if tipo="purpura" {
+        estado := d.Guardar(x,y,mini ? .79 : 1)
+        FusionPurpura(d,t)
+        d.Volver(estado)
+        return
+    }
+    ; Apertura desde el emblema y contracción final hacia su origen.
+    p := PasoLogo(t/.33)*PasoLogo((1-t)/.18)
+    d.Caja(0x040411,229*p,0,0,w,h)
+    estado := d.Guardar(x+(w/2-x)*p,y+(h/2-y)*p,(.17+.83*p)*(mini ? .36 : 1))
+    switch tipo {
+        case "gojo": VacioIlimitado(d,t)
+        case "sukuna": SantuarioSukuna(d,t)
+        case "kitsune": FuegosKitsune(d,t)
+        case "leviatan": EspiralLeviatan(d,t)
+        case "solNegro": EclipseSolNegro(d,t)
+    }
+    d.Volver(estado)
+}
+
+FusionPurpura(d,t) {
+    ; Los rastros siguen la misma espiral que las esferas, con un pequeño desfase.
+    if t<.61 {
+        for lado,color in [0xFF174E,0x166AFF] {
+            luz := lado=1 ? 0xFFA17A : 0x60F4FF
+            loop 19 {
+                j := 19-A_Index, u := Max(0,(t-.006*j)/.5)
+                ang := -2.72+3.45*u+1.9*u*u+3.141593*(lado-1)
+                r := 41*(1-PasoLogo((u-.35)/.65))
+                x := r*Cos(ang), y := r*Sin(ang)
+                k := (1-j/19)*PasoLogo((.61-t)/.12)
+                if j<18 {
+                    d.Linea(color,170*k,9*k,x,y,ax,ay)
+                    d.Linea(luz,255*k,2.4*k,x,y,ax,ay)
+                }
+                ax := x, ay := y
+            }
+            d.Luz(color,245*k,x,y,28)
+            d.Arco(luz,230*k,1,x,y,11,11,ang*57,258)
+            d.Disco(color,255*k,x,y,8)
+            d.Disco(luz,255*k,x,y,5)
+            d.Estrella(0xFFFFFF,255*k,x,y,12,5)
         }
     }
+    if t<.44
+        return
+    u := (t-.44)/.56
+    p := PasoLogo(u/.23), r := 18*p*(1-.65*PasoLogo((u-.63)/.37))
+    d.Luz(0x8331FF,245*p,0,0,75)
+    d.Luz(0xDC4DFF,235*p,0,0,42)
+    loop 2 {
+        q := (u-.16*(A_Index-1))/.84
+        if q>0 && q<1 {
+            radio := 8+69*q**.68
+            d.Arco(0x9935FF,180*(1-q),4,0,0,radio,radio)
+            d.Arco(0xFFE6FF,225*(1-q),1,0,0,radio,radio)
+        }
+    }
+    loop 11 {
+        a := 2.4*A_Index+.38*u, n := A_Index
+        x := 0, y := 0
+        loop 5 {
+            j := A_Index, b := a+.118*Sin(23*u+9*j+n)
+            l := (6+7.5*j+7*Sin(n*43+j))*p
+            ax := Cos(b)*l, ay := Sin(b)*l
+            d.Linea(0xB451FF,155*p,3,x,y,ax,ay)
+            d.Linea(0xFFF4FF,230*p,1,x,y,ax,ay)
+            x := ax, y := ay
+        }
+        d.Estrella(0xFFF0FF,238*p,x,y,1.9+Sin(a*3))
+    }
+    d.Disco(0x7110DB,252,0,0,r)
+    d.Arco(0xFDBAFF,255,1.8,0,0,r,r)
+    d.Luz(0xFA7CFF,250,0,0,r)
+    d.Estrella(0xFEECFF,244*p,0,0,66*(1-u),3.7)
+    d.Disco(0xFFFFFF,255*p,0,0,8*p*(1-u)+2)
+}
+
+; Una única silueta afilada por banda, sin uniones entre segmentos.
+FiloCurvo(d,x,y,u,v,curva,t,ancho:=1) {
+    if t<=0 || t>=1
+        return
+    dx := u-x, dy := v-y, largo := Max(1,Sqrt(dx*dx+dy*dy))
+    nx := -dy/largo, ny := dx/largo
+    frente := Min(1,t/.42), cola := PasoLogo((t-.44)/.61)
+    brillo := 1-PasoLogo((t-.48)/.52)
+    if frente<=cola
+        return
+    for i, banda in [[7,0x5F0018,160],[3.3,0xFF1338,245],[.91,0xFFFBE4,255]] {
+        pts := []
+        loop 25 {
+            j := A_Index-1, k := 1-Abs(j-12)/12
+            a := cola+k*(frente-cola)
+            arco := 4*a*(1-a)*curva
+            b := arco+(j>12 ? -1 : 1)*Sin(3.14159*k)**.72*banda[1]*ancho*brillo
+            pts.Push(x+dx*a+nx*b,y+dy*a+ny*b)
+        }
+        d.Poligono(banda[2],banda[3]*brillo,pts*)
+    }
+    if t<.44 {
+        z := 4*frente*(1-frente)*curva
+        fx := x+dx*frente+nx*z, fy := y+dy*frente+ny*z
+        d.Luz(0xFF1F33,248,fx,fy,22)
+        d.Estrella(0xFFFAD1,255,fx,fy,15,7)
+    }
+    loop 9 {
+        j := A_Index, a := j/10
+        b := (t-.42*a)*2.1
+        if b<=0 || b>=1
+            continue
+        z := 4*a*(1-a)*curva+Sin(j*37)*26*b
+        fx := x+dx*a+nx*z, fy := y+dy*a+ny*z
+        d.Linea(Mod(j,2) ? 0xFF4246 : 0xFFDA94,230*(1-b),1.6,fx,fy,fx+nx*z*.21,fy+ny*z*.21)
+    }
+}
+
+BarridoSukuna(d,t,w,h,semilla) {
+    ; La inclinación cambia entre descargas, nunca dentro de un tajo.
+    k := w/400, dir := Mod(semilla,2)
+    loop 4 {
+        i := A_Index, a := .16+.115*Sin(semilla+3.9*i)
+        b := .79+.14*Cos(semilla*.82+5*i)
+        if i>2
+            a += .23, b -= .1
+        ida := Mod(i,2)=dir
+        FiloCurvo(d,ida ? -4 : w+4,a*h,ida ? w+4 : -4,b*h,(ida ? -1 : 1)*(32-8*i)*k,
+            (t-.125*(i-1))/.61,.56+.44*k)
+    }
+}
+
+
+VacioIlimitado(d,t) {
+    d.Luz(0x261685,235,0,0,225,129)
+    d.Luz(0x1C98FF,195,0,0,105)
+    ; La profundidad acelera el polvo estelar al acercarse al espectador.
+    loop 148 {
+        i := A_Index, a := i*2.399963+.33*t
+        z := Mod(.41421356*i+1.72*t,1)
+        r := 22+202*z**2.6
+        x := 1.28*r*Cos(a), y := r*Sin(a)
+        c := Mod(i,3) ? 0x7CEBFF : 0xE2B9FF
+        k := 1-.26*z*z
+        d.Linea(c,72+163*z,.55+z,x*k,y*k,x,y)
+        if !Mod(i,9)
+            d.Estrella(0xFFFFFF,235,x,y,1+2*z)
+    }
+    for i,angulo in [-16,21] {
+        e := d.Guardar()
+        d.Girar(angulo+9*Sin(t*6))
+        loop 7 {
+            j := A_Index, r := 58+j*12+4*Sin(j+8*t)
+            d.Arco(i=1 ? 0x68DAFF : 0x8B6AFF,140-j*12,1,0,0,r,r*.31,j*51+340*t,215)
+        }
+        d.Volver(e)
+    }
+    e := d.Guardar()
+    d.Girar(-13+6*Sin(9*t))
+    d.Luz(0x4FFBFF,240,0,0,200,11)
+    d.Luz(0xE5F8FF,246,0,0,149,3)
+    r := 34+10*Sin(3.14*t)**4
+    d.Arco(0x279EFF,175,12,0,0,r,r)
+    d.Disco(0x030419,255,0,0,r)
+    loop 15 {
+        j := A_Index
+        a := j*137+420*t
+        rr := r+Mod(j,6)*1.75
+        d.Arco(Mod(j,2) ? 0xA7F6FF : 0x756BFF,212,1.3,0,0,rr,rr,a,30+Mod(27*j,90))
+    }
+    d.Arco(0xD6FFFF,245,2,0,0,r,r)
+    loop 6 {
+        a := 1.047198*A_Index+5.9*t
+        x := (r+8)*Cos(a), y := (r+8)*Sin(a)
+        d.Luz(0x45F1FF,255,x,y,16)
+        d.Estrella(0xFFFFFF,255,x,y,8,4)
+    }
+    ; Lazo continuo dentro de la singularidad.
+    loop 61 {
+        a := (A_Index-1)* .104719755
+        x := 29*Cos(a), y := 14*Sin(2*a)
+        if A_Index>1 {
+            d.Linea(0x326EFF,180,4.5,x,y,ax,ay)
+            d.Linea(0xDBFFFF,216+39*Sin(a-11*t),1.65,x,y,ax,ay)
+        }
+        ax := x, ay := y
+    }
+    d.Estrella(0xFFFFFF,255,29*Cos(t*11),14*Sin(t*22),6)
+    d.Volver(e)
+}
+
+SantuarioSukuna(d,t) {
+    d.Luz(0xC20424,214,0,-13,227,144)
+    a := PasoLogo((t-.05)/.42)
+    y := 12-45*a
+    d.Luz(0xFF1E30,230,0,y,96)
+    d.Disco(0xE71F35,245,0,y,54)
+    d.Luz(0xFFB63F,220,0,y+19,50,33)
+    d.Arco(0xFF916A,254,1.3,0,y,54,54)
+    loop 7 {
+        j := A_Index, x := 116*Cos(3*j+t*1.6)
+        d.Disco(0x39031A,158,x,y+j*10-45,53+14*Sin(j),1.6)
+    }
+    ; El santuario se eleva por estratos, primero las escaleras.
+    s := d.Guardar(0,51*(1-a))
+    tinta := 0x100718
+    for lado in [-1,1] {
+        loop 3 {
+            j := A_Index, x := lado*(92+38*(j-1)), y := -39+13*j
+            d.Caja(tinta,248,x-5,y,10,120)
+            d.Linea(0xFF3344,220,1.4,x-5*lado,y,x-5*lado,78)
+            d.Poligono(tinta,255,x-23,y-5,x,y,x+23,y-5,x+15,y+5,x-15,y+5)
+            d.Caja(tinta,250,x-15,y+9,30,4)
+            d.Linea(0xC33D34,225,1,x+13*lado,y+11,x+13*lado,y+26)
+            d.Luz(0xFF4522,234,x+13*lado,y+31,15)
+            d.Caja(0xFF9C4F,252,x+13*lado-3,y+26,6,9,2)
+        }
+    }
+    d.Caja(tinta,255,-205,68,410,62)
+    loop 7 {
+        j := A_Index, w := 35+j*9
+        d.Linea(0xC6182E,235-j*19,2,-w,60+j*6,w,60+j*6)
+    }
+    d.Caja(0x200819,255,-54,0,108,66)
+    d.Luz(0xFF2C1B,220,0,44,55,45)
+    loop 13 {
+        x := (A_Index-7)*7
+        d.Caja(0xFF5929,224,x-1,12,2,43)
+        d.Caja(0xFFBA54,220,x-1,18,2,9)
+    }
+    for i,w in [85,58,37] {
+        y := 12-(i-1)*22
+        d.Caja(tinta,255,-w*.53,y-22,w*1.06,22)
+        d.Poligono(tinta,255,-w,y-10,-w*.71,y-5,-w*.35,y-13,0,y-30,
+            w*.35,y-13,w*.71,y-5,w,y-10,w*.84,y+2,w*.46,y+6,-w*.46,y+6,-w*.84,y+2)
+        for lado in [-1,1] {
+            d.Linea(0xF1372F,245,1.5,lado*w,y-10,lado*w*.82,y+1)
+            d.Linea(0xFF7238,217,1,lado*w*.82,y+1,0,y+4)
+            d.Linea(0x8D1323,235,1.5,lado*w*.63,y-3,0,y-26)
+            d.Linea(0xFFB343,228,2,lado*w*.6,y+5,lado*w*.6,y+9)
+        }
+    }
+    for lado in [-1,1] {
+        x := lado*27
+        d.Caja(tinta,255,x-4,9,8,52)
+        d.Caja(0xBE1D20,248,x-2,12,4,43)
+        d.Poligono(tinta,255,0,19,12*lado,32,12*lado,60,0,60)
+        d.Linea(0xFFB471,255,2,lado*3,40,lado*9,37)
+    }
+    d.Volver(s)
+    loop 51 {
+        i := A_Index, x := Mod(i*137,401)-200+11*Sin(i+8*t), y := 112-Mod(i*39+235*t,225)
+        d.Linea(Mod(i,3) ? 0xFF3122 : 0xFFCE65,210,1.5,x,y,x+2*Sin(i),y-2-Mod(i,4))
+    }
+    loop 6 {
+        j := A_Index, lado := Mod(j,2) ? 1 : -1
+        FiloCurvo(d,-lado*220,-142+j*25,lado*220,151-j*19,lado*10,(t-.48-.049*j)/.27,.68)
+    }
+}
+
+
+FuegosKitsune(d,t) {
+    static mascara := 0
+    if !mascara {
+        modelo := ModeloEmblema("Kitsune")
+        mascara := EmblemaTema(modelo,modelo.paleta)
+    }
+    d.Luz(0xB41264,216,0,20,196,126)
+    d.Luz(0xFF5C1F,210,0,25,130,86)
+    for i,c in [0xE262FF,0xFFC085] {
+        d.Arco(c,135,1,0,15,114+i*16,51+i*8,90+224*t+i*180,233)
+        d.Arco(c,130,1,0,14,55+i*5,55+i*5,-360*t+i*180,266)
+    }
+    ; Nueve colas. La raíz queda oculta tras la máscara y cada punta se mueve a su ritmo.
+    loop 9 {
+        j := A_Index-5, u := PasoLogo((t-.026*Abs(j))/.35)
+        e := d.Guardar(0,37,.18+.82*u)
+        d.Girar(j*(26+2*Sin(7*t))+.9*Sin(t*8))
+        l := 126+8*Sin(14*t+j)+Abs(j)*6, a := 8*Sin(13*t+2*j)
+        d.Luz(0xFF5B23,195,a,-l+14,31,42)
+        d.Poligono(0xA8194E,238,-3,1,-17,-67,-14,-92,a-5,-l+14,a,-l,
+            a+4,-l+19,16,-87,20,-96,17,-66,4,0)
+        d.Poligono(0xFF692E,255,-1,0,-13,-60,-8,-83,-15,-97,a-4,-l+24,a,-l,
+            a+7,-l+19,12,-82,16,-87,12,-63)
+        d.Poligono(0xFFD269,255,1,-19,-9,-72,a+1,-l+27,a,-l+5,a+8,-l+28,7,-66)
+        d.Poligono(0xFFF9C8,255,0,-51,-4,-74,a+4,-l+21,4,-78)
+        d.Estrella(0xFFE9B4,245,a,-l-7,3,6)
+        d.Volver(e)
+    }
+    loop 28 {
+        a := A_Index*2.39+3*t, r := 62+Mod(6.7*A_Index+73*t,122)
+        d.Estrella(Mod(A_Index,2) ? 0xFFA94A : 0xFFD8FF,224,1.14*r*Cos(a),13+r*.59*Sin(a),2+Sin(a*3),4)
+    }
+    e := d.Guardar(-54,-40+3*Sin(8*t))
+    mascara.Pintar(d.g,108,108,t*2.5)
+    d.Volver(e)
+}
+
+EspiralLeviatan(d,t) {
+    d.Luz(0x033180,226,0,0,234,121)
+    d.Luz(0x008B9F,205,0,0,149,100)
+    loop 27 {
+        j := A_Index, r := 19+Mod(116*t+39*j,150), a := j*137+410*t
+        d.Arco(Mod(j,3) ? 0x42DBE0 : 0x0871D8,190-r*.86,1+Mod(j,3),0,0,r*1.25,r*.78,a,48+Mod(j*33,97))
+    }
+    d.Luz(0x06102F,252,0,0,78)
+    ; Segmentos superpuestos de cola a cabeza. La cresta comparte el ángulo tangente del cuerpo.
+    loop 49 {
+        u := (A_Index-1)/48, ang := t*7.7+u*5.48
+        r := (33+69*u)*(1-.16*Sin(t*6.28))
+        x := 1.32*r*Cos(ang), y := .76*r*Sin(ang)
+        b := 1+11*u, e := d.Guardar(x,y)
+        d.Girar(ang*57.29578)
+        d.Poligono(0x7FFFF4,230,b*.42,-b,b*1.85,-1.27*b,b*.82,.46*b)
+        d.Disco(0x05294A,255,0,0,b,b*1.22)
+        d.Arco(0x50F7DC,237,1.45,0,0,b,b*1.22,-50,236)
+        d.Linea(0x1183A6,255,2,-b*.1,-b,b*.5,.1*b)
+        if A_Index=49 {
+            for lado in [-1,1] {
+                d.Poligono(0x38C9C8,255,0,9,lado*13,1,lado*25,-24,lado*5,-7)
+                d.Poligono(0xD5FFFF,255,lado*5,-6,lado*11,-11,lado*20,-28,lado*11,-7)
+            }
+            d.Poligono(0x074574,255,-14,-9,0,-1,14,-9,11,8,6,24,-6,24,-11,8)
+            d.Poligono(0x4CFBE4,255,0,-7,4,4,0,18,-4,4)
+            for lado in [-1,1] {
+                d.Linea(0x7ADBF1,255,2,lado*11,8,lado*6,24)
+                d.Linea(0xFFF093,255,3,lado*10,3,lado*6,9)
+                d.Luz(0xCCFFFF,255,lado*9,6,8)
+            }
+        }
+        d.Volver(e)
+    }
+    loop 44 {
+        j := A_Index, x := Mod(j*137,400)-200+Sin(9*t+j)*10, y := 115-Mod(j*39+t*136,230)
+        r := 1+Mod(7*j,11)*.32
+        d.Arco(0x6CEBFF,170,1,x,y,r,r)
+        d.Disco(0xF5FFFF,205,x-r*.36,y-r*.36,r*.29)
+    }
+}
+
+EclipseSolNegro(d,t) {
+    u := PasoLogo((t-.07)/.43)-PasoLogo((t-.68)/.31)
+    d.Luz(0xE42613,202,0,0,184,121)
+    d.Luz(0xFF9118,248,0,0,101)
+    loop 76 {
+        j := A_Index, a := 2.4*j+.85*t, r := 56+15*Sin(4*a+11*t)**2+27*Mod(j*.41421356,1)
+        b := a+.143*Cos(j+9*t), dx := Cos(a), dy := Sin(a)
+        d.Poligono(Mod(j,3) ? 0xFF761D : 0xFFCB48,132,48*dx-4*dy,48*dy+4*dx,
+            r*Cos(b),r*Sin(b),48*dx+5*dy,48*dy-5*dx)
+        d.Linea(0xFFDC76,185,1,52*dx,52*dy,r*Cos(b),r*Sin(b))
+        d.Disco(0xFFECA4,214,r*1.4*Cos(b),r*1.4*Sin(b),1.2)
+    }
+    d.Disco(0xFFB32A,255,0,0,56)
+    d.Luz(0xFFF8CF,255,0,0,60)
+    d.Arco(0xFFFFCE,255,3,0,0,56,56)
+    x := 49*(1-u)*(t<.55 ? 1 : -1)
+    d.Disco(0x090511,255,x,-4*(1-u),54)
+    loop 9 {
+        j := A_Index
+        d.Arco(Mod(j,2) ? 0xFF8936 : 0xFFFBB2,212,1.3,0,0,57+j*.71,57+j*.71,j*53+244*t,17+j*3)
+    }
+    a := 3.14+4.4*t, x := 55*Cos(a), y := 55*Sin(a)
+    d.Luz(0xFFAC50,255,x,y,44)
+    d.Estrella(0xFFE989,238,x,y,158,3)
+    d.Estrella(0xFFFFFF,255,x,y,34,27)
 }
 
 ; Helper: dibuja un círculo relleno en (cx,cy) con radio r y color BGR.
@@ -12280,120 +12881,118 @@ DibujarBolaSolida(hdc, cx, cy, r, colorBGR, nullBrush) {
     DllCall("DeleteObject", "Ptr", hPenNul)
 }
 
-; ═══════════════════ EXPANSIÓN DE DOMINIO GOJO ═══════════════════
-; "Vacío Ilimitado" (無量空処, Muryōkū). El dominio se despliega desde el ∞:
-; una esfera de vacío azul-morado cósmico llena la ventana, aparece el símbolo
-; del Infinito, estrellas (información infinita) y los anillos de la barrera;
-; luego colapsa. Se pinta sobre el overlay topmost (color-key), encima de todo.
-PintarDominioGojoEnHDC(hdc, w, h, cx, cy, frame, maxFrame) {
-    static stars := ""
-    t := (maxFrame - frame) / (maxFrame * 1.0)   ; 0 → 1 (avance)
-    radioMax := 430.0
-    if (t < 0.30)
-        radio := radioMax * (t / 0.30)            ; despliegue
-    else if (t > 0.82)
-        radio := radioMax * (1 - (t - 0.82) / 0.18)  ; colapso
-    else
-        radio := radioMax
-    if (radio < 2)
-        radio := 2
-    ; Alpha global del dominio (fade-in / fade-out)
-    if (t < 0.12)
-        aDom := Round(232 * (t / 0.12))
-    else if (t > 0.85)
-        aDom := Round(232 * (1 - (t - 0.85) / 0.15))
-    else
-        aDom := 232
-    if (aDom < 1)
-        return
-
-    g := 0
-    DllCall("gdiplus\GdipCreateFromHDC", "Ptr", hdc, "Ptr*", &g)
-    if (!g)
-        return
-    DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", g, "Int", 4)
-
-    ; Cuerpo del Vacío: elipses concéntricas (azul profundo → morado Hollow → núcleo)
-    DibujarEllipseGdip(g, cx, cy, radio,        (aDom << 24) | 0x0A0A2A)
-    DibujarEllipseGdip(g, cx, cy, radio * 0.72, (aDom << 24) | 0x140A33)
-    DibujarEllipseGdip(g, cx, cy, radio * 0.45, (aDom << 24) | 0x1A1048)
-    DibujarEllipseGdip(g, cx, cy, radio * 0.22, (Round(aDom * 0.92) << 24) | 0x0A0520)
-
-    ; Estrellas (información infinita): posiciones fijas por lanzamiento, titilan.
-    if (!IsObject(stars)) {
-        stars := []
-        Loop 72
-            stars.Push({ x: Random(0.0, w * 1.0), y: Random(0.0, h * 1.0), ph: Random(0.0, 6.28), sp: Random(2.0, 6.0), r: Random(0.6, 1.9) })
-    }
-    fase := A_TickCount / 1000.0
-    for s in stars {
-        dx := s.x - cx, dy := s.y - cy
-        if (dx * dx + dy * dy > radio * radio)
-            continue
-        tw := 0.5 + 0.5 * Sin(fase * s.sp + s.ph)
-        aSt := Round(aDom / 255.0 * (85 + 150 * tw))
-        col := (Mod(A_Index, 3) = 0) ? 0x9D7BFF : 0x9CE0FF
-        DibujarEllipseGdip(g, s.x, s.y, s.r + tw * 0.6, (aSt << 24) | col)
-    }
-
-    ; Anillos de la barrera del dominio, girando lento hacia afuera.
-    Loop 3 {
-        i := A_Index - 1
-        rr := radio * (0.50 + i * 0.17)
-        penR := 0
-        DllCall("gdiplus\GdipCreatePen1", "UInt", (Round(aDom * 0.5) << 24) | 0x7B5CFF, "Float", 1.6, "Int", 2, "Ptr*", &penR)
-        DllCall("gdiplus\GdipDrawEllipse", "Ptr", g, "Ptr", penR, "Float", cx - rr, "Float", cy - rr, "Float", rr * 2, "Float", rr * 2)
-        DllCall("gdiplus\GdipDeletePen", "Ptr", penR)
-    }
-
-    ; Símbolo del Infinito (∞) brillante en el centro — dos anillos contiguos.
-    if (t > 0.24 && t < 0.86) {
-        aInf := Round(aDom * (0.72 + 0.28 * Sin(fase * 3)))
-        sep := 11.5, rInf := 8.5
-        DibujarEllipseGdip(g, cx - sep, cy, rInf + 3, (Round(aInf * 0.38) << 24) | 0x5DC8FF)
-        DibujarEllipseGdip(g, cx + sep, cy, rInf + 3, (Round(aInf * 0.38) << 24) | 0x9D4EDD)
-        penL := 0
-        DllCall("gdiplus\GdipCreatePen1", "UInt", (aInf << 24) | 0xBFD8FF, "Float", 2.4, "Int", 2, "Ptr*", &penL)
-        DllCall("gdiplus\GdipDrawEllipse", "Ptr", g, "Ptr", penL, "Float", cx - sep - rInf, "Float", cy - rInf, "Float", rInf * 2, "Float", rInf * 2)
-        DllCall("gdiplus\GdipDrawEllipse", "Ptr", g, "Ptr", penL, "Float", cx + sep - rInf, "Float", cy - rInf, "Float", rInf * 2, "Float", rInf * 2)
-        DllCall("gdiplus\GdipDeletePen", "Ptr", penL)
-    }
-
-    ; Destello blanco al alcanzar pleno despliegue.
-    if (t >= 0.27 && t <= 0.37) {
-        aFl := Round(170 * (1 - Abs(t - 0.32) / 0.05))
-        if (aFl > 0)
-            DibujarEllipseGdip(g, cx, cy, radio, (aFl << 24) | 0xFFFFFF)
-    }
-
-    DllCall("gdiplus\GdipDeleteGraphics", "Ptr", g)
+ClicEscenaLogo(*) {
+    global temas, temaActual
+    if GetKeyState("Shift","P") || !temas[temaActual].HasProp("unlock")
+        return false
+    id := temas[temaActual].unlock
+    if id!="gojo" && id!="sukuna" && id!="kitsune" && id!="leviatan" && id!="solNegro"
+        return false
+    IniciarEscenaLogo(id,2500,true)
+    return true
 }
 
-; Dispara la Expansión de Dominio (solo si el tema Gojo está activo).
-LanzarDominioGojo() {
-    global temas, temaActual, gojoDominioFrame, presetDecoraciones, optDecoraciones
-    if (!presetDecoraciones || !optDecoraciones)
+; Capa temporal con alfa real. Un solo reloj para el dominio o el efecto automático.
+IniciarEscenaLogo(tipo,duracion,manual:=false) {
+    global escenaLogo, temas, temaActual, modoMini, miGui, miniGui, temaEnTransicion
+    global optDecoraciones, presetDecoraciones, presetDecoFps, gdipInited
+    id := tipo="purpura" ? "gojo" : tipo="cortes" ? "sukuna" : tipo
+    if temaEnTransicion || !temas[temaActual].HasProp("unlock") || temas[temaActual].unlock!=id
         return
-    if (!temas[temaActual].HasProp("unlock") || temas[temaActual].unlock != "gojo")
-        return
-    if (gojoDominioFrame > 0)
-        return   ; ya desplegándose
-    gojoDominioFrame := 30
-    try ReposicionarOverlayDeco()
-    ; (historial de "Expansión de Dominio" quitado a petición del usuario; el efecto visual se mantiene)
-    SetTimer(AnimarDominioGojo, 40)
-}
-
-AnimarDominioGojo() {
-    global gojoDominioFrame
-    if (gojoDominioFrame <= 0) {
-        SetTimer(AnimarDominioGojo, 0)
-        try InvalidarOverlayDeco()
+    if !presetDecoraciones || !optDecoraciones {
+        if manual {
+            ToolTip("Activa Decoraciones en Medio o Ultra para ver el efecto del logo.")
+            SetTimer(() => ToolTip(),-2300)
+        }
         return
     }
-    gojoDominioFrame -= 1
-    try InvalidarOverlayDeco()
+    padre := modoMini ? miniGui : miGui
+    if !gdipInited || !IsObject(padre) || !DllCall("IsWindowVisible","Ptr",padre.Hwnd) || DllCall("IsIconic","Ptr",padre.Hwnd)
+        return
+    anterior := A_IsCritical
+    Critical("On")
+    try {
+        if IsObject(escenaLogo) {
+            if escenaLogo.tema=temaActual && (tipo="purpura" || tipo="cortes" || escenaLogo.tipo=tipo)
+                return
+            DetenerEscenaLogo()
+        }
+        capa := Gui("+AlwaysOnTop -Caption +ToolWindow -DPIScale +E0x80020 +Owner" padre.Hwnd)
+        escenaLogo := {capa:capa,tema:temaActual,tipo:tipo,mini:modoMini,t0:A_TickCount,
+            duracion:duracion,semilla:Random(1,10000),visible:false}
+        SetTimer(FotogramaLogo,Max(15,presetDecoFps))
+        FotogramaLogo()
+    } finally {
+        Critical(anterior)
+    }
 }
+
+DetenerEscenaLogo() {
+    global escenaLogo
+    SetTimer(FotogramaLogo,0)
+    if IsObject(escenaLogo) {
+        capa := escenaLogo.capa
+        escenaLogo := 0
+        try capa.Destroy()
+    }
+}
+
+FotogramaLogo() {
+    global escenaLogo, temaActual, modoMini, miGui, miniGui, barra, barraMini
+    global temaEnTransicion, presetDecoraciones, optDecoraciones
+    static origen := Buffer(8,0)
+    anterior := A_IsCritical
+    Critical("On")
+    try {
+        f := escenaLogo
+        if !IsObject(f)
+            return
+        t := (A_TickCount-f.t0)/f.duracion
+        padre := f.mini ? miniGui : miGui
+        if t<0 || t>=1 || temaEnTransicion || f.tema!=temaActual || f.mini!=modoMini
+            || !presetDecoraciones || !optDecoraciones || !IsObject(padre) || !DllCall("IsWindowVisible","Ptr",padre.Hwnd) {
+            DetenerEscenaLogo()
+            return
+        }
+        area := EncajarCapaTema(f.capa,padre,f.mini ? barraMini : barra,f.mini ? 14 : 20,f.mini)
+        l := area ? ObtenerLienzoOverlay(f.capa,area.w,area.h,true) : 0
+        if !l {
+            DetenerEscenaLogo()
+            return
+        }
+        try {
+            if !l.HasOwnProp("tinta")
+                l.tinta := TintaMacro(l.g)
+            d := l.tinta
+            DllCall("gdiplus\GdipGraphicsClear","Ptr",l.g,"UInt",0)
+            estado := d.Guardar(0,0,area.w/(f.mini ? 120 : 400))
+            DibujarEscenaLogo(d,f.tipo,t,f.mini,f.semilla)
+            d.Volver(estado)
+            DllCall("gdiplus\GdipFlush","Ptr",l.g,"Int",1)
+            NumPut("UChar",Round(255*OpacidadLogo(f.tipo,t)),l.blend,2)
+            if !DllCall("UpdateLayeredWindow","Ptr",f.capa.Hwnd,"Ptr",0,"Ptr",0,"Ptr",l.tam,
+                "Ptr",l.hdc,"Ptr",origen,"UInt",0,"Ptr",l.blend,"UInt",2)
+                throw OSError()
+            if !f.visible {
+                if !DllCall("SetWindowPos","Ptr",f.capa.Hwnd,"Ptr",-1,"Int",0,"Int",0,"Int",0,"Int",0,"UInt",0x53)
+                    throw OSError()
+                f.visible := true
+            }
+        } finally {
+            l.ocupado := false
+        }
+    } catch Error as err {
+        DetenerEscenaLogo()
+        ManejarErrorGlobal(err,"Return")
+    } finally {
+        Critical(anterior)
+    }
+}
+
+LanzarDominioGojo(*) => IniciarEscenaLogo("gojo",2500)
+LanzarSlashSukuna(*) => IniciarEscenaLogo("cortes",820)
+SukunaAutoDismantle(*) => LanzarSlashSukuna()
+TickAuraGojo(*) => IniciarEscenaLogo("purpura",1520)
 
 ReposicionarOverlayDeco() {
     global miGui, barra, overlayDecoraciones, modoMini, miniGui, barraMini, overlayDecoMini
@@ -12431,109 +13030,8 @@ InvalidarOverlayDeco() {
         DllCall("InvalidateRect", "Ptr", overlayDecoMini.Hwnd, "Ptr", 0, "Int", 1)
 }
 
-; ── SUKUNA: cortes diagonales rojos al detectar ──
-LanzarSlashSukuna() {
-    global temas, temaActual, sukunaSlashFrame, presetDecoraciones, optDecoraciones
-    if (!presetDecoraciones || !optDecoraciones)
-        return
-    if (!temas[temaActual].HasProp("unlock") || temas[temaActual].unlock != "sukuna")
-        return
-    GenerarCortesSukunaAleatorios()   ; ★ posiciones aleatorias nuevas cada secuencia
-    sukunaSlashFrame := 8     ; +frames = animación más fluida y vistosa
-    ReposicionarOverlayDeco()
-    SetTimer(AnimarSlashSukuna, 30)
-}
+; El nombre de Sukuna se actualiza al ritmo del preset.
 
-; Genera 3-5 cortes con ángulos, posiciones y curvaturas ALEATORIAS que cruzan
-; todo el GUI. Se guarda en sukunaCortesActuales y se reutiliza durante todos
-; los frames de la secuencia (si se regenerara cada frame, saltarían caóticos).
-GenerarCortesSukunaAleatorios() {
-    global sukunaCortesActuales, overlayDecoraciones, overlayDecoMini, modoMini
-    ; Usar el overlay ACTIVO (mini si está minimizado, principal si no).
-    ; Si generáramos con las dimensiones del principal pero pintáramos en el
-    ; mini, los cortes saldrían fuera de pantalla.
-    overlayAct := (modoMini && IsObject(overlayDecoMini)) ? overlayDecoMini : overlayDecoraciones
-    w := 400.0, h := 215.0
-    if (IsObject(overlayAct)) {
-        try {
-            overlayAct.GetPos(,, &ow, &oh)
-            if (ow > 0)
-                w := ow + 0.0
-            if (oh > 0)
-                h := oh + 0.0
-        }
-    }
-    cx := w / 2.0
-    cy := h / 2.0
-    diag := Sqrt(w*w + h*h)        ; longitud para garantizar cruce total
-    n := Random(3, 5)               ; cantidad aleatoria de cortes
-    cortes := []
-    Loop n {
-        ; Ángulo del corte: cualquier diagonal (evita exactamente vertical/horizontal puro)
-        ang := Random(0.0, 6.2831853)
-        dirX := Cos(ang)
-        dirY := Sin(ang)
-        ; Punto por el que pasa el corte: cerca del centro pero desplazado al azar
-        offX := Random(-w * 0.32, w * 0.32)
-        offY := Random(-h * 0.32, h * 0.32)
-        midX := cx + offX
-        midY := cy + offY
-        ; Extremos: bien fuera del GUI en ambos sentidos
-        sx := midX - dirX * diag
-        sy := midY - dirY * diag
-        ex := midX + dirX * diag
-        ey := midY + dirY * diag
-        ; Curvatura aleatoria: el control point se desvía perpendicular al corte
-        perpX := -dirY
-        perpY := dirX
-        curva := Random(-1.0, 1.0) * (diag * 0.10)   ; ±10% de curva (sutil, tipo katana)
-        ctrlX := midX + perpX * curva
-        ctrlY := midY + perpY * curva
-        cortes.Push({ sx: sx, sy: sy, ex: ex, ey: ey, cx: ctrlX, cy: ctrlY })
-    }
-    sukunaCortesActuales := cortes
-}
-
-; Auto-Desmantelamiento (解): se llama cada 4s desde el timer global.
-; Solo dispara LanzarSlashSukuna si el tema actual ES Sukuna. Chequeo
-; rapidísimo (1 lookup + 1 compare) → coste cero para otros temas.
-SukunaAutoDismantle() {
-    global temas, temaActual, sukunaSlashFrame
-    if (!temas[temaActual].HasProp("unlock") || temas[temaActual].unlock != "sukuna")
-        return
-    if (sukunaSlashFrame > 0)
-        return  ; no encadenar si una secuencia sigue en marcha
-    LanzarSlashSukuna()
-}
-
-AnimarSlashSukuna() {
-    global sukunaSlashFrame
-    if (sukunaSlashFrame <= 0) {
-        SetTimer(AnimarSlashSukuna, 0)
-        InvalidarOverlayDeco()
-        return
-    }
-    sukunaSlashFrame -= 1
-    InvalidarOverlayDeco()
-}
-
-; ── GOJO: Hollow Purple cada 4s — Aka + Aoi convergen y explotan en morado ──
-TickAuraGojo() {
-    global temas, temaActual, gojoAuraFrame, presetDecoraciones, optDecoraciones
-    if (!presetDecoraciones || !optDecoraciones)
-        return
-    if (!temas[temaActual].HasProp("unlock") || temas[temaActual].unlock != "gojo")
-        return
-    if (gojoAuraFrame > 0)
-        return  ; secuencia anterior aún en marcha
-    gojoAuraFrame := 14   ; 4 fases × ~3-4 frames cada una
-    ReposicionarOverlayDeco()
-    SetTimer(AnimarAuraGojo, 50)
-}
-
-; Tick a 20fps que refresca el overlay de decoraciones cuando el tema actual
-; es Gojo o Sukuna — anima las decoraciones permanentes (Six Eyes orbitando,
-; marcas con pulso, kanji respirando, anillos del Infinito).
 TickDecoracionesPermanentes() {
     global temas, temaActual, presetDecoraciones, optDecoraciones
     global overlayDecoraciones, overlayDecoMini, modoMini
@@ -12554,16 +13052,7 @@ TickDecoracionesPermanentes() {
     }
 }
 
-AnimarAuraGojo() {
-    global gojoAuraFrame
-    if (gojoAuraFrame <= 0) {
-        SetTimer(AnimarAuraGojo, 0)
-        InvalidarOverlayDeco()
-        return
-    }
-    gojoAuraFrame -= 1
-    InvalidarOverlayDeco()
-}
+
 
 ; Flash de sangre brillante en la barra — efecto único del tema SUKUNA al completar secuencia.
 ; Representa el corte de Cleave: sangre saltando tras una victoria.
@@ -12587,8 +13076,8 @@ BarraFlashFuga() {
 ; Pulso morado Hollow Purple en el timer — efecto único del tema GOJO.
 ; Cada 4 segundos parpadea sutil, representando el Infinito latente.
 GojoPulsoHollowPurple() {
-    global temas, temaActual, timerLabel, colorTextoPrincipal, presetDecoraciones
-    if (!presetDecoraciones)
+    global temas, temaActual, timerLabel, colorTextoPrincipal, presetDecoraciones, optDecoraciones
+    if (!presetDecoraciones || !optDecoraciones)
         return  ; preset Eco — sin pulso
     if !IsObject(timerLabel)
         return
@@ -14301,7 +14790,7 @@ DefinirLogros() {
         {id:"tiktok", nombre:"Ritmo infinito", desc:"En Temas, mezcla el turquesa del agua con el rosa del chicle. Deja la pista a oscuras al final.", icono:"🎵", desbloqueado:false, pagina:0},
         { id:"archivoSecreto", nombre:"Archivo oculto", desc:"Descubre cinco secretos de temas.", icono:Chr(0x1F5DD), desbloqueado:false, pagina:0 },
         { id: "gamerpack",    nombre: "Pack Gamer",            desc: "En el Historial, hasta una secuencia terminada puede responder a tus toques.",     icono: Chr(0x1F3AE), desbloqueado: false, pagina: 0 },
-        {id:"beepack", nombre:"Pack Bee", desc:"En Miel, usa Ctrl + clic en el logo grande y repite la ruta.", icono:Chr(0x1F41D), desbloqueado:false, pagina:0},
+        {id:"beepack", nombre:"Pack Bee", desc:"En Miel, usa Ctrl + clic en el logo grande y supera las tres rutas.", icono:Chr(0x1F41D), desbloqueado:false, pagina:0},
         { id: "leyendaspack", nombre: "Pack Leyendas",         desc: "El rayo del rendimiento vuelve al nivel de partida. ¿Qué pasa si das otra vuelta?", icono: Chr(0x1F4FA), desbloqueado: false, pagina: 0 },
         { id: "kiko",         nombre: "kiko",                  desc: "Llega a 67 secuencias",            icono: Chr(0x1F60E), desbloqueado: false, pagina: 1 },
         { id: "jbs",          nombre: "JBS",                   desc: "Llega a 5000 secuencias",          icono: Chr(0x1F3C6), desbloqueado: false, pagina: 1 },
