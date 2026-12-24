@@ -1,4 +1,4 @@
-﻿global VERSION_ACTUAL := "50.6.25"
+﻿global VERSION_ACTUAL := "50.6.26"
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 CoordMode("Pixel", "Screen")
@@ -9381,6 +9381,21 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     paginas := [
+    { ico: Chr(0x1F41D), tit: "MacroSmart v50.6.26", galeria:true,
+      txt: "Las cuatro abejas del pack tienen una habilidad visual propia. Haz clic en su logo en el macro grande o mini.`n`n"
+         . "Activa Decoraciones en Optimización con el modo Medio o Ultra.`n`n"
+         . "Puedes probar las cuatro animaciones en la galería." },
+
+    { ico: Chr(0x1F525), tit: "Pack Bee · Fuego y precisión", galeria:true,
+      txt: "Spicy Bee prende un anillo de seis llamas. Dos abejas de fuego dan vueltas a su alrededor.`n`n"
+         . "Precise Bee apunta a tres blancos y dispara en cadena.`n`n"
+         . "Cada acierto ilumina una marca turquesa. El último completa la serie." },
+
+    { ico: Chr(0x1F388), tit: "Pack Bee · Globos y polen", galeria:true,
+      txt: "Buoyant Bee infla cuatro globos azules. Uno dorado eleva el logo y lanza confeti.`n`n"
+         . "La onda vuelve doradas las burbujas a su paso.`n`n"
+         . "Vector Bee cierra un triángulo de luz y recoge el polen con un barrido." },
+
     { ico: Chr(0x2728), tit: "MacroSmart v50.6.25", galeria:true,
       txt: "Cinco logos secretos tienen efectos al pulsarlos. El pack Bee estrena panel y reto.`n`n"
          . "Activa Decoraciones en Optimización con el modo Medio o Ultra.`n`n"
@@ -12510,15 +12525,20 @@ DibujarEscenaLogo(d,tipo,t,mini:=false,semilla:=0) {
         return
     }
     ; Apertura desde el emblema y contracción final hacia su origen.
-    p := PasoLogo(t/.33)*PasoLogo((1-t)/.18)
-    d.Caja(0x040411,229*p,0,0,w,h)
-    estado := d.Guardar(x+(w/2-x)*p,y+(h/2-y)*p,(.17+.83*p)*(mini ? .36 : 1))
+    esAbeja := SubStr(tipo,-4)=" Bee"
+    p := PasoLogo(t/(esAbeja ? .25 : .33))*PasoLogo((1-t)/.18)
+    d.Caja(0x040411,(esAbeja ? 246 : 229)*p,0,0,w,h)
+    estado := d.Guardar(x+(w/2-x)*p,y+(h/2-y)*p,(.17+.83*p)*(mini ? (esAbeja ? .312 : .36) : 1))
     switch tipo {
         case "gojo": VacioIlimitado(d,t)
         case "sukuna": SantuarioSukuna(d,t)
         case "kitsune": FuegosKitsune(d,t)
         case "leviatan": EspiralLeviatan(d,t)
         case "solNegro": EclipseSolNegro(d,t)
+        case "Spicy Bee": InfernoBee(d,t)
+        case "Precise Bee": PunteriaBee(d,t)
+        case "Buoyant Bee": FiestaBee(d,t)
+        case "Vector Bee": TriangulacionBee(d,t)
     }
     d.Volver(estado)
 }
@@ -12868,6 +12888,418 @@ EclipseSolNegro(d,t) {
     d.Estrella(0xFFFFFF,255,x,y,34,27)
 }
 
+; Pack Bee · las cuatro escenas usan el emblema y el reloj del tema, sin temporizadores propios.
+InsigniaBee(d,nombre,t,x,y,lado,giro:=0) {
+    static sellos := Map()
+    if !sellos.Has(nombre) {
+        modelo := ModeloEmblema(nombre)
+        sellos[nombre] := EmblemaTema(modelo,modelo.paleta)
+    }
+    estado := d.Guardar(x,y)
+    if giro
+        d.Girar(giro)
+    DllCall("gdiplus\GdipTranslateWorldTransform","Ptr",d.g,"Float",-lado/2,"Float",-lado/2,"Int",0)
+    sellos[nombre].Pintar(d.g,lado,lado,2.8*t)
+    d.Volver(estado)
+}
+
+; Lenguas de fuego con raíz fija. Las dos curvas se encuentran en la misma punta.
+LenguaBee(d,c,x,y,w,h,onda) {
+    r := d.trazo, px := x+onda, py := y-h
+    DllCall("gdiplus\GdipResetPath","Ptr",r)
+    DllCall("gdiplus\GdipAddPathBezier","Ptr",r,"Float",x,"Float",y,
+        "Float",x-2*w,"Float",y-.26*h,"Float",x+.24*w,"Float",y-.62*h,"Float",px,"Float",py)
+    DllCall("gdiplus\GdipAddPathBezier","Ptr",r,"Float",px,"Float",py,
+        "Float",x+.15*w,"Float",y-.48*h,"Float",x+2.3*w,"Float",y-.18*h,"Float",x,"Float",y)
+    DllCall("gdiplus\GdipFillPath","Ptr",d.g,"Ptr",d.Pigmento(c,255),"Ptr",r)
+}
+
+LlamaInfernoBee(d,x,y,u,fase) {
+    if u<=.01
+        return
+    s := d.Guardar(x,y,u)
+    h := 61+7*Sin(fase)+5*Sin(fase*1.72), a := 11*Sin(fase*.7)
+    d.Luz(0xFF3004,226,0,-24,46,56)
+    d.Luz(0xFF8506,202,0,-3,40,9)
+    d.Arco(0xFFAD32,210,1.3,0,0,24,5)
+    LenguaBee(d,0xF22B13,-6,-2,19,h*.81,-14+a*.55)
+    LenguaBee(d,0xFF5712,7,-2,16,h*.74,13+a*.53)
+    LenguaBee(d,0xFF9518,0,0,19,h,a)
+    LenguaBee(d,0xFFCE29,-3,-2,13,h*.67,-6+a*.63)
+    LenguaBee(d,0xFFED65,4,-3,11,h*.61,6-a*.28)
+    LenguaBee(d,0xFFF9C9,0,-4,9,h*.44,a*.52)
+    d.Estrella(0xFFF4BB,240,a,-h-6,2.5,4.8)
+    d.Volver(s)
+}
+
+EscoltaInfernoBee(d,t,lado) {
+    u := PasoLogo((t-.27)/.17)
+    if !u
+        return
+    ang := t*10.4+lado*3.141593
+    loop 21 {
+        i := 21-A_Index, a := ang-.037*i
+        x := u*153*Cos(a), y := -16+u*61*Sin(a)
+        k := 1-i/21
+        if i<20 {
+            d.Linea(0xFE3911,195*k,10*k,ax,ay,x,y)
+            d.Linea(0xFFDF55,251*k,2.6*k,ax,ay,x,y)
+        }
+        ax := x, ay := y
+    }
+    e := d.Guardar(x,y,u*(.95+.19*Sin(ang)))
+    d.Girar(19*Sin(ang))
+    d.Luz(0xFF641B,234,0,0,31)
+    for dir in [-1,1] {
+        e2 := d.Guardar()
+        d.Girar(dir*(45+19*Sin(68*t)))
+        d.Disco(0xFFAB21,243,0,-10,5.7,12)
+        d.Disco(0xFFF7AA,255,0,-10,3.8,9)
+        d.Volver(e2)
+    }
+    d.Poligono(0xFFBC28,255,-4,5,0,16,4,5)
+    d.Disco(0x62171B,255,0,1,9.5,10)
+    d.Disco(0xFF8A1D,255,0,-2,9,7)
+    d.Caja(0x4E0C27,255,-8,-5,16,7,3)
+    for dir in [-1,1]
+        d.Linea(0xFFFAC9,255,2,dir*5,-3,dir*2,-1)
+    d.Linea(0xFFBE23,255,2.4,-5,6,5,6)
+    d.Volver(e)
+}
+
+InfernoBee(d,t) {
+    d.Luz(0xA71223,209,0,-8,218,122)
+    d.Luz(0xFE5013,222,0,29,181,70)
+    brillo := PasoLogo((t-.48)/.16)
+    loop 65 {
+        i := A_Index, k := Mod(i*.413+t*(.9+.08*Mod(i,9)),1)
+        x := 181*Sin(i*13.8)+10*Sin(8*k+i), y := 100-212*k
+        d.Linea(Mod(i,3) ? 0xFF6D24 : 0xFFDB66,232*Sin(3.14*k),1+Mod(i,2),x,y,x+1.6*Sin(i),y-2-6*k)
+    }
+    radio := 148*PasoLogo(t/.28)
+    loop 4 {
+        i := A_Index, r := radio*(.83+.061*i)
+        d.Arco(i=3 ? 0xFFDC65 : 0xFF550B,215,i=3 ? 2 : 1,0,27,r,r*.361,t*230+i*56,348)
+        d.Arco(0xFFF8BE,222,1.6,0,27,r,r*.361,i*95-t*360,32)
+    }
+    ; Seis focos en dos planos. Los tres cercanos pasan por delante del emblema.
+    for plano in [0,1] {
+        if plano {
+            d.Luz(0xFFBD2F,218,0,-19,84)
+            d.Arco(0xFFAC18,180,1.4,0,-19,63,63,380*t,291)
+            d.Arco(0xFFCF67,212,1.1,0,-19,58,58,-310*t,229)
+            if t<.44 {
+                for lado in [0,1]
+                    EscoltaInfernoBee(d,t,lado)
+            }
+            InsigniaBee(d,"Spicy Bee",t,0,-19+3*Sin(11*t),110+12*brillo)
+        }
+        loop 3 {
+            j := A_Index-1+3*plano
+            a := j*1.047198+3.141593+.057*Sin(7*t)
+            k := PasoLogo((t-.093-j*.039)/.15)
+            LlamaInfernoBee(d,radio*Cos(a),27+radio*.361*Sin(a),k*(.8+.14*plano+.16*brillo),t*24+j*2.7)
+        }
+    }
+    if t>=.44 {
+        for lado in [0,1]
+            EscoltaInfernoBee(d,t,lado)
+    }
+}
+
+
+BlancoPreciseBee(d,x,y,tiempo,j) {
+    u := PasoLogo((tiempo+.26)/.15)
+    if !u
+        return
+    pulso := PasoLogo(tiempo/.038)*(1-PasoLogo((tiempo-.045)/.175))
+    r := 26+13*(1-u)+3*pulso
+    c := tiempo>=0 ? 0x54FAEA : j=3 ? 0xD179FF : 0xFF355D
+    e := d.Guardar(x,y)
+    alfa := d.alfa
+    d.alfa *= u
+    d.Luz(c,159+72*pulso,0,0,r*1.7)
+    d.Disco(0x100C20,234,0,0,r)
+    d.Arco(c,248,1.35,0,0,r,r)
+    d.Arco(c,166,.8,0,0,r*.68,r*.68)
+    d.Arco(c,248,1,0,0,r*.36,r*.36)
+    loop 24 {
+        i := A_Index, a := i*.2618+tiempo*.7
+        largo := r+(Mod(i,3) ? 2 : 5)
+        d.Linea(c,210,1.2,r*Cos(a),r*Sin(a),largo*Cos(a),largo*Sin(a))
+    }
+    loop 4 {
+        a := 90*A_Index
+        d.Arco(c,241,2,0,0,r+8,r+8,a-tiempo*148,52)
+        d.Linea(c,198,1.15,12,0,r+12,0)
+        d.Poligono(c,249,r-1,0,r+6,-3.3,r+6,3.3)
+        d.Girar(90)
+    }
+    if tiempo>=0 {
+        d.Disco(0x0C3C49,255,0,0,10)
+        d.Linea(0xCBFFEF,255,2.4,-5,0,-1.7,4)
+        d.Linea(0xCBFFEF,255,2.4,-1.7,4,6,-5)
+        if pulso>0 {
+            d.Arco(0xBAFEFF,235*pulso,1.5,0,0,18+tiempo*182,18+tiempo*182)
+            loop 10 {
+                a := A_Index*2.4, l := 14+tiempo*(196+65*Sin(7*a))
+                d.Linea(0x97FFF3,250*pulso,1.5,l*Cos(a),l*Sin(a),(l+8)*Cos(a),(l+8)*Sin(a))
+            }
+            d.Luz(0x57F9FF,216*pulso,0,0,27)
+            d.Estrella(0xFFFFFF,255*pulso,0,0,50,21)
+        }
+    } else {
+        d.Disco(c,255,0,0,4)
+        d.Disco(0xFFF9E5,255,0,0,2)
+    }
+    d.alfa := alfa
+    d.Volver(e)
+}
+
+PunteriaBee(d,t) {
+    d.Luz(0x7B1034,224,-75,0,239,130)
+    d.Luz(0x4C1973,178,132,-20,130,133)
+    ; La línea de barrido atraviesa la retícula antes de que se cierren las miras.
+    barrido := -202+405*PasoLogo(t/.81)
+    d.Luz(0xFF2756,96,barrido,0,23,180)
+    loop 17 {
+        x := (A_Index-9)*24
+        d.Linea(0xEF4D72,49,.7,x,-107,x,107)
+        if A_Index<=9 {
+            y := (A_Index-5)*24
+            d.Linea(0xEF4D72,49,.7,-201,y,201,y)
+        }
+    }
+    d.Linea(0xFF4F71,166,1,barrido,-107,barrido,107)
+    y0 := 4+10*Sin(8*t), x0 := -119
+    blancos := [[-8,-43,.353],[57,46,.535],[136,-32,.717]]
+    for j,b in blancos {
+        x := b[1], y := b[2], dt := t-b[3]
+        if dt<-.19
+            continue
+        if dt<.12 {
+            k := PasoLogo((dt+.19)/.06)*(1-PasoLogo((dt-.02)/.1))
+            golpe := PasoLogo((dt+.065)/.065)
+            d.Linea(0xFF2460,k*196,1,x0,y0,x,y)
+            if golpe>0 {
+                xx := x0+(x-x0)*golpe, yy := y0+(y-y0)*golpe
+                d.Linea(0xFC124A,76*k,11,x0,y0,xx,yy)
+                d.Linea(0xFF2047,245*k,5,x0,y0,xx,yy)
+                d.Linea(0xFFF9DE,255*k,1.9,x0,y0,xx,yy)
+                d.Estrella(0xFFFFFF,255*k,xx,yy,10,7)
+            }
+        }
+        BlancoPreciseBee(d,x,y,dt,j)
+    }
+    d.Luz(0xFF064B,200,x0,y0,79)
+    d.Arco(0xFB3159,162,1.6,x0,y0,54,54,t*175,270)
+    d.Arco(0x84FFF2,187,1,x0,y0,58,58,-t*192,103)
+    InsigniaBee(d,"Precise Bee",t,x0,y0,106,5*Sin(9*t))
+    ; Tres luces de precisión, sincronizadas con los impactos.
+    for j,b in blancos {
+        x := x0+(j-2)*17, c := t>=b[3] ? 0x7BFFEF : 0xC6375B
+        if t>=b[3]
+            d.Luz(c,245,x,80,15)
+        d.Poligono(c,255,x-5,80,x,74,x+5,80,x,86)
+    }
+    if t>.717 {
+        k := PasoLogo((t-.717)/.09)
+        d.Arco(0x63FFED,210*(1-k),2,x0,y0,55+44*k,55+44*k)
+        d.Estrella(0xC8FFFD,238*k,x0,80,43,4)
+    }
+}
+
+
+FichaMielBee(d,x,y,r) {
+    d.Poligono(0xFF992D,255,x,y-r,x+.87*r,y-.5*r,x+.87*r,y+.5*r,x,y+r,x-.87*r,y+.5*r,x-.87*r,y-.5*r)
+    d.Poligono(0xFFEA6A,255,x,y-.82*r,x+.71*r,y-.41*r,x+.71*r,y+.41*r,x,y+.82*r,x-.71*r,y+.41*r,x-.71*r,y-.41*r)
+    d.Estrella(0xFFFCE4,255,x,y,.54*r,.7*r)
+}
+
+GloboFiestaBee(d,x,y,k,t,oro:=false) {
+    if k<=.02
+        return
+    e := d.Guardar(x,y,k)
+    d.Girar(7*Sin(7*t))
+    borde := oro ? 0xFFCE55 : 0x48DFFF
+    base := oro ? 0xEB6616 : 0x144EC9
+    d.Luz(borde,191,0,0,55)
+    d.Poligono(base,255,-21,16,0,36,21,16)
+    d.Poligono(borde,255,-5,40,0,30,5,40)
+    d.Disco(base,255,0,0,26,30)
+    d.Luz(oro ? 0xFFAF06 : 0x00BFFF,255,0,-6,26,30)
+    d.Luz(oro ? 0xFFFF7B : 0x69F8FF,246,-5,-11,19,19)
+    d.Arco(borde,250,1.3,0,0,26,30)
+    d.Arco(borde,171,1.2,0,0,16,30)
+    d.Arco(0xFFFFFF,225,3,0,0,21,25,204,41)
+    d.Arco(borde,197,2,0,0,22,25,21,56)
+    d.Disco(0xFFFFFF,244,11,-16,1.9)
+    d.Estrella(0xFFFCED,255,-4,0,oro ? 15 : 10,oro ? 17 : 12)
+    d.Volver(e)
+}
+
+FiestaBee(d,t) {
+    ; El globo central levanta el emblema. La onda dorada tiñe cada burbuja al alcanzarla.
+    d.Luz(0x0C6BD2,217,0,21,264,180)
+    d.Luz(0x14CAF8,190,0,49,207,96)
+    loop 2 {
+        nivel := A_Index
+        loop 15 {
+            j := A_Index
+            x := (j-8)*33+13*Sin(nivel*3+t*4)
+            y := 55+nivel*26+12*Sin(j*31+nivel*2)+18*Cos(x*.02)
+            c := nivel=1 ? 0x276DBC : 0x103981
+            d.Disco(c,239,x,y,40,35)
+            d.Luz(nivel=1 ? 0x62E9FF : 0x1B92F5,177,x-3,y-17,37,20)
+        }
+    }
+    oro := PasoLogo((t-.35)/.27)
+    radio := 252*PasoLogo((t-.474)/.356)
+    cx := Sin(7*t)*9, cy := -16-39*oro-10*Sin(3*t)
+    if radio>0 {
+        d.Arco(0xFFE879,170*(1-radio/252),3,cx,cy,radio,radio)
+        d.Arco(0xFFF7D6,212*(1-radio/252),1,cx,cy,.91*radio,.91*radio)
+    }
+    loop 30 {
+        j := A_Index, x := 192*Sin(j*37)+6*Cos(j+12*t)
+        y := 125-Mod(79*j+157*t,250)
+        r := 2+Mod(j*17,9), dorada := (x-cx)**2+(y-cy)**2<radio**2
+        c := dorada ? 0xFFCE45 : 0x6BEEFF
+        d.Arco(c,219,1,x,y,r,r)
+        d.Disco(c,65,x,y,r,r)
+        d.Arco(0xFFFFFF,234,1.5,x,y,r*.75,r*.75,192,67)
+        if dorada
+            d.Estrella(0xFFFFAD,224,x+1,y+1,.52*r)
+    }
+    for j,dx in [-154,154,-84,84] {
+        u := PasoLogo((t-.072*j)/.36)
+        k := u*(j<3 ? .85 : .65)
+        if !k
+            continue
+        x := dx+8*Sin(7*t+2*j), y := 84-128*u+25*Sin(2*j)-48*(t-.55)
+        a := 7*Sin(7*t+j)*.017453
+        xx := x-37*k*Sin(a), yy := y+37*k*Cos(a)
+        z := 5*Sin(t*9+j)
+        d.Linea(0x8ACDFF,230,1.1,xx,yy,xx+z,yy+22)
+        d.Linea(0x8ACDFF,230,1.1,xx+z,yy+22,xx-z*.3,yy+45)
+        FichaMielBee(d,xx-z*.3,yy+45,9*k)
+        GloboFiestaBee(d,x,y,k,t+j/7)
+    }
+    if oro {
+        k := 1.15*oro
+        a := 7*Sin(t*7)*.017453
+        d.Linea(0xFFE68C,255,1.7,cx-37*k*Sin(a),cy+37*k*Cos(a),-cx*.5,36)
+        GloboFiestaBee(d,cx,cy,k,t,true)
+    }
+    if t>.5 {
+        loop 47 {
+            j := A_Index, u := (t-.5)*2.25-.021*Mod(j,10)
+            if u<=0 || u>=1
+                continue
+            x := Sin(2.4*j)*(26+185*u), y := -28+u*(304*u-169+73*Cos(j*5))
+            c := [0xFFE058,0x68FFFF,0xFF6596,0xFFF9E0][Mod(j,4)+1]
+            if !Mod(j,7)
+                FichaMielBee(d,x,y,6)
+            else
+                d.Linea(c,252,2,x,y,x+Cos(j+16*u)*5,y+Sin(j+16*u)*6)
+        }
+    }
+    d.Luz(0x39D9FF,205,-.5*cx,42-12*oro,76)
+    InsigniaBee(d,"Buoyant Bee",t,-.5*cx,41-12*oro,103,-4*Sin(7*t))
+}
+
+
+NodoVectorBee(d,x,y,c,giro,tam) {
+    if tam<=.02
+        return
+    e := d.Guardar(x,y,tam)
+    d.Luz(c,244,0,0,38)
+    d.Disco(0x171436,255,0,0,15)
+    d.Arco(c,229,1,0,0,16,16)
+    loop 3
+        d.Arco(c,241,2,0,0,21,21,giro+120*A_Index,77)
+    d.Poligono(c,249,0,-12,10,0,0,12,-10,0)
+    d.Poligono(0xFCFFFF,255,0,-12,1,0,-10,0)
+    d.Poligono(0x6157C5,225,0,12,1,0,10,0)
+    d.Volver(e)
+}
+
+TriangulacionBee(d,t) {
+    d.Luz(0x5221B6,220,0,10,219,129)
+    d.Luz(0x186991,225,0,39,156,76)
+    ; Polvo del campo y círculos de las marcas que rodean la triangulación.
+    loop 62 {
+        i := A_Index, a := i*2.39996+.26*t, r := 62+Mod(i*37,139)
+        x := Cos(a)*r, y := Sin(a)*r*.58
+        d.Estrella(Mod(i,3) ? 0xA797FF : 0x55FFE3,170+78*Sin(i+7*t),x,y,1.8+Sin(i),3)
+    }
+    for lado in [-1,1] {
+        x := lado*128, y := -39+lado*9*Cos(6*t)
+        d.Arco(0xAA7BFF,118,1,x,y,37,37)
+        d.Arco(0xC6AFFA,175,1.6,x,y,30,30,lado*320*t,206)
+        d.Arco(0x56EED8,184,1,x,y,22,22,-lado*225*t,286)
+        d.Estrella(0xE2F8FF,194,x,y,9)
+        q := PasoLogo((t-.665)/.168)
+        if q {
+            d.Arco(0xB49BFF,245*(1-q),1.6,x,y,12+45*q,12+45*q)
+            d.Luz(0x67FFDB,219*q,x,y,31)
+            d.Estrella(0xFFFFFF,255*q,x,y,19,12)
+        }
+    }
+    e := d.Guardar()
+    d.Girar(3.2*Sin(t*7))
+    dx := 138+8*Sin(9*t), y0 := -58, h := 119
+    puntos := [[0,y0],[-dx,y0+h],[dx,y0+h]]
+    cierre := PasoLogo((t-.473)/.082), carga := PasoLogo((t-.61)/.23)
+    d.Poligono(0x7061FC,32+83*cierre,0,y0,-dx,y0+h,dx,y0+h)
+    if cierre {
+        ; Líneas baricéntricas. Las puntas coinciden con los lados aunque cambie la base.
+        loop 8 {
+            k := A_Index/9, y := y0+h*k
+            d.Linea(0x92FFF3,113*cierre,.9,-dx*k,y,dx*k,y)
+            for lado in [-1,1]
+                d.Linea(0xD4C7FF,108*cierre,.85,lado*dx*k,y,lado*dx*(2*k-1),y0+h)
+        }
+        k := 1-PasoLogo((t-.53)/.29), y := y0+h*k
+        d.Luz(0x37FFF4,209,0,y,dx*k+5,16)
+        d.Linea(0x74FFEB,249,1.9,-dx*k,y,dx*k,y)
+        d.Estrella(0xFFFFFF,253,dx*k,y,9,5)
+        d.Estrella(0xFFFFFF,253,-dx*k,y,9,5)
+    }
+    loop 3 {
+        j := A_Index, a := puntos[j], b := puntos[Mod(j,3)+1]
+        u := PasoLogo((t-.09-.128*(j-1))/.146)
+        if u>0 {
+            x := a[1]+(b[1]-a[1])*u, y := a[2]+(b[2]-a[2])*u
+            c := j=2 ? 0xC994FF : 0x54FAEB
+            d.Linea(c,62,11,a[1],a[2],x,y)
+            d.Linea(c,214,3.8,a[1],a[2],x,y)
+            d.Linea(0xEDFFFF,255,1.5,a[1],a[2],x,y)
+            k := u<1 ? 1 : 1-Mod((t-.09-.128*(j-1)-.146)*3.2,1)
+            d.Estrella(0xFFFFFF,255,a[1]+(x-a[1])*k,a[2]+(y-a[2])*k,12,6)
+        }
+    }
+    loop 22 {
+        i := A_Index, v := Sqrt(Mod(.618*i,1))*.73+.19
+        q := PasoLogo((t-.526-.145*(1-v))/.20)
+        x := dx*v*.83*Sin(i*43)*(1-q)
+        y := y0+h*v*(1-q)
+        if Mod(i,4)
+            d.Estrella(Mod(i,2) ? 0xFFFFFF : 0x2BFFEF,247,x,y,2.1,4.1)
+        else
+            FichaMielBee(d,x,y,5.6)
+    }
+    for lado in [-1,1]
+        NodoVectorBee(d,lado*dx,y0+h,lado=1 ? 0x78FDF9 : 0xBB92FF,lado*320*t,PasoLogo((t-.18)/.12))
+    d.Luz(0x8EF5FF,233,0,y0+1,60+27*carga)
+    if carga {
+        d.Arco(0xC5FFF7,235*(1-carga),2,0,y0,27+123*carga,27+123*carga)
+        d.Estrella(0xD0FFFF,218*carga,0,y0,136,9)
+    }
+    InsigniaBee(d,"Vector Bee",t,0,y0+2,83+8*carga)
+    d.Volver(e)
+}
+
 ; Helper: dibuja un círculo relleno en (cx,cy) con radio r y color BGR.
 DibujarBolaSolida(hdc, cx, cy, r, colorBGR, nullBrush) {
     brush := DllCall("CreateSolidBrush", "UInt", colorBGR, "Ptr")
@@ -12881,14 +13313,28 @@ DibujarBolaSolida(hdc, cx, cy, r, colorBGR, nullBrush) {
     DllCall("DeleteObject", "Ptr", hPenNul)
 }
 
+TipoEscenaLogo(tema) {
+    if !tema.HasProp("unlock")
+        return ""
+    ; Las cuatro abejas comparten el premio, pero cada emblema tiene su propia escena.
+    switch tema.unlock {
+        case "bee":
+            switch tema.nombre {
+                case "Spicy Bee", "Precise Bee", "Buoyant Bee", "Vector Bee": return tema.nombre
+            }
+        case "gojo", "sukuna", "kitsune", "leviatan", "solNegro": return tema.unlock
+    }
+    return ""
+}
+
 ClicEscenaLogo(*) {
     global temas, temaActual
-    if GetKeyState("Shift","P") || !temas[temaActual].HasProp("unlock")
+    if GetKeyState("Shift","P")
         return false
-    id := temas[temaActual].unlock
-    if id!="gojo" && id!="sukuna" && id!="kitsune" && id!="leviatan" && id!="solNegro"
+    tema := temas[temaActual], tipo := TipoEscenaLogo(tema)
+    if tipo=""
         return false
-    IniciarEscenaLogo(id,2500,true)
+    IniciarEscenaLogo(tipo,tema.unlock="bee" ? 2800 : 2500,true)
     return true
 }
 
@@ -12897,7 +13343,7 @@ IniciarEscenaLogo(tipo,duracion,manual:=false) {
     global escenaLogo, temas, temaActual, modoMini, miGui, miniGui, temaEnTransicion
     global optDecoraciones, presetDecoraciones, presetDecoFps, gdipInited
     id := tipo="purpura" ? "gojo" : tipo="cortes" ? "sukuna" : tipo
-    if temaEnTransicion || !temas[temaActual].HasProp("unlock") || temas[temaActual].unlock!=id
+    if temaEnTransicion || TipoEscenaLogo(temas[temaActual])!=id
         return
     if !presetDecoraciones || !optDecoraciones {
         if manual {

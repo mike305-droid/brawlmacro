@@ -1,5 +1,20 @@
 # Cambios de BrawlMacro
 
+## 50.6.26
+
+### Habilidades del pack Bee
+
+Elige una abeja y **pulsa su logo** en la ventana principal o en la mini. Activa **Decoraciones** en **Optimización** con el modo **Medio** o **Ultra**. Cada animación dura 2,8 segundos y se detiene si cambias de tema o de ventana. El desbloqueo del pack se conserva.
+
+Las cuatro animaciones son interpretaciones visuales de las habilidades de Bee Swarm Simulator.
+
+- **Spicy Bee** enciende seis llamas en círculo. Dos abejas de fuego recorren la órbita con estelas doradas, inspiradas en [Inferno](https://beeswarmsimulatorwiki.com/wiki/spicy-bee/index.html).
+- **Precise Bee** proyecta tres blancos y dispara en cadena. Cada impacto enciende una marca turquesa, como en [Target Practice](https://beeswarmsimulatorwiki.com/wiki/precise-bee/index.html).
+- **Buoyant Bee** infla cuatro globos azules y sube con uno dorado. Una onda transforma las burbujas y suelta confeti y fichas de miel. Combina [Inflate Balloons y Surprise Party](https://beeswarmsimulatorwiki.com/wiki/buoyant-bee/index.html).
+- **Vector Bee** une tres vértices, ilumina la malla y recoge el polen con un barrido. El pulso final enciende las marcas laterales, inspirado en [Triangulate y Mark Surge](https://beeswarmsimulatorwiki.com/wiki/vector-bee/index.html).
+
+La [galería](Galeria-BrawlMacro.html#efectos) reúne los doce efectos del logo. Usa **Ver habilidad** en la ficha de una abeja para reproducir su animación, pausarla o verla a cámara lenta.
+
 ## 50.6.25
 
 ### Pack Bee
