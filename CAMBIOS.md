@@ -1,5 +1,74 @@
 # Cambios de BrawlMacro
 
+## 50.6.22
+
+Revisamos los 105 temas en movimiento. Corregimos las uniones, los ejes de giro y los reflejos de 36 logos. Las piezas articuladas ahora pueden seguir el movimiento del conjunto y conservar su giro o pulso propio.
+
+En **Parches** encontrarás el resumen y nueve páginas con los cambios por tema. La **galería** compara cada logo con la versión 50.6.21. Puedes elegir una velocidad más lenta o arrastrar la barra de tiempo para detener ambas vistas en el mismo instante.
+
+### Giros y balanceo
+
+- **Luciérnaga**  Las alas baten desde el tórax aunque el cuerpo se incline. La luz del abdomen sigue al insecto y conserva su propio pulso.
+- **Cobre Verde**  El remache y la aguja comparten el balanceo de la brújula. La aguja puede girar sin deslizarse por la esfera.
+- **Faro de Sal**  El halo y el destello suben y bajan con la linterna. El brillo cambia de tamaño alrededor del mismo punto.
+- **Atlas Hundido**  La aleta se inclina desde el pliegue del libro. La línea central y las dos páginas coinciden en la base de la aleta.
+
+### Ramas y raíces
+
+- **Melocotón**  El tallo se balancea desde su unión con la rama. Dos ramitas conectan las hojas con el tallo.
+- **Bambú**  Cada grupo de hojas gira desde la caña de la que nace. Las hojas conservan sus distintos ritmos de balanceo.
+- **Jardín de Jade**  El borde de la maceta llega a los dos apoyos dorados. El reflejo del tronco alcanza el borde superior.
+- **Bosque**  Las ramificaciones de las astas nacen sobre la curva principal. Las marcas de las orejas siguen el contorno del ciervo.
+
+### Marcos y soportes
+
+- **Pizarra**  Las líneas de tiza y la nieve rematan en los mismos vértices. La repisa toca el borde inferior de la pizarra.
+- **Vitral Ámbar**  El marco y la base se inclinan juntos. Las uniones laterales de los cristales llegan a las esquinas y la luz se mantiene centrada.
+- **Invernadero**  Los montantes llegan desde la pendiente del techo hasta el zócalo. El perfil dorado sigue las dos vertientes.
+- **Café**  Los dos extremos del asa tocan la cafetera. La tapa cierra sobre la boca y la base se une al cuerpo bajo la abrazadera.
+
+### Olas y trazos
+
+- **Sal Marina**  La espuma comparte la silueta exterior de la ola. Las gotas se mueven sin chocar con el cristal de sal.
+- **Cobre Orbital**  Los dos tramos del anillo comparten la misma curva al cruzar el planeta. El punto turquesa se mantiene en el borde.
+- **Grafito**  La ranura del plumín llega a la punta, justo donde empieza la línea de tinta. El trazo acompaña el movimiento de la pluma.
+- **Tinta Lunar**  La pluma se inclina alrededor del punto de contacto con la tinta. El destello y su halo permanecen en la punta.
+
+### Piezas articuladas
+
+- **Cyber**  Los cuatro puntos de luz se deslizan por los cables del chip. El brillo interior acompaña al circuito.
+- **Discord**  Las cinco barras se inclinan con los auriculares y mantienen su propio ritmo en altura. El cable del micrófono nace en el auricular derecho.
+- **King of Curses**  Cada tira de papel cuelga de un punto de la cuerda y oscila a su propio ritmo sin despegarse.
+- **Estrella Rota**  Las facetas comparten los vértices del contorno. Cada destello acompaña a su mitad o al fragmento inferior sin perder el parpadeo.
+
+### Pliegues y aristas
+
+- **Laca Turquesa**  Los bordes interior y exterior recorren las puntas de los doce pliegues. Los hilos de la borla terminan dentro del remate.
+- **Escarcha**  Los seis brazos repiten la misma geometría. La luz central se desplaza y gira con el cristal mientras cambia de tamaño.
+- **Esmeralda**  Las caras exteriores comparten vértices. Los cuatro lados del rombo central coinciden con los cortes que llegan desde las esquinas.
+- **Mostaza**  El armazón y las cuatro rejillas se trazan desde el mismo eje. Las varillas terminan en los bordes de cada aspa a lo largo del giro.
+
+### Luz y movimiento
+
+- **Azul**  Los pliegues del papel coinciden en la punta y el ala inferior. El reflejo gira con el avión dentro de los aros.
+- **Rojo**  El hilo sale del vértice inferior y pasa por los tres nudos. El destello acompaña a la cometa durante todo el balanceo.
+- **Sangre**  Los reflejos laten junto al corazón. Los extremos del pulso coinciden con las luces y las facetas se unen en la punta.
+- **Aurora**  Cada línea de luz sigue la curva y el ritmo de su propia franja de color. Las franjas siguen ondulando por separado.
+
+### Círculos y reflejos
+
+- **Sol Negro**  El disco oscuro y los dos arcos que giran en su interior comparten centro con la corona. Los trazos exteriores vuelven al borde solar.
+- **Eclipse**  La estrella y el halo crecen desde el mismo punto del borde iluminado mientras la sombra cruza la esfera.
+- **Valorant**  Las caras del cristal interior y sus líneas de luz coinciden en los vértices. Los reflejos laterales siguen el movimiento de la figura.
+- **Cosmos**  Los bordes del anillo pasan por delante y por detrás del planeta sin escalones. Los destellos se mantienen sobre el tramo iluminado.
+
+### Agua y paisaje
+
+- **Nenúfar**  Los pétalos delanteros coinciden en la base y los brillos acompañan a la flor. Las ondas se deslizan sin cruzarse.
+- **Siroco**  Las capas de arena convergen en una sola cresta. El contorno de la duna trasera sigue la curva de la delantera.
+- **Alba**  Los trazos claros acompañan al reflejo del sol. Las pequeñas olas a ambos lados ya no dibujan dos líneas superpuestas.
+- **Tropical**  Un tallo corto une la hoja naranja con la rama del tucán. La nervadura comienza en la base de la hoja.
+
 ## 50.6.21
 
 - **Posición de las ventanas.** Al minimizar, el macro conserva la última posición visible y descarta las coordenadas de Windows como −32000, −32000. Si la ventana principal, el historial, el modo mini o el selector de temas quedan fuera del escritorio, el macro los devuelve a una zona visible. Las coordenadas negativas válidas en otros monitores se respetan.
