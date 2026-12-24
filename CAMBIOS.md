@@ -1,5 +1,77 @@
 # Cambios de BrawlMacro
 
+## 50.6.21
+
+- **Posición de las ventanas.** Al minimizar, el macro conserva la última posición visible y descarta las coordenadas de Windows como −32000, −32000. Si la ventana principal, el historial, el modo mini o el selector de temas quedan fuera del escritorio, el macro los devuelve a una zona visible. Las coordenadas negativas válidas en otros monitores se respetan.
+- **Temas.** Renovamos los logos y fondos de 23 temas y corregimos líneas y uniones en otros 12 logos. El modo automático de Personalizado conserva tus colores y respeta el logo elegido.
+- **Galería.** Puedes comparar los 35 cambios con la versión 50.6.20, filtrar por rediseños o correcciones y volver a las colecciones anteriores. Parches incluye nueve páginas de detalles.
+
+### 23 temas con logo y fondo renovados
+
+#### Pétalos y fruta
+
+- **Vainilla**  La luz marca los pliegues de los pétalos y los puntos del centro dorado. Las vainas se mueven juntas entre pequeñas flores.
+- **Lila**  Las nervaduras llegan al borde de cada ala y los puntos marfil rodean un rombo central. El fondo incorpora racimos de flores lilas.
+- **Arcilla Rosa**  Los tallos nacen en la boca de la vasija. Una cenefa de rombos sigue la curva de la arcilla y los arcos enmarcan la luna.
+- **Vino**  Un reflejo distinto en cada uva da profundidad al racimo. Al fondo aparecen hojas, zarcillos y pequeños frutos.
+
+#### Tierra y fuego
+
+- **Desierto**  La montura del camello luce un ribete dorado y borlas. Al fondo, dos palmeras y el sol marcan la línea de las dunas.
+- **Cobre**  Cada vuelta tiene su propio reflejo de cobre. Dos terminales redondos rematan el alambre y los circuitos recorren los bordes.
+- **Jungla**  Los ojos dorados destacan entre las franjas del pelaje. Los bigotes nacen en el hocico y las lianas caen entre las hojas del fondo.
+- **Magma**  La lava sigue las laderas desde la boca del volcán. Las grietas del fondo se bifurcan entre pequeñas brasas.
+
+#### Bajo el agua
+
+- **Océano**  La cresta blanca y el agua avanzan juntas. Las gotas, las aves y el sol del horizonte completan la escena.
+- **Leviatán**  Las escamas siguen la curva del cuerpo y los bigotes se unen al hocico. Las ondas y burbujas dan profundidad al agua.
+- **Atlas Hundido**  Los cantos dorados se unen en el lomo. La aleta mantiene sus franjas al moverse y la aguja gira desde el centro de la brújula.
+
+#### Viento y luz
+
+- **Laca Turquesa**  Los arcos siguen los pliegues del abanico. El cordón sale del remache dorado y lleva la borla hasta el extremo derecho.
+- **Eléctrico**  El pico y el ojo se distinguen sobre el plumaje azul. Los arcos tienen el mismo centro y el brillo sigue la punta del rayo.
+- **Sky**  Cuatro cuerdas sujetan la cesta de mimbre. Un reflejo recorre el globo y unas aves cruzan el cielo junto al sol.
+- **Estrella Rota**  Los destellos viajan con cada mitad de la estrella. Una grieta luminosa separa las caras y pequeños cristales flotan al fondo.
+
+#### Ciudad digital
+
+- **Glitch**  La nariz y la sonrisa comparten eje. Los dos ojos tienen destellos de neón y las franjas de interferencia se desplazan sin recortarse.
+- **Matrix**  El puente encaja en las dos monturas. Las lentes oscuras reflejan el código verde mientras la lluvia de símbolos cae detrás.
+- **Retrowave**  Los soportes unen los espejos a la carrocería. Los pilotos tienen reflejos rojos y el parachoques sigue el eje del coche sobre la carretera animada.
+- **Cyberpunk**  El visor rosa encaja entre la frente y la mandíbula. El auricular tiene dos aros concéntricos y los circuitos enmarcan la ciudad.
+
+#### Entre dos mundos
+
+- **The Honored One**  Los dos lazos pasan por el centro de la pupila con un cruce continuo. El iris y sus rayos se expanden desde el mismo punto.
+- **Hotel Umbral**  Las molduras terminan bajo la esfera del reloj. Las ventanas tienen luz cálida y los escalones siguen el ancho de la entrada.
+- **Kitsune**  Los reflejos dorados siguen las puntas de las colas. Las marcas rojas de la máscara enmarcan los ojos y dos llamas iluminan el santuario.
+- **Personalizado**  El logo automático tiene un pincel delineado y una paleta con gotas de pintura. La galería usa los colores de muestra. El macro conserva tus colores y tu elección de logo.
+
+### 12 logos con trazos corregidos
+
+#### Arquitectura y líneas
+
+- **Bambú**  Cada nudo sigue la inclinación de su caña. Las líneas superiores quedan detrás de las hojas.
+- **Malva**  La chimenea termina detrás de las tejas y el reflejo sigue las dos pendientes. El sendero acompaña a la puerta al moverse la casa.
+- **Faro de Sal**  Las franjas se ajustan a la silueta de la torre. Los postes del balcón llegan a la barandilla y los marcos cierran la linterna.
+- **Estación Niebla**  Las traviesas llegan a ambos raíles. El pantógrafo y las franjas del frontal se alinean con el centro del tren.
+
+#### Detalles en movimiento
+
+- **Profundo**  La lámpara, el halo y su destello se mueven con la punta de la antena del pez. El brillo queda centrado incluso al girar.
+- **Naruto**  La costura de cada extremo sigue la curva de la tela y se mueve con ella sin sobresalir.
+- **Minecraft**  El salto de agua respeta la cara del bloque. Las manchas de color de la copa siguen la perspectiva de cada lado.
+- **Sakura**  Los tallos llegan a la base de cada capullo y las nervaduras nacen en la unión de las hojas con la rama.
+
+#### Agujas y órbitas
+
+- **Brújula Polar**  Las cuatro puntas giran alrededor del remache central. Las aristas de la base de hielo llegan a los vértices de cada cara.
+- **One Piece**  La anilla encaja en el eje superior de la brújula. Los dos extremos de la aguja conservan la misma distancia al centro al girar.
+- **Void**  Desaparecen las dos líneas sueltas que cruzaban la zona oscura. Los reflejos se concentran en los aros y en el disco inclinado.
+- **Dorado**  El satélite recorre el borde de la esfera. Las agujas parten del mismo eje y se distinguen sobre la estrella sin líneas cruzadas.
+
 ## 50.6.20
 
 - Renovamos los emblemas y fondos de 32 temas. Las ocho páginas que siguen al resumen de Parches explican los cambios de cada uno.
