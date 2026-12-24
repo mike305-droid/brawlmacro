@@ -1,5 +1,29 @@
 # Cambios de BrawlMacro
 
+## 50.6.24
+
+### Pack Bee
+
+Activa **Miel** y mantén pulsada la tecla **Ctrl** al hacer clic en el logo grande. En **Ruta del néctar**, pulsa **Ver secuencia**. Espera a que se iluminen las cuatro abejas y pulsa cada una en el mismo orden. Puedes repetir la pista y volver a intentarlo sin límite de tiempo.
+
+Al completar el reto ganas el logro **Pack Bee** y los cuatro temas. Puedes elegir uno de inmediato o seguir con Miel. Las cuatro abejas aparecen juntas al final de la lista de temas secretos. El desbloqueo se guarda en la configuración y en su copia de respaldo.
+
+- **Spicy Bee** agita dos pares de alas de fuego. Una llama corona su máscara y pequeñas guindillas ascienden entre las brasas.
+- **Precise Bee** lleva una lente roja con un anillo turquesa que gira alrededor de la retícula. Las miras del fondo pulsan a ambos lados.
+- **Buoyant Bee** lleva gafas de aviador y una bufanda dorada. Tres globos la elevan sobre las nubes mientras otros dos cruzan el cielo.
+- **Vector Bee** despliega alas facetadas entre dos triángulos que giran en sentidos opuestos. Los puntos de la malla se iluminan al fondo.
+
+### Seis temas renovados
+
+- **The Honored One**  Dos lazos de luz azul y violeta se cruzan en el centro de la pupila. Seis destellos orbitan el iris y dos anillos de luz enmarcan el fondo.
+- **Barranco Índigo**  La cascada nace entre dos paredes de roca. Los hilos de agua caen a distintas velocidades y se deshacen en espuma sobre el río.
+- **Nácar**  La concha se abre en abanico y recoge cinco perlas de distintos tamaños. Los reflejos acompañan el balanceo y las burbujas suben entre los corales.
+- **Melocotón**  Las hojas, el fruto y dos flores se mecen juntos. Un surco claro separa las dos mitades del melocotón y caen pétalos en el huerto.
+- **Vainilla**  Los pétalos marfil rodean un centro dorado con pequeñas motas. La flor se balancea sobre dos vainas atadas y el fondo se cubre de brotes.
+- **Caliza**  Las cámaras del fósil encajan alrededor de una espiral. Un cristal verdoso asoma en la roca y detrás se distinguen los estratos de piedra.
+
+La **galería** incluye los 109 temas. Puedes ver cada abeja junto a Miel y comparar los seis rediseños con la versión 50.6.23.
+
 ## 50.6.23
 
 Renovamos los logos y los fondos de cinco temas. En **Parches** puedes abrir la **galería** y comparar cada animación con la versión 50.6.22. Arrastra la barra de tiempo para pausar las dos vistas en el mismo instante.
