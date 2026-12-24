@@ -1,5 +1,15 @@
 # Cambios de BrawlMacro
 
+## 50.6.23
+
+Renovamos los logos y los fondos de cinco temas. En **Parches** puedes abrir la **galería** y comparar cada animación con la versión 50.6.22. Arrastra la barra de tiempo para pausar las dos vistas en el mismo instante.
+
+- **Kitsune**  Las nueve colas se abren en abanico detrás de la máscara. Dos cascabeles se mecen con ella y los fuegos fatuos iluminan el santuario bajo la luna.
+- **Hotel Umbral**  Las agujas del reloj giran sobre el mismo eje. Las luces de la marquesina recorren la entrada y dos faroles enmarcan la ciudad al anochecer.
+- **Vitral Ámbar**  Ocho pétalos de cristal rodean una gema roja bajo el arco dorado. El reflejo se mueve con el rosetón y dos vitrales más pequeños iluminan los laterales.
+- **Siroco**  El viento cruza el sol al atardecer y las aves pasan sobre las dunas. Las crestas de arena conservan su perfil mientras las ráfagas recorren el palmeral.
+- **Rosa**  Los pétalos se curvan en espiral y las gotas de rocío se balancean con la flor. Las hojas muestran sus nervaduras y dos ramas floridas enmarcan el fondo rosa claro.
+
 ## 50.6.22
 
 Revisamos los 105 temas en movimiento. Corregimos las uniones, los ejes de giro y los reflejos de 36 logos. Las piezas articuladas ahora pueden seguir el movimiento del conjunto y conservar su giro o pulso propio.
