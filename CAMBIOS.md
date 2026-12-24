@@ -1,5 +1,29 @@
 # Cambios de BrawlMacro
 
+## 50.6.27
+
+### Detección y pausa
+
+- **TCT y SP** siguen leyendo los píxeles visibles del escritorio cuando Brawlhalla pierde el foco. El visor del historial muestra la primera coincidencia y sus coordenadas. Las zonas tapadas por otra ventana muestran los colores de esa ventana.
+- El macro solo envía clics y teclas de TCT y SP cuando el juego está en primer plano. Al volver, comprueba los píxeles de nuevo y descarta las acciones pendientes.
+- **Windows** (izquierda o derecha) y **Alt+Tab** ponen en pausa los cuatro perfiles. El cambio de ventana sigue funcionando. Para reanudar, pulsa **Iniciar** o usa su atajo (F1 de fábrica).
+- Parches dedica todo el espacio a las notas. La [galería](Galeria-BrawlMacro.html) sigue en **Personalización → Herramientas**.
+
+### Ocho efectos nuevos en los logos secretos
+
+Pulsa el logo en la ventana grande o en la mini. Las 17 animaciones de clic duran **3,5 segundos**, aparecen centradas y se desvanecen sin desplazarse desde el logo. Activa **Decoraciones** en **Optimización** con el modo **Medio** o **Ultra**.
+
+- **Nika** rompe las cadenas con un pulso de sol entre nubes.
+- **Cosmos** forma un planeta con anillos en una espiral de estrellas. Dos lunas y un cometa atraviesan la órbita.
+- **Fénix** asciende desde las brasas y abre las alas de fuego.
+- **Hotel Umbral** hace retroceder su reloj. Tras las puertas del ascensor aparece una llave sobre una escalera luminosa.
+- **Tinta Lunar** dibuja una media luna con una pluma. Los pétalos caen sobre el reflejo del lago.
+- **Retrowave** recorre una autopista de neón con una ciudad a contraluz.
+- **Matrix** reúne dígitos en una mariposa de circuitos que se deshace al cerrar las alas.
+- **Estrella Rota** separa sus cristales y vuelve a unirlos con hilos de oro.
+
+La galería incluye las ocho escenas nuevas, las nueve anteriores con la nueva transición y las vistas de Púrpura, Cortes y Rastro. Cada ficha con animación tiene un acceso directo al reproductor.
+
 ## 50.6.26
 
 ### Habilidades del pack Bee

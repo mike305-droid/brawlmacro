@@ -1,4 +1,4 @@
-﻿global VERSION_ACTUAL := "50.6.26"
+﻿global VERSION_ACTUAL := "50.6.27"
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 CoordMode("Pixel", "Screen")
@@ -54,6 +54,7 @@ global eggsBackupPath := A_ScriptDir "\brawlmacro_eggs.txt"
 global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
+global lecturaSinFoco := "", pausaSistemaDesde := 0
 
 global VERSION_VISIBLE := "v" Integer(StrSplit(VERSION_ACTUAL, ".")[1])
 
@@ -112,20 +113,20 @@ temas := [
     { nombre:"⚡ V O I D ⚡",      secreto:true, unlock:"void",    efecto:"cross", fondo:"030102", texto:"FFECEC", barra:"28080D", textoBarra:"FF9993", historial:"030102", panel:"120507", cooldown:"FF6059", afk:"FF8D7D", boton:"19070A", hover:"461016", logo:"FF6059", luzOn:"FF8D7D", luzAccion:"FF6059", luzOff:"0F0306",  btnTexto:"FFECEC", histColor1:"FFECEC", histColor2:"FF6059", histColor3:"FF8D7D" },
     { nombre:"♪ Spotify",    secreto:true, unlock:"gamer", fondo:"0C1613", texto:"E5F6ED", barra:"13633D", textoBarra:"F0FFF7", historial:"0A1210", panel:"142E23", cooldown:"48E487", afk:"9CEFBD", boton:"183B2B", hover:"23553B", logo:"48E487", luzOn:"9CEFBD", luzAccion:"48E487", luzOff:"0E2F21",  btnTexto:"E5F6ED", histColor1:"E5F6ED", histColor2:"48E487", histColor3:"9CEFBD" },
     { nombre:"☆ Sky",         secreto:true, unlock:"leyendas", fondo:"E6F5FF", texto:"154E72", barra:"BDE1F7", textoBarra:"144466", historial:"EAF7FF", panel:"D6EEFD", cooldown:"13618A", afk:"934462", boton:"CDEBFC", hover:"A6D8F3", logo:"13618A", luzOn:"934462", luzAccion:"13618A", luzOff:"D8EEFC",  btnTexto:"154E72", histColor1:"154E72", histColor2:"13618A", histColor3:"934462" },
-    { nombre:"✦ N I K A ✦",       secreto:true, unlock:"blanco",  fondo:"FFFBF2", texto:"702224", barra:"AA3020", textoBarra:"FFFFF4", historial:"FFFDF6", panel:"FCEBD4", cooldown:"A52B26", afk:"8A4B14", boton:"FBE2C3", hover:"F7C59E", logo:"A52B26", luzOn:"8A4B14", luzAccion:"A52B26", luzOff:"EBB99E",  btnTexto:"6A2021", histColor1:"702224", histColor2:"A52B26", histColor3:"8A4B14" },
+    { nombre:"✦ N I K A ✦",efLogo:"nika",       secreto:true, unlock:"blanco",  fondo:"FFFBF2", texto:"702224", barra:"AA3020", textoBarra:"FFFFF4", historial:"FFFDF6", panel:"FCEBD4", cooldown:"A52B26", afk:"8A4B14", boton:"FBE2C3", hover:"F7C59E", logo:"A52B26", luzOn:"8A4B14", luzAccion:"A52B26", luzOff:"EBB99E",  btnTexto:"6A2021", histColor1:"702224", histColor2:"A52B26", histColor3:"8A4B14" },
     { nombre:"◓ Pokémon",     secreto:true, unlock:"leyendas", fondo:"FFF8DF", texto:"233756", barra:"AD2940", textoBarra:"FFFFF6", historial:"FFFDF2", panel:"FCEABF", cooldown:"B02739", afk:"23528E", boton:"FAE3AE", hover:"F9D07A", logo:"B02739", luzOn:"23528E", luzAccion:"B02739", luzOff:"E7B6AA",  btnTexto:"1C2C4B", histColor1:"233756", histColor2:"B02739", histColor3:"23528E" },
     { nombre:"⚓ One Piece",   secreto:true, unlock:"leyendas", fondo:"09233D", texto:"FFF0CB", barra:"254969", textoBarra:"FFE4A3", historial:"081D33", panel:"12324C", cooldown:"FFD06B", afk:"F5A174", boton:"173953", hover:"285370", logo:"FFD06B", luzOn:"F5A174", luzAccion:"FFD06B", luzOff:"12304C",  btnTexto:"FFF0CB", histColor1:"FFF0CB", histColor2:"FFD06B", histColor3:"F5A174" },
     { nombre:"➰ Naruto",      secreto:true, unlock:"leyendas", efecto:"multi", fondo:"21191D", texto:"FFEDD8", barra:"723717", textoBarra:"FFE9D3", historial:"1C1518", panel:"37251F", cooldown:"FFA34F", afk:"90BEFF", boton:"432B20", hover:"65422B", logo:"FFA34F", luzOn:"90BEFF", luzAccion:"FFA34F", luzOff:"3C231B",  btnTexto:"FFEDD8", histColor1:"FFEDD8", histColor2:"FFA34F", histColor3:"90BEFF" },
-    { nombre:"☀ F E N I X ☀",   secreto:true, unlock:"solar",   fondo:"FFF3DC", texto:"692C22", barra:"F4AD62", textoBarra:"501B15", historial:"FFF5E2", panel:"FCE2B9", cooldown:"A6361C", afk:"833922", boton:"FAD9A7", hover:"F6BE82", logo:"A6361C", luzOn:"833922", luzAccion:"A6361C", luzOff:"FBDCB4",  btnTexto:"692C22", histColor1:"692C22", histColor2:"A6361C", histColor3:"833922" },
+    { nombre:"☀ F E N I X ☀",efLogo:"fenix",   secreto:true, unlock:"solar",   fondo:"FFF3DC", texto:"692C22", barra:"F4AD62", textoBarra:"501B15", historial:"FFF5E2", panel:"FCE2B9", cooldown:"A6361C", afk:"833922", boton:"FAD9A7", hover:"F6BE82", logo:"A6361C", luzOn:"833922", luzAccion:"A6361C", luzOff:"FBDCB4",  btnTexto:"692C22", histColor1:"692C22", histColor2:"A6361C", histColor3:"833922" },
     { nombre:"⛏ Minecraft",   secreto:true, unlock:"gamer", fondo:"1C251A", texto:"E3F6CF", barra:"365731", textoBarra:"F1FFDB", historial:"181F16", panel:"2C3B27", cooldown:"B8E783", afk:"E4BD8A", boton:"34462E", hover:"4D643C", logo:"B8E783", luzOn:"E4BD8A", luzAccion:"B8E783", luzOff:"253622",  btnTexto:"E3F6CF", histColor1:"E3F6CF", histColor2:"B8E783", histColor3:"E4BD8A" },
-    { nombre:"▣ Matrix",      secreto:true, unlock:"leyendas", efecto:"scan", fondo:"030F0C", texto:"CFFFF1", barra:"0D3929", textoBarra:"DDFFEA", historial:"020B09", panel:"072218", cooldown:"96FFD4", afk:"59E493", boton:"0B2C20", hover:"155139", logo:"4DF595", luzOn:"59E493", luzAccion:"96FFD4", luzOff:"072218",  btnTexto:"DDFFEA", histColor1:"CFFFF1", histColor2:"96FFD4", histColor3:"59E493" },
+    { nombre:"▣ Matrix",efLogo:"matrix",      secreto:true, unlock:"leyendas", efecto:"scan", fondo:"030F0C", texto:"CFFFF1", barra:"0D3929", textoBarra:"DDFFEA", historial:"020B09", panel:"072218", cooldown:"96FFD4", afk:"59E493", boton:"0B2C20", hover:"155139", logo:"4DF595", luzOn:"59E493", luzAccion:"96FFD4", luzOff:"072218",  btnTexto:"DDFFEA", histColor1:"CFFFF1", histColor2:"96FFD4", histColor3:"59E493" },
     { nombre:"⌖ Valorant",    secreto:true, unlock:"gamer", fondo:"0D1724", texto:"F5F5EF", barra:"95243D", textoBarra:"FFF5EE", historial:"0A131E", panel:"18283A", cooldown:"FF7482", afk:"67E5D2", boton:"20354A", hover:"314B61", logo:"FF7482", luzOn:"67E5D2", luzAccion:"FF7482", luzOff:"462233",  btnTexto:"FFFAEE", histColor1:"F5F5EF", histColor2:"FF7482", histColor3:"67E5D2" },
     { nombre:"★ Brawl",       secreto:true, unlock:"gamer", fondo:"0C1834", texto:"FCF2DA", barra:"2152A0", textoBarra:"FFF7DC", historial:"0A142C", panel:"152E57", cooldown:"FFCD5D", afk:"88D9FC", boton:"193969", hover:"2C528A", logo:"FFCD5D", luzOn:"88D9FC", luzAccion:"FFCD5D", luzOff:"132B58",  btnTexto:"FCF2DA", histColor1:"FCF2DA", histColor2:"FFCD5D", histColor3:"88D9FC" },
     { nombre:"✦ Discord",    secreto:true, unlock:"gamer", fondo:"20243A", texto:"F1F2FF", barra:"464EAA", textoBarra:"FFFFFF", historial:"1B1E31", panel:"2D3353", cooldown:"A8B5FF", afk:"78E5BF", boton:"343A60", hover:"4B5286", logo:"A8B5FF", luzOn:"78E5BF", luzAccion:"A8B5FF", luzOff:"2D325F",  btnTexto:"F1F2FF", histColor1:"F1F2FF", histColor2:"A8B5FF", histColor3:"78E5BF" },
     { nombre:"✦ E C L I P S E ✦", secreto:true, unlock:"shadow",  efecto:"nova", fondo:"0D0C1A", texto:"FFF0D7", barra:"382943", textoBarra:"FFE4AB", historial:"0B0A16", panel:"1F1B2D", cooldown:"FFB35F", afk:"E5C1F8", boton:"292237", hover:"45384E", logo:"FFB35F", luzOn:"E5C1F8", luzAccion:"FFB35F", luzOff:"1B1628",  btnTexto:"FFF0D7", histColor1:"FFF0D7", histColor2:"FFB35F", histColor3:"E5C1F8" },
-    { nombre:"✦ C O S M O S ✦",   secreto:true, unlock:"cosmos",  efecto:"pulse", fondo:"0E0A25", texto:"ECE6FF", barra:"36235D", textoBarra:"F3D9FF", historial:"0C081F", panel:"1F173E", cooldown:"DAB0FF", afk:"8BE5FC", boton:"281D4B", hover:"48316D", logo:"DAB0FF", luzOn:"8BE5FC", luzAccion:"DAB0FF", luzOff:"1B1237",  btnTexto:"ECE6FF", histColor1:"ECE6FF", histColor2:"DAB0FF", histColor3:"8BE5FC" },
+    { nombre:"✦ C O S M O S ✦",efLogo:"cosmos",   secreto:true, unlock:"cosmos",  efecto:"pulse", fondo:"0E0A25", texto:"ECE6FF", barra:"36235D", textoBarra:"F3D9FF", historial:"0C081F", panel:"1F173E", cooldown:"DAB0FF", afk:"8BE5FC", boton:"281D4B", hover:"48316D", logo:"DAB0FF", luzOn:"8BE5FC", luzAccion:"DAB0FF", luzOff:"1B1237",  btnTexto:"ECE6FF", histColor1:"ECE6FF", histColor2:"DAB0FF", histColor3:"8BE5FC" },
     { nombre:"♦ P R E M I U M ♦", secreto:true, unlock:"premium", fondo:"080811", texto:"F4F2FF", barra:"241B3B", textoBarra:"FFF5DB", historial:"07070E", panel:"191528", cooldown:"FFA2DE", afk:"8EEBEE", boton:"211C34", hover:"413251", logo:"FFFFFF", luzOn:"8EEBEE", luzAccion:"FFFFFF", luzOff:"110E1F",  btnTexto:"F4F2FF", histColor1:"F4F2FF", histColor2:"FFA2DE", histColor3:"8EEBEE" },
-    { nombre:"☀ Retrowave",   secreto:true, unlock:"gamer", efecto:"nova", fondo:"150C2D", texto:"FFE9FD", barra:"522152", textoBarra:"FFE8FE", historial:"0F0921", panel:"2B1544", cooldown:"FF996C", afk:"62E9FF", boton:"391C50", hover:"613269", logo:"FF87C5", luzOn:"62E9FF", luzAccion:"FF996C", luzOff:"2B1544",  btnTexto:"FFE8FE", histColor1:"FFE9FD", histColor2:"FF996C", histColor3:"62E9FF" },
+    { nombre:"☀ Retrowave",efLogo:"retro",   secreto:true, unlock:"gamer", efecto:"nova", fondo:"150C2D", texto:"FFE9FD", barra:"522152", textoBarra:"FFE8FE", historial:"0F0921", panel:"2B1544", cooldown:"FF996C", afk:"62E9FF", boton:"391C50", hover:"613269", logo:"FF87C5", luzOn:"62E9FF", luzAccion:"FF996C", luzOff:"2B1544",  btnTexto:"FFE8FE", histColor1:"FFE9FD", histColor2:"FF996C", histColor3:"62E9FF" },
     { nombre:"◆ Cyberpunk",   secreto:true, unlock:"gamer", efecto:"multi", fondo:"110D22", texto:"F9F1FF", barra:"542153", textoBarra:"FFEA83", historial:"0C0D20", panel:"291535", cooldown:"FF72AF", afk:"5DEAFA", boton:"332249", hover:"52325E", logo:"FFDE48", luzOn:"5DEAFA", luzAccion:"FF72AF", luzOff:"291535",  btnTexto:"FFEA83", histColor1:"F9F1FF", histColor2:"FF72AF", histColor3:"5DEAFA" },
     ; ── GOJO y SUKUNA fijos al final de los secretos (no por color): son los
     ;    unlocks más especiales, así que van siempre los últimos antes del custom.
@@ -172,7 +173,7 @@ temas.Push({nombre:"Cobre Orbital",
     panel:"6B4135", cooldown:"F1A975", afk:"F1A975", boton:"6B4135", hover:"593831",
     logo:"F1A975", luzOn:"F1A975", luzAccion:"FFE4CF", luzOff:"21171B", btnTexto:"FFE4CF",
     histColor1:"FFE4CF", histColor2:"F1A975", histColor3:"EF9C6A"})
-temas.Push({nombre:"Tinta Lunar", secreto:true, unlock:"tintaLunar",
+temas.Push({nombre:"Tinta Lunar",efLogo:"tinta", secreto:true, unlock:"tintaLunar",
     fondo:"101529", texto:"E7EDFF", barra:"2E3962", textoBarra:"F3ECFF", historial:"0D1222",
     panel:"1B2543", cooldown:"B7D6FF", afk:"D8B8FF", boton:"202D51", hover:"364675",
     logo:"B7D6FF", luzOn:"D8B8FF", luzAccion:"B7D6FF", luzOff:"1A213C", btnTexto:"E7EDFF",
@@ -227,7 +228,7 @@ temas.Push({nombre:"Laca Turquesa",
     panel:"225F64", cooldown:"7BDED0", afk:"46A6A1", boton:"225F64", hover:"377D7E",
     logo:"7BDED0", luzOn:"7BDED0", luzAccion:"E5FFF8", luzOff:"14282E", btnTexto:"E5FFF8",
     histColor1:"E5FFF8", histColor2:"7BDED0", histColor3:"46A6A1"})
-temas.Push({nombre:"Hotel Umbral", secreto:true, unlock:"hotelUmbral",
+temas.Push({nombre:"Hotel Umbral",efLogo:"hotel", secreto:true, unlock:"hotelUmbral",
     fondo:"201123", texto:"FDEDE4", barra:"5B2C4A", textoBarra:"FFE6C1", historial:"1B0E1D",
     panel:"351C30", cooldown:"F7C979", afk:"E9A1BF", boton:"402236", hover:"65324F",
     logo:"F7C979", luzOn:"E9A1BF", luzAccion:"F7C979", luzOff:"331A30", btnTexto:"FDEDE4",
@@ -285,7 +286,7 @@ temas.Push({nombre:"Ascua",fondo:"210C11",texto:"FFE9D8",barra:"4B2029",textoBar
 temas.Push({nombre:"Obsidiana",fondo:"15151C",texto:"EFEFF8",barra:"2B2C39",textoBarra:"EFEFF8",historial:"15151C",panel:"272834",cooldown:"91ACCC",afk:"EFEFF8",boton:"272834",hover:"404858",logo:"91ACCC",luzOn:"91ACCC",luzAccion:"91ACCC",luzOff:"15151C",btnTexto:"EFEFF8",histColor1:"EFEFF8",histColor2:"91ACCC",histColor3:"4C6687"})
 temas.Push({nombre:"Sol Negro",secreto:true,unlock:"solNegro",fondo:"140911",texto:"FFEAD5",barra:"5F1E2A",textoBarra:"FFE6BB",historial:"0E060D",panel:"2F1421",cooldown:"FFA557",afk:"FFD58C",boton:"411A26",hover:"67303B",logo:"FFA557",luzOn:"FFD58C",luzAccion:"FFA557",luzOff:"4C1D22",btnTexto:"FFF0D7",histColor1:"FFEAD5",histColor2:"FFA557",histColor3:"FFD58C"})
 temas.Push({nombre:"Leviatán",secreto:true,unlock:"leviatan",fondo:"041923",texto:"DDFFF8",barra:"104552",textoBarra:"D4FFF7",historial:"03151D",panel:"0C2A38",cooldown:"75F1D2",afk:"83CDFF",boton:"103343",hover:"165465",logo:"75F1D2",luzOn:"83CDFF",luzAccion:"75F1D2",luzOff:"082833",btnTexto:"DDFFF8",histColor1:"DDFFF8",histColor2:"75F1D2",histColor3:"83CDFF"})
-temas.Push({nombre:"Estrella Rota",secreto:true,unlock:"estrellaRota",fondo:"160F2C",texto:"F8ECFF",barra:"442969",textoBarra:"FFEBFF",historial:"120D25",panel:"2A1A44",cooldown:"FFA4DA",afk:"C5ACFF",boton:"342050",hover:"543475",logo:"FFA4DA",luzOn:"C5ACFF",luzAccion:"FFA4DA",luzOff:"251840",btnTexto:"F8ECFF",histColor1:"F8ECFF",histColor2:"FFA4DA",histColor3:"C5ACFF"})
+temas.Push({nombre:"Estrella Rota",efLogo:"rota",secreto:true,unlock:"estrellaRota",fondo:"160F2C",texto:"F8ECFF",barra:"442969",textoBarra:"FFEBFF",historial:"120D25",panel:"2A1A44",cooldown:"FFA4DA",afk:"C5ACFF",boton:"342050",hover:"543475",logo:"FFA4DA",luzOn:"C5ACFF",luzAccion:"FFA4DA",luzOff:"251840",btnTexto:"F8ECFF",histColor1:"F8ECFF",histColor2:"FFA4DA",histColor3:"C5ACFF"})
 temas.Push({nombre:"Plantas vs Zombis",secreto:true,unlock:"plantasZombis",fondo:"13271E",texto:"EDF6D5",barra:"325337",textoBarra:"F9FFDB",historial:"102119",panel:"1E3B27",boton:"24452B",hover:"3C6038",logo:"FFD367",btnTexto:"EDF6D5",cooldown:"FFD367",afk:"A8D877",luzOn:"A8D877",luzAccion:"FFD367",luzOff:"1D3626",histColor1:"EDF6D5",histColor2:"FFD367",histColor3:"A8D877"})
 temas.Push({nombre:"TikTok",secreto:true,unlock:"tiktok",fondo:"090B13",texto:"F4F4F9",barra:"202439",textoBarra:"C5FEFC",historial:"080910",panel:"181927",boton:"202032",hover:"37354C",logo:"31E7EB",btnTexto:"F4F4F9",cooldown:"31E7EB",afk:"FF7393",luzOn:"FF7393",luzAccion:"31E7EB",luzOff:"111320",histColor1:"F4F4F9",histColor2:"31E7EB",histColor3:"FF7393"})
 ; Pack Bee. Conservar los índices de los temas ya guardados.
@@ -6973,7 +6974,7 @@ quiereActivo := !perfilRestablecido && IniRead(configPath, "Estado", "QuiereActi
 autoStartWatchdog := !perfilRestablecido && IniRead(configPath, "Watchdog", "AutoStart", "0") = "1"
 if ((!enDescanso || PerfilSinGestion()) && (quiereActivo || autoStartWatchdog)) {
     try IniDelete(configPath, "Watchdog", "AutoStart")  ; consumir flag (single-shot)
-    SetTimer(() => Iniciar(), -1500)
+    SetTimer(() => (pausaSistemaDesde ? 0 : Iniciar()), -1500)
 }
 
 ConfigurarRastro()
@@ -9182,8 +9183,8 @@ TutorialPaginas() {
          . "Para cambiar estos atajos, abre Personalizar → Rendimiento → Atajos de teclado." },
 
     { ico: Chr(0x23F8), tit: "Cambiar de ventana",
-      txt: "En TCT y SP puedes cambiar de ventana sin parar el macro.`n`n"
-         . "Al volver a Brawlhalla, la detección y las acciones se reanudan solas. Los clics y las teclas se envían al juego cuando está en primer plano." },
+      txt: "TCT y SP leen los píxeles visibles aunque otra ventana tenga el foco. El visor muestra la primera coincidencia. Los clics y las teclas requieren que Brawlhalla esté en primer plano.`n`n"
+         . "Windows o Alt+Tab ponen en pausa el macro. Pulsa Iniciar para reanudarlo." },
 
     { ico: Chr(0x1F441), tit: "Si un píxel no se detecta",
       txt: "Abre Overlay desde el historial para ver qué zona comprueba el macro. Si tu ventana tapa esa zona, muévela.`n`n"
@@ -9381,332 +9382,355 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     paginas := [
-    { ico: Chr(0x1F41D), tit: "MacroSmart v50.6.26", galeria:true,
+    { ico: Chr(0x2728), tit: "MacroSmart v50.6.27",
+      txt: "Ocho temas secretos estrenan efectos al pulsar el logo. Las 17 escenas de clic duran 3,5 segundos.`n`n"
+         . "Ahora aparecen centradas y se desvanecen sin cambiar de tamaño.`n`n"
+         . "Para verlas, activa Decoraciones en Medio o Ultra." },
+
+    { ico: Chr(0x23F8), tit: "Lectura de pantalla y pausa",
+      txt: "En TCT y SP, el visor muestra los píxeles detectados aunque el juego pierda el foco. Los clics y las teclas se reservan para Brawlhalla.`n`n"
+         . "Windows o Alt+Tab ponen en pausa cualquier perfil. Pulsa Iniciar para continuar." },
+
+    { ico: Chr(0x2600), tit: "Nika, Cosmos y Fénix",
+      txt: "Nika rompe las cadenas al amanecer. Las nubes se abren al ritmo del sol.`n`n"
+         . "La espiral de Cosmos forma un planeta con anillos. Dos lunas y un cometa cruzan la escena.`n`n"
+         . "Fénix surge de las brasas y despliega sus alas de fuego." },
+
+    { ico: Chr(0x1F319), tit: "Hotel Umbral y Tinta Lunar",
+      txt: "El reloj de Hotel Umbral retrocede. Las puertas del ascensor se abren y una llave aparece sobre una escalera de luz.`n`n"
+         . "La pluma de Tinta Lunar dibuja una luna sobre el lago. Su reflejo tiembla entre ondas y pétalos." },
+
+    { ico: Chr(0x2726), tit: "Neón, código y cristal",
+      txt: "Retrowave acelera entre arcos de neón al atardecer.`n`n"
+         . "En Matrix, los dígitos se juntan para formar una mariposa de circuitos.`n`n"
+         . "Los fragmentos de Estrella Rota vuelven a unirse con hilos de oro." },
+
+    { ico: Chr(0x1F41D), tit: "MacroSmart v50.6.26",
       txt: "Las cuatro abejas del pack tienen una habilidad visual propia. Haz clic en su logo en el macro grande o mini.`n`n"
          . "Activa Decoraciones en Optimización con el modo Medio o Ultra.`n`n"
          . "Puedes probar las cuatro animaciones en la galería." },
 
-    { ico: Chr(0x1F525), tit: "Pack Bee · Fuego y precisión", galeria:true,
+    { ico: Chr(0x1F525), tit: "Pack Bee · Fuego y precisión",
       txt: "Spicy Bee prende un anillo de seis llamas. Dos abejas de fuego dan vueltas a su alrededor.`n`n"
          . "Precise Bee apunta a tres blancos y dispara en cadena.`n`n"
          . "Cada acierto ilumina una marca turquesa. El último completa la serie." },
 
-    { ico: Chr(0x1F388), tit: "Pack Bee · Globos y polen", galeria:true,
+    { ico: Chr(0x1F388), tit: "Pack Bee · Globos y polen",
       txt: "Buoyant Bee infla cuatro globos azules. Uno dorado eleva el logo y lanza confeti.`n`n"
          . "La onda vuelve doradas las burbujas a su paso.`n`n"
          . "Vector Bee cierra un triángulo de luz y recoge el polen con un barrido." },
 
-    { ico: Chr(0x2728), tit: "MacroSmart v50.6.25", galeria:true,
+    { ico: Chr(0x2728), tit: "MacroSmart v50.6.25",
       txt: "Cinco logos secretos tienen efectos al pulsarlos. El pack Bee estrena panel y reto.`n`n"
          . "Activa Decoraciones en Optimización con el modo Medio o Ultra.`n`n"
          . "Abre la galería para ver las ocho animaciones y el nuevo panel." },
 
-    { ico: Chr(0x1F41D), tit: "Pack Bee · Tres rondas", galeria:true,
+    { ico: Chr(0x1F41D), tit: "Pack Bee · Tres rondas",
       txt: "En Miel, haz Ctrl + clic en el logo grande. Memoriza y repite rutas de 4, 6 y 8 pasos.`n`n"
          . "Tienes dos vidas. Si fallas, cambia la ruta. Al perder las dos vuelves a la primera ronda.`n`n"
          . "Si ya tienes el pack, puedes repetir el reto sin perder tus temas." },
 
-    { ico: Chr(0x267E), tit: "Gojo y Sukuna", galeria:true,
+    { ico: Chr(0x267E), tit: "Gojo y Sukuna",
       txt: "Gojo une el rojo y el azul en un núcleo violeta. Pulsa su logo para abrir el Vacío Ilimitado.`n`n"
          . "Sukuna encadena cuatro cortes. Pulsa su logo para invocar el Santuario Malevolente.`n`n"
          . "Activa Arañazo del ratón para trazar un filo al mover el cursor." },
 
-    { ico: Chr(0x2726), tit: "Tres logos secretos", galeria:true,
+    { ico: Chr(0x2726), tit: "Tres logos secretos",
       txt: "Kitsune abre nueve colas de fuego detrás de su máscara.`n`n"
          . "Leviatán emerge en espiral entre burbujas y Sol Negro cubre el sol con un eclipse.`n`n"
          . "Pulsa el logo en la ventana grande o en la mini para ver el efecto." },
 
-    { ico: Chr(0x1F41D), tit: "MacroSmart v50.6.24", galeria:true,
+    { ico: Chr(0x1F41D), tit: "MacroSmart v50.6.24",
       txt: "El pack Bee trae cuatro temas secretos. También renovamos seis logos y sus fondos.`n`n"
          . "Activa Miel y haz Ctrl + clic en el logo grande para abrir la Ruta del néctar.`n`n"
          . "Pulsa Siguiente para ver cómo conseguir las cuatro abejas." },
 
-    { ico: Chr(0x1F36F), tit: "v50.6.24 · Ruta del néctar", galeria:true,
+    { ico: Chr(0x1F36F), tit: "v50.6.24 · Ruta del néctar",
       txt: "Pulsa Ver secuencia y memoriza el orden en que se iluminan las cuatro abejas.`n`n"
          . "Cuando sea tu turno, tócalas en ese orden. Puedes repetir la pista sin límite de tiempo.`n`n"
          . "Al acertar desbloqueas las cuatro. Elige una o sigue con Miel." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.24 · Pack Bee", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.24 · Pack Bee",
       txt: "• Spicy Bee bate alas de fuego.`n`n"
          . "• Precise Bee gira su visor.`n`n"
          . "• Buoyant Bee vuela con globos.`n`n"
          . "• Vector Bee traza dos órbitas." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.24 · Luz y agua", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.24 · Luz y agua",
       txt: "• The Honored One une dos luces en el iris.`n`n"
          . "• Barranco Índigo suma espuma y pinos.`n`n"
          . "• Nácar estrena una concha iridiscente." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.24 · Flores y piedra", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.24 · Flores y piedra",
       txt: "• Melocotón añade flores al fruto.`n`n"
          . "• Vainilla realza la orquídea y las vainas.`n`n"
          . "• Caliza talla la espiral del fósil." },
 
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.23", galeria:true,
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.23",
       txt: "Renovamos los logos y fondos de cinco temas.`n`n"
          . "Kitsune, Hotel Umbral, Vitral Ámbar, Siroco y Rosa tienen nuevos detalles en movimiento.`n`n"
          . "Abre la galería para compararlos con la versión 50.6.22 a cámara lenta." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.23 · Luz y cristal (1/2)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.23 · Luz y cristal (1/2)",
       txt: "• Kitsune abre las nueve colas en abanico.`n`n"
          . "• Hotel Umbral estrena un reloj en marcha.`n`n"
          . "• Vitral Ámbar estrena un rosetón dorado." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.23 · Arena y flores (2/2)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.23 · Arena y flores (2/2)",
       txt: "• Siroco suma dunas, aves y palmeras.`n`n"
          . "• Rosa suma pétalos y gotas de rocío." },
 
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.22", galeria:true,
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.22",
       txt: "Revisamos los 105 temas en movimiento y corregimos 36 logos.`n`n"
          . "Las piezas giran desde sus uniones y los reflejos siguen la figura.`n`n"
          . "En la galería puedes comparar ambas versiones a cámara lenta o pausar en el mismo instante." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Giros y balanceo (1/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.22 · Giros y balanceo (1/9)",
       txt: "• Luciérnaga mantiene las alas unidas.`n`n"
          . "• Cobre Verde centra la aguja al girar.`n`n"
          . "• Faro de Sal centra el destello de la luz.`n`n"
          . "• Atlas Hundido fija la aleta al lomo." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Ramas y raíces (2/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.22 · Ramas y raíces (2/9)",
       txt: "• Melocotón sujeta el fruto a la rama.`n`n"
          . "• Bambú fija las hojas a las cañas.`n`n"
          . "• Jardín de Jade une la maceta a sus pies.`n`n"
          . "• Bosque une las puntas de las astas." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Marcos y soportes (3/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.22 · Marcos y soportes (3/9)",
       txt: "• Pizarra alinea las cimas y la repisa.`n`n"
          . "• Vitral Ámbar mueve la base con el arco.`n`n"
          . "• Invernadero encaja los marcos en el techo.`n`n"
          . "• Café une el asa y la tapa." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Olas y trazos (4/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.22 · Olas y trazos (4/9)",
       txt: "• Sal Marina suaviza la cresta de la ola.`n`n"
          . "• Cobre Orbital unifica las curvas del aro.`n`n"
          . "• Grafito une la tinta al plumín.`n`n"
          . "• Tinta Lunar fija la punta de la pluma." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Piezas articuladas (5/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.22 · Piezas articuladas (5/9)",
       txt: "• Cyber guía los pulsos por las pistas.`n`n"
          . "• Discord alinea las barras de sonido.`n`n"
          . "• King of Curses sujeta los dos amuletos.`n`n"
          . "• Estrella Rota fija los brillos a las caras." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Pliegues y aristas (6/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.22 · Pliegues y aristas (6/9)",
       txt: "• Laca Turquesa alinea el borde del abanico.`n`n"
          . "• Escarcha iguala los brazos del copo.`n`n"
          . "• Esmeralda cierra las juntas de la gema.`n`n"
          . "• Mostaza ajusta las aspas del molino." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Luz y movimiento (7/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.22 · Luz y movimiento (7/9)",
       txt: "• Azul alinea los pliegues del avión.`n`n"
          . "• Rojo pasa el hilo por los tres lazos.`n`n"
          . "• Sangre sincroniza los destellos.`n`n"
          . "• Aurora une la luz a cada franja." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Círculos y reflejos (8/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.22 · Círculos y reflejos (8/9)",
       txt: "• Sol Negro centra los arcos interiores.`n`n"
          . "• Eclipse sitúa el brillo en el borde.`n`n"
          . "• Valorant ajusta las aristas del rombo.`n`n"
          . "• Cosmos da continuidad al anillo." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Agua y paisaje (9/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.22 · Agua y paisaje (9/9)",
       txt: "• Nenúfar separa las ondas del agua.`n`n"
          . "• Siroco redondea el perfil de las dunas.`n`n"
          . "• Alba ordena los reflejos en el agua.`n`n"
          . "• Tropical conecta la hoja a la rama." },
 
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.21", galeria:true,
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.21",
       txt: "23 temas renuevan su logo y su fondo. Corregimos trazos en otros 12 logos.`n`n"
          . "Al minimizar, el macro ya no guarda la posición −32000. Recupera las ventanas fuera de pantalla.`n`n"
          . "Abre la galería para comparar los diseños." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Pétalos y fruta (1/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.21 · Pétalos y fruta (1/9)",
       txt: "• Vainilla estrena una orquídea dorada.`n`n"
          . "• Lila perfila las alas de la mariposa.`n`n"
          . "• Arcilla Rosa une los tallos al jarrón.`n`n"
          . "• Vino da volumen al racimo de uvas." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Tierra y fuego (2/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.21 · Tierra y fuego (2/9)",
       txt: "• Desierto añade palmeras a las dunas.`n`n"
          . "• Cobre ilumina las vueltas de la bobina.`n`n"
          . "• Jungla ilumina los ojos de la pantera.`n`n"
          . "• Magma une la lava con el cráter." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Bajo el agua (3/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.21 · Bajo el agua (3/9)",
       txt: "• Océano mueve la espuma con la ola.`n`n"
          . "• Leviatán perfila escamas y aletas.`n`n"
          . "• Atlas Hundido alinea las hojas del libro." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Viento y luz (4/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.21 · Viento y luz (4/9)",
       txt: "• Laca Turquesa afina el abanico.`n`n"
          . "• Eléctrico perfila el halcón y el rayo.`n`n"
          . "• Sky une la cesta al globo con cuerdas.`n`n"
          . "• Estrella Rota mueve cada reflejo." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Ciudad digital (5/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.21 · Ciudad digital (5/9)",
       txt: "• Glitch ajusta las bandas de color.`n`n"
          . "• Matrix conecta las lentes al puente.`n`n"
          . "• Retrowave fija los retrovisores.`n`n"
          . "• Cyberpunk encaja el visor del casco." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Entre dos mundos (6/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.21 · Entre dos mundos (6/9)",
       txt: "• The Honored One centra el infinito.`n`n"
          . "• Hotel Umbral alinea reloj y fachada.`n`n"
          . "• Kitsune resalta las nueve colas.`n`n"
          . "• Personalizado distingue mejor el pincel." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Arquitectura y líneas (7/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.21 · Arquitectura y líneas (7/9)",
       txt: "• Bambú centra los nudos de las cañas.`n`n"
          . "• Malva encaja la chimenea en el tejado.`n`n"
          . "• Faro de Sal une la torre al balcón.`n`n"
          . "• Estación Niebla ajusta las vías." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Detalles en movimiento (8/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.21 · Detalles en movimiento (8/9)",
       txt: "• Profundo fija la luz a la antena.`n`n"
          . "• Naruto ajusta las costuras de la cinta.`n`n"
          . "• Minecraft alinea la cascada y el árbol.`n`n"
          . "• Sakura conecta los brotes a la rama." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Agujas y órbitas (9/9)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.21 · Agujas y órbitas (9/9)",
       txt: "• Brújula Polar centra la aguja.`n`n"
          . "• One Piece ajusta la anilla y la aguja.`n`n"
          . "• Void limpia el centro del agujero negro.`n`n"
          . "• Dorado despeja la esfera del reloj." },
 
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.20", galeria:true,
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.20",
       txt: "Renovamos los emblemas y fondos de 32 temas. Premium estrena aros y Luciérnaga ilumina la hierba.`n`n"
          . "Pulsa Siguiente para ver los cambios por tema.`n`n"
          . "Abre la galería para comparar los diseños con la versión 50.6.19." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Papel y tinta (1/8)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.20 · Papel y tinta (1/8)",
       txt: "• Pergamino realza el sello de lacre.`n`n"
          . "• Tinta Azul deja una rúbrica dorada.`n`n"
          . "• Ceniza enciende la punta de la pluma.`n`n"
          . "• Tinta Lunar dibuja constelaciones." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Agua y nácar (2/8)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.20 · Agua y nácar (2/8)",
       txt: "• Nácar suma dos perlas a la concha.`n`n"
          . "• Agua añade gotas y ondas concéntricas.`n`n"
          . "• Nenúfar abre flores en el estanque.`n`n"
          . "• Porcelana detalla las flores de cobalto." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Hielo y refugio (3/8)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.20 · Hielo y refugio (3/8)",
       txt: "• Escarcha añade un cristal turquesa.`n`n"
          . "• Polar perfila el pelaje del zorro.`n`n"
          . "• Malva ilumina las ventanas de la casa.`n`n"
          . "• Menta añade vapor y gotas de rocío." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Huerto y café (4/8)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.20 · Huerto y café (4/8)",
       txt: "• Limón ilumina la piel y los gajos.`n`n"
          . "• Mandarina da relieve a la rodaja.`n`n"
          . "• Café añade granos junto a la cafetera.`n`n"
          . "• Jardín de Jade suma puentes y una luna." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Metal y cristal (5/8)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.20 · Metal y cristal (5/8)",
       txt: "• Cobre Verde anima la aguja de la brújula.`n`n"
          . "• Vitral Ámbar ilumina los cristales.`n`n"
          . "• Esmeralda talla nuevas facetas.`n`n"
          . "• Obsidiana traza vetas violetas." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Luces nocturnas (6/8)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.20 · Luces nocturnas (6/8)",
       txt: "• Luciérnaga ilumina la hierba.`n`n"
          . "• Invernadero da brillo a los ventanales.`n`n"
          . "• Veneno hace burbujear el elixir.`n`n"
          . "• Profundo enciende el señuelo del pez." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Pulso digital (7/8)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.20 · Pulso digital (7/8)",
       txt: "• Neón enciende el rótulo y un rayo.`n`n"
          . "• Cyber envía pulsos por el circuito.`n`n"
          . "• TikTok rodea la nota con luces de color.`n`n"
          . "• Premium añade aros al engranaje RGB." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Cielo y fuego (8/8)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.20 · Cielo y fuego (8/8)",
       txt: "• Naruto pule la placa de la bandana.`n`n"
          . "• Fénix despliega las alas ante el sol.`n`n"
          . "• Eclipse hace girar la corona de luz.`n`n"
          . "• Void aviva el disco de acreción." },
 
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.19", galeria:true,
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.19",
       txt: "28 temas estrenan emblemas y fondos, entre ellos Minecraft, Spotify y Corona de Polen.`n`n"
          . "Mejor contraste en 7 temas y en los botones de Rojo al pasar el cursor.`n`n"
          . "Pulsa Siguiente para ver los cambios por tema o abre la galería para compararlos." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.19 · Flor y jardín (1/7)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.19 · Flor y jardín (1/7)",
       txt: "• Corona de Polen brilla con oro y jade.`n`n"
          . "• Plantas vs Zombis ilumina el girasol.`n`n"
          . "• Bambú suma hojas y un sol de fondo.`n`n"
          . "• Rosa añade rocío y pétalos al viento." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.19 · Bloques y sonido (2/7)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.19 · Bloques y sonido (2/7)",
       txt: "• Minecraft estrena una isla con cascada.`n`n"
          . "• Spotify estrena tocadiscos y ecualizador.`n`n"
          . "• Discord rodea los auriculares de ondas.`n`n"
          . "• Brawl realza la estrella y las alas." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.19 · Cielos y brasas (3/7)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.19 · Cielos y brasas (3/7)",
       txt: "• Cosmos suma lunas y constelaciones.`n`n"
          . "• King of Curses enciende dos faroles.`n`n"
          . "• Cobre Orbital añade un arco turquesa.`n`n"
          . "• Ascua ilumina la llama desde el centro." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.19 · Luz de costa (4/7)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.19 · Luz de costa (4/7)",
       txt: "• Atardecer añade una bandera y reflejos.`n`n"
          . "• Sal Marina perfila la espuma de la ola.`n`n"
          . "• Faro de Sal abre dos haces de luz.`n`n"
          . "• One Piece marca el norte en rojo." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.19 · Trazos y piedra (5/7)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.19 · Trazos y piedra (5/7)",
       txt: "• Monocromo sitúa el caballo en un tablero.`n`n"
          . "• Grafito deja un trazo de tinta dorada.`n`n"
          . "• Caliza marca las cámaras del fósil.`n`n"
          . "• Pizarra añade estrellas y pinos en tiza." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.19 · Bruma y montaña (6/7)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.19 · Bruma y montaña (6/7)",
       txt: "• Nube suaviza la luz alrededor del sol.`n`n"
          . "• Bosque ilumina los ojos del ciervo.`n`n"
          . "• Estación Niebla enciende los faros.`n`n"
          . "• Barranco Índigo añade espuma a la caída." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.19 · Fruta y viento (7/7)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.19 · Fruta y viento (7/7)",
       txt: "• Melocotón suma otra hoja y más color.`n`n"
          . "• Naranja da brillo a los gajos.`n`n"
          . "• Siroco dibuja aves sobre las dunas.`n`n"
          . "• Brújula Polar añade una escala al dial." },
 
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.18", galeria:true,
-      txt: "Ahora puedes abrir la galería desde Parches y comparar los 22 temas renovados.`n`n"
+    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.18",
+      txt: "Puedes comparar los 22 temas renovados desde Personalización.`n`n"
          . "Azul y Rojo estrenan aros con estelas. Los otros 20 temas tienen nuevos fondos y paletas.`n`n"
          . "Pulsa Siguiente para ver qué cambió en cada tema." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.17 · Luz y órbitas (1/6)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.17 · Luz y órbitas (1/6)",
       txt: "• El cristal de Valorant tiene un núcleo luminoso.`n`n"
          . "• Sol Negro suma un destello en el eclipse.`n`n"
          . "• Azul rodea el planeador con estelas turquesa.`n`n"
          . "• Rojo rodea la cometa con luz roja y dorada." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.17 · Agua y hielo (2/6)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.17 · Agua y hielo (2/6)",
       txt: "• Submarino añade peces, algas y burbujas.`n`n"
          . "• Tundra estrena montañas y hielo facetado.`n`n"
          . "• Hielo refleja tonos azules y violetas.`n`n"
          . "• Aurora refleja las luces boreales en el lago." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.17 · Flores y hojas (3/6)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.17 · Flores y hojas (3/6)",
       txt: "• Sakura suma flores en las ramas del fondo.`n`n"
          . "• Lavanda renueva el lazo y las espigas.`n`n"
          . "• Verde detalla las hojas y las gotas de rocío.`n`n"
          . "• Tropical realza el pico y las plumas del tucán." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.17 · Dulces y espigas (4/6)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.17 · Dulces y espigas (4/6)",
       txt: "• Chicle da brillo a los caramelos y las burbujas.`n`n"
          . "• En Miel, el brillo acompaña a la gota.`n`n"
          . "• Mostaza añade espigas y luz en las aspas." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.17 · Sol y luna (5/6)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.17 · Sol y luna (5/6)",
       txt: "• El búho de Noche mueve la mirada.`n`n"
          . "• Alba refleja el amanecer en el agua.`n`n"
          . "• Nika anima la sonrisa y suaviza las nubes." },
 
-    { ico: Chr(0x1F306), tit: "v50.6.17 · Cristal y metal (6/6)", galeria:true,
+    { ico: Chr(0x1F306), tit: "v50.6.17 · Cristal y metal (6/6)",
       txt: "• Sangre ilumina los extremos del pulso.`n`n"
          . "• Abismo añade aros que giran en sentido inverso.`n`n"
          . "• Dorado ilumina el bisel y la esfera del reloj.`n`n"
@@ -9807,7 +9831,7 @@ ParchesPaginas() {
          . "Las pistas de los secretos nuevos están en Logros → Temas." },
 
     { ico: Chr(0x1F504), tit: "Parche v50.1.2",
-      txt: "En TCT y SP el macro sigue encendido al cambiar de ventana. Vuelve a Brawlhalla para reanudar las acciones automáticamente." },
+      txt: "En esta versión, TCT y SP reanudaban las acciones al volver al juego." },
 
     { ico: Chr(0x2715), tit: "Parche v50.1.1",
       txt: "Restaurado el botón de cierre en la ventana principal, junto al de minimizar." },
@@ -10066,13 +10090,6 @@ AbrirParches(*) {
     lblTxt := PanelAgregar(parchesGui, "Text", "x20 y82 w" (W - 40) " h188 Background" colorFondoPrincipal " c" colorTextoPrincipal)
     lblTxt.SetFont("s10", "Segoe UI")
 
-    btnGaleria := PanelAgregar(parchesGui, "Text", "x20 y239 w360 h30 Hidden +0x201 Background" colorBotonNormal " c" colorBtnTexto,
-                                "Abrir galería de temas  " Chr(0x2197))
-    btnGaleria.SetFont("s10 Bold", "Segoe UI Semibold")
-    btnGaleria.OnEvent("Click", (*) => (CerrarParches(), AbrirGaleriaTemas()))
-    RegistrarHover(btnGaleria, () => colorBotonNormal)
-    parchesGui._btnGaleria := btnGaleria
-
     PanelAgregar(parchesGui, "Text", "x20 y276 w" (W - 40) " h1 Background" colorBarra, "")
 
     btnPrev := PanelAgregar(parchesGui, "Text", "x20 y286 w120 h30 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
@@ -10109,9 +10126,6 @@ ParchesRender() {
     if (parchesPagina > pgs.Length)
         parchesPagina := pgs.Length
     p := pgs[parchesPagina]
-    conGaleria := p.HasProp("galeria") && p.galeria
-    parchesGui._lblTxt.Move(, , , conGaleria ? 151 : 188)
-    parchesGui._btnGaleria.Visible := conGaleria
     try {
         parchesGui._lblTit.Value   := p.ico "  " p.tit
         parchesGui._lblTxt.Value   := p.txt
@@ -11949,6 +11963,7 @@ CambiarPerfil(*) {
     global fueraDelJuegoDesde, generacionEntrada
     generacionEntrada += 1
     fueraDelJuegoDesde := 0
+    DescartarLecturaAnterior()
     CortarRachaSecuencias()
     perfilActivo := (perfilActivo >= PERFIL_MAX) ? 1 : perfilActivo + 1
     btnPerfil.Value := EmojiPerfil()
@@ -12506,6 +12521,8 @@ PasoLogo(t) {
 }
 
 OpacidadLogo(tipo,t) {
+    if tipo!="cortes" && tipo!="purpura"
+        return PasoLogo(t/.165)*PasoLogo((1-t)/.21)
     entrada := tipo="cortes" ? .055 : .13
     salida := tipo="cortes" ? .16 : .2
     return PasoLogo(t/entrada)*PasoLogo((1-t)/salida)
@@ -12524,11 +12541,12 @@ DibujarEscenaLogo(d,tipo,t,mini:=false,semilla:=0) {
         d.Volver(estado)
         return
     }
-    ; Apertura desde el emblema y contracción final hacia su origen.
-    esAbeja := SubStr(tipo,-4)=" Bee"
-    p := PasoLogo(t/(esAbeja ? .25 : .33))*PasoLogo((1-t)/.18)
-    d.Caja(0x040411,(esAbeja ? 246 : 229)*p,0,0,w,h)
-    estado := d.Guardar(x+(w/2-x)*p,y+(h/2-y)*p,(.17+.83*p)*(mini ? (esAbeja ? .312 : .36) : 1))
+    ; Una sola composición centrada desde el primer fotograma. El fundido se aplica
+    ; a la capa completa para evitar rectángulos móviles y saltos de escala.
+    d.Caja(0x040411,247,0,0,w,h)
+    estado := d.Guardar(w/2,h/2,mini ? .312 : 1)
+    if mini
+        DllCall("gdiplus\GdipSetClipRect","Ptr",d.g,"Float",-200,"Float",-107.5,"Float",400,"Float",215,"Int",1)
     switch tipo {
         case "gojo": VacioIlimitado(d,t)
         case "sukuna": SantuarioSukuna(d,t)
@@ -12539,6 +12557,14 @@ DibujarEscenaLogo(d,tipo,t,mini:=false,semilla:=0) {
         case "Precise Bee": PunteriaBee(d,t)
         case "Buoyant Bee": FiestaBee(d,t)
         case "Vector Bee": TriangulacionBee(d,t)
+        case "nika": SolLibre(d,t)
+        case "cosmos": NebulosaOrbital(d,t)
+        case "fenix": RenacerFenix(d,t)
+        case "hotel": AscensorUmbral(d,t)
+        case "tinta": PlumaNocturna(d,t)
+        case "retro": AutopistaNeon(d,t)
+        case "matrix": MariposaBinaria(d,t)
+        case "rota": CristalReunido(d,t)
     }
     d.Volver(estado)
 }
@@ -12899,7 +12925,7 @@ InsigniaBee(d,nombre,t,x,y,lado,giro:=0) {
     if giro
         d.Girar(giro)
     DllCall("gdiplus\GdipTranslateWorldTransform","Ptr",d.g,"Float",-lado/2,"Float",-lado/2,"Int",0)
-    sellos[nombre].Pintar(d.g,lado,lado,2.8*t)
+    sellos[nombre].Pintar(d.g,lado,lado,3.5*t)
     d.Volver(estado)
 }
 
@@ -13300,6 +13326,588 @@ TriangulacionBee(d,t) {
     d.Volver(e)
 }
 
+; Escenas de los secretos. Los dibujos se centran en (0,0) dentro del cuerpo de la ventana.
+; La decoración vive sólo mientras dure el clic, en el mismo lienzo que los demás efectos.
+CieloDeChispas(d,t,c,numero,deriva:=0) {
+    loop numero {
+        j := A_Index, u := Mod(j*.41421356+t*deriva,1)
+        x := Mod(j*137.318,394)-197, y := 106-212*u
+        k := (1+Sin(9*t+j*41))*.5
+        if Mod(j,4)
+            d.Disco(c,65+172*k,x,y,.54+.78*k)
+        else
+            d.Estrella(c,100+140*k,x,y,1+2*k,1.3+3*k)
+    }
+}
+
+NubeDelAlba(d,x,y,k,dir) {
+    e := d.Guardar(x,y,k)
+    for i,c in [0xE06855,0xF9BC8B,0xFFF9E3] {
+        r := 26-i*1.6
+        d.Disco(c,255,0,0,r,r)
+        d.Disco(c,255,-dir*29,7,r*.78)
+        d.Disco(c,255,dir*27,6,r*.72)
+        d.Disco(c,255,0,13,51-i,14-i)
+    }
+    d.Arco(0xEBA485,215,2,0,0,14,14,dir=1 ? 36 : 138,301)
+    d.Arco(0xEBA485,215,2,0,1,7,7,-90,266)
+    d.Arco(0xEBA485,210,1.5,-dir*29,7,9,9,152,196)
+    d.Volver(e)
+}
+
+SolLibre(d,t) {
+    ; Cada latido recorre el cielo. El segundo separa los eslabones del centro.
+    d.Caja(0xB32531,255,-205,-111,410,222)
+    d.Luz(0xFF8421,247,0,3,242,164)
+    k := PasoLogo((t-.05)/.44)
+    y := 30-49*k
+    loop 22 {
+        i := A_Index, a := i*.2856+.37*t, b := a+.09
+        l := 172+72*Sin(7*i+8*t)
+        d.Poligono(0xFFCC6A,124,0,y,233*Cos(a),y+233*Sin(a),l*Cos(b),y+l*Sin(b))
+    }
+    pulso := 0
+    for inicio in [.12,.34,.54,.704] {
+        u := (t-inicio)/.294
+        if u<0 || u>1
+            continue
+        pulso := Max(pulso,Sin(3.141593*u)**4)
+        r := 26+177*u
+        d.Arco(0xFFED9F,210*(1-u),6*(1-u),0,y,r,r)
+        d.Arco(0xFFFDE9,234*(1-u),1.5,0,y,r+5,r+5)
+    }
+    for lado in [-1,1] {
+        NubeDelAlba(d,lado*(168-40*k),-44+6*Sin(10*t+lado),.72,lado)
+        NubeDelAlba(d,lado*(186-29*k),41-11*Sin(6*t),1.35,lado)
+    }
+    d.Luz(0xFFDE58,254,0,y,99)
+    e := d.Guardar(0,y,(.52+.48*k)*(1+.093*pulso))
+    loop 14 {
+        a := .4488*A_Index+.93*t
+        q := 65+5*Sin(13*t+2*A_Index)
+        d.Poligono(0xFFF5A4,255,41*Cos(a-.15),41*Sin(a-.15),55*Cos(a-.055),55*Sin(a-.055),
+            q*Cos(a+.061),q*Sin(a+.061),48*Cos(a+.17),48*Sin(a+.17),42*Cos(a+.14),42*Sin(a+.14))
+    }
+    d.Disco(0x9C291E,255,0,0,47)
+    d.Disco(0xFF961E,255,0,0,44)
+    d.Disco(0xFFE446,255,0,-3,41)
+    d.Luz(0xFFFAD1,244,-8,-17,40)
+    d.Arco(0xFFF7CB,255,2,0,-2,40,40,185,158)
+    for lado in [-1,1] {
+        d.Arco(0x7E2534,255,4,lado*17,-4,7,8,194,152)
+        d.Disco(0xFF802B,219,lado*29,3,6,3)
+    }
+    d.Disco(0x9C2232,255,0,12,26,17)
+    d.Disco(0xFFFDF3,255,0,10,23,11)
+    d.Disco(0xFFDD45,255,0,2,27,6)
+    d.Estrella(0xFFFFFF,255,18,15,7,9)
+    d.Volver(e)
+    for lado in [-1,1] {
+        NubeDelAlba(d,lado*(58+18*Sin(5*t)),44+6*Sin(11*t+lado),1.04,lado)
+        NubeDelAlba(d,lado*(122+31*Sin(3*t)),81,.94,-lado)
+    }
+    ; Dos diagonales se tensan y ceden desde su punto de cruce.
+    rotura := PasoLogo((t-.336)/.414)
+    for dir in [-1,1] {
+        for lado in [-1,1] {
+            loop 10 {
+                j := A_Index, v := (j-.5)*20
+                x := lado*(v+211*rotura), yy := dir*lado*(v*.25+46*rotura)
+                if Abs(x)>219
+                    break
+                yy += rotura*(32*Sin(j*21+lado)+27*rotura)
+                antes := d.Guardar(x,yy)
+                d.Girar(14*dir+lado*rotura*(55+j*31))
+                alto := Mod(j,2) ? 6.4 : 3.2
+                d.Caja(0x45172B,250,-13,-alto,26,alto*2,alto,6)
+                d.Caja(0xC8B3AA,243,-13,-alto,26,alto*2,alto,3.3)
+                d.Linea(0xFFF7CC,255,1.5,-7,-alto,7,-alto)
+                d.Volver(antes)
+            }
+        }
+    }
+    if t>.337 && t<.69 {
+        v := (t-.337)/.353
+        d.Estrella(0xFFFFDA,247*(1-v)**3,0,0,162*(1-v),71*(1-v))
+        loop 22 {
+            a := 2.4*A_Index, l := v*(104+67*Sin(4.1*A_Index))
+            d.Estrella(0xFFFCD1,248*(1-v),l*Cos(a),l*Sin(a),3,6)
+        }
+    }
+}
+
+NebulosaOrbital(d,t) {
+    d.Luz(0x5624BC,194,0,0,221,145)
+    d.Luz(0xD54ECA,150,-37,24,128,98)
+    CieloDeChispas(d,t,0xF0DEFF,73)
+    ; Tres brazos de polvo convergen en una órbita inclinada.
+    e := d.Guardar()
+    d.Girar(-19+8*Sin(5*t))
+    giro := 5.2*t
+    for j,c in [0x73F8FF,0xFF83EA,0xBD82FF] {
+        loop 47 {
+            k := A_Index/47, a := giro+2.0944*j+4.96*k
+            r := 14+162*k
+            x := r*Cos(a), y := .45*r*Sin(a)
+            if A_Index>1 {
+                d.Linea(c,85*(1-k),9,ax,ay,x,y)
+                d.Linea(c,210*(1-k),1.2,ax,ay,x,y)
+            }
+            d.Disco(c,214,x+5*Sin(k*348+j),y+4*Cos(k*591),1.4-k*.7)
+            ax := x, ay := y
+        }
+    }
+    p := PasoLogo((t-.19)/.34)
+    for plano in [0,1] {
+        if plano {
+            r := 11+41*p
+            d.Luz(0x73C5FF,241,0,0,r*1.6)
+            d.Disco(0x49318C,255,0,0,r)
+            m := d.Guardar()
+            DllCall("gdiplus\GdipResetPath","Ptr",d.trazo)
+            DllCall("gdiplus\GdipAddPathEllipse","Ptr",d.trazo,"Float",-r,"Float",-r,"Float",2*r,"Float",2*r)
+            DllCall("gdiplus\GdipSetClipPath","Ptr",d.g,"Ptr",d.trazo,"Int",1)
+            for i,c in [0x9E7DFF,0x7955E3,0xD084F6,0x9443C0,0xF488E3,0x6935A4]
+                d.Arco(c,233,r*(Mod(i,2) ? .13 : .26),0,-r*(1.9-i*.29),r*1.75,r,0,180)
+            d.Luz(0xB4F7FF,203,-r*.52,-r*.56,r*1.18)
+            d.Luz(0x181044,218,r*.71,r*.58,r*1.16)
+            d.Volver(m)
+            d.Arco(0xE5EAFF,249,1.6,0,0,r,r)
+            d.Arco(0xFFF5EF,192,3,0,0,r-4,r-4,212,59)
+        }
+        loop 7 {
+            i := A_Index, rr := (76+4*i)*(.47+.53*p)
+            d.Arco(Mod(i,3) ? 0xD687FF : 0x82DAFF,189,2.4,0,0,rr,rr*.232,plano ? 0 : 180,180)
+        }
+        for j,c in [0xFFB36C,0x8DE4FF] {
+            a := t*(j=1 ? 6.9 : -5.9)+j*1.25
+            if (Sin(a)>0)!=plano
+                continue
+            x := 131*Cos(a), y := 42*Sin(a)
+            d.Luz(c,244,x,y,23)
+            d.Disco(c,255,x,y,8+j)
+            d.Luz(0xFFF9FA,254,x-3,y-3,6)
+        }
+    }
+    d.Volver(e)
+    ; Cometa con cola sobre la misma parábola que su núcleo.
+    loop 24 {
+        j := 24-A_Index, q := (t-.18)*1.69-.009*j
+        x := -247+464*q, y := -78+209*(q-.52)**2
+        k := 1-j/24
+        if j<23 {
+            d.Linea(0x71CDFF,k*156,k*7,x,y,ax,ay)
+            d.Linea(0xFFFFFF,k*250,k*1.6,x,y,ax,ay)
+        }
+        ax := x, ay := y
+    }
+    d.Luz(0x99F7FF,255,x,y,25)
+    d.Estrella(0xFFFFFF,255,x,y,12,8)
+}
+
+
+RenacerFenix(d,t) {
+    d.Luz(0x9E1028,236,0,20,225,164)
+    u := PasoLogo((t-.14)/.37)
+    y := 72-93*u+6*Sin(13*t)-24*PasoLogo((t-.73)/.23)
+    ala := Sin(14*t-.61)*.5+.5
+    d.Luz(0xFF3B04,237,0,y+25,134,115)
+    d.Luz(0xFFA72D,225,0,y,76)
+    d.Arco(0xFFAC40,215,1.3,0,y,66,66,200*t,309)
+    d.Arco(0xFF6D24,245,2,0,y,60,60,-420*t,216)
+    CieloDeChispas(d,t,0xFFC845,60,.74)
+    loop 23 {
+        j := A_Index, k := Mod(j*.367+1.24*t,1)
+        x := (48+138*u)*Sin(j*24)+16*Sin(11*k+j)
+        yy := 110-219*k
+        d.Poligono(0xFF6615,222*Sin(k*3.14),x-3,yy,x+4,yy-14,x+2,yy,x-2,yy+4)
+    }
+    for lado in [-1,1] {
+        ; Cada pluma nace del mismo hombro, con los extremos desfasados en el aleteo.
+        loop 9 {
+            i := A_Index-1, q := i/8
+            px := lado*(11+q*20), py := y+17-q*25
+            x := lado*(32+(1-q*.48)*132*u)
+            yy := y+66-131*u+q*119*u+u*51*(1-ala)+6*Sin(i+11*t)
+            mx := .53*x+.47*px, my := .53*yy+.47*py+22-17*q
+            c := Mod(i,2) ? 0xFB3412 : 0xC31726
+            d.Poligono(c,255,px,py,mx,my-13,x,yy,mx+lado*14,my+10,px,py+12)
+            d.Poligono(0xFF8814,255,px,py,mx,my-10,x,yy,mx+lado*6,my+4)
+            d.Poligono(0xFFE660,252,mx,my-9,x,yy,mx+lado*7,my-1)
+            d.Linea(0xFFED9F,205,1.3,mx,my-10,x,yy)
+        }
+        loop 3 {
+            j := A_Index
+            x := lado*(j*14+12*Sin(11*t+j))
+            d.Poligono(0xF4440B,233,0,y+9,lado*j*9,y+49,x,y+121-j*13,lado*6,y+65)
+            d.Poligono(0xFFBB17,255,0,y+18,lado*j*7,y+49,x,y+121-j*13)
+        }
+        d.Poligono(0xD42616,255,0,y+34,lado*46,y+13,lado*56,y-19,lado*22,y-6,0,y-18)
+        d.Poligono(0xFF7213,255,lado*18,y+11,lado*57,y-4,lado*43,y+12,0,y+28)
+        d.Poligono(0xFFBA11,255,0,y+21,lado*34,y+4,lado*45,y-12,0,y+5)
+    }
+    ; Cabeza, corona y pecho de cristal.
+    d.Poligono(0xFF7712,255,0,y+49,-15,y+9,-5,y-25,-18,y-48,5,y-36,25,y-22,10,y-21,6,y+3,17,y+14)
+    d.Poligono(0xFFF9B2,255,0,y+29,-6,y+3,2,y-29,23,y-22,8,y-21)
+    d.Poligono(0x800C22,255,3,y-28,10,y-26,6,y-24)
+    d.Poligono(0xFFF497,255,-6,y-24,-4,y-44,3,y-30)
+    d.Luz(0xFFF67A,240,0,y+12,32)
+    d.Estrella(0xFFFFFF,252,0,y+12,18,28)
+}
+
+PuertaUmbral(d,lado,u) {
+    ; Bisagra exterior. El borde interior va hacia el espectador y crece en perspectiva.
+    borde := lado*58, x := lado*57*u, h := 70+14*u
+    d.Poligono(0x3F192A,255,borde,-58,x,12-h,x,12+h,borde,82)
+    for k in [.08,.17,.8,.93] {
+        xx := borde+(x-borde)*k
+        d.Linea(0xCB7547,233,1.6,xx,-55-u*12*k,xx,79+u*12*k)
+    }
+    m := (x+borde)/2
+    d.Poligono(0xA45434,255,m,-41,borde*.26+x*.74,6,m,57,borde*.74+x*.26,6)
+    d.Poligono(0x391829,255,m,-35,borde*.32+x*.68,6,m,51,borde*.68+x*.32,6)
+    d.Linea(0xFFE2A4,247,2,x,12-h,x,12+h)
+    d.Disco(0xFFDA85,255,x+(borde-x)*.12,12,2.4)
+}
+
+AscensorUmbral(d,t) {
+    d.Luz(0x882942,221,0,-13,245,165)
+    u := PasoLogo((t-.254)/.282)*PasoLogo((1-t)/.185)
+    for lado in [-1,1] {
+        ; Columnas de latón y lámparas colgantes.
+        loop 4 {
+            j := A_Index
+            x := lado*(78+33*j)
+            d.Linea(0x673145,255,3,x,-107,x,107)
+            d.Linea(0xB66D48,173,1,x+lado*6,-107,x+lado*6,107)
+            d.Linea(0xE2A468,145,1.3,x,-61+j*13,x-lado*30,-97+j*13)
+        }
+        for j,r in [115,164] {
+            y := -28+33*(j-1)+3*Sin(6*t+j), x := lado*r+6*Sin(6*t+j)
+            d.Linea(0xB6865F,255,1.4,lado*r,-107,x,y-18)
+            d.Luz(0xFF7932,225,x,y,44)
+            d.Poligono(0xD67F38,255,x,y-21,x+13,y-8,x+6,y+14,x,y+24,x-6,y+14,x-13,y-8)
+            d.Poligono(0xFFD269,255,x,y-17,x+10,y-7,x,y+19,x-10,y-7)
+            d.Estrella(0xFFFECD,255,x,y,8,18)
+            d.Linea(0x743228,249,2,x-13,y-8,x+13,y-8)
+        }
+        d.Linea(0xFFBE6A,185,2,lado*70,69,lado*183,111)
+        d.Linea(0xDA7452,160,1,lado*89,69,lado*211,97)
+    }
+    d.Caja(0x431F33,255,-74,-74,148,160,7)
+    d.Caja(0xFFC974,240,-72,-72,144,157,6,2)
+    d.Caja(0x9D5742,240,-66,-66,132,147,4,3)
+    d.Caja(0x291549,255,-58,-58,116,140)
+    d.Luz(0x6E55F3,244,0,-11,58,66)
+    d.Luz(0xEFC5FF,245,0,-6,39)
+    loop 13 {
+        k := Mod(A_Index/13+t*.64,1)
+        r := 4+53*k*k, y := -10+91*k*k
+        d.Linea(0xFFDBF5,250,1+2*k,-r,y,r,y)
+        d.Linea(0xAD83F9,234,1,-r,y+3,r,y+3)
+    }
+    loop 24 {
+        j := A_Index
+        d.Estrella(0xFFFFFB,223,51*Cos(j*19),59-Mod(j*41+t*108,110),1.2,2.3)
+    }
+    for lado in [-1,1]
+        PuertaUmbral(d,lado,u)
+    ; Reloj en sentido inverso. La llave sale del hueco y gira sobre su eje.
+    d.Disco(0x150F20,255,0,-65,28)
+    for r in [23,27]
+        d.Arco(0xFFC46C,255,1.7,0,-65,r,r)
+    loop 12 {
+        a := A_Index*.523599
+        d.Linea(0xFFDDA4,255,1.5,18*Cos(a),-65+18*Sin(a),21*Cos(a),-65+21*Sin(a))
+    }
+    for j,a in [-1.57-6.28*t,-1.57-18.85*t]
+        d.Linea(0xFFF5DD,255,2,0,-65,(6+5*j)*Cos(a),-65+(6+5*j)*Sin(a))
+    d.Disco(0xF69A4C,255,0,-65,3)
+    if u>.08 {
+        e := d.Guardar(0,7+4*Sin(11*t),u)
+        d.Girar(19*Sin(t*8))
+        d.Luz(0xFCAD3C,240,0,1,44)
+        d.Arco(0x602942,251,9,0,-14,12,12)
+        d.Arco(0xFFBE42,255,6,0,-14,12,12)
+        d.Arco(0xFFF8BF,255,2,0,-14,13,13,158,196)
+        d.Linea(0xF0A839,255,7,0,-1,0,34)
+        d.Linea(0xFFFC9A,255,2,-2,0,-2,33)
+        for y in [20,30]
+            d.Linea(0xFFE07E,255,5,0,y,11,y)
+        d.Estrella(0xFFFFFF,251,-9,-22,13,9)
+        d.Volver(e)
+    }
+}
+
+
+PlumaNocturna(d,t) {
+    d.Luz(0x334792,244,-21,-14,248,144)
+    CieloDeChispas(d,t,0xC0EDFF,49)
+    ; La punta recorre el arco exacto de la luna. El trazo se ensancha en el centro.
+    p := PasoLogo((t-.085)/.616), cx := -21, cy := -27
+    d.Luz(0xAFBBFF,184*p,cx,cy,81)
+    d.Disco(0x1D254A,190,cx,cy,47)
+    a0 := -1.02, ang := a0-p*4.77
+    if p>0 {
+        borde := []
+        loop 67 {
+            q := (1-Abs(A_Index-34)/33)*p, a := a0-4.77*q
+            r := A_Index<=34 ? 47 : 47-24*Sin(3.141593*q)**1.17
+            borde.Push(cx+r*Cos(a),cy+r*Sin(a))
+        }
+        d.Poligono(0xDDEEFF,249,borde*)
+        d.Arco(0xFFF9E5,255,1.4,cx,cy,47,47,-58.44,-273.3*p)
+    }
+    ; Dos cordilleras de tinta se deslizan con distinta profundidad.
+    for i,c in [0x303C70,0x13182F] {
+        loop 10 {
+            j := A_Index, x := (j-5.5)*49+(t-.5)*i*23, y := 16+Sin(j*14+i*2)*21+i*6
+            d.Poligono(c,255,x-68,56,x-10,y+6,x,y,x+13,y+15,x+19,y+13,x+68,56)
+            d.Poligono(0xADC3EB,99,x-36,y+28,x,y,x-9,y+13,x-8,y+8)
+        }
+    }
+    d.Caja(0x0C1731,255,-209,46,418,67)
+    d.Luz(0x7590D7,160,cx,61,170,47)
+    loop 21 {
+        j := A_Index, x := cx+Sin(9*t+j*4)*8, y := 46+j*2.9
+        r := (1-j/26)*(8+22*Abs(Cos(8*t+j)))
+        d.Linea(0xDCEBFF,(218-j*8)*p,1.5,x-r,y,x+r,y)
+        d.Linea(0x7E97DE,112,1,x+104*Sin(j),y,x+104*Sin(j)+27,y)
+    }
+    for i,base in [.24,.49,.647] {
+        q := (t-base)*2.8
+        if q>0 && q<1
+            d.Arco(0xBBDAFA,247*(1-q),1.2,i=2 ? 80 : -117,57+6*i,5+55*q,2+9*q)
+    }
+    loop 18 {
+        i := A_Index
+        x := Mod(i*171+t*120,404)-202, y := Mod(i*79+t*139,229)-115
+        e := d.Guardar(x,y)
+        d.Girar(319*t+i*124)
+        d.Poligono(i=1 ? 0xFFE7FF : 0xFFB7DD,209,0,-5,2,-1,1,3,-1,4,-3,1)
+        d.Volver(e)
+    }
+    ; La pluma se abre hacia fuera al terminar la pincelada.
+    x := cx+47*Cos(ang), y := cy+47*Sin(ang)
+    e := d.Guardar(x,y)
+    d.Girar(20+19*Sin(t*8))
+    d.Luz(0x88DAFF,234,0,0,17)
+    d.Estrella(0xFFFFFF,255,0,0,8,7)
+    d.Poligono(0x816BC8,255,4,-8,3,-28,13,-50,21,-62,41,-70,38,-42,29,-25,18,-16)
+    d.Poligono(0xC0BAFF,255,5,-12,8,-35,19,-54,41,-70,23,-40)
+    d.Poligono(0xF5D7FF,255,9,-23,14,-49,41,-70,28,-50)
+    loop 5 {
+        k := A_Index, u := k/7
+        d.Linea(0xF0DEFF,212,1.2,33*u,-61*u,12+34*u,-69*u-3)
+    }
+    d.Linea(0xFFEFCC,255,1.8,0,0,35,-64)
+    d.Volver(e)
+}
+
+AutopistaNeon(d,t) {
+    d.Luz(0x921D89,239,0,-24,248,149)
+    d.Luz(0xFF4764,232,0,-19,113,102)
+    CieloDeChispas(d,t,0xFFA8F4,37)
+    ; Sol a franjas y horizonte a varias distancias.
+    loop 16 {
+        j := A_Index, y := -50+(j-1)*6.5
+        r := Sqrt(Max(0,51*51-y*y))
+        d.Linea(j<6 ? 0xFFB25C : j<10 ? 0xFF6368 : 0xF52D92,255,7.6-j*.29,-r,y-28,r,y-28)
+    }
+    for lado in [-1,1] {
+        loop 14 {
+            i := A_Index, k := Mod((i-1)/14+t*.12,1), x := lado*(39+173*k)
+            y := -6-k*(47+43*Sin(i*13.9)**2)
+            d.Caja(0x1A0B37,255,x-9,y,18,24-y)
+            d.Linea(0xF445B8,225,1.3,x-9,y,x+9,y)
+            d.Linea(0x5D67FF,210,1.3,x+lado*8,y,x+lado*8,18)
+            loop 6 {
+                yy := y+5*A_Index
+                if yy<10
+                    d.Linea(Mod(A_Index+i,3) ? 0x3E7CDC : 0xFF4F92,211,1.6,x-5,yy,x-2,yy)
+            }
+        }
+    }
+    d.Caja(0x160D35,255,-210,11,420,104)
+    d.Linea(0xFF678C,254,1.5,-204,11,204,11)
+    loop 15 {
+        i := A_Index-8
+        d.Linea(0x703ECC,217,1,i*5,11,i*65,112)
+        k := Mod(A_Index/15+t*1.12,1)
+        d.Linea(0xBE4BFB,95+134*k,.4+1.5*k,-207,11+108*k**3,207,11+108*k**3)
+    }
+    ; Puertas en perspectiva. La carretera y las luces aceleran al acercarse.
+    loop 5 {
+        k := Mod((A_Index-1)/5+t*.91,1)**2.4
+        x := 33+218*k, y := 14+110*k, alto := 29+177*k
+        for lado in [-1,1] {
+            c := lado<0 ? 0x27FAF7 : 0xFC58C3
+            d.Linea(c,120,1+8*k,x*lado,y,x*lado,y-alto)
+            d.Linea(c,254,.8+2.5*k,x*lado,y,x*lado,y-alto)
+            d.Linea(c,226,1.4+k,x*lado,y-alto,x*.66*lado,y-alto-27*k)
+        }
+    }
+    x := 49*Sin(7*t-1.6)*PasoLogo(t/.35), y := 48+3*Cos(14*t)
+    d.Luz(0x367BFF,209,x,y+21,97,28)
+    for lado in [-1,1] {
+        d.Linea(0xFF208B,128,12,x+lado*31,y+4,x+lado*78,113)
+        d.Linea(0xFF6D96,249,2,x+lado*31,y+4,x+lado*78,113)
+    }
+    e := d.Guardar(x,y,.76+.24*PasoLogo(t/.55))
+    d.Girar(3*Cos(7*t))
+    d.Poligono(0x622471,255,-52,-2,-36,-12,-25,-31,25,-31,36,-12,52,-2,49,21,-49,21)
+    d.Poligono(0x1A143B,255,-31,-10,-23,-28,23,-28,31,-10)
+    loop 4 {
+        k := A_Index
+        d.Linea(0x58BDF9,243,1.7,-23-k*2,-30+5*k,23+k*2,-30+5*k)
+    }
+    d.Caja(0x150D28,255,-53,-6,106,26,4)
+    d.Linea(0x2FFFF9,255,2,-51,15,51,15)
+    for lado in [-1,1] {
+        d.Caja(0x08061B,255,lado*39-9,15,18,12,2)
+        d.Linea(0xFF67C5,255,2,lado*25,-31,lado*39,-8)
+        d.Luz(0xFF125D,255,lado*33,3,33,13)
+        loop 3 {
+            dx := lado*(18+A_Index*8)
+            d.Caja(0xFF3060,255,dx-3,0,6,8,1)
+            d.Linea(0xFFDBAE,252,1.7,dx-2,2,dx+2,2)
+        }
+    }
+    d.Caja(0xFFF1B1,254,-9,4,18,7,1)
+    d.Linea(0xFF66C1,250,2,-54,-9,54,-9)
+    d.Volver(e)
+}
+
+
+MariposaBinaria(d,t) {
+    d.Luz(0x085538,235,0,0,231,141)
+    u := PasoLogo((t-.18)/.27)*PasoLogo((1-t)/.185)
+    ; Filas de glifos dibujados a lápiz. El último de cada columna es el más luminoso.
+    loop 30 {
+        j := A_Index, x := (j-15.5)*13.4, vel := 232+Mod(67*j,282)
+        inicio := Mod(j*83+t*vel,346)-113
+        loop 11 {
+            i := A_Index, y := inicio-12*(i-1)
+            if y<-116 || y>104
+                continue
+            k := (1-i/12)*(1-.59*u*(Abs(x)<113)), c := i=1 ? 0xA8FFCE : 0x14ED80
+            if Mod(i+j*17+Floor(t*5),3) {
+                d.Linea(c,236*k,1.3,x,y,x,y+6)
+                d.Linea(c,236*k,1.3,x-1.6,y+1,x,y)
+            } else
+                d.Caja(c,236*k,x-2,y,4.6,6.6,1.6,1.25)
+        }
+    }
+    d.Luz(0x15B889,231,0,0,96,79)
+    ; Los píxeles de los dos lados convergen en las alas y se sueltan al final.
+    for lado in [-1,1] {
+        loop 36 {
+            j := A_Index
+            v := PasoLogo((t-.078-.004*j)/.285)*PasoLogo((1-t)/.246)
+            x := lado*((1-v)*(71+Mod(j*33,132))+v*(23+53*Abs(Sin(j))))
+            y := (1-v)*(Mod(j*37,201)-102)+v*(47*Cos(j*19))
+            r := 2+Mod(j,4)
+            d.Caja(0x51FFC1,192,x-r/2,y-r/2,r,r)
+        }
+    }
+    if u<.01
+        return
+    e := d.Guardar(0,7*Cos(13*t),u)
+    alas := .7+.3*Sin(25*t)
+    for lado in [-1,1] {
+        q := d.Guardar()
+        DllCall("gdiplus\GdipScaleWorldTransform","Ptr",d.g,"Float",lado*alas,"Float",1,"Int",0)
+        ; Circuitos simétricos con nodos en los bordes.
+        for i,p in [[0,0,32,-43,78,-71,112,-72,95,-16,52,10,9,15],
+            [0,5,45,0,81,18,70,53,32,70,8,41]] {
+            d.Poligono(0x043B32,246,p*)
+            d.Linea(0x35FFA1,240,1.7,p[-2],p[-1],p[1],p[2])
+            for j in [1,3,5,7,9,11] {
+                if j+2<=p.Length {
+                    d.Linea(0x35FFA1,240,1.7,p[j],p[j+1],p[j+2],p[j+3])
+                    d.Disco(0xC0FFD2,254,p[j+2],p[j+3],2.2)
+                }
+            }
+        }
+        d.Poligono(0x079D77,255,9,-1,50,-40,101,-65,72,-19,26,0)
+        d.Poligono(0x44FFC1,237,10,-3,26,-32,69,-55,42,-30)
+        d.Poligono(0x1B9F72,251,8,13,43,9,67,26,37,59)
+        d.Poligono(0x6BFF9C,241,11,15,51,25,34,48)
+        loop 4 {
+            j := A_Index
+            x := 36+j*12, y := -10-j*8
+            d.Linea(0xCCFFED,210,1.6,10,7,x,y)
+            d.Linea(0xCCFFED,219,1.6,x,y,x+12,y)
+            d.Disco(0xBFFFFB,255,x+12,y,2.4)
+        }
+        d.Arco(0x6AFFD0,248,2,47,29,12,12)
+        d.Disco(0x052D38,230,47,29,9)
+        d.Estrella(0xCFFFEE,255,47,29,7)
+        d.Volver(q)
+        d.Linea(0xA5FFDE,255,1.6,0,-12,lado*13,-32)
+        d.Disco(0xD4FFEA,255,lado*13,-32,2.5)
+    }
+    d.Luz(0x64FFDC,234,0,5,25,58)
+    d.Disco(0x091C21,255,0,9,7,29)
+    loop 6
+        d.Caja(0x97FFDE,250,-4,-12+7*A_Index,8,4,1.5)
+    d.Disco(0xD0FFEF,255,0,-16,6)
+    d.Volver(e)
+}
+
+CristalReunido(d,t) {
+    d.Luz(0x5D1AB9,245,0,0,221,157)
+    CieloDeChispas(d,t,0xFBD3FF,78,.139)
+    ; Las diez mitades usan el mismo radio interior y los mismos ángulos de borde.
+    apertura := PasoLogo((t-.132)/.205)*(1-PasoLogo((t-.39)/.276))
+    sellado := PasoLogo((t-.562)/.185)
+    d.Luz(0xFF72D7,223,0,0,101+43*sellado)
+    loop 2 {
+        i := A_Index, s := d.Guardar()
+        d.Girar(i=1 ? -24 : 24)
+        d.Arco(0xD598FF,202,1.25,0,0,158,43,220*t+96*i,252)
+        d.Arco(0xFEC0FC,132,.8,0,0,164,45,119*t+191*i,141)
+        d.Volver(s)
+    }
+    loop 26 {
+        j := A_Index, a := j*2.4+t*2
+        r := 80+Mod(j*17,91)+13*Sin(j+11*t)
+        e := d.Guardar(r*Cos(a),r*.64*Sin(a))
+        d.Girar(t*315+52*j)
+        d.Poligono(0xF9B8FF,241,-4,0,0,-8,4,0,0,6)
+        d.Poligono(0x963FD5,245,-4,0,0,-8,0,6)
+        d.Volver(e)
+    }
+    e := d.Guardar()
+    d.Girar(-19+27*t)
+    loop 5 {
+        j := A_Index-1, a := -1.5707963+1.25663706*j
+        for lado in [-1,1] {
+            b := a+lado*.62831853, paso := a+lado*.364
+            dx := Cos(paso)*apertura*(65+24*Sin(j)), dy := Sin(paso)*apertura*32
+            s := d.Guardar(dx,dy)
+            d.Girar(apertura*lado*(17+6*Sin(j)))
+            x := 85*Cos(a), y := 85*Sin(a), xx := 38*Cos(b), yy := 38*Sin(b)
+            c := lado=1 ? 0xFFB8F4 : 0x823CEE
+            d.Poligono(c,255,0,0,x,y,xx,yy)
+            d.Poligono(lado=1 ? 0xAB3CD6 : 0xF85CD1,248,0,0,x*.53,y*.53,xx,yy)
+            d.Poligono(lado=1 ? 0xFFEACD : 0xEF9DFC,249,x,y,x*.53,y*.53,xx*.67+x*.33,yy*.67+y*.33)
+            d.Linea(0xFAE5FF,250,1.55,x,y,xx,yy)
+            d.Linea(0xFFE799,199+51*sellado,.9+1.6*sellado,0,0,xx,yy)
+            d.Linea(0xFFF9BD,223,1.13,0,0,x,y)
+            d.Volver(s)
+        }
+    }
+    d.Volver(e)
+    if sellado {
+        r := 20+159*sellado
+        d.Arco(0xFFDE76,237*(1-sellado),3,0,0,r,r)
+        d.Luz(0xFFEE9B,242,0,0,39)
+        d.Estrella(0xFFF6D6,255,0,0,38+74*(1-sellado),17)
+        d.Estrella(0xFFFFFF,254,0,0,11,25)
+    }
+}
+
 ; Helper: dibuja un círculo relleno en (cx,cy) con radio r y color BGR.
 DibujarBolaSolida(hdc, cx, cy, r, colorBGR, nullBrush) {
     brush := DllCall("CreateSolidBrush", "UInt", colorBGR, "Ptr")
@@ -13316,6 +13924,9 @@ DibujarBolaSolida(hdc, cx, cy, r, colorBGR, nullBrush) {
 TipoEscenaLogo(tema) {
     if !tema.HasProp("unlock")
         return ""
+    ; El efecto pertenece al tema concreto. Otros temas pueden compartir su desbloqueo.
+    if tema.HasProp("efLogo")
+        return tema.efLogo
     ; Las cuatro abejas comparten el premio, pero cada emblema tiene su propia escena.
     switch tema.unlock {
         case "bee":
@@ -13334,7 +13945,7 @@ ClicEscenaLogo(*) {
     tema := temas[temaActual], tipo := TipoEscenaLogo(tema)
     if tipo=""
         return false
-    IniciarEscenaLogo(tipo,tema.unlock="bee" ? 2800 : 2500,true)
+    IniciarEscenaLogo(tipo,3500,true)
     return true
 }
 
@@ -13435,7 +14046,7 @@ FotogramaLogo() {
     }
 }
 
-LanzarDominioGojo(*) => IniciarEscenaLogo("gojo",2500)
+LanzarDominioGojo(*) => IniciarEscenaLogo("gojo",3500)
 LanzarSlashSukuna(*) => IniciarEscenaLogo("cortes",820)
 SukunaAutoDismantle(*) => LanzarSlashSukuna()
 TickAuraGojo(*) => IniciarEscenaLogo("purpura",1520)
@@ -13759,12 +14370,18 @@ ActualizarCooldowns(*) {
     global pasosPrioridad, pasosNormales, cooldownText, activo
 
     if (!activo) {
-        out := "Detenido — pulsa Iniciar"
+        out := pausaSistemaDesde ? "En pausa — pulsa Iniciar" : "Detenido — pulsa Iniciar"
         if (cooldownText.Value != out)
             cooldownText.Value := out
         return
     }
 
+    if fueraDelJuegoDesde && !PerfilSinGestion() && !enDescanso {
+        out := "Pantalla · solo lectura`n" (lecturaSinFoco!="" ? lecturaSinFoco : "Sin coincidencias")
+        if cooldownText.Value!=out
+            cooldownText.Value := out
+        return
+    }
     enEspera := ""
     restanteGlobal := BloqueoGlobalRestante()
     if (restanteGlobal > 0)
@@ -14219,6 +14836,8 @@ CheckPrioridad() {
         return false
 
     for paso in pasosPrioridad {
+        if !activo || turno!=generacionEntrada
+            return false
         if !paso.HasProp("lastUsed")
             paso.lastUsed := 0
         if !PasoActivoEnPerfil(paso)
@@ -14345,15 +14964,13 @@ EjecutarMacro(*) {
     ultimoAfkMove := A_TickCount
 
     turno := generacionEntrada
-    if !PermitirEntradaJuego(turno)
+    if !activo || accionEnCurso || (enDescanso && !PerfilSinGestion())
         return
-    ; Descanso del ciclo (SOLO tct/sp): el macro sigue ENCENDIDO, pero con la
-    ; detección en pausa — el juego está cerrado a propósito, así que no hay
-    ; nada que detectar, ni anti-AFK, ni modo destrucción, ni relanzamientos.
-    if (enDescanso && (perfilActivo = 1 || perfilActivo = 2))
+    if !PermitirEntradaJuego(turno) {
+        ObservarPantalla(generacionEntrada)
         return
-
-    if (!activo || accionEnCurso || BloqueoGlobalActivo())
+    }
+    if !activo || turno!=generacionEntrada || BloqueoGlobalActivo()
         return
     accionEnCurso := true
     try {
@@ -14405,6 +15022,8 @@ EjecutarMacro(*) {
 
         pasoRevisado := 0
         for paso in pasosNormales {
+            if !activo || turno!=generacionEntrada
+                return
             if !paso.HasProp("lastUsed")
                 paso.lastUsed := 0
 
@@ -14463,7 +15082,7 @@ EjecutarMacro(*) {
                     Click
                     if paso.HasProp("delayClick")
                         Sleep HumanizarMs(paso.delayClick)
-                    if (!activo) {
+                    if (!activo || turno!=generacionEntrada) {
                         return
                     }
                 }
@@ -14473,7 +15092,7 @@ EjecutarMacro(*) {
                         if paso.HasProp("hold") {
                             if !PulsarConDuracion(paso.accion, HumanizarMs(paso.hold), turno)
                                 return false
-                            if (!activo) {
+                            if (!activo || turno!=generacionEntrada) {
                                 return
                             }
                         } else {
@@ -14482,7 +15101,7 @@ EjecutarMacro(*) {
                             SendInput "{" paso.accion "}"
                             if paso.HasProp("delayTecla")
                                 Sleep HumanizarMs(paso.delayTecla)
-                            if (!activo) {
+                            if (!activo || turno!=generacionEntrada) {
                                 return
                             }
                         }
@@ -14526,6 +15145,8 @@ EjecutarMacro(*) {
         accionEnCurso := false
     }
 
+    if !activo || turno!=generacionEntrada
+        return
     ; frt y dstv: sin anti-AFK, sin modo destrucción, sin relanzamientos, sin
     ; MouseMove — todo eso es SOLO para tct/sp (frt tiene su propio spam y el
     ; Esc/c del anti-AFK le estorbaría al juego).
@@ -14566,7 +15187,7 @@ EjecutarMacro(*) {
         ; Abortar si el usuario para el macro durante la espera.
         cierreT0 := A_TickCount
         while (ProcessExist("Brawlhalla.exe") && (A_TickCount - cierreT0) < 5000) {
-            if (!activo)
+            if (!activo || turno!=generacionEntrada)
                 return
             Sleep 200
         }
@@ -14574,11 +15195,11 @@ EjecutarMacro(*) {
         ; Dar tiempo al sistema antes de relanzar, partido en chunks de 100ms
         ; para poder abortar si el usuario para el macro.
         Loop 15 {
-            if (!activo)
+            if (!activo || turno!=generacionEntrada)
                 return
             Sleep 100
         }
-        if (!activo)
+        if (!activo || turno!=generacionEntrada)
             return  ; no relanzar si pararon
         LanzarBrawlhallaConFoco()
         tiempoUltimoLanzamiento := A_TickCount
@@ -14613,7 +15234,7 @@ TickCicloDescanso() {
     global cicloActivo, cicloInicio, enDescanso, descansoInicio, activo, CICLO_SEG, DESCANSO_SEG
     global brawlhallaLanzado, ultimoCambio, ultimaDeteccionReal, tiempoUltimoLanzamiento, modoDestruccion
     global perfilActivo
-    if !cicloActivo
+    if !cicloActivo || pausaSistemaDesde
         return
     ; El ciclo jugar/descanso es SOLO para tct (1) y sp (2) — Brawlhalla.
     ; En frt y dstv no se acumula tiempo ni se dispara el descanso; el reloj
@@ -14655,7 +15276,7 @@ TickCicloDescanso() {
                 tiempoUltimoLanzamiento := A_TickCount
                 modoDestruccion := false
                 LanzarJuegoDelPerfil()
-            } else {
+            } else if !pausaSistemaDesde {
                 Iniciar()
             }
         }
@@ -15658,8 +16279,10 @@ FrtClick() {
         return
     x := Round(frtClickX * scaleX)
     y := Round(frtClickY * scaleY)
+    turno := generacionEntrada
     MouseMove(x, y, 0)
-    Click
+    if perfilActivo=3 && PermitirEntradaJuego(turno)
+        Click
 }
 
 ; FrtKeyCycle: timer cada 150ms → cicla teclas 1,2,3,4,5,6,7
@@ -15667,8 +16290,11 @@ FrtKeyCycle() {
     global activo, perfilActivo, frtTeclas, frtIdxTecla
     if (!activo || perfilActivo != 3)
         return
+    turno := generacionEntrada
     if (frtIdxTecla < 1 || frtIdxTecla > frtTeclas.Length)
         frtIdxTecla := 1
+    if !PermitirEntradaJuego(turno) || perfilActivo!=3
+        return
     Send "{" frtTeclas[frtIdxTecla] "}"
     frtIdxTecla++
     if (frtIdxTecla > frtTeclas.Length)
@@ -15731,6 +16357,69 @@ LanzarBrawlhallaConFoco() {
     tiempoLanzamientoSteam := A_TickCount
 }
 
+; TCT y SP. Lectura del escritorio con el juego sin foco. Los resultados sólo
+; alimentan el visor y tienen su propia cadencia, sin consumir pasos ni cooldowns.
+DescartarLecturaAnterior() {
+    global pasosPrioridad, pasosNormales, modoCadena, lecturaSinFoco
+    lecturaSinFoco := "", modoCadena := false
+    for lista in [pasosPrioridad,pasosNormales] {
+        for paso in lista {
+            paso.tiempoDetectando := 0
+            paso.proxScan := 0
+            paso.proxVista := 0
+            paso.vista := ""
+        }
+    }
+}
+
+ObservarPantalla(turno) {
+    global activo, generacionEntrada, perfilActivo, enDescanso, fueraDelJuegoDesde
+    global pasosPrioridad, pasosNormales, lecturaSinFoco
+    if !activo || turno!=generacionEntrada || enDescanso || !fueraDelJuegoDesde || PerfilSinGestion()
+        return
+    coincidencia := ""
+    ahora := A_TickCount
+    for lista in [pasosPrioridad,pasosNormales] {
+        for paso in lista {
+            if !activo || generacionEntrada!=turno || !fueraDelJuegoDesde || enDescanso
+                return
+            if !PasoActivoEnPerfil(paso) || (paso.HasProp("circuloDetector") && paso.circuloDetector)
+                continue
+            if !paso.HasProp("proxVista") || ahora>=paso.proxVista {
+                paso.proxVista := ahora+IntervaloScanPaso(paso)
+                paso.vista := BuscarPixel(paso,&x,&y) ? paso.nombre " (" x ", " y ")" : ""
+            }
+            if coincidencia="" && paso.vista!=""
+                coincidencia := paso.vista
+        }
+    }
+    if activo && turno=generacionEntrada && fueraDelJuegoDesde
+        lecturaSinFoco := coincidencia
+}
+
+; Las teclas del sistema pasan a Windows. Sólo Iniciar reanuda el macro.
+PausarPorSistema(motivo,*) {
+    global activo
+    if activo
+        PasarAReposo(motivo)
+}
+
+FinalizarPausaSistema() {
+    global pausaSistemaDesde, cicloInicio, descansoInicio, cicloActivo, perfilActivo, enDescanso
+    if !pausaSistemaDesde
+        return false
+    segundos := Max(0,(A_TickCount-pausaSistemaDesde)//1000)
+    pausaSistemaDesde := 0
+    if segundos && cicloActivo && !PerfilSinGestion() {
+        if enDescanso && descansoInicio!=""
+            descansoInicio := DateAdd(descansoInicio,segundos,"Seconds")
+        else if cicloInicio!=""
+            cicloInicio := DateAdd(cicloInicio,segundos,"Seconds")
+        GuardarCicloEstado()
+    }
+    return true
+}
+
 PermitirEntradaJuego(turno) {
     global activo, perfilActivo, generacionEntrada, fueraDelJuegoDesde
     global ultimoCambio, ultimaDeteccionReal
@@ -15743,10 +16432,13 @@ PermitirEntradaJuego(turno) {
         if !fueraDelJuegoDesde {
             fueraDelJuegoDesde := A_TickCount
             generacionEntrada += 1
+            DescartarLecturaAnterior()
         }
         return false
     }
     if fueraDelJuegoDesde {
+        ; El primer barrido tras volver al juego siempre parte de una lectura nueva.
+        DescartarLecturaAnterior()
         ; No contar tiempo en otras ventanas para las recuperaciones del juego.
         ahora := A_TickCount
         ultimoCambio += ahora - Max(ultimoCambio, fueraDelJuegoDesde)
@@ -15839,13 +16531,17 @@ Iniciar(*) {
     global abrirBrawlAlIniciar
     global configPath
     global fueraDelJuegoDesde, generacionEntrada
-    if activo
+    if activo || GetKeyState("LWin","P") || GetKeyState("RWin","P")
+        || (GetKeyState("Alt","P") && GetKeyState("Tab","P"))
         return
+    reanudando := FinalizarPausaSistema()
     fueraDelJuegoDesde := 0
     generacionEntrada += 1
+    turno := generacionEntrada
+    DescartarLecturaAnterior()
     ; Si el usuario inicia DURANTE el descanso del ciclo (solo tct/sp), manda
     ; el usuario: se cancela el descanso y arranca un ciclo nuevo de 8h.
-    if (enDescanso && (perfilActivo = 1 || perfilActivo = 2)) {
+    if (!reanudando && enDescanso && (perfilActivo = 1 || perfilActivo = 2)) {
         enDescanso := false
         cicloInicio := A_Now
         descansoInicio := ""
@@ -15854,12 +16550,20 @@ Iniciar(*) {
         AgregarHistorial(Chr(0x23F0) " Descanso cancelado a mano — nuevo ciclo de 8h", "FF8800")
     }
     activo := true
+    if reanudando {
+        global ultimaDeteccionReal
+        ultimaDeteccionReal := A_TickCount
+        ActualizarTimer()
+        AgregarHistorial("Macro reanudado", "57E6B2")
+    }
     RegistrarDiaDeUso()
     SetTimer(() => VerificarLogros(), -1)
     ; Intención del usuario, guardada YA en disco (no depende del heartbeat de
     ; cada 5s, que es justo lo que se congela si el proceso se traba). Así, si
     ; el watchdog mata y relanza el macro antes de que el heartbeat refleje
     ; activo=1, el nuevo proceso igual sabe que debe auto-arrancar.
+    if !activo || turno!=generacionEntrada
+        return
     try IniWrite(1, configPath, "Estado", "QuiereActivo")
     logoVelObjetivo := logoVelMax
     ultimoCambio := A_TickCount
@@ -15876,6 +16580,8 @@ Iniciar(*) {
     ; secuencia probada para que ni luces ni botones queden cuadrados al iniciar.
     SetTimer(RedondearFuerteTodos, -360)
 
+    if !activo || turno!=generacionEntrada
+        return
     ; dstv (perfil 4) = solo detector, sin AFK ni Brawlhalla
     if (perfilActivo = 4) {
         SetTimer(EjecutarMacro, 50)
@@ -15891,7 +16597,7 @@ Iniciar(*) {
     ; — si EjecutarMacro corre durante el Win+brawlhalla puede mandar Esc y cerrar el menú.
     ; Solo si el usuario tiene activada la opción (Personalizar → "Abrir Brawlhalla
     ; al iniciar"). Si está apagada, el macro arranca sin tocar Brawlhalla.
-    if abrirBrawlAlIniciar
+    if abrirBrawlAlIniciar && !reanudando
         LanzarJuegoDelPerfil()
     ultimoCambio := A_TickCount  ; resetea AFK contando desde DESPUÉS del lanzamiento
 
@@ -15909,30 +16615,43 @@ Iniciar(*) {
     EnviarWebhookEvento("iniciado")
 }
 
-Parar(*) {
+Parar(*) => PasarAReposo()
+
+PasarAReposo(motivo:="") {
+    global pausaSistemaDesde
     global activo, accionEnCurso, bloqueoGlobalHasta, modoDestruccion, ultimoPasoEjecutado
     global tiempoUltimoLanzamiento, barraExtraBrillo, logoMacro, colorLogoMacro
     global logoVelObjetivo
     global afkAlertaFlash, afkText, colorAFK, timerLabel, colorTextoPrincipal
     global configPath
     global generacionEntrada, fueraDelJuegoDesde
+    automatico := motivo!=""
+    if automatico && !activo
+        return
+    activo := false
     generacionEntrada += 1
     fueraDelJuegoDesde := 0
+    if automatico
+        pausaSistemaDesde := A_TickCount
+    else
+        FinalizarPausaSistema()
+    DescartarLecturaAnterior()
     RegistrarDiaDeUso()
-    activo := false
-    CortarRachaSecuencias()
+    if !automatico
+        CortarRachaSecuencias()
     try IniWrite(0, configPath, "Estado", "QuiereActivo")   ; ver nota en Iniciar()
     DetenerDetectorDstv()
     logoVelObjetivo := 0.0
     accionEnCurso := false
-    bloqueoGlobalHasta := 0
+    if !automatico
+        bloqueoGlobalHasta := 0
     modoDestruccion := false
     ultimoPasoEjecutado := ""
     tiempoUltimoLanzamiento := 0
     ActualizarEstadoVisual()
     SetTimer(EjecutarMacro, 0)
     SetTimer(ActualizarCooldowns, 0)
-    try cooldownText.Value := "Detenido — pulsa Iniciar"   ; limpiar el visor de detección
+    try cooldownText.Value := automatico ? "En pausa — pulsa Iniciar" : "Detenido — pulsa Iniciar"
     SetTimer(ActualizarAFK, 0)
     SetTimer(PulsoBarraActivo, 0)
     SetTimer(PulsoLogoActivo, 0)
@@ -15950,7 +16669,13 @@ Parar(*) {
     BarraShimmer()
     PararTimer()
     EscribirHeartbeat()   ; capturar activo=0 al instante (el watchdog no debe re-arrancar)
-    EnviarWebhookEvento("parado")
+    if automatico {
+        timerLabel.Value := Chr(0x23F8) " Pausa"
+        AgregarHistorial("Pausa por " motivo " · pulsa Iniciar para continuar", "FFBB62")
+    } else {
+        ActualizarTimer()
+        EnviarWebhookEvento("parado")
+    }
     ; Al parar cambian las luces (SetLuz) y el shimmer de la barra repinta encima:
     ; re-redondear TODO con la secuencia probada para que botones/luces no se cuadren.
     ; Igual que hace Iniciar(). Puntual (evento), nunca en bucle.
@@ -18368,6 +19093,10 @@ EditorTemaAplicar(*) {
 ; F2=Parar, pero el usuario puede reasignar cualquier tecla desde el editor de atajos
 ; (botón ⌨ del Centro de Personalización). Se registran dinámicamente con Hotkey().
 RegistrarHotkeysUsuario()
+; La tilde mantiene la función normal de Win y de Alt+Tab, incluso con Mayús.
+Hotkey("~*LWin",PausarPorSistema.Bind("Windows"))
+Hotkey("~*RWin",PausarPorSistema.Bind("Windows"))
+Hotkey("~*!Tab",PausarPorSistema.Bind("Alt+Tab"))
 
 ; ═════ RUEDA DEL HISTORIAL ═════
 MensajeHistorial(h, msg, w := 0, l := 0) {
