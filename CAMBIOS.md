@@ -1,5 +1,18 @@
 # Cambios de BrawlMacro
 
+## 50.6.30
+
+### Brawlhalla en segundo plano
+
+- Con el macro activo, TCT y SP leen los píxeles de la ventana del juego aunque otra aplicación la cubra. La lectura se adapta al tamaño del área de juego. El visor indica si el juego está minimizado, cerrado o ha dejado de enviar imágenes.
+- Los clics y las teclas solo se envían con el juego en primer plano. La tecla Windows y Alt+Tab siguen activando la pausa. Pulsa **Iniciar** para reanudar.
+- Tras tres minutos sin actividad se activa el modo destrucción. Si falta el proceso de Brawlhalla, el macro solicita a Steam que lo abra cada cinco segundos hasta detectarlo. La pausa y el descanso suspenden los intentos. Se conserva el reinicio al cuarto minuto si el juego sigue sin responder en primer plano.
+
+### Historial y galería
+
+- El historial identifica los pasos con nombres breves, sin emojis ni avisos por cada reintento. Los registros anteriores se conservan.
+- La galería mantiene la versión elegida y solo muestra los temas de esa época. Al volver a una versión compatible, recupera el último tema elegido. Se puede buscar sin tildes, comparar con la versión actual y reproducir los efectos desde cada ficha.
+
 ## 50.6.29
 
 ### Menos tirones con Brawlhalla abierto
