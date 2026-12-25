@@ -1,4 +1,4 @@
-﻿global VERSION_ACTUAL := "50.6.28"
+﻿global VERSION_ACTUAL := "50.6.29"
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 CoordMode("Pixel", "Screen")
@@ -55,6 +55,9 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
 global lecturaSinFoco := "", pausaSistemaDesde := 0
+global lectorDePasos := 0
+; Recarga explícita sin autoarranque, aunque antes estuviera en marcha.
+global arranqueEnPausa := A_Args.Length && A_Args[1]="--pausa"
 
 global VERSION_VISIBLE := "v" Integer(StrSplit(VERSION_ACTUAL, ".")[1])
 
@@ -314,7 +317,7 @@ global temaCustomDeco := "", temaCustomAccion := ""   ; decoración (escena) y e
 global temaCustomLogo := "", temaCustomConservarLogo := 1, temaCustomConservarDeco := 1
 CargarTemaCustom()
 
-temaActual := ElegirTemaAlAbrir(LeerTemaGuardado())
+temaActual := arranqueEnPausa ? LeerTemaGuardado() : ElegirTemaAlAbrir(LeerTemaGuardado())
 temaAnteriorNombre := ""  ; para detectar secuencia Azul → Rojo
 temaInicial := temas[temaActual]
 colorFondoPrincipal := temaInicial.fondo
@@ -568,7 +571,7 @@ global logros := []
 global colaAvisosLogro := [], avisoLogroGui := ""
 global logrosGui := "", logrosGuiVisible := false, btnLogros := ""
 global logrosPagina := 1  ; página actual del libro
-global ultimoAfkMove := A_TickCount  ; watchdog: timestamp del último MouseMove del AFK
+global ultimoAfkMove := A_TickCount  ; watchdog: última ejecución del bucle de detección
 global toastGui := "", toastX := 0, toastStartY := 0, toastTargetY := 0, toastStep := 0, toastDuracion := 3000
 global logoGlitchActivo := false, logoGlitchHasta := 0, logoGlitchOffX := 0, logoGlitchOffY := 0
 global milestonesList := [50, 100, 250, 500, 1000], milestonesVistos := []
@@ -6655,7 +6658,7 @@ hoverAccentRightHist := historialGui.Add("Text", "x-20 y-20 w5 h0  Background" c
 
 historialGui.Show("Hide x" (A_ScreenWidth-270) " y100 w270 h352")
 try AsegurarPosicionMacro(historialGui, "Hist", true)
-historialGui.Show()
+historialGui.Show(arranqueEnPausa ? "NoActivate" : "")
 RedondearVentana(historialGui.Hwnd, 14)
 for _btn in [btnTutorial, btnParches]
     RedondearControl(_btn, 8)
@@ -6802,7 +6805,7 @@ luzApagado := miGui.Add("Text", "x100 y130 w20 h20 +0x201 +0x100 Background" col
 luzActiva.OnEvent("Click", (*) => ClickLuzSecuencia(1))
 luzAccion.OnEvent("Click", (*) => ClickLuzSecuencia(2))
 luzApagado.OnEvent("Click", (*) => ClickLuzSecuencia(3))
-OnMessage(0x007E, ProgramarRevisionPosiciones)   ; WM_DISPLAYCHANGE
+OnMessage(0x007E, CambioDePantalla)   ; WM_DISPLAYCHANGE
 OnMessage(0x0003, OnMiGuiMove)   ; WM_MOVE → reposicionar overlays EN VIVO al mover la ventana
 miGui.OnEvent("Size", GuiPrincipalSize)   ; restaurar redondeo tras minimizar→restaurar
 
@@ -6883,7 +6886,7 @@ timerLabel.OnEvent("Click", ClickTimer)
 
 miGui.Show("Hide w400 h240 Center")
 try AsegurarPosicionMacro(miGui, "Main", true)
-miGui.Show()
+miGui.Show(arranqueEnPausa ? "NoActivate" : "")
 RedondearVentana(miGui.Hwnd, 20)
 ; DWMWA_BORDER_COLOR = DWMWA_COLOR_NONE (Windows 11).
 sinBorde := 0xFFFFFFFE
@@ -6972,7 +6975,13 @@ SetTimer(AvisarMonitorPrincipal, -2500)
 ; El descanso solo bloquea el auto-arranque en tct/sp — en frt/dstv el ciclo no aplica.
 quiereActivo := !perfilRestablecido && IniRead(configPath, "Estado", "QuiereActivo", "0") = "1"
 autoStartWatchdog := !perfilRestablecido && IniRead(configPath, "Watchdog", "AutoStart", "0") = "1"
-if ((!enDescanso || PerfilSinGestion()) && (quiereActivo || autoStartWatchdog)) {
+if arranqueEnPausa {
+    pausaSistemaDesde := A_TickCount
+    try IniWrite(0, configPath, "Estado", "QuiereActivo")
+    try IniDelete(configPath, "Watchdog", "AutoStart")
+    timerLabel.Value := Chr(0x23F8) " Pausa"
+    ActualizarCooldowns()
+} else if ((!enDescanso || PerfilSinGestion()) && (quiereActivo || autoStartWatchdog)) {
     try IniDelete(configPath, "Watchdog", "AutoStart")  ; consumir flag (single-shot)
     SetTimer(() => (pausaSistemaDesde ? 0 : Iniciar()), -1500)
 }
@@ -6983,7 +6992,7 @@ ConfigurarRastro()
 ; en relanzamientos del watchdog/auto-start taparía la GUI justo cuando
 ; Iniciar() va a trabajar; en descanso y en mini mode no pinta nada; y en el
 ; test automatizado de temas contaminaría los tiempos.
-if (optIntroBoot && !quiereActivo && !autoStartWatchdog && !enDescanso
+if (!arranqueEnPausa && optIntroBoot && !quiereActivo && !autoStartWatchdog && !enDescanso
     && Integer(IniRead(configPath, "UI", "MiniMode", "0")) != 1
     && !(A_Args.Length && A_Args[1] = "testtemas"))
     MostrarIntroBoot()
@@ -8793,6 +8802,15 @@ GuardarPosiciones() {
 
 ; Una sola comprobación al terminar el movimiento o cambiar las pantallas.
 ; No escribir el INI en cada WM_MOVE ni interrumpir un arrastre entre monitores.
+CambioDePantalla(*) {
+    global lectorDePasos, scaleX, scaleY, baseW, baseH, generacionEntrada
+    lectorDePasos := 0
+    scaleX := A_ScreenWidth / baseW, scaleY := A_ScreenHeight / baseH
+    generacionEntrada += 1
+    DescartarLecturaAnterior()
+    ProgramarRevisionPosiciones()
+}
+
 ProgramarRevisionPosiciones(*) {
     SetTimer(RevisarPosicionesMacro, -350)
 }
@@ -9382,6 +9400,11 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     paginas := [
+    { ico: Chr(0x26A1), tit: "MacroSmart v50.6.29",
+      txt: "TCT y SP leen todas las zonas de un mismo barrido a la vez. Así se reducen los tirones con Brawlhalla abierto.`n`n"
+         . "La lectura también mejora fuera del juego. Windows y Alt+Tab mantienen la pausa automática.`n`n"
+         . "El cursor deja de moverse para mantener la pantalla encendida." },
+
     { ico: Chr(0x2728), tit: "MacroSmart v50.6.28",
       txt: "Cyberpunk, Retrowave y Void renuevan sus logos, fondos, colores y partículas.`n`n"
          . "Pulsa el logo en la ventana grande o mini. Hay 19 temas con efectos de clic.`n`n"
@@ -11975,6 +11998,7 @@ NombrePerfil(idx := 0) {
 
 ; Cicla los perfiles del 1 al 4.
 CambiarPerfil(*) {
+    global lectorDePasos
     global perfilActivo, btnPerfil, configPath, brawlhallaLanzado, PERFIL_MAX
     global ultimoCambio, modoDestruccion, tiempoUltimoLanzamiento, ultimoPasoEjecutado
     global fueraDelJuegoDesde, generacionEntrada
@@ -11982,6 +12006,7 @@ CambiarPerfil(*) {
     fueraDelJuegoDesde := 0
     DescartarLecturaAnterior()
     CortarRachaSecuencias()
+    lectorDePasos := 0
     perfilActivo := (perfilActivo >= PERFIL_MAX) ? 1 : perfilActivo + 1
     btnPerfil.Value := EmojiPerfil()
     DllCall("InvalidateRect", "Ptr", btnPerfil.Hwnd, "Ptr", 0, "Int", 1)
@@ -14813,8 +14838,280 @@ HumanizarTitubeo() {
         Sleep Random(80, 260)
 }
 
-BuscarPixel(paso, &x, &y) {
-    global scaleX, scaleY
+; Duplicación del monitor principal. Copiar sólo las cajas de los pasos a una
+; textura pequeña hace que la CPU lea todos los colores con un único Map.
+class CapturaPasosDXGI {
+    dispositivo := 0
+    contexto := 0
+    salida := 0
+    textura := 0
+    info := Buffer(64,0)
+    datos := Buffer(16,0)
+    descTextura := Buffer(44,0)
+    iidTextura := CapturaPasosDXGI.IID("{6F15AAF2-D208-4E89-9AB4-489535D34F9C}")
+
+    static IID(texto) {
+        id := Buffer(16)
+        DllCall("ole32\CLSIDFromString","WStr",texto,"Ptr",id,"HRESULT")
+        return id
+    }
+
+    __New(ancho,alto) {
+        ; Mantener D3D11 cargado durante toda la vida del proceso, incluidos los
+        ; hilos del controlador que terminan después de liberar el dispositivo.
+        static modulo := DllCall("LoadLibraryExW","Str","d3d11.dll","Ptr",0,"UInt",0x800,"Ptr")
+        if !modulo
+            throw Error("Direct3D 11 no está disponible")
+        dev := 0, ctx := 0, dx := 0, adaptador := 0, monitor := 0, pantalla := 0
+        dup := 0, staging := 0
+        try {
+            DllCall("d3d11\D3D11CreateDevice","Ptr",0,"Int",1,"Ptr",0,"UInt",0x20,
+                "Ptr",0,"UInt",0,"UInt",7,"Ptr*",&dev,"Ptr",0,"Ptr*",&ctx,"HRESULT")
+            ; IDXGIDevice → IDXGIAdapter → IDXGIOutput1.
+            ComCall(0,dev,"Ptr",CapturaPasosDXGI.IID("{54EC77FA-1377-44E6-8C32-88FD5F44C84C}"),"Ptr*",&dx)
+            ComCall(7,dx,"Ptr*",&adaptador)
+            desc := Buffer(104,0)
+            loop {
+                ComCall(7,adaptador,"UInt",A_Index-1,"Ptr*",&monitor)
+                ComCall(7,monitor,"Ptr",desc)
+                if NumGet(desc,80,"Int") && NumGet(desc,64,"Int")=0 && NumGet(desc,68,"Int")=0
+                    break
+                ObjRelease(monitor)
+                monitor := 0
+            }
+            if NumGet(desc,84,"Int")!=1 || NumGet(desc,72,"Int")!=A_ScreenWidth || NumGet(desc,76,"Int")!=A_ScreenHeight
+                throw Error("El monitor necesita la lectura GDI")
+            ComCall(0,monitor,"Ptr",CapturaPasosDXGI.IID("{00CDDEA8-939B-4B83-A340-A685226666CC}"),"Ptr*",&pantalla)
+            ComCall(22,pantalla,"Ptr",dev,"Ptr*",&dup)
+            ; BGRA8, una muestra, uso STAGING y acceso de lectura.
+            tex := Buffer(44,0)
+            NumPut("UInt",ancho,"UInt",alto,"UInt",1,"UInt",1,"UInt",87,"UInt",1,tex)
+            NumPut("UInt",3,"UInt",0,"UInt",0x20000,tex,28)
+            ComCall(5,dev,"Ptr",tex,"Ptr",0,"Ptr*",&staging)
+            this.dispositivo := dev, this.contexto := ctx
+            this.salida := dup, this.textura := staging
+            dev := 0, ctx := 0, dup := 0, staging := 0
+        } finally {
+            for ptr in [staging,dup,pantalla,monitor,adaptador,dx,ctx,dev]
+                if ptr
+                    ObjRelease(ptr)
+        }
+    }
+
+    Leer(lector) {
+        recurso := 0, imagen := 0, ctx := this.contexto, tex := this.textura
+        ; Cero espera. Si no hay fotograma nuevo, decide el lector cuándo volver a probar.
+        hr := ComCall(8,this.salida,"UInt",0,"Ptr",this.info,"Ptr*",&recurso,"UInt")
+        if hr=0x887A0027
+            return false
+        if hr
+            throw Error("DXGI no disponible",,hr)
+        try {
+            ComCall(0,recurso,"Ptr",this.iidTextura,"Ptr*",&imagen)
+            ; Comprobar la textura real antes de copiar, incluso si WM_DISPLAYCHANGE
+            ; todavía está en la cola durante un cambio de resolución.
+            ComCall(10,imagen,"Ptr",this.descTextura,"Int")
+            if NumGet(this.descTextura,0,"UInt")<lector.izq+lector.w
+                || NumGet(this.descTextura,4,"UInt")<lector.arriba+lector.h
+                || NumGet(this.descTextura,16,"UInt")!=87
+                throw Error("El formato de pantalla ha cambiado")
+            for , z in lector.zonas {
+                ComCall(46,ctx,"Ptr",tex,"UInt",0,"UInt",0,"UInt",z.fila,"UInt",0,
+                    "Ptr",imagen,"UInt",0,"Ptr",z.caja,"Int")
+            }
+            ComCall(14,ctx,"Ptr",tex,"UInt",0,"UInt",1,"UInt",0,"Ptr",this.datos)
+            try {
+                origen := NumGet(this.datos,0,"Ptr"), paso := NumGet(this.datos,A_PtrSize,"UInt")
+                loop lector.alto
+                    DllCall("RtlMoveMemory","Ptr",lector.pixeles.Ptr+(A_Index-1)*lector.stride,
+                        "Ptr",origen+(A_Index-1)*paso,"UPtr",lector.stride)
+            } finally {
+                ComCall(15,ctx,"Ptr",tex,"UInt",0,"Int")
+            }
+        } finally {
+            if imagen
+                ObjRelease(imagen)
+            ObjRelease(recurso)
+            ComCall(14,this.salida)
+        }
+        return true
+    }
+
+    __Delete() {
+        for ptr in [this.textura,this.salida,this.contexto,this.dispositivo]
+            if ptr
+                ObjRelease(ptr)
+    }
+}
+
+; TCT y SP comparten un fotograma por barrido. Nunca se usa un resultado de
+; otro tick para decidir una acción. El visor sigue con sus propios plazos.
+class LectorPasos {
+    zonas := Map()
+    ancho := 0
+    alto := 0
+    gpu := 0
+    gdi := 0
+    reintento := 0
+    primera := true
+
+    __New() {
+        global pasosPrioridad, pasosNormales, scaleX, scaleY, perfilActivo
+        this.perfil := perfilActivo
+        this.izq := A_ScreenWidth, this.arriba := A_ScreenHeight
+        der := 0, abajo := 0
+        for lista in [pasosPrioridad,pasosNormales] {
+            for p in lista {
+                if !PasoActivoEnPerfil(p) || (p.HasProp("circuloDetector") && p.circuloDetector)
+                    continue
+                x1 := Round(p.x1*scaleX), y1 := Round(p.y1*scaleY)
+                x2 := Round(p.x2*scaleX), y2 := Round(p.y2*scaleY)
+                x := Min(x1,x2), y := Min(y1,y2)
+                w := Abs(x2-x1)+1, h := Abs(y2-y1)+1
+                if x<0 || y<0 || x+w>A_ScreenWidth || y+h>A_ScreenHeight
+                    continue
+                caja := Buffer(24)
+                NumPut("UInt",x,"UInt",y,"UInt",0,"UInt",x+w,"UInt",y+h,"UInt",1,caja)
+                this.zonas[p] := {x:x,y:y,w:w,h:h,x1:x1,y1:y1,dx:x1>x2 ? -1 : 1,
+                    dy:y1>y2 ? -1 : 1, fila:this.alto,caja:caja}
+                this.izq := Min(this.izq,x), this.arriba := Min(this.arriba,y)
+                der := Max(der,x+w), abajo := Max(abajo,y+h)
+                this.ancho := Max(this.ancho,w), this.alto += h
+            }
+        }
+        this.w := der-this.izq, this.h := abajo-this.arriba
+        this.stride := 4*this.ancho
+        this.pixeles := Buffer(this.stride*this.alto,0)
+    }
+
+    Capturar() {
+        if !this.alto
+            return false
+        if A_TickCount>=this.reintento {
+            try {
+                if !this.gpu {
+                    this.gpu := CapturaPasosDXGI(this.ancho,this.alto)
+                    this.primera := true
+                }
+                if this.gpu.Leer(this) {
+                    if !this.primera
+                        return true
+                    ; Algunos controladores entregan negro al crear la duplicación.
+                    this.primera := false
+                }
+            } catch {
+                this.gpu := 0
+                this.reintento := A_TickCount+30000
+            }
+        }
+        ; Sin nuevo fotograma, al cambiar de modo o en equipos sin DXGI.
+        try {
+            if !this.gdi
+                this.gdi := CapturaPasosGDI(this.w,this.h)
+            if this.gdi.Leer(this)
+                return true
+        }
+        this.gdi := 0
+        return false
+    }
+
+    Buscar(p,&x,&y) {
+        x := "", y := ""
+        if !this.zonas.Has(p)
+            return false
+        z := this.zonas[p], color := p.color, tol := p.tolerancia
+        ro := color>>16 & 255, ve := color>>8 & 255, az := color & 255
+        ; PixelSearch recorre cada fila desde x1 y admite coordenadas invertidas.
+        fila := (z.fila+z.y1-z.y)*this.stride + 4*(z.x1-z.x)
+        yy := z.y1
+        loop z.h {
+            pos := fila, xx := z.x1
+            loop z.w {
+                rgb := NumGet(this.pixeles,pos,"UInt") & 0xFFFFFF
+                if rgb=color || (tol && Abs((rgb & 255)-az)<=tol
+                    && Abs((rgb>>8 & 255)-ve)<=tol && Abs((rgb>>16)-ro)<=tol) {
+                    x := xx, y := yy
+                    return true
+                }
+                pos += 4*z.dx, xx += z.dx
+            }
+            fila += this.stride*z.dy, yy += z.dy
+        }
+        return false
+    }
+}
+
+; Una única copia de la zona que abarca los pasos del perfil. DIB de arriba
+; abajo para mantener el mismo orden y formato de píxel que la vía DXGI.
+class CapturaPasosGDI {
+    dc := 0
+    bitmap := 0
+    anterior := 0
+
+    __New(w,h) {
+        bmi := Buffer(40,0), bits := 0
+        NumPut("UInt",40,"Int",w,"Int",-h,"UShort",1,"UShort",32,bmi)
+        this.dc := DllCall("CreateCompatibleDC","Ptr",0,"Ptr")
+        this.bitmap := DllCall("CreateDIBSection","Ptr",this.dc,"Ptr",bmi,"UInt",0,
+            "Ptr*",&bits,"Ptr",0,"UInt",0,"Ptr")
+        if !this.dc || !this.bitmap || !bits
+            throw Error("No se pudo crear el búfer de pantalla")
+        this.bits := bits
+        previo := DllCall("SelectObject","Ptr",this.dc,"Ptr",this.bitmap,"Ptr")
+        if !previo || previo=-1
+            throw Error("No se pudo seleccionar el búfer de pantalla")
+        this.anterior := previo
+    }
+
+    Leer(lector) {
+        pantalla := DllCall("GetDC","Ptr",0,"Ptr")
+        if !pantalla
+            return false
+        try {
+            if !DllCall("BitBlt","Ptr",this.dc,"Int",0,"Int",0,"Int",lector.w,"Int",lector.h,
+                "Ptr",pantalla,"Int",lector.izq,"Int",lector.arriba,"UInt",0x00CC0020)
+                return false
+            if !DllCall("GdiFlush")
+                return false
+        } finally {
+            DllCall("ReleaseDC","Ptr",0,"Ptr",pantalla)
+        }
+        for , z in lector.zonas {
+            src := this.bits+((z.y-lector.arriba)*lector.w+z.x-lector.izq)*4
+            dst := lector.pixeles.Ptr+z.fila*lector.stride
+            loop z.h {
+                DllCall("RtlMoveMemory","Ptr",dst,"Ptr",src,"UPtr",z.w*4)
+                src += lector.w*4, dst += lector.stride
+            }
+        }
+        return true
+    }
+
+    __Delete() {
+        if this.anterior
+            DllCall("SelectObject","Ptr",this.dc,"Ptr",this.anterior)
+        if this.bitmap
+            DllCall("DeleteObject","Ptr",this.bitmap)
+        if this.dc
+            DllCall("DeleteDC","Ptr",this.dc)
+    }
+}
+
+BuscarPixel(paso, &x, &y, barrido:=0) {
+    global scaleX, scaleY, perfilActivo, lectorDePasos, generacionEntrada
+    ; Crear la muestra bajo demanda. Sin pasos pendientes no se toca la GPU.
+    if IsObject(barrido) && (perfilActivo=1 || perfilActivo=2) {
+        x := "", y := ""
+        if !barrido.HasProp("lector") {
+            turno := generacionEntrada
+            if !lectorDePasos || lectorDePasos.perfil!=perfilActivo
+                lectorDePasos := LectorPasos()
+            lector := lectorDePasos
+            barrido.lector := lector.Capturar() && turno=generacionEntrada ? lector : 0
+        }
+        return barrido.lector && barrido.lector.Buscar(paso,&x,&y)
+    }
+    ; Consulta aislada, fuera de los barridos TCT y SP.
     x1 := Round(paso.x1 * scaleX)
     y1 := Round(paso.y1 * scaleY)
     x2 := Round(paso.x2 * scaleX)
@@ -15036,7 +15333,7 @@ BloqueoGlobalActivo() {
 ; ===== SCHEDULER POR PASO =====
 ; Cada paso escanea su píxel a su PROPIA cadencia, independiente del tick de
 ; 50ms (que pasa a ser solo el "scheduler" que decide qué pasos tocan revisión
-; este tick — ya NO se hace PixelSearch de todos los pasos en cada tick).
+; este tick. Los pasos pendientes del perfil comparten una muestra).
 ; Cadencia base: derivada del cooldown del paso (pasos críticos escanean rápido,
 ; pasos raros despacio), o fijada a mano con la propiedad scan:ms en el paso.
 ; El botón de velocidad (🐢 lento ×2 / 🚶 medio ×1 / ⚡ rápido ×0.5) multiplica
@@ -15063,7 +15360,7 @@ PasoTocaEscanear(paso) {
     return true
 }
 
-CheckPrioridad() {
+CheckPrioridad(barrido) {
     global pasosPrioridad, pasosNormales, activo, ultimoCambio, contadorSecuencias
     global modoDestruccion, ultimaDeteccionReal
 
@@ -15086,7 +15383,7 @@ CheckPrioridad() {
         if paso.HasProp("cooldown") && !PasoTocaEscanear(paso)
             continue
 
-        if BuscarPixel(paso, &x, &y) {
+        if BuscarPixel(paso, &x, &y, barrido) {
             HumanizarPos(&x, &y)
             if !PermitirEntradaJuego(turno)
                 return false
@@ -15103,7 +15400,7 @@ CheckPrioridad() {
 
                     for p in pasosNormales {
                         if (p.nombre = paso.esperarA) {
-                            if BuscarPixel(p, &x2, &y2) {
+                            if BuscarPixel(p, &x2, &y2, {}) {
                                 paso.lastUsed := A_TickCount
                                 ActivarBloqueoGlobal(paso)
                                 ultimoCambio := A_TickCount
@@ -15220,7 +15517,7 @@ EjecutarMacro(*) {
                     if (p.nombre = pasoCadena) {
                         if !PasoActivoEnPerfil(p)
                             continue
-                        encontrado := BuscarPixel(p, &x, &y)
+                        encontrado := BuscarPixel(p, &x, &y, {})
                         if (encontrado) {
                             HumanizarPos(&x, &y)
                             if !PermitirEntradaJuego(turno)
@@ -15258,7 +15555,7 @@ EjecutarMacro(*) {
             }
         }
 
-        pasoRevisado := 0
+        barrido := {}, pasoRevisado := 0
         for paso in pasosNormales {
             if !activo || turno!=generacionEntrada
                 return
@@ -15275,9 +15572,9 @@ EjecutarMacro(*) {
                 continue
 
             pasoRevisado += 1
-            ; Cada 5 pasos → comprobar prioridad
+            ; Cada 5 pasos → comprobar prioridad con la misma muestra
             if (!modoCadena && Mod(pasoRevisado, PASOS_ENTRE_PRIO) = 0) {
-                if CheckPrioridad() {
+                if CheckPrioridad(barrido) {
                     return
                 }
             }
@@ -15291,7 +15588,7 @@ EjecutarMacro(*) {
             if !PasoTocaEscanear(paso)
                 continue
 
-            encontrado := BuscarPixel(paso, &x, &y)
+            encontrado := BuscarPixel(paso, &x, &y, barrido)
 
             if (encontrado) {
                 if paso.HasProp("tiempoNecesario") {
@@ -15454,14 +15751,13 @@ EjecutarMacro(*) {
     }
     }  ; cierre del bloque if (!enDescanso)
 
-    ; Anti-sleep: mover ratón 1px incluso en modo dormir para que PC no se duerma
-    if !PermitirEntradaJuego(turno)
-        return false
-    MouseMove(1, 0, 0, "R")
-    if !PermitirEntradaJuego(turno)
-        return false
-    MouseMove(-1, 0, 0, "R")
-    ultimoAfkMove := A_TickCount   ; watchdog: marca que el AFK acaba de moverse
+    ; Mantener la pantalla despierta sin generar dos movimientos del ratón
+    ; cada 50 ms. La señal es puntual y deja de renovarse al pausar.
+    static ultimaSenal := 0
+    if A_TickCount-ultimaSenal>=25000 && PermitirEntradaJuego(turno) {
+        DllCall("SetThreadExecutionState","UInt",0x00000003,"UInt")
+        ultimaSenal := A_TickCount
+    }
 }
 
 ; ═════ CICLO AUTOMÁTICO JUGAR / DESCANSO ═════
@@ -15534,10 +15830,12 @@ TickCicloDescanso() {
 }
 
 IniciarDescansoCiclo() {
+    global lectorDePasos
     global enDescanso, descansoInicio, activo, CICLO_SEG, DESCANSO_SEG
     global fueraDelJuegoDesde
     fueraDelJuegoDesde := 0
     enDescanso := true
+    lectorDePasos := 0
     CortarRachaSecuencias()
     descansoInicio := A_Now
     GuardarCicloEstado()
@@ -16615,7 +16913,7 @@ ObservarPantalla(turno) {
     global pasosPrioridad, pasosNormales, lecturaSinFoco
     if !activo || turno!=generacionEntrada || enDescanso || !fueraDelJuegoDesde || PerfilSinGestion()
         return
-    coincidencia := ""
+    coincidencia := "", barrido := {}
     ahora := A_TickCount
     for lista in [pasosPrioridad,pasosNormales] {
         for paso in lista {
@@ -16625,7 +16923,7 @@ ObservarPantalla(turno) {
                 continue
             if !paso.HasProp("proxVista") || ahora>=paso.proxVista {
                 paso.proxVista := ahora+IntervaloScanPaso(paso)
-                paso.vista := BuscarPixel(paso,&x,&y) ? paso.nombre " (" x ", " y ")" : ""
+                paso.vista := BuscarPixel(paso,&x,&y,barrido) ? paso.nombre " (" x ", " y ")" : ""
             }
             if coincidencia="" && paso.vista!=""
                 coincidencia := paso.vista
@@ -16856,6 +17154,7 @@ Iniciar(*) {
 Parar(*) => PasarAReposo()
 
 PasarAReposo(motivo:="") {
+    global lectorDePasos
     global pausaSistemaDesde
     global activo, accionEnCurso, bloqueoGlobalHasta, modoDestruccion, ultimoPasoEjecutado
     global tiempoUltimoLanzamiento, barraExtraBrillo, logoMacro, colorLogoMacro
@@ -16867,6 +17166,7 @@ PasarAReposo(motivo:="") {
     if automatico && !activo
         return
     activo := false
+    lectorDePasos := 0
     generacionEntrada += 1
     fueraDelJuegoDesde := 0
     if automatico

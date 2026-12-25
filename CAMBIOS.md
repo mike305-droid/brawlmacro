@@ -1,5 +1,15 @@
 # Cambios de BrawlMacro
 
+## 50.6.29
+
+### Menos tirones con Brawlhalla abierto
+
+- TCT y SP comprueban todas las zonas pendientes sobre una sola imagen por barrido. La primera opción usa Direct3D 11 y copia únicamente las zonas de detección. Si falla, Windows realiza una captura conjunta mediante GDI.
+- La lectura en segundo plano usa la misma mejora. El visor sigue mostrando los píxeles visibles y los controles de TCT y SP se reservan para el juego en primer plano.
+- Se mantienen los colores, las tolerancias, el orden de búsqueda y los tiempos de cada paso. Después de un clic se toma una muestra nueva para verificar la pantalla siguiente.
+- El macro mantiene la pantalla despierta sin mover el puntero en cada vuelta. Windows y Alt+Tab siguen poniendo el macro en pausa.
+- El parámetro opcional `--pausa` permite recargar el macro en pausa. Pulsa **Iniciar** o usa tu atajo para reanudarlo.
+
 ## 50.6.28
 
 ### Cyberpunk, Retrowave y Void
