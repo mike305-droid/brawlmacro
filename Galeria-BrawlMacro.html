@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta name="macrosmart-gallery-version" content="50.6.30">
+<meta name="macrosmart-gallery-version" content="50.6.31">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Galería de temas · MacroSmart</title>
 <style>
@@ -36,7 +36,7 @@ dialog{background:var(--panel);color:var(--text);border:1px solid #383e4a;border
 <body>
 <header><nav><svg class="logo" viewBox="0 0 32 32" fill="currentColor"><path d="M1 22 10 5h6L7 22zm9 5L22 5h7L17 27zm10 0 7-13 4 7-3 6z"/></svg><strong>MacroSmart</strong><span>Galería</span><button id="history">Historial de cambios</button></nav></header>
 <main><aside>
-<label for="edition">Versión de los temas</label><select id="edition" aria-label="Versión de los temas"><option value="current">Actual · 50.6.30</option><option value="v50629">50.6.29</option><option value="v50628">50.6.28</option><option value="v50627">50.6.27</option><option value="v50626">50.6.26</option><option value="v50625">50.6.25</option><option value="v50624">50.6.24</option><option value="v50623">50.6.23</option><option value="v50622">50.6.22</option><option value="v50621">50.6.21</option><option value="v50620">50.6.20</option><option value="v50619">50.6.19</option><option value="v50618">50.6.18</option><option value="v50617">50.6.17</option><option value="v50616">50.6.16</option><option value="v50615">50.6.15</option><option value="v50614">50.6.14</option><option value="v50613">50.6.13</option><option value="v50612">50.6.12</option><option value="v50610">50.6.10</option><option value="v5069">50.6.9</option><option value="v5064">50.6.4</option><option value="v5061">50.6.1</option><option value="v5054">50.5.4</option><option value="v504">50.4.0</option>
+<label for="edition">Versión de los temas</label><select id="edition" aria-label="Versión de los temas"><option value="current">Actual · 50.6.31</option><option value="v50630">50.6.30</option><option value="v50629">50.6.29</option><option value="v50628">50.6.28</option><option value="v50627">50.6.27</option><option value="v50626">50.6.26</option><option value="v50625">50.6.25</option><option value="v50624">50.6.24</option><option value="v50623">50.6.23</option><option value="v50622">50.6.22</option><option value="v50621">50.6.21</option><option value="v50620">50.6.20</option><option value="v50619">50.6.19</option><option value="v50618">50.6.18</option><option value="v50617">50.6.17</option><option value="v50616">50.6.16</option><option value="v50615">50.6.15</option><option value="v50614">50.6.14</option><option value="v50613">50.6.13</option><option value="v50612">50.6.12</option><option value="v50610">50.6.10</option><option value="v5069">50.6.9</option><option value="v5064">50.6.4</option><option value="v5061">50.6.1</option><option value="v5054">50.5.4</option><option value="v504">50.4.0</option>
       <option value="v3215">32.15.0</option><option value="classic">Emblemas originales</option></select>
 <div class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="query" type="search" aria-label="Buscar tema" placeholder="Buscar tema…" autocomplete="off"></div>
 <div class="row"><select class="filter" id="filter" aria-label="Grupo de temas"><option value="">Todos los temas</option><option>Con efectos</option><option>Secretos</option><option>Pack Bee</option><option>Claros</option><option>Intermedios</option><option>Oscuros</option><option>Personalizado</option></select><output id="count"></output></div>
@@ -53,7 +53,8 @@ dialog{background:var(--panel);color:var(--text);border:1px solid #383e4a;border
 <div class="transport"><button id="toggle" aria-label="Pausar"></button><input type="range" id="timeline" aria-label="Tiempo de la animación" min="0" max="12" value="0" step=".01"><output id="clock"></output><select id="speed" aria-label="Velocidad"><option value="1">1×</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select></div></div>
 <details id="info"><summary>Detalles y colores</summary><b id="subtitle"></b><p id="note"></p><div id="swatches"></div><div id="bee"></div></details>
 </section></div></main>
-<dialog id="changes"><div class="row"><h2>Historial de cambios</h2><button id="close" aria-label="Cerrar">Cerrar</button></div><section><h2>50.6.30</h2><ul><li>Elige una versión para ver solo sus temas. Puedes comparar el diseño de entonces con el actual sin salir de esa versión.</li><li>La búsqueda reconoce nombres sin tildes y los efectos están junto a cada tema.</li><li>TCT y SP leen la ventana de Brawlhalla en segundo plano. La recuperación comprueba cada cinco segundos si el juego sigue cerrado.</li><li>El historial del macro resume los cambios de estado.</li></ul></section>      <section><h2>50.6.29</h2><ul><li>TCT y SP agrupan la lectura de píxeles para reducir los tirones con Brawlhalla abierto, también en segundo plano.</li><li>El macro mantiene la pantalla despierta sin mover el cursor en cada vuelta.</li></ul></section>
+<dialog id="changes"><div class="row"><h2>Historial de cambios</h2><button id="close" aria-label="Cerrar">Cerrar</button></div><section><h2>50.6.31</h2><ul><li>En Personalización → Apariencia → Diseño de ventana puedes combinar cada tema con Panorámica, Reloj orbital, Barra compacta, Historial lateral o Resumen de sesión.</li><li>El macro guarda el diseño y el tema por separado. Puedes volver a Clásico en cualquier momento.</li><li>Se corrigió un error al cambiar de perfil.</li></ul></section>
+<section><h2>50.6.30</h2><ul><li>Elige una versión para ver solo sus temas. Puedes comparar el diseño de entonces con el actual sin salir de esa versión.</li><li>La búsqueda reconoce nombres sin tildes y los efectos están junto a cada tema.</li><li>TCT y SP leen la ventana de Brawlhalla en segundo plano. La recuperación comprueba cada cinco segundos si el juego sigue cerrado.</li><li>El historial del macro resume los cambios de estado.</li></ul></section>      <section><h2>50.6.29</h2><ul><li>TCT y SP agrupan la lectura de píxeles para reducir los tirones con Brawlhalla abierto, también en segundo plano.</li><li>El macro mantiene la pantalla despierta sin mover el cursor en cada vuelta.</li></ul></section>
       <section><h2>50.6.28</h2><ul><li>Cyberpunk despliega las alas de un halcón mecánico, Retrowave enciende el turbo en la costa y Void absorbe una luna.</li><li>Los tres temas renuevan sus logos, fondos, paletas y partículas. Ya hay 19 temas con animación al pulsar el logo.</li></ul></section>
       <section><h2>50.6.27</h2><ul><li>Nika, Cosmos, Fénix, Hotel Umbral, Tinta Lunar, Retrowave, Matrix y Estrella Rota estrenan escenas de clic.</li><li>Los 17 efectos de clic se funden en el centro y duran 3,5 segundos.</li><li>TCT y SP leen la pantalla sin foco. Windows y Alt+Tab ponen en pausa el macro. Pulsa Iniciar para continuar.</li></ul></section>
       <section><h2>50.6.26</h2><ul><li>Pulsa el logo de tu abeja en el macro grande o mini. Spicy enciende seis llamas y Precise dispara a tres blancos.</li><li>Buoyant eleva un globo dorado y Vector recoge el polen dentro de un triángulo.</li><li>En la ficha de cada abeja, pulsa <b>Ver habilidad</b> para abrir su animación.</li></ul></section>
@@ -411,13 +412,13 @@ const nombre=t=>t.new.name;
 const catalogo=temas.slice().sort((a,b)=>label(nombre(a)).localeCompare(label(nombre(b)),'es'));
 function getVersion(t,id){
   const n=nombre(t);
-  if(['current','v50629','v50628'].includes(id))return versionTema(t,'current');
+  if(['current','v50630','v50629','v50628'].includes(id))return versionTema(t,'current');
   if(/^v5062[4-7]$/.test(id))return versionTema(t,packBee[n]?'current':'v50627');
   if(packBee[n]||(!/^v506(1[89]|2[0-3])$/.test(id)&&!ediciones[id]?.[n]))return null;
   return versionTema(t,id);
 }
 function getFx(n,id){
-  const index=temasConEfecto.indexOf(n),version=id==='current'?50630:Number(id.slice(1));
+  const index=temasConEfecto.indexOf(n),version=id==='current'?50631:Number(id.slice(1));
   if(index<0||!(version>=(index<3?50628:index<10?50627:index<14?50626:50625)))return [];
   return index===14?[14,19]:index===15?[15,20,21]:[index];
 }
@@ -491,7 +492,7 @@ function choose(t,explicit){
     by('swatches').append(chip);
   }
   by('bee').replaceChildren();
-  if(packBee[t.name]&&['current','v50629','v50628','v50627','v50626','v50625'].includes(edition.value)){
+  if(packBee[t.name]&&['current','v50630','v50629','v50628','v50627','v50626','v50625'].includes(edition.value)){
     clips[22].forEach((frame,i)=>{
       const img=new Image();
       img.src='data:image/webp;base64,'+frame;
@@ -523,7 +524,7 @@ function showMode(next){
       const old=current?t.old:t.new;
       stage('before',old,current,old.trace||(antigua[t.new.beforeShape]||antigua.circulo)[1]);
       by('before-label').textContent=current?(packBee[t.name]?'Miel · tema de origen':old.release||'Diseño anterior'):edition.selectedOptions[0].textContent;
-      by('after-label').textContent='Actual · 50.6.30';
+      by('after-label').textContent='Actual · 50.6.31';
     }
     const model=compare?t.current:t.new;
     stage('after',model,false,model.trace||antigua.circulo[1]);

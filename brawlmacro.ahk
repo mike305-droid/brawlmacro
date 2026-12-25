@@ -1,4 +1,4 @@
-﻿global VERSION_ACTUAL := "50.6.30"
+﻿global VERSION_ACTUAL := "50.6.31"
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 CoordMode("Pixel", "Screen")
@@ -479,6 +479,8 @@ global temaGuiVisible := false, temaGui := "", temaPanel := 0
 global temaBarraGui := "", temaBarraInfGui := ""
 global scaleX, scaleY
 global contadorSecuencias := 0, secuenciasLabel := ""
+global disenoMacro := 0, superficieMacro := 0, lienzoMacro := 0, selectorDiseno := 0
+global controlesClasicos := [], puntosDiseno := [], lineasDiseno := [], hoverDiseno := "", botonDiseno := ""
 global contadorDestruccion := 0, destruccionesLabel := ""
 global contadorDestrabado := 0   ; veces que se pulsó 'c' para destrabar (stats de sesión)
 global tiempoUltimoLanzamiento := 0
@@ -1675,7 +1677,7 @@ ToggleMiniMode(*) {
         ProgramarRevisionPosiciones()
         RefrescarTimersVisuales()
         ; Re-mostrar y reposicionar el overlay de decoraciones principal
-        if (IsObject(overlayDecoraciones)) {
+        if (!disenoMacro && IsObject(overlayDecoraciones)) {
             try overlayDecoraciones.Show("NoActivate")
             ReposicionarOverlayDeco()
         }
@@ -2577,7 +2579,7 @@ AplicarConfigParticulas() {
 ; pero el usuario quiere mantener la decoración (toggle "Decoración del tema").
 ActualizarEscenaSola(desdeCambio := false) {
     global miGui, overlayPartMain, temaEnTransicion, optEscena, modoMini, barra, partVar
-    if (!optEscena || modoMini || ParticulasDeFondoActivas() || (temaEnTransicion && !desdeCambio))
+    if (disenoMacro || !optEscena || modoMini || ParticulasDeFondoActivas() || (temaEnTransicion && !desdeCambio))
         return
     try {
         area := EncajarCapaTema(overlayPartMain, miGui, barra, 20)
@@ -2595,10 +2597,10 @@ RefrescarTimersVisuales() {
     global presetParticulas, presetDecoFps, optEscena, modoMini, historialVisible
     global overlayPartMain, overlayPartHist, overlayPartMini
     particulasOn := ParticulasDeFondoActivas()
-    escenaSola := optEscena && !particulasOn && !modoMini
+    escenaSola := !disenoMacro && optEscena && !particulasOn && !modoMini
     SetTimer(ActualizarParticulas, particulasOn ? presetParticulas : 0)
     SetTimer(ActualizarEscenaSola, escenaSola ? presetDecoFps : 0)
-    for par in [[overlayPartMain, !modoMini && (particulasOn || escenaSola)],
+    for par in [[overlayPartMain, !disenoMacro && !modoMini && (particulasOn || escenaSola)],
                 [overlayPartHist, !modoMini && historialVisible && particulasOn],
                 [overlayPartMini, modoMini && particulasOn]] {
         if IsObject(par[1]) {
@@ -2688,7 +2690,8 @@ ActualizarParticulas(desdeCambio := false) {
         try EncajarCapaTema(overlayDecoMini, miniGui, barraMini, 14, true)
         return
     }
-    try MoverYPintarParticulasTema(overlayPartMain, miGui, barra, 20, particulasMain, vPaint, avance)
+    if !disenoMacro
+        try MoverYPintarParticulasTema(overlayPartMain, miGui, barra, 20, particulasMain, vPaint, avance)
     if historialVisible
         try MoverYPintarParticulasTema(overlayPartHist, historialGui, barraHistorial, 14, particulasHist, vPaint, avance)
 }
@@ -2828,7 +2831,7 @@ EncajarCapaTema(capa, padre, cabecera, diametro, mini := false) {
     altoPadre := NumGet(rc, 12, "Int") - y
     if !DllCall("GetWindowRect", "Ptr", cabecera.Hwnd, "Ptr", rc)
         return false
-    margen := NumGet(rc, 12, "Int") - y
+    margen := (disenoMacro && padre=miGui) ? 1 : NumGet(rc, 12, "Int") - y
     alto := altoPadre - margen
     if mini
         alto := Min(alto, Round(margen * 85 / 25))
@@ -6975,6 +6978,8 @@ if (!arranqueEnPausa && optIntroBoot && !quiereActivo && !autoStartWatchdog && !
     && !(A_Args.Length && A_Args[1] = "testtemas"))
     MostrarIntroBoot()
 
+PrepararDisenos()
+
 ; Restaurar el modo mini si estaba activo cuando se cerró el macro
 if (Integer(IniRead(configPath, "UI", "MiniMode", "0")) = 1) {
     ToggleMiniMode()   ; entra en mini (modoMini era false)
@@ -9376,6 +9381,16 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     paginas := [
+    { ico: Chr(0x25A6), tit: "MacroSmart v50.6.31",
+      txt: "En Personalización, abre Apariencia y pulsa Diseño de ventana. Elige una miniatura para cambiar la distribución.`n`n"
+         . "Hay cinco opciones nuevas y puedes volver a Clásico. Se conservan el tema, la sesión y los atajos.`n`n"
+         . "Haz clic derecho en los nuevos diseños para ver más opciones. El macro recuerda tu elección al abrirlo." },
+
+    { ico: Chr(0x25EB), tit: "Cinco diseños de ventana",
+      txt: "Panorámica destaca la escena del tema. Reloj orbital marca los segundos alrededor del logo. Barra compacta agrupa los controles en una fila.`n`n"
+         . "Historial lateral muestra las cinco entradas recientes. Resumen de sesión traza las secuencias completadas durante el tiempo activo.`n`n"
+         . "Corregido un error al cambiar de perfil." },
+
     { ico: Chr(0x25C9), tit: "MacroSmart v50.6.30",
       txt: "TCT y SP leen Brawlhalla en segundo plano, aunque otra ventana lo cubra. El juego debe seguir abierto y sin minimizar.`n`n"
          . "Las teclas y los clics requieren el juego en primer plano. Windows y Alt+Tab mantienen la pausa automática.`n`n"
@@ -11998,7 +12013,7 @@ CambiarPerfil(*) {
     DllCall("InvalidateRect", "Ptr", btnPerfil.Hwnd, "Ptr", 0, "Int", 1)
     DllCall("UpdateWindow",   "Ptr", btnPerfil.Hwnd)
     IniWrite(perfilActivo, configPath, "UI", "PerfilActivo")
-    AgregarHistorial("Perfil " ["TCT","SP","FRT","DSTV"][perfilActivo], "")
+    AgregarHistorial("Perfil " . ["TCT","SP","FRT","DSTV"][perfilActivo], "")
     ; Resetea la flag para que al pulsar Iniciar en el nuevo perfil se lance SU juego
     brawlhallaLanzado := false
     ; Resetear estado rancio del perfil anterior: sin esto, al volver de frt/dstv
@@ -14271,7 +14286,11 @@ FotogramaLogo() {
                 l.tinta := TintaMacro(l.g)
             d := l.tinta
             DllCall("gdiplus\GdipGraphicsClear","Ptr",l.g,"UInt",0)
-            estado := d.Guardar(0,0,area.w/(f.mini ? 120 : 400))
+            if disenoMacro && !f.mini {
+                escala := Min(area.w/400,area.h/215)
+                estado := d.Guardar((area.w-400*escala)/2,(area.h-215*escala)/2,escala)
+            } else
+                estado := d.Guardar(0,0,area.w/(f.mini ? 120 : 400))
             DibujarEscenaLogo(d,f.tipo,t,f.mini,f.semilla)
             d.Volver(estado)
             DllCall("gdiplus\GdipFlush","Ptr",l.g,"Int",1)
@@ -14548,6 +14567,7 @@ AgregarHistorial(texto, CH := "") {
     histUltimoCount := repetida ? histUltimoCount + 1 : 1
     histUltimoTexto := texto
     sufijo := repetida ? " (x" histUltimoCount ")" : ""
+    RegistrarLineaDiseno(hora,texto sufijo,repetida)
     linea := "[" hora "] " texto sufijo "`r`n"
     histUltimoLongLinea := EscribirEntradaHistorial(historialBox.Hwnd, linea, colorHex,
         repetida ? histUltimoLongLinea : 0)
@@ -15547,6 +15567,7 @@ CheckPrioridad(barrido) {
                                 ; ni contaba secuencias ni mandaba el webhook (Stats siempre a 0).
                                 if (InStr(paso.nombre, "LEAVINGGAME")) {
                                     contadorSecuencias += 1
+                                    RegistrarPuntoDiseno()
                                     RegistrarSecuenciaRacha()
                                     ActualizarSecuencias()
                                     ; Persistir YA la secuencia recién completada — antes solo se
@@ -18446,6 +18467,742 @@ ToggleHumanizar() {
 ; panel de contenido a la derecha. Los toggles muestran su estado en un "chip"
 ; que se actualiza in-place (sin reabrir la ventana). La posición se recuerda
 ; para que cambiar de categoría no recoloque la ventana.
+; La interfaz comparte los temporizadores, la sesión y los manejadores del modo clásico.
+; Se guarda únicamente la distribución elegida, nunca el tema de muestra.
+CatalogoDisenos() {
+    static lista := [
+        {nombre:"Clásico", w:400, h:240},
+        {nombre:"Panorámica", w:600, h:350},
+        {nombre:"Reloj orbital", w:340, h:382},
+        {nombre:"Barra compacta", w:1024, h:88},
+        {nombre:"Historial lateral", w:560, h:326},
+        {nombre:"Resumen de sesión", w:510, h:326}]
+    return lista
+}
+
+TiempoDiseno() {
+    return Max(0,tiempoAcumulado + (timerActivo ? A_TickCount-tiempoInicio : 0))
+}
+
+RelojDiseno(ms) {
+    s := Floor(ms/1000)
+    return Format("{:02}:{:02}:{:02}",s//3600,Mod(s//60,60),Mod(s,60))
+}
+
+RegistrarPuntoDiseno() {
+    global puntosDiseno
+    puntosDiseno.Push([TiempoDiseno(),contadorSecuencias])
+    ; Conservar la forma de toda la sesión con memoria acotada.
+    if puntosDiseno.Length>256 {
+        reducida := []
+        for i,p in puntosDiseno
+            if Mod(i,2)
+                reducida.Push(p)
+        puntosDiseno := reducida
+    }
+}
+
+RegistrarLineaDiseno(hora,texto,repetida) {
+    global lineasDiseno
+    if repetida && lineasDiseno.Length
+        lineasDiseno.RemoveAt(1)
+    lineasDiseno.InsertAt(1,[hora,texto])
+    if lineasDiseno.Length>5
+        lineasDiseno.Pop()
+}
+
+class VistaMacro extends TintaMacro {
+    zonas := []
+    sobre := ""
+    muestra := false
+    Zona(id,x,y,w,h,ayuda:="") {
+        this.zonas.Push({id:id,x:x,y:y,w:w,h:h,ayuda:ayuda})
+        return id=this.sobre
+    }
+    Buscar(x,y) {
+        for z in this.zonas
+            if x>=z.x && x<z.x+z.w && y>=z.y && y<z.y+z.h
+                return z
+        return 0
+    }
+    Color(hex) => Integer("0x" hex)
+    Mezcla(a,b,p) {
+        r := 0
+        for bit in [0,8,16]
+            r |= Round(((a>>bit)&255)*(1-p)+((b>>bit)&255)*p)<<bit
+        return r
+    }
+    Marca(x,y,s:=1) {
+        e := this.Guardar(x,y,s)
+        a := this.ac
+        this.Poligono(a,255,1,17,7,4,12,4,5,17)
+        this.Poligono(a,255,7,21,16,4,21,4,12,21)
+        this.Poligono(a,255,15,21,20,11,23,17,21,21)
+        this.Volver(e)
+        this.Texto("MacroSmart",this.fg,16,x+27*s,y-1,132,26,true)
+        this.Zona("titulo",x,y,128,26,"MacroSmart")
+    }
+    Icono(id,x,y,c) {
+        switch id {
+            case "cerrar":
+                this.Linea(c,255,1.6,x-5,y-5,x+5,y+5)
+                this.Linea(c,255,1.6,x+5,y-5,x-5,y+5)
+            case "min":
+                this.Linea(c,255,1.6,x-6,y,x+6,y)
+            case "menu":
+                for dy in [-5,0,5]
+                    this.Linea(c,255,1.6,x-7,y+dy,x+7,y+dy)
+            case "ajustes":
+                this.Arco(c,255,1.4,x,y,6,6)
+                this.Arco(c,255,1.5,x,y,2,2)
+                loop 8 {
+                    a := A_Index*.785398
+                    this.Linea(c,255,2.1,x+6*Cos(a),y+6*Sin(a),x+7.5*Cos(a),y+7.5*Sin(a))
+                }
+            case "historial":
+                this.Arco(c,255,1.5,x,y,7,7,-158,298)
+                this.Linea(c,255,1.5,x-7,y-6,x-7,y-2)
+                this.Linea(c,255,1.5,x-7,y-2,x-3,y-2)
+                this.Linea(c,255,1.5,x,y-4,x,y)
+                this.Linea(c,255,1.5,x,y,x+3,y+2)
+            case "temas":
+                this.Arco(c,255,1.5,x,y,7,7)
+                for p in [[-3,1],[0,-3],[3,0]]
+                    this.Disco(c,255,x+p[1],y+p[2],1.3)
+            case "stats","disenos":
+                for i,h in [7,14,10]
+                    this.Caja(c,255,x-7+(i-1)*5,y+7-h,3,h,1)
+            case "mini":
+                this.Caja(c,255,x-8,y-6,16,12,2,1.4)
+                this.Caja(c,255,x,y,6,4,1)
+            case "perfil":
+                this.Linea(c,255,1.6,x-4,y-2,x,y+2)
+                this.Linea(c,255,1.6,x,y+2,x+4,y-2)
+        }
+    }
+    Tool(id,x,y,ayuda) {
+        if this.Zona(id,x-15,y-15,30,30,ayuda)
+            this.Caja(this.fg,32,x-14,y-14,28,28,8)
+        this.Icono(id,x,y,id="cerrar" && this.sobre=id ? 0xF1656F : this.fg)
+    }
+    Par(x,y,w,h,red:=10) {
+        for i,id in ["iniciar","parar"] {
+            xx := x+(i-1)*(w+12)
+            tecla := i=1 ? hkIniciar : hkParar
+            txt := i=1 ? (activo ? "Activo" : "Iniciar") : "Parar"
+            hover := this.Zona(id,xx,y,w,h,txt (tecla!="" ? " · " tecla : ""))
+            c := i=1 ? this.contra : this.fg
+            if i=1
+                this.Caja(hover ? this.Mezcla(this.ac,c,.12) : this.ac,255,xx,y,w,h,red)
+            else {
+                this.Caja(this.fg,hover ? 39 : 12,xx,y,w,h,red)
+                this.Caja(this.fg,55,xx+.5,y+.5,w-1,h-1,red,1)
+            }
+            key := StrLen(tecla)<=4 && StrLen(tecla)>0 && (w>=128 || StrLen(tecla)<=2)
+            kw := key ? Max(24,StrLen(tecla)*8+6) : 0
+            ini := xx+Floor((w-57-(key ? kw+6 : 0))/2)
+            cy := y+h/2
+            if i=1
+                this.Poligono(c,255,ini,cy-6,ini,cy+6,ini+10,cy)
+            else
+                this.Caja(c,255,ini,cy-5,10,10,1.5)
+            this.Texto(txt,c,13,ini+14,y,47,h,true,true)
+            if key {
+                this.Caja(c,27,ini+63,cy-10,kw,20,5)
+                this.Texto(tecla,c,11,ini+63,cy-11,kw,21,true,true)
+            }
+        }
+    }
+    Perfil(x,y,w,h,borde:=true) {
+        if this.Zona("perfil",x,y,w,h,"Cambiar perfil")
+            this.Caja(this.fg,25,x,y,w,h,9)
+        if borde
+            this.Caja(this.fg,48,x+.5,y+.5,w-1,h-1,10,1)
+        this.Texto("Perfil " this.nombrePerfil,this.fg,13,x+6,y,w-29,h,true,true)
+        this.Icono("perfil",x+w-17,y+h/2,this.fg)
+    }
+    Estado(x,y,pastilla:=true) {
+        c := activo && !enDescanso ? (this.claro ? 0x15705B : 0x77EAC2) : (this.claro ? 0x994462 : 0xFFD19D)
+        if pastilla
+            this.Caja(c,25,x,y,100,26,13)
+        this.Disco(c,255,x+13,y+13,3.4)
+        this.Texto(this.etiquetaEstado,c,12,x+20,y,79,25,true)
+    }
+    Logo(x,y,lado) {
+        if this.Zona("logo",x,y,lado,lado,"Logo del tema")
+            this.Luz(this.ac,65,x+lado/2,y+lado/2,lado*.64)
+        e := this.Guardar(x,y)
+        try {
+            if !PintarEmblemaTema(this.g,lado,lado,temas[temaActual])
+                this.Texto("∞",this.ac,Round(lado*.68),0,0,lado,lado,true,true)
+        } finally {
+            this.Volver(e)
+        }
+    }
+    Reloj(x,y,w,h,tam,centrado:=false) {
+        if StrLen(this.hora)>8
+            tam := Floor(tam*8/StrLen(this.hora))
+        this.Texto(this.hora,this.fg,tam,x,y,w,h,true,centrado)
+        this.Zona("reloj",x,y,w,h,"Tiempo activo")
+    }
+    Estadisticas(x,y,w,h) {
+        this.Zona("stats",x,y,w,h,"Estadísticas")
+    }
+    Dibujar(id,sobre:="",muestra:=false) {
+        this.zonas := []
+        this.sobre := sobre
+        this.muestra := muestra
+        this.bg := this.Color(colorFondoPrincipal)
+        this.claro := TextoSobreAcentoTema(colorFondoPrincipal)="000000"
+        this.fg := this.claro ? 0x211F30 : 0xF6F7FF
+        this.muted := this.Mezcla(this.fg,this.bg,.28)
+        ; El acento se ajusta al fondo y conserva contraste al cambiar de tema.
+        ac := this.Color(colorLogoMacro)
+        this.ac := this.Mezcla(ac,this.fg,this.claro ? .14 : .23)
+        tNombre := temas[temaActual].nombre
+        this.ac := (tNombre="☀ Retrowave") ? 0x67EDFF : (tNombre="◆ Cyberpunk") ? 0x90F4DD : this.ac
+        if Abs(((this.ac>>8)&255)-((this.bg>>8)&255))<45
+            this.ac := this.Mezcla(this.ac,this.fg,.40)
+        this.contra := this.Color(TextoSobreAcentoTema(Format("{:06X}",this.ac)))
+        this.nombrePerfil := ["TCT","SP","FRT","DSTV"][perfilActivo]
+        this.etiquetaEstado := enDescanso ? "Descanso" : activo ? "Activo" : pausaSistemaDesde ? "En pausa" : "Detenido"
+        this.ms := TiempoDiseno()
+        this.hora := RelojDiseno(this.ms)
+        this.sec := FormatearMiles(contadorSecuencias)
+        this.oro := FormatearMiles(Round(contadorSecuencias*OroPorSecuencia()))
+        tam := CatalogoDisenos()[id+1]
+        this.Caja(this.bg,255,0,0,tam.w,tam.h)
+        switch id {
+            case 0: this.Clasico()
+            case 1: this.Panorama()
+            case 2: this.Orbita()
+            case 3: this.Compacta()
+            case 4: this.Historial()
+            case 5: this.Sesion()
+        }
+        this.Caja(this.fg,32,.5,.5,tam.w-1,tam.h-1,10,1)
+    }
+    ; Vista reducida del diseño clásico en el selector.
+    Clasico() {
+        this.Caja(this.Color(colorBarra),255,0,0,400,29)
+        this.Texto("MacroSmart " VERSION_VISIBLE,this.Color(colorTextoBarra),17,0,0,400,29,true,true)
+        this.Logo(19,31,95)
+        this.Texto("AFK Smart",this.fg,18,119,60,117,34,true)
+        for i,id in ["temas","ajustes","historial","mini","menu"]
+            this.Tool(id,246+(i-1)*31,74,"")
+        this.Linea(this.fg,40,1,120,99,375,99)
+        for i,hex in [colorLuzActiva,colorLuzAccion,colorLuzApagado]
+            this.Disco(this.Color(hex),255,47+i*28,140,9)
+        this.Reloj(192,119,190,43,21,true)
+        this.Par(39,178,155,37)
+    }
+    Degradado(x,y,w,h,vertical:=false) {
+        ini := Buffer(8), fin := Buffer(8), brocha := 0
+        NumPut("Float",x,"Float",y,ini)
+        NumPut("Float",vertical ? x : x+w,"Float",vertical ? y+h : y,fin)
+        c := this.bg, opaco := 0xFF000000|c
+        if !DllCall("gdiplus\GdipCreateLineBrush","Ptr",ini,"Ptr",fin,"UInt",vertical ? c : opaco,
+            "UInt",vertical ? opaco : c,"Int",3,"Ptr*",&brocha) {
+            DllCall("gdiplus\GdipFillRectangle","Ptr",this.g,"Ptr",brocha,"Float",x,"Float",y,"Float",w,"Float",h)
+            DllCall("gdiplus\GdipDeleteBrush","Ptr",brocha)
+        }
+    }
+    Particulas(x,y,w,h) {
+        if this.muestra || !ParticulasDeFondoActivas() || !IsObject(partVar)
+            return
+        tiempo := A_TickCount/1000
+        for i,p in particulasMain {
+            if i>12
+                break
+            px := x+Mod(Abs(p.x+tiempo*p.vx*19),w)
+            py := y+Mod(Abs(p.y+tiempo*p.vy*19),h)
+            brillo := Round(50+28*Sin(tiempo+i))
+            if partVar.firma.id="" || !PintarParticulaPropia(this.g,partVar.firma,px,py,Min(3,p.r),tiempo*.14,this.Tono(this.ac,brillo))
+                this.Disco(this.ac,brillo,px,py,1.3)
+        }
+    }
+    Panorama() {
+        e := this.Guardar(166,0)
+        if optEscena && IsObject(partVar)
+            PintarEscenaVariante(this.g,490,222,partVar)
+        this.Volver(e)
+        this.Caja(this.bg,255,0,0,171,226)
+        this.Degradado(170,0,217,225)
+        this.Degradado(0,172,600,53,true)
+        this.Particulas(286,45,300,154)
+        this.Marca(21,15)
+        this.Caja(this.bg,192,437,10,153,33,13)
+        this.Tool("menu",453,27,"Más opciones")
+        this.Tool("ajustes",483,27,"Personalización")
+        this.Tool("mini",513,27,"Modo mini")
+        this.Tool("min",543,27,"Minimizar")
+        this.Tool("cerrar",573,27,"Cerrar")
+        this.Estado(23,66)
+        this.Reloj(17,92,270,61,46)
+        this.Texto(this.sec " secuencias  ·  " this.oro " de oro estimado",this.muted,13,22,157,301,25)
+        this.Estadisticas(20,155,300,30)
+        lado := temas[temaActual].nombre="☀ Retrowave" ? 111 : 155
+        this.Logo(412-lado/2,207-lado,lado)
+        this.Perfil(22,225,172,46)
+        this.Par(206,225,180,46)
+        this.Linea(this.fg,38,1,22,290,578,290)
+        this.Enlace("historial","Historial",19,299,105)
+        this.Enlace("temas","Temas",133,299,91)
+        this.Enlace("stats","Sesión",233,299,96)
+        this.Texto(this.EstadoJuego(),this.muted,12,331,299,248,35,false,2)
+    }
+    Enlace(id,txt,x,y,w,resaltado:=false) {
+        if this.Zona(id,x,y,w,35,txt) || resaltado
+            this.Caja(this.ac,38,x,y,w,35,8)
+        c := resaltado ? this.ac : this.fg
+        this.Icono(id,x+15,y+18,c)
+        this.Texto(txt,c,13,x+29,y,w-29,35,true)
+    }
+    EstadoJuego() {
+        static proxima := 0, texto := ""
+        if PerfilSinGestion()
+            return this.nombrePerfil
+        if activo && estadoFondo!="" && fueraDelJuegoDesde
+            return estadoFondo
+        if A_TickCount>=proxima {
+            texto := ProcessExist("Brawlhalla.exe") ? "Brawlhalla abierto" : "Brawlhalla cerrado"
+            proxima := A_TickCount+1500
+        }
+        return texto
+    }
+    Orbita() {
+        this.Luz(this.ac,35,170,134,221,210)
+        this.Particulas(12,48,316,194)
+        this.Tool("menu",25,26,"Más opciones")
+        this.Marca(96,14)
+        this.Tool("ajustes",278,26,"Personalización")
+        this.Tool("cerrar",313,26,"Cerrar")
+        r := 95, x := 170, y := 155
+        this.Arco(this.fg,42,5,x,y,r,r)
+        loop 60 {
+            a := A_Index*.104719755
+            this.Linea(this.ac,160,1,x+102*Cos(a),y+102*Sin(a),x+106*Cos(a),y+106*Sin(a))
+        }
+        avance := Mod(this.ms/1000,60)/60
+        if avance>0
+            this.Arco(this.ac,255,5,x,y,r,r,-90,avance*360)
+        a := avance*6.2831853-1.570796
+        this.Disco(this.fg,255,x+r*Cos(a),y+r*Sin(a),4.4)
+        this.Logo(128,74,84)
+        this.Reloj(84,156,172,40,30,true)
+        this.Estado(127,196,false)
+        this.Perfil(23,272,137,35,false)
+        this.Linea(this.fg,53,1,166,280,166,299)
+        this.Texto(this.sec " secuencias",this.muted,13,174,272,137,35,true,true)
+        this.Estadisticas(174,272,137,35)
+        this.Par(18,318,146,45,22)
+    }
+    Compacta() {
+        this.Luz(this.ac,32,55,43,201,133)
+        this.Particulas(14,9,86,69)
+        for x in [14,19]
+            for y in [36,43,50]
+                this.Disco(this.muted,174,x,y,1.3)
+        this.Logo(29,12,65)
+        this.Texto("MacroSmart",this.fg,16,103,15,114,29,true)
+        this.Estado(96,42,false)
+        for x in [226,356,831]
+            this.Linea(this.fg,46,1,x,23,x,65)
+        this.Perfil(233,25,116,38,false)
+        this.Texto("Tiempo activo",this.muted,12,375,14,137,23)
+        this.Reloj(373,35,135,36,23)
+        this.Texto("Secuencias",this.muted,12,510,14,91,23)
+        this.Texto(this.sec,this.fg,19,510,37,88,31,true)
+        this.Estadisticas(504,11,89,63)
+        this.Par(602,22,101,44)
+        this.Tool("historial",852,44,"Historial")
+        this.Tool("ajustes",882,44,"Personalización")
+        this.Tool("menu",912,44,"Más opciones")
+        this.Tool("mini",942,44,"Modo mini")
+        this.Tool("min",972,44,"Minimizar")
+        this.Tool("cerrar",1002,44,"Cerrar")
+    }
+    Historial() {
+        this.Caja(this.ac,17,0,0,146,326)
+        this.Particulas(11,10,124,70)
+        this.Linea(this.fg,28,1,146,0,146,326)
+        this.Logo(33,8,79)
+        this.Texto("MacroSmart",this.fg,15,4,85,138,25,true,true)
+        this.Enlace("stats","Sesión",11,118,124)
+        this.Enlace("historial","Historial",11,155,124,true)
+        this.Enlace("temas","Temas",11,192,124)
+        this.Enlace("ajustes","Ajustes",11,229,124)
+        this.Perfil(8,275,130,38,false)
+        this.Texto("Historial",this.fg,20,164,11,119,38,true)
+        this.Estado(296,18,false)
+        this.Tool("menu",441,30,"Más opciones")
+        this.Tool("mini",471,30,"Modo mini")
+        this.Tool("min",501,30,"Minimizar")
+        this.Tool("cerrar",531,30,"Cerrar")
+        for y in [60,247]
+            this.Linea(this.fg,36,1,167,y,538,y)
+        if !lineasDiseno.Length {
+            this.Icono("historial",352,122,this.muted)
+            this.Texto("Sin actividad en esta sesión",this.muted,14,155,137,390,36,false,true)
+        }
+        for i,p in lineasDiseno {
+            y := 66+(i-1)*35
+            this.Texto(p[1],this.muted,12,165,y,73,35)
+            this.Disco(i=1 ? this.ac : this.muted,i=1 ? 255 : 146,244,y+18,3.3)
+            txt := StrLen(p[2])>37 ? SubStr(p[2],1,34) "…" : p[2]
+            this.Texto(txt,this.fg,13,258,y,282,35)
+        }
+        this.Zona("historial",158,64,385,176,"Mostrar u ocultar el historial completo")
+        this.Reloj(162,262,118,43,22)
+        this.Par(290,262,118,43)
+    }
+    Sesion() {
+        this.Marca(17,14)
+        this.Estado(166,13)
+        this.Tool("historial",337,26,"Historial")
+        this.Tool("ajustes",367,26,"Personalización")
+        this.Tool("menu",397,26,"Más opciones")
+        this.Tool("mini",427,26,"Modo mini")
+        this.Tool("min",457,26,"Minimizar")
+        this.Tool("cerrar",487,26,"Cerrar")
+        this.Linea(this.fg,39,1,19,54,490,54)
+        this.Texto("Tiempo activo",this.muted,12,19,66,135,23)
+        this.Reloj(17,85,142,36,25)
+        this.Texto("Secuencias",this.muted,12,169,66,115,23)
+        this.Texto(this.sec,this.fg,24,168,85,116,36,true)
+        this.Texto("Oro estimado",this.muted,12,280,66,119,23)
+        this.Texto(this.oro,this.fg,StrLen(this.oro)>7 ? 17 : 24,279,85,124,36,true)
+        this.Particulas(418,66,74,60)
+        this.Logo(419,61,72)
+        this.Estadisticas(163,61,242,65)
+        for y in [142,177,212]
+            this.Linea(this.fg,26,1,22,y,487,y)
+        px := 23, py := 212, fin := Max(1,this.ms)
+        for p in puntosDiseno {
+            xx := 23+Min(1,p[1]/fin)*462
+            yy := 212-70*p[2]/Max(1,contadorSecuencias)
+            this.Caja(this.ac,28,px,py,xx-px,212-py)
+            this.Linea(this.ac,235,2,px,py,xx,py)
+            this.Linea(this.ac,235,2,xx,py,xx,yy)
+            px := xx, py := yy
+        }
+        this.Caja(this.ac,28,px,py,485-px,212-py)
+        this.Linea(this.ac,235,2,px,py,485,py)
+        this.Disco(this.ac,255,485,py,4)
+        if !contadorSecuencias
+            this.Texto("Las secuencias aparecerán aquí",this.muted,13,23,149,462,28,false,true)
+        this.Texto("Inicio",this.muted,11,20,216,72,23)
+        this.Texto("Secuencias acumuladas",this.muted,11,106,216,298,23,false,true)
+        this.Texto("Ahora",this.muted,11,408,216,80,23,false,2)
+        this.Estadisticas(17,132,475,109)
+        this.Perfil(19,258,143,45)
+        this.Par(174,258,152,45)
+    }
+}
+
+PrepararDisenos() {
+    global superficieMacro, configPath, controlesClasicos, miGui
+    static cb := CallbackCreate(PintarSuperficieMacro,"F",6)
+    for ctrl in miGui
+        controlesClasicos.Push(ctrl)
+    superficieMacro := miGui.Add("Text","Hidden x0 y0 w1 h1 +0x100 +0x04000000","")
+    if !DllCall("Comctl32\SetWindowSubclass","Ptr",superficieMacro.Hwnd,"Ptr",cb,"Ptr",57,"Ptr",0)
+        throw OSError()
+    OnMessage(0x201,PulsarVistaMacro)
+    OnMessage(0x203,PulsarVistaMacro)
+    OnMessage(0x202,SoltarVistaMacro)
+    OnMessage(0x205,MenuVistaMacro)
+    elegido := IniRead(configPath,"UI","DisenoVentana","0")
+    if IsInteger(elegido) && elegido>=1 && elegido<CatalogoDisenos().Length
+        AplicarDiseno(Integer(elegido),false)
+}
+
+PintarSuperficieMacro(hwnd,msg,wp,lp,subid,ref) {
+    global lienzoMacro
+    if msg=0x14
+        return 1
+    if msg=0x318 && wp && lienzoMacro {
+        l := lienzoMacro
+        DllCall("BitBlt","Ptr",wp,"Int",0,"Int",0,"Int",l.w,"Int",l.h,"Ptr",l.hdc,"Int",0,"Int",0,"UInt",0xCC0020)
+        return 0
+    }
+    if msg=0xF {
+        ps := Buffer(80,0)
+        dc := DllCall("BeginPaint","Ptr",hwnd,"Ptr",ps,"Ptr")
+        try {
+            l := lienzoMacro
+            if dc && l
+                DllCall("BitBlt","Ptr",dc,"Int",0,"Int",0,"Int",l.w,"Int",l.h,"Ptr",l.hdc,"Int",0,"Int",0,"UInt",0xCC0020)
+        } finally {
+            DllCall("EndPaint","Ptr",hwnd,"Ptr",ps)
+        }
+        return 0
+    }
+    return DllCall("Comctl32\DefSubclassProc","Ptr",hwnd,"UInt",msg,"Ptr",wp,"Ptr",lp,"Ptr")
+}
+
+AplicarDiseno(id,guardar:=true,*) {
+    global miGui, superficieMacro, lienzoMacro, disenoMacro, controlesClasicos, hoverDiseno, botonDiseno
+    if id<0 || id>=CatalogoDisenos().Length
+        return
+    previo := A_IsCritical
+    Critical("On")
+    try {
+        tam := CatalogoDisenos()[id+1]
+        miGui.GetPos(&x,&y,&w,&h)
+        ; Permanecer en el monitor que contiene la mayor parte del diseño anterior.
+        ; Una barra que crece hacia la derecha debe conservar accesible el cierre.
+        escala := A_ScreenDPI/96, mayor := -1
+        for zona in AreasTrabajoMacro() {
+            parte := Max(0,Min(x+w,zona.der)-Max(x,zona.izq))*Max(0,Min(y+h,zona.abajo)-Max(y,zona.arriba))
+            if parte>mayor
+                area := zona, mayor := parte
+        }
+        if mayor<0
+            return
+        if id
+            escala := Min(escala,(area.der-area.izq-12)/tam.w,(area.abajo-area.arriba-12)/tam.h)
+        ancho := Round(tam.w*escala), alto := Round(tam.h*escala)
+        destinoX := Max(area.izq,Min(x,area.der-ancho))
+        destinoY := Max(area.arriba,Min(y,area.abajo-alto))
+        nuevo := 0
+        if id {
+            nuevo := LienzoOverlay(ancho,alto,true)
+            if !nuevo.g
+                throw Error("No se pudo preparar el diseño.")
+            nuevo.vista := VistaMacro(nuevo.g)
+            nuevo.escala := escala
+            DllCall("gdiplus\GdipScaleWorldTransform","Ptr",nuevo.g,"Float",escala,"Float",escala,"Int",0)
+            nuevo.vista.Dibujar(id)
+            DllCall("gdiplus\GdipFlush","Ptr",nuevo.g,"Int",1)
+        }
+        SetTimer(ActualizarVistaMacro,0)
+        DetenerEscenaLogo()
+        if hoverDiseno!=""
+            ToolTip(,,,18)
+        hoverDiseno := "", botonDiseno := ""
+        disenoMacro := id
+        lienzoMacro := nuevo
+        if id {
+            for ctrl in controlesClasicos
+                ctrl.Visible := false
+            DllCall("SetWindowPos","Ptr",superficieMacro.Hwnd,"Ptr",0,"Int",0,"Int",0,"Int",ancho,"Int",alto,"UInt",0x50)
+        } else {
+            superficieMacro.Visible := false
+            for ctrl in controlesClasicos
+                ctrl.Visible := true
+        }
+        DllCall("SetWindowPos","Ptr",miGui.Hwnd,"Ptr",0,"Int",destinoX,"Int",destinoY,"Int",ancho,"Int",alto,"UInt",0x14)
+        RedondearVentana(miGui.Hwnd,20)
+        AsegurarPosicionMacro(miGui,"Main")
+        if id {
+            DllCall("InvalidateRect","Ptr",superficieMacro.Hwnd,"Ptr",0,"Int",0)
+            SetTimer(ActualizarVistaMacro,33)
+        } else {
+            RestaurarRedondeoCompleto()
+            DllCall("RedrawWindow","Ptr",miGui.Hwnd,"Ptr",0,"Ptr",0,"UInt",0x185)
+        }
+        if IsObject(overlayDecoraciones) && !modoMini {
+            if id
+                overlayDecoraciones.Hide()
+            else {
+                ReposicionarOverlayDeco()
+                overlayDecoraciones.Show("NoActivate")
+            }
+        }
+        RefrescarTimersVisuales()
+        if guardar
+            IniWrite(id,configPath,"UI","DisenoVentana")
+    } finally {
+        Critical(previo)
+    }
+}
+
+ZonaDiseno(lp) {
+    l := lienzoMacro
+    return l.vista.Buscar((lp&65535)/l.escala,((lp>>16)&65535)/l.escala)
+}
+
+PulsarVistaMacro(wp,lp,msg,hwnd) {
+    global botonDiseno
+    if !disenoMacro || hwnd!=superficieMacro.Hwnd
+        return
+    z := ZonaDiseno(lp)
+    if !z || z.id="titulo" {
+        if msg=0x203 && z
+            ClickTitulo()
+        else
+            ArrastrarGenerico(miGui)
+    } else {
+        botonDiseno := z.id
+        DllCall("SetCapture","Ptr",hwnd)
+    }
+    return 0
+}
+
+SoltarVistaMacro(wp,lp,msg,hwnd) {
+    global botonDiseno
+    if !disenoMacro || hwnd!=superficieMacro.Hwnd
+        return
+    z := ZonaDiseno(lp)
+    prev := botonDiseno
+    botonDiseno := ""
+    DllCall("ReleaseCapture")
+    if z && z.id=prev
+        AccionDiseno(z.id)
+    return 0
+}
+
+MenuVistaMacro(wp,lp,msg,hwnd) {
+    if !disenoMacro || hwnd!=superficieMacro.Hwnd
+        return
+    MenuDiseno()
+    return 0
+}
+
+AccionDiseno(id,*) {
+    switch id {
+        case "iniciar": Iniciar()
+        case "parar": Parar()
+        case "perfil": CambiarPerfil()
+        case "logo": ClickLogo()
+        case "reloj": ClickTimer()
+        case "historial": ToggleHistorial()
+        case "temas": CambiarTema()
+        case "stats": MostrarEstadisticas()
+        case "ajustes": AbrirCentroPersonalizacion()
+        case "mini": ToggleMiniMode()
+        case "min": Minimizar()
+        case "cerrar": Cerrar()
+        case "menu": MenuDiseno()
+        case "disenos": AbrirDisenos()
+        case "preset": ClickPresetLeyendas()
+        case "overlay": ToggleOverlayPixeles()
+        case "reset": Reiniciar()
+    }
+}
+
+MenuDiseno(*) {
+    opciones := Menu()
+    for par in [["Diseño de ventana","disenos"],["Temas","temas"],["Personalización","ajustes"],
+        ["Historial","historial"],["Estadísticas","stats"],["Modo mini","mini"],["Mostrar píxeles","overlay"],
+        ["Rendimiento · " NombrePreset(presetRendimiento),"preset"],["Minimizar","min"],["Reiniciar","reset"],["Cerrar","cerrar"]]
+        opciones.Add(par[1],AccionDiseno.Bind(par[2]))
+    opciones.Show()
+}
+
+ActualizarVistaMacro(*) {
+    global hoverDiseno, lienzoMacro
+    static desde := 0, ayuda := false, tick := 0
+    if !disenoMacro || modoMini || !lienzoMacro || DllCall("IsIconic","Ptr",miGui.Hwnd) || !DllCall("IsWindowVisible","Ptr",miGui.Hwnd) {
+        if ayuda
+            ToolTip(,,,18)
+        ayuda := false, hoverDiseno := ""
+        return
+    }
+    Critical("On")
+    l := lienzoMacro
+    pt := Buffer(8)
+    DllCall("GetCursorPos","Ptr",pt)
+    ventana := DllCall("WindowFromPoint","Int64",NumGet(pt,"Int64"),"Ptr")
+    z := 0
+    if ventana=superficieMacro.Hwnd {
+        DllCall("ScreenToClient","Ptr",ventana,"Ptr",pt)
+        z := l.vista.Buscar(NumGet(pt,0,"Int")/l.escala,NumGet(pt,4,"Int")/l.escala)
+    }
+    sobre := z ? z.id : ""
+    cambio := sobre!=hoverDiseno
+    if cambio {
+        if ayuda
+            ToolTip(,,,18)
+        hoverDiseno := sobre, ayuda := false, desde := A_TickCount
+    } else if z && z.ayuda!="" && !ayuda && A_TickCount-desde>640 {
+        ToolTip(z.ayuda,,,18)
+        ayuda := true
+    }
+    periodo := ParticulasDeFondoActivas() ? Max(33,presetParticulas) : (optLogoGiratorio || (optEscena && disenoMacro=1)) ? Max(33,presetDecoFps) : 180
+    if !cambio && A_TickCount-tick<periodo && !temaEnTransicion
+        return
+    tick := A_TickCount
+    l.vista.Dibujar(disenoMacro,sobre)
+    DllCall("gdiplus\GdipFlush","Ptr",l.g,"Int",1)
+    DllCall("InvalidateRect","Ptr",superficieMacro.Hwnd,"Ptr",0,"Int",0)
+}
+
+
+MiniaturaDiseno(id,w,h) {
+    t := CatalogoDisenos()[id+1]
+    l := LienzoOverlay(w,h,true)
+    if !l.g
+        throw Error("No se pudo crear la miniatura.")
+    d := VistaMacro(l.g)
+    base := d.Mezcla(d.Color(colorFondoPrincipal),d.Color(colorTextoPrincipal),.09)
+    DllCall("gdiplus\GdipGraphicsClear","Ptr",l.g,"UInt",0xFF000000|base)
+    s := Min(w*.91/t.w,h*.87/t.h)
+    e := d.Guardar((w-t.w*s)/2,(h-t.h*s)/2,s)
+    d.Dibujar(id,"",true)
+    d.Volver(e)
+    hbm := 0
+    DllCall("gdiplus\GdipFlush","Ptr",l.g,"Int",1)
+    DllCall("gdiplus\GdipCreateHBITMAPFromBitmap","Ptr",l.imagen,"Ptr*",&hbm,"UInt",0xFF000000)
+    return hbm
+}
+
+AbrirDisenos(*) {
+    global selectorDiseno
+    if IsObject(selectorDiseno) {
+        selectorDiseno.Show()
+        return
+    }
+    if centroPersVisible
+        CerrarCentroPersonalizacion()
+    g := Gui("+AlwaysOnTop -Caption +ToolWindow","Diseño de ventana")
+    selectorDiseno := g
+    g.BackColor := colorFondoPrincipal
+    g.SetFont("s10 c" colorTextoPrincipal,"Segoe UI")
+    cab := g.AddText("x0 y0 w610 h36 +0x04000000 Background" colorBarra " c" colorTextoBarra " Center +0x200","Diseño de ventana")
+    cab.SetFont("s11 Bold")
+    ConfigurarBarraPanel(cab,CerrarDisenos)
+    cerrar := g.AddText("x610 y0 w40 h36 Center +0x200 Background" colorBarra " c" colorTextoBarra,"×")
+    cerrar.SetFont("s14 Bold")
+    cerrar.OnEvent("Click",CerrarDisenos)
+    DllCall("SetWindowPos","Ptr",cerrar.Hwnd,"Ptr",0,"Int",0,"Int",0,"Int",0,"Int",0,"UInt",0x13)
+    g.OnEvent("Escape",CerrarDisenos)
+    g.OnEvent("Close",CerrarDisenos)
+    g.AddText("x16 y46 w616 h24 Center +0x200","Elige un diseño para aplicarlo con el tema actual.")
+    for i,t in CatalogoDisenos() {
+        x := 16+Mod(i-1,3)*210, y := 83+Floor((i-1)/3)*153
+        elegida := i-1=disenoMacro
+        hh := MiniaturaDiseno(i-1,Round(198*A_ScreenDPI/96),Round(103*A_ScreenDPI/96))
+        image := g.AddPicture("x" x " y" y " w198 h103 +0x100","HBITMAP:" hh)
+        btn := g.AddText("x" x " y" y+103 " w198 h34 Center +0x200 Background" (elegida ? colorBarra : colorBotonNormal)
+            " c" (elegida ? colorTextoBarra : colorBtnTexto),(elegida ? "✓  " : "") t.nombre)
+        btn.SetFont("s10 Bold","Segoe UI")
+        elegir := ElegirDiseno.Bind(i-1)
+        image.OnEvent("Click",elegir)
+        btn.OnEvent("Click",elegir)
+        RegistrarHover(btn,elegida ? (() => colorBarra) : (() => colorBotonNormal))
+    }
+    g.AddText("x15 y384 w620 h22 Center +0x200","En los nuevos diseños, haz clic derecho para ver todas las opciones.").SetFont("s9")
+    g.Show("w650 h420 Center")
+    RedondearVentana(g.Hwnd,18)
+}
+
+ElegirDiseno(id,*) {
+    AplicarDiseno(id)
+    CerrarDisenos()
+}
+
+CerrarDisenos(*) {
+    global selectorDiseno
+    if IsObject(selectorDiseno) {
+        LimpiarHoverGui(selectorDiseno)
+        selectorDiseno.Destroy()
+        selectorDiseno := 0
+    }
+}
+
+
 AbrirCentroPersonalizacion(*) {
     global centroPersGui, centroPersVisible, centroPersCat, centroPersX, centroPersY
     global abrirBrawlAlIniciar, humanizarActivo, VERSION_VISIBLE
@@ -18502,6 +19259,11 @@ AbrirCentroPersonalizacion(*) {
     yI := 84
     switch centroPersCat {
         case 1:   ; 🎨 Apariencia
+            fD := CentroPersFila(g,CX,yI,CW,Chr(0x25A6),"Diseño de ventana",CatalogoDisenos()[disenoMacro+1].nombre,true,131)
+            fD.row.OnEvent("Click",AbrirDisenos)
+            fD.chip.OnEvent("Click",AbrirDisenos)
+            aRedondear.Push({c:fD.row,r:10}), aRedondear.Push({c:fD.chip,r:11})
+            yI += 44
             for it in [{i: Chr(0x1F3A8), t: "Editor de tema", a: "tema"},
                        {i: Chr(0x2728),  t: "Partículas",     a: "part"}] {
                 f := CentroPersFila(g, CX, yI, CW, it.i, it.t)

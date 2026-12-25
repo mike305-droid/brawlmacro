@@ -1,5 +1,15 @@
 # Cambios de BrawlMacro
 
+## 50.6.31
+
+### Cinco diseños para la ventana principal
+
+- En **Personalización → Apariencia → Diseño de ventana**, pulsa una miniatura para cambiar la distribución. El diseño inicial es **Clásico**. El macro guarda tu elección por separado del tema.
+- **Panorámica** da más espacio a la escena y al emblema. **Reloj orbital** muestra los segundos alrededor del logo. **Barra compacta** coloca los controles en una fila y se adapta al ancho de la pantalla.
+- **Historial lateral** integra las cinco entradas más recientes de la sesión. **Resumen de sesión** muestra el tiempo activo, el oro estimado y el gráfico de secuencias completadas.
+- Los diseños conservan los atajos y el modo mini. Al hacer clic derecho o abrir el menú se puede acceder a los demás controles y volver al diseño clásico.
+- Se corrigió el error del historial al cambiar de perfil.
+
 ## 50.6.30
 
 ### Brawlhalla en segundo plano
