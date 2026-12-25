@@ -1,5 +1,19 @@
 # Cambios de BrawlMacro
 
+## 50.6.33
+
+### Inicio de Brawlhalla y detección
+
+- En TCT y SP, con **Abrir Brawlhalla al iniciar** activado, **Iniciar** abre el juego desde Steam o trae al frente su ventana, incluso si está minimizada. Funciona al reanudar y al volver a iniciar. Mientras el juego carga, el macro espera su ventana sin repetir la petición a Steam.
+- Los clics en el panel principal, el historial y el modo mini conservan el foco del juego mientras el macro está activo. La lectura de los píxeles visibles continúa al cambiar de ventana. Windows y Alt+Tab siguen deteniendo las acciones.
+- Cada perfil espera su propia señal de salida. Se corrige el fallo que provocaba clics repetidos, agotaba el tiempo de espera e impedía sumar la secuencia. El lector comprueba la confirmación cada 50 ms y descarta la imagen anterior al clic.
+- Un cambio de resolución al abrir el juego ya no interrumpe el arranque del lector. El panel de temas libera el procesamiento de eventos al terminar para que las esperas del macro permitan atender los botones y atajos.
+
+### Historial y rastro del ratón
+
+- El historial y el visor vuelven a distinguir las etiquetas originales de cada paso, como **play**, **playbob**, **gamedone1**, **gamedone2** y **gamedone3**. Se recuperan **Secuencias**, **Destrucciones**, las rachas, los cooldowns, **Anti AFK** y **MODO DESTRUCCION**. El reloj conserva el tiempo al detenerse.
+- Una chispa del color del tema sustituye al humo negro que crecía al arrastrar. Las burbujas terminan en cuatro destellos sin aro oscuro.
+
 ## 50.6.32
 
 ### Detección de píxeles

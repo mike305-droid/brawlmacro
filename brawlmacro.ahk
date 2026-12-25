@@ -1,4 +1,4 @@
-﻿global VERSION_ACTUAL := "50.6.32"
+﻿global VERSION_ACTUAL := "50.6.33"
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 CoordMode("Pixel", "Screen")
@@ -56,6 +56,7 @@ global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
 global lecturaPantalla := "", pausaSistemaDesde := 0
 global lectorDePasos := 0
+global plazoInicioBrawl := 0
 ; Recarga explícita sin autoarranque, aunque antes estuviera en marcha.
 global arranqueEnPausa := A_Args.Length && A_Args[1]="--pausa"
 
@@ -350,9 +351,9 @@ pasosPrioridad := []
 pasosNormales := []
 
 ; ===== PASOS DE PRIORIDAD =====
-pasosPrioridad.Push({ tipo:"pimg", nombre:"LEAVINGGAME1...", color:0xFFFFFF, categoria:1, accion:"Esc", hold:1000, tolerancia:0, delayClick:3000, delayTecla:1000, cooldown:190000, tct:true, lastUsed:0, x1:1445, y1:65, x2:1448, y2:69, esperarA:"leaving1..." })
+pasosPrioridad.Push({ tipo:"pimg", nombre:"LEAVINGGAME1...", color:0xFFFFFF, categoria:1, accion:"Esc", hold:1000, tolerancia:0, delayClick:3000, delayTecla:1000, cooldown:190000, tct:true, lastUsed:0, x1:1445, y1:65, x2:1448, y2:69, esperarA:"leaving2..." })
 
-pasosPrioridad.Push({ tipo:"pimg", nombre:"LEAVINGGAME2...", color:0xFFFFFF, categoria:1, accion:"Esc", hold:1000, tolerancia:0, delayClick:3000, delayTecla:1000, cooldown:300000, sp:true, lastUsed:0, x1:1624, y1:67, x2:1625, y2:72, esperarA:"leaving2..." })
+pasosPrioridad.Push({ tipo:"pimg", nombre:"LEAVINGGAME2...", color:0xFFFFFF, categoria:1, accion:"Esc", hold:1000, tolerancia:0, delayClick:3000, delayTecla:1000, cooldown:300000, sp:true, lastUsed:0, x1:1624, y1:67, x2:1625, y2:72, esperarA:"leaving1..." })
 
 ; ===== PIXEL PASOS NORMALES =====
 ; Categorias (color del log en historial):
@@ -604,7 +605,7 @@ global introGui := "", introRefs := 0   ; overlay + estado de la intro de arranq
 ; ===== TRAIL DEL RATÓN (el cursor "araña" el macro — partículas por tema) =====
 ; Al arrastrar el ratón SOBRE las ventanas del script (principal, historial,
 ; mini, paneles), el cursor va soltando partículas del estilo elemental del
-; tema (EfectoDeTema): llamas y humo, rayos eléctricos, hojas arrancadas,
+; tema (EfectoDeTema): llamas y ascuas, rayos eléctricos, hojas arrancadas,
 ; código matrix, estrellas fugaces... EXCLUSIVO del macro: fuera de sus
 ; ventanas no se suelta nada, y el pintado se RECORTA a ellas para que ni una
 ; partícula se derrame por el monitor. Sondeo por timer (sin hook global de
@@ -5925,13 +5926,14 @@ TrailSpawnUna(estilo, base, px, py, ux, uy, lleno, firma) {
                     life:1.0, dec:Random(45, 65)/1000.0, bgr:HexToBGR("4FC3F7") })
 
 
-        case "brasas":    ; brasas + llamaradas que suben + volutas de humo
+        case "brasas":    ; brasas + llamaradas + ascuas finas
             if (acento && Random(1, 2) = 1)
                 trailParticles.Push({ tipo:"llama", x:px, y:py, vy:-Random(12, 24)/10.0*fVel,
                     r:Random(40, 70)/10.0*fTam, life:1.0, dec:Random(26, 38)/1000.0, bgr:TrailColorFirma(firma) })
             else if (acento)
-                trailParticles.Push({ tipo:"humo", x:px, y:py, vy:-Random(5, 12)/10.0*fVel, ph:Random(0.0, 6.28),
-                    r:Random(25, 40)/10.0*fTam, grow:Random(10, 20)/100.0, life:1.0, dec:Random(14, 22)/1000.0, bgr:0x8A8A8A })
+                trailParticles.Push({ tipo:"ascuaFina", x:px, y:py, vx:bvx*0.25, vy:-Random(10,18)/10.0*fVel,
+                    ph:Random(0.0,6.28), largo:Random(5,9)*fTam, life:1.0, dec:Random(28,40)/1000.0,
+                    bgr:AclararBGR(TrailColorFirma(firma),0.18) })
             else
                 trailParticles.Push({ tipo:"ember", x:px, y:py, vx:bvx*1.4, vy:bvy - Random(6, 18)/10.0*fVel,
                     r:Random(20, 45)/10.0*fTam, life:1.0, dec:Random(22, 40)/1000.0, bgr:TrailColorFirma(firma) })
@@ -6038,8 +6040,9 @@ ActualizarTrail() {
                 p.x += p.vx, p.y += p.vy, p.vy += 0.18, p.vx *= 0.96
             case "llama":
                 p.y += p.vy, p.vy *= 0.97, p.r *= 0.965
-            case "humo":
-                p.ph += 0.1, p.x += Sin(p.ph)*0.3, p.y += p.vy, p.r += p.grow
+            case "ascuaFina":
+                p.ph += 0.14, p.vx *= 0.93
+                p.x += p.vx + Sin(p.ph)*0.44, p.y += p.vy, p.vy *= 0.987
             case "chispa":
                 p.x += p.vx, p.y += p.vy, p.vx *= 0.90, p.vy := p.vy*0.90 + 0.25
             case "rayo":
@@ -6202,9 +6205,13 @@ DibujarRastro(memDC, w, h) {
                 DibujarBolaSolida(memDC, x, y - p.r*0.55, Max(0.6, p.r*0.55*fade), bright, nullBrush)
                 LineaGDI(memDC, x, y - p.r*1.7, x, y - p.r*0.7, Max(1, Round(2*fade)), bright)
 
-            case "humo":    ; voluta gris que se expande y disipa
-                AnilloGDI(memDC, x, y, Max(1, p.r), 1, EscalarBGR(p.bgr, 0.55*fade))
-                DibujarBolaSolida(memDC, x, y, Max(0.7, p.r*0.55), EscalarBGR(p.bgr, 0.35*fade), nullBrush)
+            case "ascuaFina":   ; Se apaga acortándose, sin mezclar el color con negro.
+                largo := p.largo*fade
+                if largo < 0.8
+                    continue
+                dx := (p.vx + Sin(p.ph)*0.44)*largo
+                LineaGDI(memDC,x,y,x-dx,y+largo,1,p.bgr)
+                LineaGDI(memDC,x,y,x-dx*0.27,y+Max(1,largo*0.27),1,bright)
 
             case "chispa":
                 LineaGDI(memDC, x - p.vx*2.0, y - p.vy*2.0, x, y, Max(1, Round(2*fade)), bgr)
@@ -6260,12 +6267,12 @@ DibujarRastro(memDC, w, h) {
                 if (fade > 0.3) {
                     AnilloGDI(memDC, x, y, Max(1, p.r*(0.6 + 0.4*fade)), 1, bgr)
                     DibujarBolaSolida(memDC, x - p.r*0.3, y - p.r*0.3, Max(0.5, p.r*0.15), bright, nullBrush)
-                } else {   ; pop: anillo en expansión + 4 gotitas
-                    er := p.r + (0.3 - fade)*22
-                    AnilloGDI(memDC, x, y, er, 1, EscalarBGR(p.bgr, fade*2.5))
+                } else if fade>0.04 {   ; el reflejo se separa en cuatro gotitas de luz
+                    er := p.r + (0.3 - fade)*16
                     loop 4 {
                         a := (A_Index/4.0) * 6.2831853
-                        DibujarBolaSolida(memDC, x + Cos(a)*er*0.85, y + Sin(a)*er*0.85, 0.8, bgr, nullBrush)
+                        LineaGDI(memDC,x+Cos(a)*er,y+Sin(a)*er,x+Cos(a)*(er+1+fade*5),
+                            y+Sin(a)*(er+1+fade*5),1,bright)
                     }
                 }
 
@@ -6587,8 +6594,8 @@ afkText      := historialGui.Add("Text", "x10 y305 w250 h18 vAfkText c" colorAFK
 secuenciasLabel.SetFont("s10 Bold", "Segoe UI")
 destruccionesLabel.SetFont("s10 Bold", "Segoe UI")
 secuenciasLabel.OnEvent("Click", ClickSecuenciasGamer)  ; egg secreto del pack Gamer
-secuenciasLabel.Value := "Secuencias  0"
-destruccionesLabel.Value := "Reinicios  0"
+secuenciasLabel.Value := Chr(0x276E) "  Secuencias: 0  " Chr(0x276F)
+destruccionesLabel.Value := Chr(0x276E) "  Destrucciones: 0  " Chr(0x276F)
 ; egg Sukuna (4 brazos / 4 clicks) en destruccionesLabel
 destruccionesLabel.OnEvent("Click", ClickDestruccionesSukuna)
 
@@ -6828,6 +6835,7 @@ for btn in [btnIniciar, btnParar]
 
 btnTema.OnEvent("Click", CambiarTema)
 btnHistorial.OnEvent("Click", ToggleHistorial)
+OnMessage(0x0021, MantenerFocoBrawl)
 btnIniciar.OnEvent("Click", Iniciar)
 btnParar.OnEvent("Click", Parar)
 btnOverlay.OnEvent("Click", ToggleOverlayPixeles)
@@ -6957,7 +6965,7 @@ if arranqueEnPausa {
     pausaSistemaDesde := A_TickCount
     try IniWrite(0, configPath, "Estado", "QuiereActivo")
     try IniDelete(configPath, "Watchdog", "AutoStart")
-    timerLabel.Value := Chr(0x23F8) " Pausa"
+    ActualizarTimer()
     ActualizarCooldowns()
 } else if ((!enDescanso || PerfilSinGestion()) && (quiereActivo || autoStartWatchdog)) {
     try IniDelete(configPath, "Watchdog", "AutoStart")  ; consumir flag (single-shot)
@@ -7338,7 +7346,7 @@ CiclarVelocidadPasos(*) {
     global velocidadPasos, configPath
     velocidadPasos := (velocidadPasos >= 3) ? 1 : velocidadPasos + 1
     IniWrite(velocidadPasos, configPath, "UI", "VelocidadPasos")
-    AgregarHistorial("Ritmo " StrLower(NombreVelocidad()), "")
+    AgregarHistorial("Velocidad de pasos: " NombreVelocidad(), "")
     ToolTip("Velocidad de pasos: " NombreVelocidad() "  (no afecta a pasos con cooldown de 10s+)")
     SetTimer(() => ToolTip(), -1400)
 }
@@ -9378,6 +9386,11 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     paginas := [
+    { ico: Chr(0x25B6), tit: "MacroSmart v50.6.33",
+      txt: "Con la opción activada, Iniciar abre Brawlhalla o lo trae al frente, también al reanudar.`n`n"
+         . "TCT y SP detectan la salida de partida y suman la secuencia. Se corrige una demora al pulsar los botones.`n`n"
+         . "Vuelven los nombres de los pasos, Destrucciones, Anti AFK y los cooldowns. El rastro pierde el círculo negro." },
+
     { ico: Chr(0x25CE), tit: "MacroSmart v50.6.32",
       txt: "TCT y SP vuelven a leer los píxeles visibles con cualquier ventana activa, aunque Brawlhalla esté cerrado.`n`n"
          . "Se eliminan la captura de la ventana del juego y los reintentos de apertura cada cinco segundos.`n`n"
@@ -10426,32 +10439,36 @@ AlternarTemaFavorito(entrada) {
 }
 
 ActualizarPanelTemas(reiniciar := false, *) {
-    Critical("On")
     global temaGuiVisible, temaPanel, temas, temaActual, temaCardData
     if !temaGuiVisible
         return
-    panel := temaPanel
-    panel.resultados := ResultadosSelectorTemas(temas, panel.favoritos, panel.soloFavoritos)
-    total := panel.resultados.Length
-    maximo := Max(0, total - panel.filas.Length)
-    panel.offset := reiniciar ? 0 : Min(panel.offset, maximo)
-    for i, fila in panel.filas {
-        indice := panel.offset + i
-        if indice > total {
-            fila.entrada := 0
-            fila.tarjeta.Visible := false
-            continue
+    previo := Critical("On")
+    try {
+        panel := temaPanel
+        panel.resultados := ResultadosSelectorTemas(temas, panel.favoritos, panel.soloFavoritos)
+        total := panel.resultados.Length
+        maximo := Max(0, total - panel.filas.Length)
+        panel.offset := reiniciar ? 0 : Min(panel.offset, maximo)
+        for i, fila in panel.filas {
+            indice := panel.offset + i
+            if indice > total {
+                fila.entrada := 0
+                fila.tarjeta.Visible := false
+                continue
+            }
+            fila.entrada := panel.resultados[indice]
+            datos := temaCardData[fila.tarjeta.Hwnd]
+            datos.tema := fila.entrada.tema
+            datos.nombre := EtiquetaVisibleTema(fila.entrada.nombre)
+            datos.esActivo := fila.entrada.idx = temaActual
+            datos.favorito := fila.entrada.favorito
+            datos.sucia := true
         }
-        fila.entrada := panel.resultados[indice]
-        datos := temaCardData[fila.tarjeta.Hwnd]
-        datos.tema := fila.entrada.tema
-        datos.nombre := EtiquetaVisibleTema(fila.entrada.nombre)
-        datos.esActivo := fila.entrada.idx = temaActual
-        datos.favorito := fila.entrada.favorito
-        datos.sucia := true
+        panel.vacio.Visible := total = 0
+        AplicarTemaAlPanelTemas(total ? panel.resultados[panel.offset + 1].tema : temas[temaActual])
+    } finally {
+        Critical(previo)
     }
-    panel.vacio.Visible := total = 0
-    AplicarTemaAlPanelTemas(total ? panel.resultados[panel.offset + 1].tema : temas[temaActual])
 }
 
 DesplazarPanelTemas(paso, *) {
@@ -12002,8 +12019,8 @@ NombrePerfil(idx := 0) {
 ; Cicla los perfiles del 1 al 4.
 CambiarPerfil(*) {
     global lectorDePasos
-    SetTimer(SolicitarInicioBrawlhalla,0)
-    global perfilActivo, btnPerfil, configPath, brawlhallaLanzado, PERFIL_MAX
+    CancelarInicioBrawl()
+    global perfilActivo, btnPerfil, configPath, PERFIL_MAX
     global ultimoCambio, modoDestruccion, ultimoPasoEjecutado
     global fueraDelJuegoDesde, generacionEntrada
     generacionEntrada += 1
@@ -12016,9 +12033,7 @@ CambiarPerfil(*) {
     DllCall("InvalidateRect", "Ptr", btnPerfil.Hwnd, "Ptr", 0, "Int", 1)
     DllCall("UpdateWindow",   "Ptr", btnPerfil.Hwnd)
     IniWrite(perfilActivo, configPath, "UI", "PerfilActivo")
-    AgregarHistorial("Perfil " . ["TCT","SP","FRT","DSTV"][perfilActivo], "")
-    ; Resetea la flag para que al pulsar Iniciar en el nuevo perfil se lance SU juego
-    brawlhallaLanzado := false
+    AgregarHistorial("Perfil activo: " StrSplit(NombrePerfil()," ")[2], "")
     ; Resetear estado rancio del perfil anterior: sin esto, al volver de frt/dstv
     ; a tct/sp el anti-AFK o el modo destrucción saltaban al instante porque
     ; ultimoCambio llevaba parado todo el rato que estuviste en el otro perfil.
@@ -14534,26 +14549,6 @@ GuardarHistorialLog(texto) {
     }
 }
 
-NombrePasoHistorial(nombre) {
-    switch nombre {
-        case "play","playstelar","playbob","playwhite","playteros","dragonyellow","dragonpurple","aangcolor":
-            return "Menú principal"
-        case "enteringsp1","enteringsp2": return "Sala privada"
-        case "enteringroom1","enteringroom2": return "Acceso a la sala"
-        case "addrobot": return "Bot añadido"
-        case "configbot","botbot","easybot": return "Configuración del bot"
-        case "creatingmap": return "Selección de mapa"
-        case "ingame...","INTHEGAME1","INTHEGAME2": return "Partida en curso"
-        case "gamedone1","gamedone2","gamedone3": return "Partida finalizada"
-        case "LEAVINGGAME1...","LEAVINGGAME2...": return "Salida de partida"
-        case "closing...","leaving1...","leaving2...": return "Salida de la sala"
-        case "featured","glitch1": return "Aviso en pantalla"
-        case "detector": return "Detector"
-        case "xxx": return "Acción FRT"
-        default: return nombre
-    }
-}
-
 AgregarHistorial(texto, CH := "") {
     global historialBox, histUltimoTexto, histUltimoCount, histUltimoLongLinea
     global contadorAcciones, histFlashStep
@@ -14661,19 +14656,14 @@ ActualizarCooldowns(*) {
     global pasosPrioridad, pasosNormales, cooldownText, activo
 
     if (!activo) {
-        out := pausaSistemaDesde ? "En pausa" : "Detenido"
+        out := "Detenido — pulsa Iniciar"
         if (cooldownText.Value != out)
             cooldownText.Value := out
         return
     }
 
-    ; Mostrar también lo que se detecta durante la espera de una partida.
-    if !PerfilSinGestion() && !enDescanso && (fueraDelJuegoDesde || BloqueoGlobalActivo()) {
-        espera := BloqueoGlobalRestante()
-        estado := fueraDelJuegoDesde ? "Pantalla visible" : "Acciones en espera"
-        if espera>0
-            estado .= "  " Ceil(espera/1000) " s"
-        out := estado Chr(10) (lecturaPantalla!="" ? lecturaPantalla : "Sin coincidencias")
+    if fueraDelJuegoDesde && !PerfilSinGestion() && !enDescanso {
+        out := "Pantalla · solo lectura`n" (lecturaPantalla!="" ? lecturaPantalla : "Sin coincidencias")
         if cooldownText.Value!=out
             cooldownText.Value := out
         return
@@ -14681,7 +14671,7 @@ ActualizarCooldowns(*) {
     enEspera := ""
     restanteGlobal := BloqueoGlobalRestante()
     if (restanteGlobal > 0)
-        enEspera .= "  General  " Round(restanteGlobal / 1000, 1) "s`n"
+        enEspera .= "  " Chr(0x1F512) " GLOBAL  " Round(restanteGlobal / 1000, 1) "s`n"
     for paso in pasosPrioridad {
         if !paso.HasProp("lastUsed")
             paso.lastUsed := 0
@@ -14689,7 +14679,7 @@ ActualizarCooldowns(*) {
             continue
         restante := paso.cooldown - (A_TickCount - paso.lastUsed)
         if (restante > 0)
-            enEspera .= "  " NombrePasoHistorial(paso.nombre) "  " Round(restante / 1000, 1) "s`n"
+            enEspera .= "  " paso.nombre "  " Round(restante / 1000, 1) "s`n"
     }
     for paso in pasosNormales {
         if !paso.HasProp("lastUsed")
@@ -14698,9 +14688,9 @@ ActualizarCooldowns(*) {
             continue
         restante := paso.cooldown - (A_TickCount - paso.lastUsed)
         if (restante > 0)
-            enEspera .= "  " NombrePasoHistorial(paso.nombre) "  " Round(restante / 1000, 1) "s`n"
+            enEspera .= "  " paso.nombre "  " Round(restante / 1000, 1) "s`n"
     }
-    out := (enEspera != "") ? "En espera`n" enEspera : "Sin esperas"
+    out := (enEspera != "") ? Chr(0x23F3) " En cooldown:`n" enEspera : "Sin cooldowns activos"
     if !PerfilSinGestion() && !enDescanso
         out := (lecturaPantalla!="" ? lecturaPantalla : "Sin coincidencias") Chr(10) out
     if (cooldownText.Value != out)
@@ -14716,7 +14706,7 @@ ActualizarAFK(*) {
     ; Durante el descanso del ciclo NO se arma el modo destrucción ni el anti-AFK
     ; (el contador lleva parado a propósito desde el Alt+F4) — solo mostrar cuánto falta.
     if (enDescanso) {
-        texto := "Descanso en curso"
+        texto := Chr(0x1F4A4) " " TextoDormir()
         if (afkText.Value != texto)
             afkText.Value := texto
         afkText.Opt("c" colorAFK)
@@ -14724,11 +14714,8 @@ ActualizarAFK(*) {
     }
     if !activo
         return
-    if !PermitirEntradaJuego(generacionEntrada) {
-        if afkText.Value!="Acciones en espera"
-            afkText.Value := "Acciones en espera"
+    if !PermitirEntradaJuego(generacionEntrada)
         return
-    }
     tiempo := A_TickCount - ultimoCambio
     restante := 180000 - tiempo
 
@@ -14737,7 +14724,7 @@ ActualizarAFK(*) {
         modoDestruccion := true
         CortarRachaSecuencias()
         ResetStreak()
-        AgregarHistorial("Recuperación por inactividad", "FF4444")
+        AgregarHistorial("MODO DESTRUCCION ACTIVADO", "FF4444")
         EnviarWebhookEvento("destruccion")
     }
 
@@ -14747,7 +14734,7 @@ ActualizarAFK(*) {
         if (restanteDestru < 0)
             restanteDestru := 0
         segsDestru := Round(restanteDestru / 1000, 1)
-        texto := "Reinicio en " segsDestru " s"
+        texto := "MODO DESTRUCCION en: " segsDestru "s"
         if (afkText.Value != texto)
             afkText.Value := texto
         afkText.Opt("cFF0000")
@@ -14757,11 +14744,11 @@ ActualizarAFK(*) {
     if (restante < 0)
         restante := 0
     segundos := Round(restante / 1000, 1)
-    texto := "Inactividad  " segundos " s"
+    texto := "Anti AFK en: " segundos "s"
     ; "dormir: Xh" compacto al lado del contador anti-AFK
     dormir := TextoDormir()
     if (dormir != "")
-        texto .= "    " StrReplace(dormir,"dormir: ","Descanso  ")
+        texto .= "  " Chr(0x1F4A4) " " dormir
     if (afkText.Value != texto)
         afkText.Value := texto
 
@@ -14795,7 +14782,7 @@ ActualizarAFK(*) {
 ActualizarSecuencias(*) {
     global contadorSecuencias, secuenciasLabel
     oroSes := Round(contadorSecuencias * OroPorSecuencia())
-    secuenciasLabel.Value := "Secuencias  " contadorSecuencias "    Oro estimado  " FormatearMiles(oroSes)
+    secuenciasLabel.Value := Chr(0x276E) "  Secuencias: " contadorSecuencias "  •  ~" FormatearMiles(oroSes) " " Chr(0x1FA99) "  " Chr(0x276F)
     VerificarMilestone(contadorSecuencias)
 }
 
@@ -14803,7 +14790,7 @@ ActualizarDestrucciones(*) {
     global contadorDestruccion, destruccionesLabel
     if (!IsObject(destruccionesLabel))
         return
-    destruccionesLabel.Value := "Reinicios  " contadorDestruccion
+    destruccionesLabel.Value := Chr(0x276E) "  Destrucciones: " contadorDestruccion "  " Chr(0x276F)
 }
 
 ; Devuelve true si el paso debe ejecutarse en el perfil activo.
@@ -15444,13 +15431,16 @@ CheckPrioridad(barrido) {
             Click
 
             if paso.HasProp("esperarA") {
-                tiempoLimite := A_TickCount + 2000
+                ; Dar tiempo al clic para cambiar de pantalla. Leer una muestra nueva
+                ; durante la espera, sin alternar Esc ni reutilizar el menú anterior.
+                inicioEspera := A_TickCount, tiempoLimite := inicioEspera + 2000
+                teclaEnviada := false
                 loop {
                     if !PermitirEntradaJuego(turno)
                         return false
 
                     for p in pasosNormales {
-                        if (p.nombre = paso.esperarA) {
+                        if (p.nombre = paso.esperarA && PasoActivoEnPerfil(p)) {
                             if BuscarPixel(p, &x2, &y2, {}) {
                                 paso.lastUsed := A_TickCount
                                 ActivarBloqueoGlobal(paso)
@@ -15477,7 +15467,7 @@ CheckPrioridad(barrido) {
                                     ; nunca subía en la práctica porque la sesión nueva partía del
                                     ; mismo valor viejo en disco.
                                     GuardarStats()
-                                    AgregarHistorial("Secuencia " contadorSecuencias " completada", paso.HasProp("categoria") ? ObtenerColorCategoria(paso.categoria) : "")
+                                    AgregarHistorial(paso.nombre " -> COOLDOWN " Round(paso.cooldown/1000) "s | Secuencias: " contadorSecuencias, paso.HasProp("categoria") ? ObtenerColorCategoria(paso.categoria) : "")
                                     EnviarWebhookEvento("secuencia")
                                     DespuesDeAccion(true)
                                     ; ── Efecto único de SUKUNA: Fuga (flame arrow) en la barra al completar secuencia ──
@@ -15487,7 +15477,7 @@ CheckPrioridad(barrido) {
                                     else if (temas[temaActual].HasProp("unlock") && temas[temaActual].unlock = "gojo")
                                         SetTimer(LanzarDominioGojo, -1)
                                 } else {
-                                    AgregarHistorial(NombrePasoHistorial(paso.nombre), paso.HasProp("categoria") ? ObtenerColorCategoria(paso.categoria) : "")
+                                    AgregarHistorial(paso.nombre " -> COOLDOWN " Round(paso.cooldown/1000) "s", paso.HasProp("categoria") ? ObtenerColorCategoria(paso.categoria) : "")
                                     DespuesDeAccion(false)
                                 }
                                 LuzAccionFlash()
@@ -15497,12 +15487,13 @@ CheckPrioridad(barrido) {
                     }
 
                     if (A_TickCount > tiempoLimite) {
-                        AgregarHistorial("Tiempo de espera agotado", paso.HasProp("categoria") ? ObtenerColorCategoria(paso.categoria) : "")
+                        AgregarHistorial(paso.nombre " -> timeout espera", paso.HasProp("categoria") ? ObtenerColorCategoria(paso.categoria) : "")
                         SetTimer(BarraFlashError, -1)
-                                        return false
+                        return true  ; el clic consumió este barrido
                     }
 
-                    if paso.HasProp("accion") {
+                    if !teclaEnviada && paso.HasProp("accion") && A_TickCount-inicioEspera>=150 {
+                        teclaEnviada := true
                         if paso.HasProp("hold") {
                             if !PulsarConDuracion(paso.accion, HumanizarMs(paso.hold), turno)
                                 return false
@@ -15510,11 +15501,10 @@ CheckPrioridad(barrido) {
                             if !PermitirEntradaJuego(turno)
                                 return false
                             SendInput "{" paso.accion "}"
-                            SetTimer(BarraFlashError, -1)
                         }
                         ultimoCambio := A_TickCount
                     }
-                    Sleep 1500
+                    Sleep 50
                 }
             } else {
                 if paso.HasProp("accion") {
@@ -15589,7 +15579,7 @@ EjecutarMacro(*) {
                                 modoDestruccion := false
                                 AgregarHistorial("Detección restablecida", "00CC44")
                             }
-                            AgregarHistorial(NombrePasoHistorial(p.nombre), p.HasProp("CH") ? p.CH : "")
+                            AgregarHistorial(p.nombre " (chain)", p.HasProp("CH") ? p.CH : "")
                             LuzAccionFlash()
                             if p.HasProp("siguiente") {
                                 pasoCadena := p.siguiente
@@ -15701,7 +15691,7 @@ EjecutarMacro(*) {
                     ; Registrar el paso en el historial SOLO cuando cambia respecto al
                     ; anterior (evita inundar el panel si el mismo paso se repite tick
                     ; tras tick mientras está esperando su propio cooldown interno).
-                    AgregarHistorial(NombrePasoHistorial(paso.nombre), paso.HasProp("categoria") ? ObtenerColorCategoria(paso.categoria) : "")
+                    AgregarHistorial(paso.nombre, paso.HasProp("categoria") ? ObtenerColorCategoria(paso.categoria) : "")
                 }
                 ; Si el macro estaba en modo destrucción y acaba de detectar algo, salir del modo.
                 ; Antes se quedaba pegado en "MODO DESTRUCCION en: Xs" para siempre si
@@ -15753,7 +15743,7 @@ EjecutarMacro(*) {
         ultimoCambio := A_TickCount
         ultimoPasoEjecutado := ""
 
-        AgregarHistorial("Reinicio de Brawlhalla", "FF0000")
+        AgregarHistorial("MODO DESTRUCCION: reinicio de Brawlhalla", "FF0000")
         EnviarWebhookEvento("altf4")
 
         ; Antes usabamos Alt+F4 pero es lento (animacion de cierre) y poco fiable
@@ -15789,7 +15779,7 @@ EjecutarMacro(*) {
 ; config, así el contador SIGUE IGUAL aunque pares el macro, lo cierres o se crashee.
 TickCicloDescanso() {
     global cicloActivo, cicloInicio, enDescanso, descansoInicio, activo, CICLO_SEG, DESCANSO_SEG
-    global brawlhallaLanzado, ultimoCambio, ultimaDeteccionReal, modoDestruccion
+    global ultimoCambio, ultimaDeteccionReal, modoDestruccion
     global perfilActivo
     if !cicloActivo || pausaSistemaDesde
         return
@@ -15815,9 +15805,6 @@ TickCicloDescanso() {
             GuardarCicloEstado()
             AgregarHistorial("Descanso finalizado", "00C853")
             try EnviarWebhookEvento("iniciado")
-            ; Resetear el flag de "ya lancé Brawlhalla" — sin esto el lanzamiento
-            ; se salta si quedó en true de la sesión anterior.
-            brawlhallaLanzado := false
             ; Al despertar: dentro de 1 min 30 s pulsar 'c' dos veces. Para
             ; entonces el juego ya cargó y suele estar en el popup de noticias
             ; con el que Brawlhalla reabre; las dos pulsaciones lo cierran de
@@ -15852,7 +15839,7 @@ TickCicloDescanso() {
 
 IniciarDescansoCiclo() {
     global lectorDePasos
-    SetTimer(SolicitarInicioBrawlhalla,0)
+    CancelarInicioBrawl()
     global enDescanso, descansoInicio, activo, CICLO_SEG, DESCANSO_SEG
     global fueraDelJuegoDesde
     fueraDelJuegoDesde := 0
@@ -15929,7 +15916,7 @@ TickCirculoDetectorDstv() {
 
 RegistrarDeteccionDstv(paso) {
     Critical("Off")
-    AgregarHistorial("Detección confirmada", paso.HasProp("categoria") ? ObtenerColorCategoria(paso.categoria) : "")
+    AgregarHistorial(paso.nombre " → Space (4/9 blancos)", paso.HasProp("categoria") ? ObtenerColorCategoria(paso.categoria) : "")
     LuzAccionFlash()
     OndaBarra()
     DespuesDeAccion(false)
@@ -15958,7 +15945,9 @@ ActualizarContadorAcciones() {
     if !IsObject(contadorLabel)
         return
     if (contadorAcciones > 0) {
-        txt := "Acciones  " contadorAcciones
+        txt := Chr(0x25B8) " " contadorAcciones " acciones"
+        if (streakActual >= 3)
+            txt .= "   " Chr(0x1F525) " " streakActual " en racha"
         contadorLabel.Value := txt
     } else {
         contadorLabel.Value := ""
@@ -16826,9 +16815,6 @@ TickTypingReveal() {
 }
 
 ; ===== FUNCIONES PRINCIPALES =====
-; Lanza Brawlhalla — solo una vez por sesión del script.
-; El flag se resetea automáticamente al reiniciar el script.
-global brawlhallaLanzado := false
 
 ; ===== MODO FRT — spam clicks + cycle de teclas =====
 ; FrtClick: timer cada 50ms → 20 clicks/seg en (frtClickX, frtClickY)
@@ -16887,37 +16873,79 @@ ActualizarVisibilidadFrt() {
     }
 }
 
-; Lanza el juego asociado al perfil activo cuando se presiona Iniciar.
-;   🌐 tct  (perfilActivo=1) → Brawlhalla via Steam
-;   🔒 sp   (perfilActivo=2) → Brawlhalla via Steam (mismo juego, distinto layout/pasos)
-;   ⚔ frt  (perfilActivo=3) → NO lanza nada, solo spam de clicks + teclas
-;   ∅ dstv (perfilActivo=4) → NO lanza nada, sin pasos, sin spam (perfil vacio)
 LanzarJuegoDelPerfil() {
-    global brawlhallaLanzado, perfilActivo
-    if (brawlhallaLanzado)
-        return
-    brawlhallaLanzado := true
+    return SolicitarInicioBrawlhalla()
+}
 
-    if (perfilActivo = 1 || perfilActivo = 2) {
-        ; ── tct y sp ambos abren Brawlhalla ──
-        SolicitarInicioBrawlhalla()
-        return
-    }
-    ; frt y dstv no lanzan ningun juego
+CancelarInicioBrawl() {
+    global plazoInicioBrawl
+    plazoInicioBrawl := 0
+    SetTimer(SolicitarInicioBrawlhalla,0)
+    SetTimer(CompletarInicioBrawl,0)
 }
 
 SolicitarInicioBrawlhalla() {
-    global activo, enDescanso, pausaSistemaDesde
-    if !activo || enDescanso || pausaSistemaDesde || PerfilSinGestion() || ProcessExist("Brawlhalla.exe")
+    global activo, enDescanso, pausaSistemaDesde, plazoInicioBrawl
+    if !activo || enDescanso || pausaSistemaDesde || PerfilSinGestion()
         return false
-    try {
-        Run("steam://rungameid/291550")
-        AgregarHistorial("Inicio solicitado a Steam", "FF8800")
+    ; Una única petición por arranque, incluso si se pulsa varias veces mientras carga Steam.
+    if plazoInicioBrawl>A_TickCount
         return true
-    } catch {
-        AgregarHistorial("No se pudo abrir Steam", "FF5555")
-        return false
+    plazoInicioBrawl := A_TickCount+60000
+    if !WinExist("ahk_exe Brawlhalla.exe") && !ProcessExist("Brawlhalla.exe") {
+        try Run("steam://rungameid/291550")
+        catch {
+            CancelarInicioBrawl()
+            AgregarHistorial("No se pudo abrir Steam", "FF5555")
+            return false
+        }
+        AgregarHistorial("Inicio solicitado a Steam", "FF8800")
     }
+    CompletarInicioBrawl()
+    return true
+}
+
+; La espera de la ventana no bloquea la detección ni vuelve a ejecutar Steam.
+CompletarInicioBrawl() {
+    global plazoInicioBrawl, activo, enDescanso, pausaSistemaDesde
+    if !plazoInicioBrawl
+        return
+    if !activo || enDescanso || pausaSistemaDesde || PerfilSinGestion() {
+        CancelarInicioBrawl()
+        return
+    }
+    if A_TickCount>=plazoInicioBrawl {
+        CancelarInicioBrawl()
+        AgregarHistorial("Brawlhalla no pasó a primer plano", "FF8800")
+        return
+    }
+    ventana := WinExist("ahk_exe Brawlhalla.exe")
+    if ventana {
+        try {
+            if WinGetMinMax(ventana)=-1
+                WinRestore(ventana)
+            if plazoInicioBrawl && !WinActive(ventana)
+                WinActivate(ventana)
+            if WinActive(ventana) {
+                CancelarInicioBrawl()
+                return
+            }
+        }
+        ; Acotar también los intentos de activación si Windows deniega el foco.
+        plazoInicioBrawl := Min(plazoInicioBrawl,A_TickCount+1800)
+    }
+    if plazoInicioBrawl
+        SetTimer(CompletarInicioBrawl,-200)
+}
+
+; MA_NOACTIVATE deja pasar el clic del panel sin quitar el foco al juego.
+MantenerFocoBrawl(wp,lp,msg,hwnd) {
+    global activo, enDescanso, miGui, miniGui, historialGui
+    if !activo || enDescanso || PerfilSinGestion() || !WinActive("ahk_exe Brawlhalla.exe")
+        return
+    raiz := DllCall("GetAncestor","Ptr",hwnd,"UInt",2,"Ptr")
+    if raiz=miGui.Hwnd || raiz=historialGui.Hwnd || (IsObject(miniGui) && raiz=miniGui.Hwnd)
+        return 3
 }
 
 DescartarLecturaAnterior() {
@@ -16945,7 +16973,7 @@ ObservarPantalla(turno,barrido) {
             if !PasoActivoEnPerfil(p) || (p.HasProp("circuloDetector") && p.circuloDetector)
                 continue
             if BuscarPixel(p,&px,&py,barrido) && coincidencia=""
-                coincidencia := NombrePasoHistorial(p.nombre) " (" px ", " py ")"
+                coincidencia := p.nombre " (" px ", " py ")"
         }
     }
     if activo && turno=generacionEntrada && !enDescanso
@@ -17081,32 +17109,38 @@ Iniciar(*) {
     global pulsoBrilloDir, pulsoBrilloT, logosPulsoDir, logosPulsoT, colorBarra
     global logoVelObjetivo, logoVelMax
     global histUltimoTexto
-    global enDescanso, cicloInicio, descansoInicio, brawlhallaLanzado
+    global enDescanso, cicloInicio, descansoInicio
     global abrirBrawlAlIniciar
     global configPath
     global fueraDelJuegoDesde, generacionEntrada
-    if activo || GetKeyState("LWin","P") || GetKeyState("RWin","P")
+    if GetKeyState("LWin","P") || GetKeyState("RWin","P")
         || (GetKeyState("Alt","P") && GetKeyState("Tab","P"))
         return
+    if activo {
+        ; Otro clic en Iniciar puede recuperar la ventana sin reiniciar la sesión.
+        if abrirBrawlAlIniciar && !PerfilSinGestion() && !enDescanso
+            LanzarJuegoDelPerfil()
+        return
+    }
     reanudando := FinalizarPausaSistema()
     fueraDelJuegoDesde := 0
     generacionEntrada += 1
-    turno := generacionEntrada
+    ; Un cambio de resolución invalida los píxeles, pero no cancela Iniciar.
+    perfilInicio := perfilActivo
     DescartarLecturaAnterior()
     ; Si el usuario inicia DURANTE el descanso del ciclo (solo tct/sp), manda
     ; el usuario: se cancela el descanso y arranca un ciclo nuevo de 8h.
-    if (!reanudando && enDescanso && (perfilActivo = 1 || perfilActivo = 2)) {
+    if (enDescanso && !PerfilSinGestion()) {
         enDescanso := false
         cicloInicio := A_Now
         descansoInicio := ""
-        brawlhallaLanzado := false   ; el juego está cerrado (descanso) — permitir relanzarlo
         GuardarCicloEstado()
         AgregarHistorial("Descanso cancelado", "FF8800")
     }
+    global ultimaDeteccionReal
+    ultimaDeteccionReal := A_TickCount
     activo := true
     if reanudando {
-        global ultimaDeteccionReal
-        ultimaDeteccionReal := A_TickCount
         ActualizarTimer()
         AgregarHistorial("Macro reanudado", "57E6B2")
     }
@@ -17116,7 +17150,7 @@ Iniciar(*) {
     ; cada 5s, que es justo lo que se congela si el proceso se traba). Así, si
     ; el watchdog mata y relanza el macro antes de que el heartbeat refleje
     ; activo=1, el nuevo proceso igual sabe que debe auto-arrancar.
-    if !activo || turno!=generacionEntrada
+    if !activo
         return
     try IniWrite(1, configPath, "Estado", "QuiereActivo")
     logoVelObjetivo := logoVelMax
@@ -17134,7 +17168,7 @@ Iniciar(*) {
     ; secuencia probada para que ni luces ni botones queden cuadrados al iniciar.
     SetTimer(RedondearFuerteTodos, -360)
 
-    if !activo || turno!=generacionEntrada
+    if !activo
         return
     ; dstv (perfil 4) = solo detector, sin AFK ni Brawlhalla
     if (perfilActivo = 4) {
@@ -17150,8 +17184,10 @@ Iniciar(*) {
     ; Lanzar Brawlhalla AHORA, antes de los timers que envían teclas (Esc/c)
     ; Solo si el usuario tiene activada la opción (Personalizar → "Abrir Brawlhalla
     ; al iniciar"). Si está apagada, el macro arranca sin tocar Brawlhalla.
-    if abrirBrawlAlIniciar && !reanudando
+    if abrirBrawlAlIniciar && !PerfilSinGestion() && perfilActivo=perfilInicio
         LanzarJuegoDelPerfil()
+    if !activo
+        return
     ultimoCambio := A_TickCount  ; resetea AFK contando desde DESPUÉS del lanzamiento
 
     SetTimer(EjecutarMacro, 50)
@@ -17172,7 +17208,7 @@ Parar(*) => PasarAReposo()
 
 PasarAReposo(motivo:="") {
     global lectorDePasos
-    SetTimer(SolicitarInicioBrawlhalla,0)
+    CancelarInicioBrawl()
     global pausaSistemaDesde
     global activo, accionEnCurso, bloqueoGlobalHasta, modoDestruccion, ultimoPasoEjecutado
     global barraExtraBrillo, logoMacro, colorLogoMacro
@@ -17206,7 +17242,7 @@ PasarAReposo(motivo:="") {
     ActualizarEstadoVisual()
     SetTimer(EjecutarMacro, 0)
     SetTimer(ActualizarCooldowns, 0)
-    try cooldownText.Value := automatico ? "En pausa" : "Detenido"
+    try cooldownText.Value := "Detenido — pulsa Iniciar"
     SetTimer(ActualizarAFK, 0)
     SetTimer(PulsoBarraActivo, 0)
     SetTimer(PulsoLogoActivo, 0)
@@ -17224,13 +17260,11 @@ PasarAReposo(motivo:="") {
     BarraShimmer()
     PararTimer()
     EscribirHeartbeat()   ; capturar activo=0 al instante (el watchdog no debe re-arrancar)
-    if automatico {
-        timerLabel.Value := Chr(0x23F8) " Pausa"
-        AgregarHistorial("Pausa por " motivo, "FFBB62")
-    } else {
-        ActualizarTimer()
+    ActualizarTimer()
+    if automatico
+        AgregarHistorial("Detenido por " motivo, "FFBB62")
+    else
         EnviarWebhookEvento("parado")
-    }
     ; Al parar cambian las luces (SetLuz) y el shimmer de la barra repinta encima:
     ; re-redondear TODO con la secuencia probada para que botones/luces no se cuadren.
     ; Igual que hace Iniciar(). Puntual (evento), nunca en bucle.
@@ -18251,6 +18285,8 @@ ToggleEfectosAccion() {
 ToggleAbrirBrawl() {
     global abrirBrawlAlIniciar, configPath
     abrirBrawlAlIniciar := !abrirBrawlAlIniciar
+    if !abrirBrawlAlIniciar
+        CancelarInicioBrawl()
     IniWrite(abrirBrawlAlIniciar ? 1 : 0, configPath, "UI", "AbrirBrawlAlIniciar")
 }
 
@@ -18464,7 +18500,7 @@ class VistaMacro extends TintaMacro {
             this.ac := this.Mezcla(this.ac,this.fg,.40)
         this.contra := this.Color(TextoSobreAcentoTema(Format("{:06X}",this.ac)))
         this.nombrePerfil := ["TCT","SP","FRT","DSTV"][perfilActivo]
-        this.etiquetaEstado := enDescanso ? "Descanso" : activo ? "Activo" : pausaSistemaDesde ? "En pausa" : "Detenido"
+        this.etiquetaEstado := enDescanso ? "Descanso" : activo ? "Activo" : "Detenido"
         this.ms := TiempoDiseno()
         this.hora := RelojDiseno(this.ms)
         this.sec := FormatearMiles(contadorSecuencias)
