@@ -1,4 +1,4 @@
-﻿global VERSION_ACTUAL := "50.6.31"
+﻿global VERSION_ACTUAL := "50.6.32"
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 CoordMode("Pixel", "Screen")
@@ -54,9 +54,8 @@ global eggsBackupPath := A_ScriptDir "\brawlmacro_eggs.txt"
 global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
-global lecturaSinFoco := "", pausaSistemaDesde := 0
+global lecturaPantalla := "", pausaSistemaDesde := 0
 global lectorDePasos := 0
-global lectorFondo := 0, siguienteFondo := 0, estadoFondo := "", ultimoFotogramaBrawl := 0
 ; Recarga explícita sin autoarranque, aunque antes estuviera en marcha.
 global arranqueEnPausa := A_Args.Length && A_Args[1]="--pausa"
 
@@ -435,7 +434,6 @@ global luzActiva, luzAccion, luzApagado, historialGui := "", historialBox := "",
 global tiempoInicio := 0, tiempoAcumulado := 0, timerActivo := false
 global avisoMostrado := false, avisoGui := "", ultimoCambio := 0
 global ultimaDeteccionReal := 0   ; A_TickCount de la ULTIMA deteccion REAL de pixel (no resets/anti-AFK)
-global tiempoLanzamientoSteam := 0 ; timestamp del Run Steam, para abortar Win+typing si hay deteccion en esos 30s
 global ultimoPasoEjecutado := ""
 global modoDestruccion := false
 ; ── Ciclo automático: jugar N horas → Alt+F4 + descanso M min → volver a jugar → repetir ──
@@ -483,7 +481,6 @@ global disenoMacro := 0, superficieMacro := 0, lienzoMacro := 0, selectorDiseno 
 global controlesClasicos := [], puntosDiseno := [], lineasDiseno := [], hoverDiseno := "", botonDiseno := ""
 global contadorDestruccion := 0, destruccionesLabel := ""
 global contadorDestrabado := 0   ; veces que se pulsó 'c' para destrabar (stats de sesión)
-global tiempoUltimoLanzamiento := 0
 global bloqueoGlobalHasta := 0
 global overlayPixeles := "", overlayVisible := false
 global miGui, barra, barraHistorial, logoMacro, tituloMacro, timerLabel
@@ -9184,7 +9181,7 @@ TutorialPaginas() {
          . "Para cambiar estos atajos, abre Personalizar → Rendimiento → Atajos de teclado." },
 
     { ico: Chr(0x23F8), tit: "Cambiar de ventana",
-      txt: "TCT y SP leen la ventana de Brawlhalla aunque esté cubierta. Si se minimiza, la imagen puede dejar de actualizarse. Solo se envían controles en primer plano.`n`n"
+      txt: "TCT y SP leen los píxeles visibles de la pantalla, incluso fuera del juego. Si otra ventana cubre un píxel, se lee el color de esa ventana. Solo se envían controles con el juego en primer plano.`n`n"
          . "Windows o Alt+Tab ponen en pausa el macro. Pulsa Iniciar para reanudarlo." },
 
     { ico: Chr(0x1F441), tit: "Si un píxel no se detecta",
@@ -9250,8 +9247,8 @@ TutorialPaginas() {
          . "Guarda hasta 5000 líneas en pantalla y guarda automáticamente todas las acciones en brawlmacro_historial.log por si el macro se crashea o lo cierras por accidente." },
 
     { ico: Chr(0x1F6E1), tit: "Anti-AFK y recuperación",
-      txt: "Tras tres minutos sin actividad se inicia la recuperación. Si Brawlhalla está cerrado, el macro solicita su apertura cada cinco segundos hasta detectar el proceso.`n`n"
-         . "Si el juego sigue sin responder en primer plano, se reinicia al cuarto minuto. La pausa y el descanso suspenden los intentos." },
+      txt: "La detección de píxeles no abre el juego. Tras tres minutos sin actividad con Brawlhalla en primer plano, se inicia la recuperación.`n`n"
+         . "Al cuarto minuto, si el juego sigue en primer plano sin responder, se intenta reiniciar una sola vez." },
 
     { ico: Chr(0x1F4A4), tit: "Descanso automático",
       txt: "Para no jugar 24/7 de seguido, el juego descansa solo:`n`n"
@@ -9381,6 +9378,11 @@ CerrarTutorial(*) {
 ; ═══════════════════════════════════════════════════════════════
 ParchesPaginas() {
     paginas := [
+    { ico: Chr(0x25CE), tit: "MacroSmart v50.6.32",
+      txt: "TCT y SP vuelven a leer los píxeles visibles con cualquier ventana activa, aunque Brawlhalla esté cerrado.`n`n"
+         . "Se eliminan la captura de la ventana del juego y los reintentos de apertura cada cinco segundos.`n`n"
+         . "El visor sigue detectando durante las esperas. Las teclas y los clics siguen reservados para el juego en primer plano." },
+
     { ico: Chr(0x25A6), tit: "MacroSmart v50.6.31",
       txt: "En Personalización, abre Apariencia y pulsa Diseño de ventana. Elige una miniatura para cambiar la distribución.`n`n"
          . "Hay cinco opciones nuevas y puedes volver a Clásico. Se conservan el tema, la sesión y los atajos.`n`n"
@@ -12000,8 +12002,9 @@ NombrePerfil(idx := 0) {
 ; Cicla los perfiles del 1 al 4.
 CambiarPerfil(*) {
     global lectorDePasos
+    SetTimer(SolicitarInicioBrawlhalla,0)
     global perfilActivo, btnPerfil, configPath, brawlhallaLanzado, PERFIL_MAX
-    global ultimoCambio, modoDestruccion, tiempoUltimoLanzamiento, ultimoPasoEjecutado
+    global ultimoCambio, modoDestruccion, ultimoPasoEjecutado
     global fueraDelJuegoDesde, generacionEntrada
     generacionEntrada += 1
     fueraDelJuegoDesde := 0
@@ -12021,7 +12024,6 @@ CambiarPerfil(*) {
     ; ultimoCambio llevaba parado todo el rato que estuviste en el otro perfil.
     ultimoCambio := A_TickCount
     modoDestruccion := false
-    tiempoUltimoLanzamiento := 0
     ultimoPasoEjecutado := ""
     ; Ajustar también el detector al cambiar entre perfiles mientras está activo.
     ActualizarTimersFrt()
@@ -14665,8 +14667,13 @@ ActualizarCooldowns(*) {
         return
     }
 
-    if fueraDelJuegoDesde && !PerfilSinGestion() && !enDescanso {
-        out := estadoFondo (lecturaSinFoco!="" ? "`n" lecturaSinFoco : "")
+    ; Mostrar también lo que se detecta durante la espera de una partida.
+    if !PerfilSinGestion() && !enDescanso && (fueraDelJuegoDesde || BloqueoGlobalActivo()) {
+        espera := BloqueoGlobalRestante()
+        estado := fueraDelJuegoDesde ? "Pantalla visible" : "Acciones en espera"
+        if espera>0
+            estado .= "  " Ceil(espera/1000) " s"
+        out := estado Chr(10) (lecturaPantalla!="" ? lecturaPantalla : "Sin coincidencias")
         if cooldownText.Value!=out
             cooldownText.Value := out
         return
@@ -14694,6 +14701,8 @@ ActualizarCooldowns(*) {
             enEspera .= "  " NombrePasoHistorial(paso.nombre) "  " Round(restante / 1000, 1) "s`n"
     }
     out := (enEspera != "") ? "En espera`n" enEspera : "Sin esperas"
+    if !PerfilSinGestion() && !enDescanso
+        out := (lecturaPantalla!="" ? lecturaPantalla : "Sin coincidencias") Chr(10) out
     if (cooldownText.Value != out)
         cooldownText.Value := out
 }
@@ -14713,10 +14722,11 @@ ActualizarAFK(*) {
         afkText.Opt("c" colorAFK)
         return
     }
-    if !VigilarProcesoBrawl(A_TickCount)
+    if !activo
         return
     if !PermitirEntradaJuego(generacionEntrada) {
-        afkText.Value := estadoFondo
+        if afkText.Value!="Acciones en espera"
+            afkText.Value := "Acciones en espera"
         return
     }
     tiempo := A_TickCount - ultimoCambio
@@ -14929,7 +14939,7 @@ class CapturaPasosDXGI {
     }
 
     Leer(lector) {
-        recurso := 0, imagen := 0
+        recurso := 0, imagen := 0, ctx := this.contexto, tex := this.textura
         ; Cero espera. Si no hay fotograma nuevo, decide el lector cuándo volver a probar.
         hr := ComCall(8,this.salida,"UInt",0,"Ptr",this.info,"Ptr*",&recurso,"UInt")
         if hr=0x887A0027
@@ -14938,37 +14948,31 @@ class CapturaPasosDXGI {
             throw Error("DXGI no disponible",,hr)
         try {
             ComCall(0,recurso,"Ptr",this.iidTextura,"Ptr*",&imagen)
-            this.Copiar(lector,imagen)
+            ; Comprobar la textura real antes de copiar, incluso si WM_DISPLAYCHANGE
+            ; todavía está en la cola durante un cambio de resolución.
+            ComCall(10,imagen,"Ptr",this.descTextura,"Int")
+            if NumGet(this.descTextura,0,"UInt")<lector.izq+lector.w
+                || NumGet(this.descTextura,4,"UInt")<lector.arriba+lector.h
+                || NumGet(this.descTextura,16,"UInt")!=87
+                throw Error("El formato de pantalla ha cambiado")
+            for , z in lector.zonas {
+                ComCall(46,ctx,"Ptr",tex,"UInt",0,"UInt",0,"UInt",z.fila,"UInt",0,
+                    "Ptr",imagen,"UInt",0,"Ptr",z.caja,"Int")
+            }
+            ComCall(14,ctx,"Ptr",tex,"UInt",0,"UInt",1,"UInt",0,"Ptr",this.datos)
+            try {
+                origen := NumGet(this.datos,0,"Ptr"), paso := NumGet(this.datos,A_PtrSize,"UInt")
+                loop lector.alto
+                    DllCall("RtlMoveMemory","Ptr",lector.pixeles.Ptr+(A_Index-1)*lector.stride,
+                        "Ptr",origen+(A_Index-1)*paso,"UPtr",lector.stride)
+            } finally {
+                ComCall(15,ctx,"Ptr",tex,"UInt",0,"Int")
+            }
         } finally {
             if imagen
                 ObjRelease(imagen)
             ObjRelease(recurso)
             ComCall(14,this.salida)
-        }
-        return true
-    }
-
-    Copiar(lector,imagen) {
-        ctx := this.contexto, tex := this.textura
-        ; Comprobar la textura real antes de copiar, incluso si WM_DISPLAYCHANGE
-        ; todavía está en la cola durante un cambio de resolución.
-        ComCall(10,imagen,"Ptr",this.descTextura,"Int")
-        if NumGet(this.descTextura,0,"UInt")<lector.izq+lector.w
-            || NumGet(this.descTextura,4,"UInt")<lector.arriba+lector.h
-            || NumGet(this.descTextura,16,"UInt")!=87
-            throw Error("El formato de pantalla ha cambiado")
-        for , z in lector.zonas {
-            ComCall(46,ctx,"Ptr",tex,"UInt",0,"UInt",0,"UInt",z.fila,"UInt",0,
-                "Ptr",imagen,"UInt",0,"Ptr",z.caja,"Int")
-        }
-        ComCall(14,ctx,"Ptr",tex,"UInt",0,"UInt",1,"UInt",0,"Ptr",this.datos)
-        try {
-            origen := NumGet(this.datos,0,"Ptr"), paso := NumGet(this.datos,A_PtrSize,"UInt")
-            loop lector.alto
-                DllCall("RtlMoveMemory","Ptr",lector.pixeles.Ptr+(A_Index-1)*lector.stride,
-                    "Ptr",origen+(A_Index-1)*paso,"UPtr",lector.stride)
-        } finally {
-            ComCall(15,ctx,"Ptr",tex,"UInt",0,"Int")
         }
         return true
     }
@@ -14982,117 +14986,6 @@ class CapturaPasosDXGI {
 
 ; TCT y SP comparten un fotograma por barrido. Nunca se usa un resultado de
 ; otro tick para decidir una acción. El visor sigue con sus propios plazos.
-; La lectura en segundo plano usa únicamente la ventana del juego. WinRT
-; entrega la textura al hilo de captura y el macro consulta la última disponible.
-class CapturaVentanaBrawl extends CapturaPasosDXGI {
-    pool := 0
-    sesion := 0
-    item := 0
-    tam := 0
-    iidSuperficie := CapturaPasosDXGI.IID("{A9B3D012-3DF2-4EE3-B8D1-8695F457D3C1}")
-    static Fabrica(clase, iid) {
-        cadena := 0, f := 0
-        DllCall("combase\WindowsCreateString","WStr",clase,"UInt",StrLen(clase),"Ptr*",&cadena,"HRESULT")
-        try DllCall("combase\RoGetActivationFactory","Ptr",cadena,"Ptr",CapturaPasosDXGI.IID(iid),"Ptr*",&f,"HRESULT")
-        finally DllCall("combase\WindowsDeleteString","Ptr",cadena)
-        return f
-    }
-
-    static Cerrar(ptr) {
-        if !ptr
-            return
-        static cierre := CapturaPasosDXGI.IID("{30D5A829-7FA4-4026-83BB-D75BAE4EA99E}")
-        c := 0
-        try {
-            ComCall(0,ptr,"Ptr",cierre,"Ptr*",&c)
-            ComCall(6,c)
-        } finally {
-            if c
-                ObjRelease(c)
-            ObjRelease(ptr)
-        }
-    }
-
-    __New(lector) {
-        static modulo := DllCall("LoadLibraryExW","Str","d3d11.dll","Ptr",0,"UInt",0x800,"Ptr")
-        static ro := DllCall("combase\RoInitialize","UInt",0,"UInt")
-        if !modulo || (ro>1 && ro!=0x80010106)
-            throw Error("Captura de ventana no disponible")
-        interop := 0, fabrica := 0, dispositivoRT := 0, dx := 0, opciones := 0
-        dev := 0, ctx := 0, item := 0, pool := 0, sesion := 0, tex := 0, tam := 0
-        try {
-            interop := CapturaVentanaBrawl.Fabrica("Windows.Graphics.Capture.GraphicsCaptureItem","{3628E81B-3CAC-4C60-B7F4-23CE0E0C3356}")
-            ComCall(3,interop,"Ptr",lector.hwnd,"Ptr",CapturaPasosDXGI.IID("{79C3F95B-31F7-4EC2-A464-632EF5D30760}"),"Ptr*",&item)
-            this.item := item
-            ComCall(7,item,"Int64*",&tam)
-            if (tam & 0xFFFFFFFF)<lector.izq+lector.w || (tam>>32)<lector.arriba+lector.h
-                throw Error("Tamaño de ventana incompatible")
-            this.tam := tam
-            DllCall("d3d11\D3D11CreateDevice","Ptr",0,"Int",1,"Ptr",0,"UInt",0x20,
-                "Ptr",0,"UInt",0,"UInt",7,"Ptr*",&dev,"Ptr",0,"Ptr*",&ctx,"HRESULT")
-            this.dispositivo := dev, this.contexto := ctx
-            ComCall(0,dev,"Ptr",CapturaPasosDXGI.IID("{54EC77FA-1377-44E6-8C32-88FD5F44C84C}"),"Ptr*",&dx)
-            DllCall("d3d11\CreateDirect3D11DeviceFromDXGIDevice","Ptr",dx,"Ptr*",&dispositivoRT,"HRESULT")
-            desc := Buffer(44,0)
-            NumPut("UInt",lector.ancho,"UInt",lector.alto,"UInt",1,"UInt",1,"UInt",87,"UInt",1,desc)
-            NumPut("UInt",3,"UInt",0,"UInt",0x20000,desc,28)
-            ComCall(5,dev,"Ptr",desc,"Ptr",0,"Ptr*",&tex)
-            this.textura := tex
-            fabrica := CapturaVentanaBrawl.Fabrica("Windows.Graphics.Capture.Direct3D11CaptureFramePool","{589B103F-6BBC-5DF5-A991-02E28B3B66D5}")
-            ComCall(6,fabrica,"Ptr",dispositivoRT,"Int",87,"Int",2,"Int64",tam,"Ptr*",&pool)
-            this.pool := pool
-            ComCall(10,pool,"Ptr",item,"Ptr*",&sesion)
-            this.sesion := sesion
-            try {
-                ComCall(0,sesion,"Ptr",CapturaPasosDXGI.IID("{2C39AE40-7D2E-5044-804E-8B6799D4CF9E}"),"Ptr*",&opciones)
-                ComCall(7,opciones,"Int",0)
-            }
-            ComCall(6,sesion)
-        } finally {
-            for ptr in [opciones,fabrica,dispositivoRT,dx,interop]
-                if ptr
-                    ObjRelease(ptr)
-        }
-    }
-
-    Leer(lector) {
-        frame := 0, superficie := 0, acceso := 0, imagen := 0, tam := 0
-        try {
-            loop 2 {
-                siguiente := 0
-                ComCall(7,this.pool,"Ptr*",&siguiente)
-                if !siguiente
-                    break
-                CapturaVentanaBrawl.Cerrar(frame)
-                frame := siguiente
-            }
-            if !frame
-                return false
-            ComCall(8,frame,"Int64*",&tam)
-            if tam!=this.tam
-                throw Error("Cambio de tamaño de Brawlhalla")
-            ComCall(6,frame,"Ptr*",&superficie)
-            ComCall(0,superficie,"Ptr",this.iidSuperficie,"Ptr*",&acceso)
-            ComCall(3,acceso,"Ptr",this.iidTextura,"Ptr*",&imagen)
-            return this.Copiar(lector,imagen)
-        } finally {
-            for ptr in [imagen,acceso,superficie]
-                if ptr
-                    ObjRelease(ptr)
-            CapturaVentanaBrawl.Cerrar(frame)
-        }
-    }
-
-    __Delete() {
-        CapturaVentanaBrawl.Cerrar(this.sesion)
-        CapturaVentanaBrawl.Cerrar(this.pool)
-        if this.item
-            ObjRelease(this.item)
-        super.__Delete()
-    }
-}
-
-
 class LectorPasos {
     zonas := Map()
     ancho := 0
@@ -15102,25 +14995,20 @@ class LectorPasos {
     reintento := 0
     primera := true
 
-    __New(hwnd:=0,anchoCliente:=0,altoCliente:=0,offsetX:=0,offsetY:=0) {
+    __New() {
         global pasosPrioridad, pasosNormales, scaleX, scaleY, perfilActivo
-        this.hwnd := hwnd
-        sx := hwnd ? anchoCliente/1920 : scaleX
-        sy := hwnd ? altoCliente/1080 : scaleY
-        limiteX := hwnd ? anchoCliente+offsetX : A_ScreenWidth
-        limiteY := hwnd ? altoCliente+offsetY : A_ScreenHeight
         this.perfil := perfilActivo
-        this.izq := limiteX, this.arriba := limiteY
+        this.izq := A_ScreenWidth, this.arriba := A_ScreenHeight
         der := 0, abajo := 0
         for lista in [pasosPrioridad,pasosNormales] {
             for p in lista {
                 if !PasoActivoEnPerfil(p) || (p.HasProp("circuloDetector") && p.circuloDetector)
                     continue
-                x1 := offsetX+Round(p.x1*sx), y1 := offsetY+Round(p.y1*sy)
-                x2 := offsetX+Round(p.x2*sx), y2 := offsetY+Round(p.y2*sy)
+                x1 := Round(p.x1*scaleX), y1 := Round(p.y1*scaleY)
+                x2 := Round(p.x2*scaleX), y2 := Round(p.y2*scaleY)
                 x := Min(x1,x2), y := Min(y1,y2)
                 w := Abs(x2-x1)+1, h := Abs(y2-y1)+1
-                if x<0 || y<0 || x+w>limiteX || y+h>limiteY
+                if x<0 || y<0 || x+w>A_ScreenWidth || y+h>A_ScreenHeight
                     continue
                 caja := Buffer(24)
                 NumPut("UInt",x,"UInt",y,"UInt",0,"UInt",x+w,"UInt",y+h,"UInt",1,caja)
@@ -15251,17 +15139,28 @@ class CapturaPasosGDI {
 
 BuscarPixel(paso, &x, &y, barrido:=0) {
     global scaleX, scaleY, perfilActivo, lectorDePasos, generacionEntrada
-    ; Crear la muestra bajo demanda. Sin pasos pendientes no se toca la GPU.
+    ; Una muestra del escritorio por barrido de TCT o SP, con o sin foco.
     if IsObject(barrido) && (perfilActivo=1 || perfilActivo=2) {
         x := "", y := ""
         if !barrido.HasProp("lector") {
+            static serie := 0
+            barrido.id := ++serie
             turno := generacionEntrada
             if !lectorDePasos || lectorDePasos.perfil!=perfilActivo
                 lectorDePasos := LectorPasos()
             lector := lectorDePasos
             barrido.lector := lector.Capturar() && turno=generacionEntrada ? lector : 0
         }
-        return barrido.lector && barrido.lector.Buscar(paso,&x,&y)
+        if !barrido.lector || !barrido.lector.zonas.Has(paso)
+            return false
+        zona := barrido.lector.zonas[paso]
+        if !zona.HasOwnProp("muestra") || zona.muestra!=barrido.id {
+            zona.acierto := barrido.lector.Buscar(paso,&xx,&yy)
+            zona.px := xx, zona.py := yy
+            zona.muestra := barrido.id
+        }
+        x := zona.px, y := zona.py
+        return zona.acierto
     }
     ; Consulta aislada, fuera de los barridos TCT y SP.
     x1 := Round(paso.x1 * scaleX)
@@ -15640,7 +15539,6 @@ EjecutarMacro(*) {
     global modoCadena, pasoCadena, finCadena
     global ultimoPasoEjecutado
     global modoDestruccion, contadorDestruccion
-    global tiempoUltimoLanzamiento, tiempoLanzamientoSteam
     global ultimoAfkMove, ultimaDeteccionReal, perfilActivo, enDescanso
     static PASOS_ENTRE_PRIO := 5   ; CheckPrioridad cada N pasos normales revisados
 
@@ -15653,11 +15551,11 @@ EjecutarMacro(*) {
     turno := generacionEntrada
     if !activo || accionEnCurso || (enDescanso && !PerfilSinGestion())
         return
-    if !PermitirEntradaJuego(turno) {
-        ObservarPantalla(generacionEntrada)
-        return
-    }
-    if !activo || turno!=generacionEntrada || BloqueoGlobalActivo()
+    entrada := PermitirEntradaJuego(turno)
+    barrido := {}
+    if !PerfilSinGestion()
+        ObservarPantalla(generacionEntrada,barrido)
+    if !entrada || !activo || turno!=generacionEntrada || BloqueoGlobalActivo()
         return
     accionEnCurso := true
     try {
@@ -15669,7 +15567,7 @@ EjecutarMacro(*) {
                     if (p.nombre = pasoCadena) {
                         if !PasoActivoEnPerfil(p)
                             continue
-                        encontrado := BuscarPixel(p, &x, &y, {})
+                        encontrado := BuscarPixel(p, &x, &y, barrido)
                         if (encontrado) {
                             HumanizarPos(&x, &y)
                             if !PermitirEntradaJuego(turno)
@@ -15707,7 +15605,7 @@ EjecutarMacro(*) {
             }
         }
 
-        barrido := {}, pasoRevisado := 0
+        pasoRevisado := 0
         for paso in pasosNormales {
             if !activo || turno!=generacionEntrada
                 return
@@ -15761,7 +15659,6 @@ EjecutarMacro(*) {
                 if !PermitirEntradaJuego(turno)
                     return false
                 MouseMove(x, y, HumanizarVelocidadRaton())
-                tiempoUltimoLanzamiento := 0
 
                 if (modo = "click" or modo = "click+tecla") {
                     if !PermitirEntradaJuego(turno)
@@ -15870,11 +15767,9 @@ EjecutarMacro(*) {
             }
         }
 
-        ; El cierre cambia el foco. El temporizador de AFK se encarga de abrir
-        ; el juego aunque el siguiente barrido ya no tenga permiso de entrada.
-        if activo && !enDescanso && !PerfilSinGestion() {
-            tiempoUltimoLanzamiento := A_TickCount-3500
-        }
+        ; Un solo arranque después del cierre por inactividad, sin sondeo ni reintentos.
+        if activo && !enDescanso && !PerfilSinGestion() && turno=generacionEntrada
+            SetTimer(SolicitarInicioBrawlhalla,-1500)
     }
 
     }  ; cierre del bloque if (!enDescanso)
@@ -15894,7 +15789,7 @@ EjecutarMacro(*) {
 ; config, así el contador SIGUE IGUAL aunque pares el macro, lo cierres o se crashee.
 TickCicloDescanso() {
     global cicloActivo, cicloInicio, enDescanso, descansoInicio, activo, CICLO_SEG, DESCANSO_SEG
-    global brawlhallaLanzado, ultimoCambio, ultimaDeteccionReal, tiempoUltimoLanzamiento, modoDestruccion
+    global brawlhallaLanzado, ultimoCambio, ultimaDeteccionReal, modoDestruccion
     global perfilActivo
     if !cicloActivo || pausaSistemaDesde
         return
@@ -15934,7 +15829,6 @@ TickCicloDescanso() {
                 ; anti-AFK/destrucción no salten al instante, y relanzar el juego.
                 ultimoCambio := A_TickCount
                 ultimaDeteccionReal := A_TickCount
-                tiempoUltimoLanzamiento := A_TickCount
                 modoDestruccion := false
                 LanzarJuegoDelPerfil()
             } else if !pausaSistemaDesde {
@@ -15958,13 +15852,14 @@ TickCicloDescanso() {
 
 IniciarDescansoCiclo() {
     global lectorDePasos
+    SetTimer(SolicitarInicioBrawlhalla,0)
     global enDescanso, descansoInicio, activo, CICLO_SEG, DESCANSO_SEG
     global fueraDelJuegoDesde
     fueraDelJuegoDesde := 0
-    global tiempoUltimoLanzamiento, modoDestruccion
+    global modoDestruccion
     enDescanso := true
     DescartarLecturaAnterior()
-    tiempoUltimoLanzamiento := 0, modoDestruccion := false
+    modoDestruccion := false
     lectorDePasos := 0
     CortarRachaSecuencias()
     descansoInicio := A_Now
@@ -17011,28 +16906,23 @@ LanzarJuegoDelPerfil() {
     ; frt y dstv no lanzan ningun juego
 }
 
-SolicitarInicioBrawlhalla(avisar:=true) {
-    global tiempoLanzamientoSteam, activo, enDescanso, pausaSistemaDesde
+SolicitarInicioBrawlhalla() {
+    global activo, enDescanso, pausaSistemaDesde
     if !activo || enDescanso || pausaSistemaDesde || PerfilSinGestion() || ProcessExist("Brawlhalla.exe")
         return false
     try {
         Run("steam://rungameid/291550")
-        tiempoLanzamientoSteam := A_TickCount
-        if avisar
-            AgregarHistorial("Inicio solicitado a Steam", "FF8800")
+        AgregarHistorial("Inicio solicitado a Steam", "FF8800")
         return true
     } catch {
-        if avisar
-            AgregarHistorial("No se pudo abrir Steam", "FF5555")
+        AgregarHistorial("No se pudo abrir Steam", "FF5555")
         return false
     }
 }
 
 DescartarLecturaAnterior() {
-    global pasosPrioridad, pasosNormales, modoCadena, lecturaSinFoco
-    global lectorFondo, siguienteFondo, estadoFondo
-    lectorFondo := 0, siguienteFondo := 0, estadoFondo := ""
-    lecturaSinFoco := "", modoCadena := false
+    global pasosPrioridad, pasosNormales, modoCadena, lecturaPantalla
+    lecturaPantalla := "", modoCadena := false
     for lista in [pasosPrioridad,pasosNormales] {
         for paso in lista {
             paso.tiempoDetectando := 0
@@ -17041,115 +16931,26 @@ DescartarLecturaAnterior() {
     }
 }
 
-; Sólo lee. Las coincidencias no ejecutan acciones ni consumen sus tiempos de espera.
-ObservarPantalla(turno) {
-    global activo, generacionEntrada, enDescanso, fueraDelJuegoDesde, perfilActivo
-    global lectorFondo, lecturaSinFoco, siguienteFondo, estadoFondo, ultimoFotogramaBrawl
-    global pasosPrioridad, pasosNormales, modoDestruccion, ultimoCambio, ultimaDeteccionReal
-    if !activo || turno!=generacionEntrada || enDescanso || !fueraDelJuegoDesde || PerfilSinGestion()
+; La detección TCT/SP depende de la pantalla visible. No requiere que
+; exista una ventana del juego y no inicia procesos ni envía entradas.
+ObservarPantalla(turno,barrido) {
+    global activo, generacionEntrada, enDescanso, lecturaPantalla, pasosPrioridad, pasosNormales
+    if !activo || turno!=generacionEntrada || enDescanso || PerfilSinGestion()
         return
-    ahora := A_TickCount
-    if ahora<siguienteFondo
-        return
-    siguienteFondo := ahora+100
-    hwnd := WinExist("ahk_exe Brawlhalla.exe")
-    if !hwnd || DllCall("IsIconic","Ptr",hwnd) {
-        lectorFondo := 0, lecturaSinFoco := ""
-        estadoFondo := hwnd ? "Juego minimizado" : (ProcessExist("Brawlhalla.exe") ? "Iniciando Brawlhalla" : "Juego cerrado")
-        siguienteFondo := ahora+500
-        return
-    }
-    try {
-        WinGetClientPos(&x,&y,&w,&h,hwnd)
-        marco := Buffer(16,0)
-        DllCall("dwmapi\DwmGetWindowAttribute","Ptr",hwnd,"UInt",9,"Ptr",marco,"UInt",16,"HRESULT")
-        izq := x-NumGet(marco,0,"Int"), arriba := y-NumGet(marco,4,"Int")
-        if w<1 || h<1 || izq<0 || arriba<0
-            throw Error("Ventana sin imagen")
-        clave := hwnd "|" w "|" h "|" izq "|" arriba "|" perfilActivo
-        if !lectorFondo || lectorFondo.clave!=clave {
-            lectorFondo := 0
-            lecturaSinFoco := "", estadoFondo := "Esperando imagen"
-            lector := LectorPasos(hwnd,w,h,izq,arriba)
-            lector.clave := clave
-            lector.gpu := CapturaVentanaBrawl(lector)
-            if !activo || turno!=generacionEntrada || enDescanso || !fueraDelJuegoDesde
-                return
-            lectorFondo := lector, ultimoFotogramaBrawl := ahora
-        }
-        lector := lectorFondo
-        if !lector.gpu.Leer(lector) {
-            if ahora-ultimoFotogramaBrawl>500 {
-                lecturaSinFoco := "", estadoFondo := "Sin imagen nueva"
-                if ahora-ultimoFotogramaBrawl>5000
-                    lectorFondo := 0
-            }
-            return
-        }
-    } catch {
-        lectorFondo := 0, lecturaSinFoco := "", estadoFondo := "Captura no disponible"
-        siguienteFondo := ahora+5000
-        return
-    }
-    if !activo || turno!=generacionEntrada || !fueraDelJuegoDesde || enDescanso || WinActive(hwnd)
-        return
-    estadoFondo := "Segundo plano", ultimoFotogramaBrawl := ahora
-    lecturaSinFoco := "Sin coincidencias"
+    coincidencia := ""
     for lista in [pasosPrioridad,pasosNormales] {
         for p in lista {
-            if !lector.zonas.Has(p) || !lector.Buscar(p,&px,&py)
-                continue
-            if !activo || turno!=generacionEntrada || enDescanso || !fueraDelJuegoDesde
+            if !activo || turno!=generacionEntrada || enDescanso
                 return
-            lecturaSinFoco := NombrePasoHistorial(p.nombre) " (" (px-izq) ", " (py-arriba) ")"
-            ultimaDeteccionReal := ahora, ultimoCambio := ahora
-            if modoDestruccion {
-                modoDestruccion := false
-                AgregarHistorial("Detección restablecida", "00CC44")
-            }
-            return
+            if !PasoActivoEnPerfil(p) || (p.HasProp("circuloDetector") && p.circuloDetector)
+                continue
+            if BuscarPixel(p,&px,&py,barrido) && coincidencia=""
+                coincidencia := NombrePasoHistorial(p.nombre) " (" px ", " py ")"
         }
     }
+    if activo && turno=generacionEntrada && !enDescanso
+        lecturaPantalla := coincidencia
 }
-
-; Se mantiene fuera de EjecutarMacro. La ausencia del proceso también
-; implica pérdida de foco, y no debe impedir que se intente abrir el juego.
-VigilarProcesoBrawl(ahora) {
-    global activo, enDescanso, modoDestruccion, ultimoCambio, tiempoUltimoLanzamiento
-    global generacionEntrada, fueraDelJuegoDesde, pausaSistemaDesde, afkText, colorAFK
-    if !activo || enDescanso || pausaSistemaDesde || PerfilSinGestion()
-        return false
-    if !fueraDelJuegoDesde && !modoDestruccion && !tiempoUltimoLanzamiento
-        return true
-    if ProcessExist("Brawlhalla.exe") {
-        if tiempoUltimoLanzamiento {
-            tiempoUltimoLanzamiento := 0
-            ultimoCambio := ahora, modoDestruccion := false
-            afkText.Opt("c" colorAFK)
-            afkText.Value := "Juego abierto"
-            AgregarHistorial("Brawlhalla abierto", "00CC44")
-        }
-        return true
-    }
-    if !modoDestruccion && !tiempoUltimoLanzamiento {
-        if ahora-ultimoCambio<180000 {
-            afkText.Value := "Recuperación en " Ceil((180000-ahora+ultimoCambio)/1000) " s"
-            return false
-        }
-        modoDestruccion := true
-        CortarRachaSecuencias()
-        ResetStreak()
-        AgregarHistorial("Recuperación por inactividad", "FF8800")
-    }
-    if !tiempoUltimoLanzamiento || ahora-tiempoUltimoLanzamiento>=5000 {
-        avisar := !tiempoUltimoLanzamiento
-        tiempoUltimoLanzamiento := ahora
-        SolicitarInicioBrawlhalla(avisar)
-    }
-    afkText.Value := "Reintento en " Max(0,Ceil((5000-ahora+tiempoUltimoLanzamiento)/1000)) " s"
-    return false
-}
-
 
 ; Las teclas del sistema pasan a Windows. Sólo Iniciar reanuda el macro.
 PausarPorSistema(motivo,*) {
@@ -17184,8 +16985,6 @@ PermitirEntradaJuego(turno) {
 
     if !WinActive("ahk_exe Brawlhalla.exe") {
         if !fueraDelJuegoDesde {
-            global lectorDePasos
-            lectorDePasos := 0
             fueraDelJuegoDesde := A_TickCount
             generacionEntrada += 1
             DescartarLecturaAnterior()
@@ -17373,9 +17172,10 @@ Parar(*) => PasarAReposo()
 
 PasarAReposo(motivo:="") {
     global lectorDePasos
+    SetTimer(SolicitarInicioBrawlhalla,0)
     global pausaSistemaDesde
     global activo, accionEnCurso, bloqueoGlobalHasta, modoDestruccion, ultimoPasoEjecutado
-    global tiempoUltimoLanzamiento, barraExtraBrillo, logoMacro, colorLogoMacro
+    global barraExtraBrillo, logoMacro, colorLogoMacro
     global logoVelObjetivo
     global afkAlertaFlash, afkText, colorAFK, timerLabel, colorTextoPrincipal
     global configPath
@@ -17403,7 +17203,6 @@ PasarAReposo(motivo:="") {
         bloqueoGlobalHasta := 0
     modoDestruccion := false
     ultimoPasoEjecutado := ""
-    tiempoUltimoLanzamiento := 0
     ActualizarEstadoVisual()
     SetTimer(EjecutarMacro, 0)
     SetTimer(ActualizarCooldowns, 0)
@@ -18762,8 +18561,6 @@ class VistaMacro extends TintaMacro {
         static proxima := 0, texto := ""
         if PerfilSinGestion()
             return this.nombrePerfil
-        if activo && estadoFondo!="" && fueraDelJuegoDesde
-            return estadoFondo
         if A_TickCount>=proxima {
             texto := ProcessExist("Brawlhalla.exe") ? "Brawlhalla abierto" : "Brawlhalla cerrado"
             proxima := A_TickCount+1500

@@ -1,5 +1,14 @@
 # Cambios de BrawlMacro
 
+## 50.6.32
+
+### Detección de píxeles
+
+- TCT y SP vuelven a leer la pantalla visible con cualquier ventana activa. El visor funciona incluso si Brawlhalla está cerrado. Si una ventana cubre el juego, se leen los colores de esa ventana.
+- Se retiraron la captura específica de la ventana del juego y las solicitudes de apertura a Steam cada cinco segundos. El inicio configurado y el reinicio puntual tras cuatro minutos de inactividad en primer plano se conservan.
+- El visor muestra la coincidencia actual durante las esperas de la partida. Los tiempos de espera siguen limitando las acciones. TCT y SP solo envían clics y teclas con el juego en primer plano.
+- Windows y Alt+Tab mantienen la pausa automática. Pulsa **Iniciar** para reanudar.
+
 ## 50.6.31
 
 ### Cinco diseños para la ventana principal
