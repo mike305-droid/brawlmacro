@@ -1,4 +1,4 @@
-﻿global VERSION_ACTUAL := "50.6.33"
+﻿global VERSION_ACTUAL := "60.0.0"
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 CoordMode("Pixel", "Screen")
@@ -55,8 +55,10 @@ global heartbeatPath := A_ScriptDir "\brawlmacro_heartbeat.txt"
 global historialLogPath := A_ScriptDir "\brawlmacro_historial.log"
 global fueraDelJuegoDesde := 0, generacionEntrada := 0
 global lecturaPantalla := "", pausaSistemaDesde := 0
+global inicioSinPaso := 0
 global lectorDePasos := 0
 global plazoInicioBrawl := 0
+global reinicioDestruccion := 0
 ; Recarga explícita sin autoarranque, aunque antes estuviera en marcha.
 global arranqueEnPausa := A_Args.Length && A_Args[1]="--pausa"
 
@@ -124,12 +126,12 @@ temas := [
     { nombre:"☀ F E N I X ☀",efLogo:"fenix",   secreto:true, unlock:"solar",   fondo:"FFF3DC", texto:"692C22", barra:"F4AD62", textoBarra:"501B15", historial:"FFF5E2", panel:"FCE2B9", cooldown:"A6361C", afk:"833922", boton:"FAD9A7", hover:"F6BE82", logo:"A6361C", luzOn:"833922", luzAccion:"A6361C", luzOff:"FBDCB4",  btnTexto:"692C22", histColor1:"692C22", histColor2:"A6361C", histColor3:"833922" },
     { nombre:"⛏ Minecraft",   secreto:true, unlock:"gamer", fondo:"1C251A", texto:"E3F6CF", barra:"365731", textoBarra:"F1FFDB", historial:"181F16", panel:"2C3B27", cooldown:"B8E783", afk:"E4BD8A", boton:"34462E", hover:"4D643C", logo:"B8E783", luzOn:"E4BD8A", luzAccion:"B8E783", luzOff:"253622",  btnTexto:"E3F6CF", histColor1:"E3F6CF", histColor2:"B8E783", histColor3:"E4BD8A" },
     { nombre:"▣ Matrix",efLogo:"matrix",      secreto:true, unlock:"leyendas", efecto:"scan", fondo:"030F0C", texto:"CFFFF1", barra:"0D3929", textoBarra:"DDFFEA", historial:"020B09", panel:"072218", cooldown:"96FFD4", afk:"59E493", boton:"0B2C20", hover:"155139", logo:"4DF595", luzOn:"59E493", luzAccion:"96FFD4", luzOff:"072218",  btnTexto:"DDFFEA", histColor1:"CFFFF1", histColor2:"96FFD4", histColor3:"59E493" },
-    { nombre:"⌖ Valorant",    secreto:true, unlock:"gamer", fondo:"0D1724", texto:"F5F5EF", barra:"95243D", textoBarra:"FFF5EE", historial:"0A131E", panel:"18283A", cooldown:"FF7482", afk:"67E5D2", boton:"20354A", hover:"314B61", logo:"FF7482", luzOn:"67E5D2", luzAccion:"FF7482", luzOff:"462233",  btnTexto:"FFFAEE", histColor1:"F5F5EF", histColor2:"FF7482", histColor3:"67E5D2" },
+    { nombre:"⌖ Valorant", efLogo:"tactico",    secreto:true, unlock:"gamer", fondo:"0D1724", texto:"F5F5EF", barra:"95243D", textoBarra:"FFF5EE", historial:"0A131E", panel:"18283A", cooldown:"FF7482", afk:"67E5D2", boton:"20354A", hover:"314B61", logo:"FF7482", luzOn:"67E5D2", luzAccion:"FF7482", luzOff:"462233",  btnTexto:"FFFAEE", histColor1:"F5F5EF", histColor2:"FF7482", histColor3:"67E5D2" },
     { nombre:"★ Brawl",       secreto:true, unlock:"gamer", fondo:"0C1834", texto:"FCF2DA", barra:"2152A0", textoBarra:"FFF7DC", historial:"0A142C", panel:"152E57", cooldown:"FFCD5D", afk:"88D9FC", boton:"193969", hover:"2C528A", logo:"FFCD5D", luzOn:"88D9FC", luzAccion:"FFCD5D", luzOff:"132B58",  btnTexto:"FCF2DA", histColor1:"FCF2DA", histColor2:"FFCD5D", histColor3:"88D9FC" },
     { nombre:"✦ Discord",    secreto:true, unlock:"gamer", fondo:"20243A", texto:"F1F2FF", barra:"464EAA", textoBarra:"FFFFFF", historial:"1B1E31", panel:"2D3353", cooldown:"A8B5FF", afk:"78E5BF", boton:"343A60", hover:"4B5286", logo:"A8B5FF", luzOn:"78E5BF", luzAccion:"A8B5FF", luzOff:"2D325F",  btnTexto:"F1F2FF", histColor1:"F1F2FF", histColor2:"A8B5FF", histColor3:"78E5BF" },
     { nombre:"✦ E C L I P S E ✦", secreto:true, unlock:"shadow",  efecto:"nova", fondo:"0D0C1A", texto:"FFF0D7", barra:"382943", textoBarra:"FFE4AB", historial:"0B0A16", panel:"1F1B2D", cooldown:"FFB35F", afk:"E5C1F8", boton:"292237", hover:"45384E", logo:"FFB35F", luzOn:"E5C1F8", luzAccion:"FFB35F", luzOff:"1B1628",  btnTexto:"FFF0D7", histColor1:"FFF0D7", histColor2:"FFB35F", histColor3:"E5C1F8" },
     { nombre:"✦ C O S M O S ✦",efLogo:"cosmos",   secreto:true, unlock:"cosmos",  efecto:"pulse", fondo:"0E0A25", texto:"ECE6FF", barra:"36235D", textoBarra:"F3D9FF", historial:"0C081F", panel:"1F173E", cooldown:"DAB0FF", afk:"8BE5FC", boton:"281D4B", hover:"48316D", logo:"DAB0FF", luzOn:"8BE5FC", luzAccion:"DAB0FF", luzOff:"1B1237",  btnTexto:"ECE6FF", histColor1:"ECE6FF", histColor2:"DAB0FF", histColor3:"8BE5FC" },
-    { nombre:"♦ P R E M I U M ♦", secreto:true, unlock:"premium", fondo:"080811", texto:"F4F2FF", barra:"241B3B", textoBarra:"FFF5DB", historial:"07070E", panel:"191528", cooldown:"FFA2DE", afk:"8EEBEE", boton:"211C34", hover:"413251", logo:"FFFFFF", luzOn:"8EEBEE", luzAccion:"FFFFFF", luzOff:"110E1F",  btnTexto:"F4F2FF", histColor1:"F4F2FF", histColor2:"FFA2DE", histColor3:"8EEBEE" },
+    { nombre:"♦ P R E M I U M ♦", efLogo:"prisma", secreto:true, unlock:"premium", fondo:"080811", texto:"F4F2FF", barra:"241B3B", textoBarra:"FFF5DB", historial:"07070E", panel:"191528", cooldown:"FFA2DE", afk:"8EEBEE", boton:"211C34", hover:"413251", logo:"FFFFFF", luzOn:"8EEBEE", luzAccion:"FFFFFF", luzOff:"110E1F",  btnTexto:"F4F2FF", histColor1:"F4F2FF", histColor2:"FFA2DE", histColor3:"8EEBEE" },
     { nombre:"☀ Retrowave",efLogo:"retro",   secreto:true, unlock:"gamer", efecto:"nova", fondo:"140D35", texto:"FFF2FE", barra:"482064", textoBarra:"FF93D5", historial:"0C0D2A", panel:"28184D", cooldown:"FFA579", afk:"6EF6FF", boton:"402471", hover:"673485", logo:"FF93D5", luzOn:"6EF6FF", luzAccion:"FFA579", luzOff:"28184D",  btnTexto:"FFF2FE", histColor1:"FFF2FE", histColor2:"6EF6FF", histColor3:"FFA579" },
     { nombre:"◆ Cyberpunk",efLogo:"halcon",   secreto:true, unlock:"gamer", efecto:"multi", fondo:"080F22", texto:"E5FAFF", barra:"172849", textoBarra:"FFEA52", historial:"1A2542", panel:"111C34", cooldown:"FF78AE", afk:"4EF5F1", boton:"1D3050", hover:"294869", logo:"FFEA52", luzOn:"4EF5F1", luzAccion:"FF78AE", luzOff:"111C34",  btnTexto:"E5FAFF", histColor1:"E5FAFF", histColor2:"4EF5F1", histColor3:"FF78AE" },
     ; ── GOJO y SUKUNA fijos al final de los secretos (no por color): son los
@@ -479,6 +481,8 @@ global temaBarraGui := "", temaBarraInfGui := ""
 global scaleX, scaleY
 global contadorSecuencias := 0, secuenciasLabel := ""
 global disenoMacro := 0, superficieMacro := 0, lienzoMacro := 0, selectorDiseno := 0
+global historialIntegrado := false, indiceHistorial := 0, revisionHistorial := 0
+global finLuzDiseno := 0, finTituloDiseno := 0
 global controlesClasicos := [], puntosDiseno := [], lineasDiseno := [], hoverDiseno := "", botonDiseno := ""
 global contadorDestruccion := 0, destruccionesLabel := ""
 global contadorDestrabado := 0   ; veces que se pulsó 'c' para destrabar (stats de sesión)
@@ -597,7 +601,7 @@ global optEscena         := true   ; escena temática del borde (lo más pesado)
 global decoEscala        := 1.6    ; escala de la escena decorativa (1.0 = clásico, 1.6 = XL con presencia)
 global optGui := "", optGuiVisible := false
 global tutGui := "", tutGuiVisible := false, tutPagina := 1  ; tutorial tipo libro
-global parchesGui := "", parchesGuiVisible := false, parchesPagina := 1  ; libro de parches (📋)
+global parchesGui := "", parchesGuiVisible := false
 
 global optIntroBoot   := true    ; secuencia de arranque cinematográfica al abrir
 global introGui := "", introRefs := 0   ; overlay + estado de la intro de arranque
@@ -1670,8 +1674,8 @@ ToggleMiniMode(*) {
         logoMacroMini := ""
         barraMini := ""
         miGui.Show()
-        if (historialVisible)
-            historialGui.Show()
+        if historialVisible && !disenoMacro
+            historialGui.Show("NoActivate")
         ProgramarRevisionPosiciones()
         RefrescarTimersVisuales()
         ; Re-mostrar y reposicionar el overlay de decoraciones principal
@@ -2594,12 +2598,17 @@ ActualizarEscenaSola(desdeCambio := false) {
 RefrescarTimersVisuales() {
     global presetParticulas, presetDecoFps, optEscena, modoMini, historialVisible
     global overlayPartMain, overlayPartHist, overlayPartMini
+    ; El lienzo del diseño ya anima su propio emblema y sus partículas.
+    alternativo := disenoMacro && !modoMini
+    SetTimer(ActualizarLogoAnimacion, alternativo ? 0 : 33)
+    SetTimer(TickDecoracionesPermanentes, !alternativo && presetDecoraciones ? presetDecoFps : 0)
+    SetTimer(ActualizarVistaMacro, alternativo ? Min(33,presetDecoFps) : 0)
     particulasOn := ParticulasDeFondoActivas()
     escenaSola := !disenoMacro && optEscena && !particulasOn && !modoMini
-    SetTimer(ActualizarParticulas, particulasOn ? presetParticulas : 0)
+    SetTimer(ActualizarParticulas, particulasOn && !alternativo ? presetParticulas : 0)
     SetTimer(ActualizarEscenaSola, escenaSola ? presetDecoFps : 0)
     for par in [[overlayPartMain, !disenoMacro && !modoMini && (particulasOn || escenaSola)],
-                [overlayPartHist, !modoMini && historialVisible && particulasOn],
+                [overlayPartHist, !disenoMacro && !modoMini && historialVisible && particulasOn],
                 [overlayPartMini, modoMini && particulasOn]] {
         if IsObject(par[1]) {
             if par[2]
@@ -2690,7 +2699,7 @@ ActualizarParticulas(desdeCambio := false) {
     }
     if !disenoMacro
         try MoverYPintarParticulasTema(overlayPartMain, miGui, barra, 20, particulasMain, vPaint, avance)
-    if historialVisible
+    if !disenoMacro && historialVisible
         try MoverYPintarParticulasTema(overlayPartHist, historialGui, barraHistorial, 14, particulasHist, vPaint, avance)
 }
 
@@ -6643,7 +6652,7 @@ hoverAccentRightHist := historialGui.Add("Text", "x-20 y-20 w5 h0  Background" c
 
 historialGui.Show("Hide x" (A_ScreenWidth-270) " y100 w270 h352")
 try AsegurarPosicionMacro(historialGui, "Hist", true)
-historialGui.Show(arranqueEnPausa ? "NoActivate" : "")
+; La ventana clásica se muestra después de leer el diseño guardado.
 RedondearVentana(historialGui.Hwnd, 14)
 for _btn in [btnTutorial, btnParches]
     RedondearControl(_btn, 8)
@@ -6652,8 +6661,8 @@ for _btn in [btnStatsBtn, btnLogros, btnWebhook, btnCodigo, btnUpdate]
 
 ; Restaurar estado del historial guardado
 historialVisible := Integer(IniRead(configPath, "UI", "HistorialVisible", "1")) = 1
-if (!historialVisible)
-    historialGui.Hide()
+if historialVisible && IniRead(configPath,"UI","DisenoVentana","0")="0"
+    historialGui.Show(arranqueEnPausa ? "NoActivate" : "")
 
 ; Restaurar perfil activo (1=tct, 2=sp, 3=frt, 4=dstv).
 perfilActivo := 0
@@ -7281,9 +7290,9 @@ AplicarPreset(p) {
 
     SetTimer(HoverPoll, presetHoverPoll)
     SetTimer(HoverBreath, presetHoverBreath)
-    SetTimer(ActualizarLogoAnimacion, 33)
+    SetTimer(ActualizarLogoAnimacion, disenoMacro && !modoMini ? 0 : 33)
     SetTimer(AnimarBarras, presetBarras)
-    SetTimer(TickDecoracionesPermanentes, presetDecoraciones ? presetDecoFps : 0)
+    SetTimer(TickDecoracionesPermanentes, (!disenoMacro || modoMini) && presetDecoraciones ? presetDecoFps : 0)
     SetTimer(ActualizarTrayIcon, presetTrayIcon)
     SetTimer(VerificarLogros, presetLogros)
     if activo {
@@ -7881,8 +7890,12 @@ ClickLogo(*) {
     }
 
     ; Los atajos de desbloqueo con Shift conservan su propio recorrido.
-    if ClicEscenaLogo()
-        return
+    if ClicEscenaLogo() {
+        ; Estos dos logos ya contaban para las secuencias de desbloqueo.
+        tipo := TipoEscenaLogo(temas[temaActual])
+        if tipo!="prisma" && tipo!="tactico"
+            return
+    }
 
     ; ═════════════════════════════════════════════════════════════════
     ; EGG GOJO: SHIFT + 6 clicks en el logo. Cada click "abre" uno de
@@ -8046,6 +8059,8 @@ ClickTitulo(*) {
         eggVoidClicks += 1
     else
         eggVoidClicks := 1
+    global finTituloDiseno
+    finTituloDiseno := A_TickCount+150
     eggVoidUltimo := A_TickCount
     c := colorTextoPrincipal
     tituloMacro.Opt("cFF0000")
@@ -8796,7 +8811,14 @@ CambioDePantalla(*) {
     scaleX := A_ScreenWidth / baseW, scaleY := A_ScreenHeight / baseH
     generacionEntrada += 1
     DescartarLecturaAnterior()
+    if disenoMacro
+        SetTimer(ReajustarDisenoPantalla,-350)
     ProgramarRevisionPosiciones()
+}
+
+ReajustarDisenoPantalla() {
+    if disenoMacro && !modoMini && !DllCall("IsIconic","Ptr",miGui.Hwnd)
+        AplicarDiseno(disenoMacro,false)
 }
 
 ProgramarRevisionPosiciones(*) {
@@ -9382,740 +9404,8 @@ CerrarTutorial(*) {
 
 ; ═══════════════════════════════════════════════════════════════
 ; PARCHES — libro separado (📋 a la derecha de la barra del historial)
-; Los parches con muchos temas se reparten en páginas cortas.
-; ═══════════════════════════════════════════════════════════════
-ParchesPaginas() {
-    paginas := [
-    { ico: Chr(0x25B6), tit: "MacroSmart v50.6.33",
-      txt: "Con la opción activada, Iniciar abre Brawlhalla o lo trae al frente, también al reanudar.`n`n"
-         . "TCT y SP detectan la salida de partida y suman la secuencia. Se corrige una demora al pulsar los botones.`n`n"
-         . "Vuelven los nombres de los pasos, Destrucciones, Anti AFK y los cooldowns. El rastro pierde el círculo negro." },
-
-    { ico: Chr(0x25CE), tit: "MacroSmart v50.6.32",
-      txt: "TCT y SP vuelven a leer los píxeles visibles con cualquier ventana activa, aunque Brawlhalla esté cerrado.`n`n"
-         . "Se eliminan la captura de la ventana del juego y los reintentos de apertura cada cinco segundos.`n`n"
-         . "El visor sigue detectando durante las esperas. Las teclas y los clics siguen reservados para el juego en primer plano." },
-
-    { ico: Chr(0x25A6), tit: "MacroSmart v50.6.31",
-      txt: "En Personalización, abre Apariencia y pulsa Diseño de ventana. Elige una miniatura para cambiar la distribución.`n`n"
-         . "Hay cinco opciones nuevas y puedes volver a Clásico. Se conservan el tema, la sesión y los atajos.`n`n"
-         . "Haz clic derecho en los nuevos diseños para ver más opciones. El macro recuerda tu elección al abrirlo." },
-
-    { ico: Chr(0x25EB), tit: "Cinco diseños de ventana",
-      txt: "Panorámica destaca la escena del tema. Reloj orbital marca los segundos alrededor del logo. Barra compacta agrupa los controles en una fila.`n`n"
-         . "Historial lateral muestra las cinco entradas recientes. Resumen de sesión traza las secuencias completadas durante el tiempo activo.`n`n"
-         . "Corregido un error al cambiar de perfil." },
-
-    { ico: Chr(0x25C9), tit: "MacroSmart v50.6.30",
-      txt: "TCT y SP leen Brawlhalla en segundo plano, aunque otra ventana lo cubra. El juego debe seguir abierto y sin minimizar.`n`n"
-         . "Las teclas y los clics requieren el juego en primer plano. Windows y Alt+Tab mantienen la pausa automática.`n`n"
-         . "En modo destrucción, si el juego está cerrado, el macro solicita su apertura cada cinco segundos hasta detectarlo." },
-
-    { ico: Chr(0x25A6), tit: "Historial y galería",
-      txt: "El historial usa mensajes breves, sin emojis ni avisos por cada reintento.`n`n"
-         . "Elige una versión para ver los temas que existían entonces. La galería conserva esa versión al buscar o cambiar de tema.`n`n"
-         . "Pulsa Comparar para ver el diseño actual junto al anterior. Los efectos están en la ficha de cada tema." },
-
-    { ico: Chr(0x26A1), tit: "MacroSmart v50.6.29",
-      txt: "TCT y SP leen todas las zonas de un mismo barrido a la vez. Así se reducen los tirones con Brawlhalla abierto.`n`n"
-         . "La lectura también mejora fuera del juego. Windows y Alt+Tab mantienen la pausa automática.`n`n"
-         . "El cursor deja de moverse para mantener la pantalla encendida." },
-
-    { ico: Chr(0x2728), tit: "MacroSmart v50.6.28",
-      txt: "Cyberpunk, Retrowave y Void renuevan sus logos, fondos, colores y partículas.`n`n"
-         . "Pulsa el logo en la ventana grande o mini. Hay 19 temas con efectos de clic.`n`n"
-         . "Activa Decoraciones en Medio o Ultra." },
-
-    { ico: Chr(0x26A1), tit: "Cyberpunk · Halcón de neón",
-      txt: "El casco dorado refleja las luces de la ciudad en el visor. La lluvia cruza los rascacielos entre carteles de neón.`n`n"
-         . "Un barrido enciende la visera. El halcón abre las alas placa a placa, activa los propulsores y despega." },
-
-    { ico: Chr(0x1F306), tit: "Retrowave · Turbo al ocaso",
-      txt: "El deportivo estrena alerón, seis pilotos y dos escapes. Las palmeras enmarcan el sol a franjas y la carretera animada.`n`n"
-         . "El coche cambia de carril entre palmeras. Dos chorros azules encienden la pista y el coche se pierde en el horizonte." },
-
-    { ico: Chr(0x1F311), tit: "Void · Singularidad",
-      txt: "El disco rojo se curva alrededor del agujero negro. Dos lunas iluminan las líneas del campo gravitatorio.`n`n"
-         . "Una luna pierde fragmentos mientras cae hacia el centro. El anillo de luz se contrae y libera una onda roja." },
-
-    { ico: Chr(0x2728), tit: "MacroSmart v50.6.27",
-      txt: "Ocho temas secretos estrenan efectos al pulsar el logo. Las 17 escenas de clic duran 3,5 segundos.`n`n"
-         . "Ahora aparecen centradas y se desvanecen sin cambiar de tamaño.`n`n"
-         . "Para verlas, activa Decoraciones en Medio o Ultra." },
-
-    { ico: Chr(0x23F8), tit: "Lectura de pantalla y pausa",
-      txt: "En TCT y SP, el visor muestra los píxeles detectados aunque el juego pierda el foco. Los clics y las teclas se reservan para Brawlhalla.`n`n"
-         . "Windows o Alt+Tab ponen en pausa cualquier perfil. Pulsa Iniciar para continuar." },
-
-    { ico: Chr(0x2600), tit: "Nika, Cosmos y Fénix",
-      txt: "Nika rompe las cadenas al amanecer. Las nubes se abren al ritmo del sol.`n`n"
-         . "La espiral de Cosmos forma un planeta con anillos. Dos lunas y un cometa cruzan la escena.`n`n"
-         . "Fénix surge de las brasas y despliega sus alas de fuego." },
-
-    { ico: Chr(0x1F319), tit: "Hotel Umbral y Tinta Lunar",
-      txt: "El reloj de Hotel Umbral retrocede. Las puertas del ascensor se abren y una llave aparece sobre una escalera de luz.`n`n"
-         . "La pluma de Tinta Lunar dibuja una luna sobre el lago. Su reflejo tiembla entre ondas y pétalos." },
-
-    { ico: Chr(0x2726), tit: "Neón, código y cristal",
-      txt: "Retrowave acelera entre arcos de neón al atardecer.`n`n"
-         . "En Matrix, los dígitos se juntan para formar una mariposa de circuitos.`n`n"
-         . "Los fragmentos de Estrella Rota vuelven a unirse con hilos de oro." },
-
-    { ico: Chr(0x1F41D), tit: "MacroSmart v50.6.26",
-      txt: "Las cuatro abejas del pack tienen una habilidad visual propia. Haz clic en su logo en el macro grande o mini.`n`n"
-         . "Activa Decoraciones en Optimización con el modo Medio o Ultra.`n`n"
-         . "Puedes probar las cuatro animaciones en la galería." },
-
-    { ico: Chr(0x1F525), tit: "Pack Bee · Fuego y precisión",
-      txt: "Spicy Bee prende un anillo de seis llamas. Dos abejas de fuego dan vueltas a su alrededor.`n`n"
-         . "Precise Bee apunta a tres blancos y dispara en cadena.`n`n"
-         . "Cada acierto ilumina una marca turquesa. El último completa la serie." },
-
-    { ico: Chr(0x1F388), tit: "Pack Bee · Globos y polen",
-      txt: "Buoyant Bee infla cuatro globos azules. Uno dorado eleva el logo y lanza confeti.`n`n"
-         . "La onda vuelve doradas las burbujas a su paso.`n`n"
-         . "Vector Bee cierra un triángulo de luz y recoge el polen con un barrido." },
-
-    { ico: Chr(0x2728), tit: "MacroSmart v50.6.25",
-      txt: "Cinco logos secretos tienen efectos al pulsarlos. El pack Bee estrena panel y reto.`n`n"
-         . "Activa Decoraciones en Optimización con el modo Medio o Ultra.`n`n"
-         . "Abre la galería para ver las ocho animaciones y el nuevo panel." },
-
-    { ico: Chr(0x1F41D), tit: "Pack Bee · Tres rondas",
-      txt: "En Miel, haz Ctrl + clic en el logo grande. Memoriza y repite rutas de 4, 6 y 8 pasos.`n`n"
-         . "Tienes dos vidas. Si fallas, cambia la ruta. Al perder las dos vuelves a la primera ronda.`n`n"
-         . "Si ya tienes el pack, puedes repetir el reto sin perder tus temas." },
-
-    { ico: Chr(0x267E), tit: "Gojo y Sukuna",
-      txt: "Gojo une el rojo y el azul en un núcleo violeta. Pulsa su logo para abrir el Vacío Ilimitado.`n`n"
-         . "Sukuna encadena cuatro cortes. Pulsa su logo para invocar el Santuario Malevolente.`n`n"
-         . "Activa Arañazo del ratón para trazar un filo al mover el cursor." },
-
-    { ico: Chr(0x2726), tit: "Tres logos secretos",
-      txt: "Kitsune abre nueve colas de fuego detrás de su máscara.`n`n"
-         . "Leviatán emerge en espiral entre burbujas y Sol Negro cubre el sol con un eclipse.`n`n"
-         . "Pulsa el logo en la ventana grande o en la mini para ver el efecto." },
-
-    { ico: Chr(0x1F41D), tit: "MacroSmart v50.6.24",
-      txt: "El pack Bee trae cuatro temas secretos. También renovamos seis logos y sus fondos.`n`n"
-         . "Activa Miel y haz Ctrl + clic en el logo grande para abrir la Ruta del néctar.`n`n"
-         . "Pulsa Siguiente para ver cómo conseguir las cuatro abejas." },
-
-    { ico: Chr(0x1F36F), tit: "v50.6.24 · Ruta del néctar",
-      txt: "Pulsa Ver secuencia y memoriza el orden en que se iluminan las cuatro abejas.`n`n"
-         . "Cuando sea tu turno, tócalas en ese orden. Puedes repetir la pista sin límite de tiempo.`n`n"
-         . "Al acertar desbloqueas las cuatro. Elige una o sigue con Miel." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.24 · Pack Bee",
-      txt: "• Spicy Bee bate alas de fuego.`n`n"
-         . "• Precise Bee gira su visor.`n`n"
-         . "• Buoyant Bee vuela con globos.`n`n"
-         . "• Vector Bee traza dos órbitas." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.24 · Luz y agua",
-      txt: "• The Honored One une dos luces en el iris.`n`n"
-         . "• Barranco Índigo suma espuma y pinos.`n`n"
-         . "• Nácar estrena una concha iridiscente." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.24 · Flores y piedra",
-      txt: "• Melocotón añade flores al fruto.`n`n"
-         . "• Vainilla realza la orquídea y las vainas.`n`n"
-         . "• Caliza talla la espiral del fósil." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.23",
-      txt: "Renovamos los logos y fondos de cinco temas.`n`n"
-         . "Kitsune, Hotel Umbral, Vitral Ámbar, Siroco y Rosa tienen nuevos detalles en movimiento.`n`n"
-         . "Abre la galería para compararlos con la versión 50.6.22 a cámara lenta." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.23 · Luz y cristal (1/2)",
-      txt: "• Kitsune abre las nueve colas en abanico.`n`n"
-         . "• Hotel Umbral estrena un reloj en marcha.`n`n"
-         . "• Vitral Ámbar estrena un rosetón dorado." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.23 · Arena y flores (2/2)",
-      txt: "• Siroco suma dunas, aves y palmeras.`n`n"
-         . "• Rosa suma pétalos y gotas de rocío." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.22",
-      txt: "Revisamos los 105 temas en movimiento y corregimos 36 logos.`n`n"
-         . "Las piezas giran desde sus uniones y los reflejos siguen la figura.`n`n"
-         . "En la galería puedes comparar ambas versiones a cámara lenta o pausar en el mismo instante." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Giros y balanceo (1/9)",
-      txt: "• Luciérnaga mantiene las alas unidas.`n`n"
-         . "• Cobre Verde centra la aguja al girar.`n`n"
-         . "• Faro de Sal centra el destello de la luz.`n`n"
-         . "• Atlas Hundido fija la aleta al lomo." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Ramas y raíces (2/9)",
-      txt: "• Melocotón sujeta el fruto a la rama.`n`n"
-         . "• Bambú fija las hojas a las cañas.`n`n"
-         . "• Jardín de Jade une la maceta a sus pies.`n`n"
-         . "• Bosque une las puntas de las astas." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Marcos y soportes (3/9)",
-      txt: "• Pizarra alinea las cimas y la repisa.`n`n"
-         . "• Vitral Ámbar mueve la base con el arco.`n`n"
-         . "• Invernadero encaja los marcos en el techo.`n`n"
-         . "• Café une el asa y la tapa." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Olas y trazos (4/9)",
-      txt: "• Sal Marina suaviza la cresta de la ola.`n`n"
-         . "• Cobre Orbital unifica las curvas del aro.`n`n"
-         . "• Grafito une la tinta al plumín.`n`n"
-         . "• Tinta Lunar fija la punta de la pluma." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Piezas articuladas (5/9)",
-      txt: "• Cyber guía los pulsos por las pistas.`n`n"
-         . "• Discord alinea las barras de sonido.`n`n"
-         . "• King of Curses sujeta los dos amuletos.`n`n"
-         . "• Estrella Rota fija los brillos a las caras." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Pliegues y aristas (6/9)",
-      txt: "• Laca Turquesa alinea el borde del abanico.`n`n"
-         . "• Escarcha iguala los brazos del copo.`n`n"
-         . "• Esmeralda cierra las juntas de la gema.`n`n"
-         . "• Mostaza ajusta las aspas del molino." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Luz y movimiento (7/9)",
-      txt: "• Azul alinea los pliegues del avión.`n`n"
-         . "• Rojo pasa el hilo por los tres lazos.`n`n"
-         . "• Sangre sincroniza los destellos.`n`n"
-         . "• Aurora une la luz a cada franja." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Círculos y reflejos (8/9)",
-      txt: "• Sol Negro centra los arcos interiores.`n`n"
-         . "• Eclipse sitúa el brillo en el borde.`n`n"
-         . "• Valorant ajusta las aristas del rombo.`n`n"
-         . "• Cosmos da continuidad al anillo." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.22 · Agua y paisaje (9/9)",
-      txt: "• Nenúfar separa las ondas del agua.`n`n"
-         . "• Siroco redondea el perfil de las dunas.`n`n"
-         . "• Alba ordena los reflejos en el agua.`n`n"
-         . "• Tropical conecta la hoja a la rama." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.21",
-      txt: "23 temas renuevan su logo y su fondo. Corregimos trazos en otros 12 logos.`n`n"
-         . "Al minimizar, el macro ya no guarda la posición −32000. Recupera las ventanas fuera de pantalla.`n`n"
-         . "Abre la galería para comparar los diseños." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Pétalos y fruta (1/9)",
-      txt: "• Vainilla estrena una orquídea dorada.`n`n"
-         . "• Lila perfila las alas de la mariposa.`n`n"
-         . "• Arcilla Rosa une los tallos al jarrón.`n`n"
-         . "• Vino da volumen al racimo de uvas." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Tierra y fuego (2/9)",
-      txt: "• Desierto añade palmeras a las dunas.`n`n"
-         . "• Cobre ilumina las vueltas de la bobina.`n`n"
-         . "• Jungla ilumina los ojos de la pantera.`n`n"
-         . "• Magma une la lava con el cráter." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Bajo el agua (3/9)",
-      txt: "• Océano mueve la espuma con la ola.`n`n"
-         . "• Leviatán perfila escamas y aletas.`n`n"
-         . "• Atlas Hundido alinea las hojas del libro." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Viento y luz (4/9)",
-      txt: "• Laca Turquesa afina el abanico.`n`n"
-         . "• Eléctrico perfila el halcón y el rayo.`n`n"
-         . "• Sky une la cesta al globo con cuerdas.`n`n"
-         . "• Estrella Rota mueve cada reflejo." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Ciudad digital (5/9)",
-      txt: "• Glitch ajusta las bandas de color.`n`n"
-         . "• Matrix conecta las lentes al puente.`n`n"
-         . "• Retrowave fija los retrovisores.`n`n"
-         . "• Cyberpunk encaja el visor del casco." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Entre dos mundos (6/9)",
-      txt: "• The Honored One centra el infinito.`n`n"
-         . "• Hotel Umbral alinea reloj y fachada.`n`n"
-         . "• Kitsune resalta las nueve colas.`n`n"
-         . "• Personalizado distingue mejor el pincel." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Arquitectura y líneas (7/9)",
-      txt: "• Bambú centra los nudos de las cañas.`n`n"
-         . "• Malva encaja la chimenea en el tejado.`n`n"
-         . "• Faro de Sal une la torre al balcón.`n`n"
-         . "• Estación Niebla ajusta las vías." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Detalles en movimiento (8/9)",
-      txt: "• Profundo fija la luz a la antena.`n`n"
-         . "• Naruto ajusta las costuras de la cinta.`n`n"
-         . "• Minecraft alinea la cascada y el árbol.`n`n"
-         . "• Sakura conecta los brotes a la rama." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.21 · Agujas y órbitas (9/9)",
-      txt: "• Brújula Polar centra la aguja.`n`n"
-         . "• One Piece ajusta la anilla y la aguja.`n`n"
-         . "• Void limpia el centro del agujero negro.`n`n"
-         . "• Dorado despeja la esfera del reloj." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.20",
-      txt: "Renovamos los emblemas y fondos de 32 temas. Premium estrena aros y Luciérnaga ilumina la hierba.`n`n"
-         . "Pulsa Siguiente para ver los cambios por tema.`n`n"
-         . "Abre la galería para comparar los diseños con la versión 50.6.19." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Papel y tinta (1/8)",
-      txt: "• Pergamino realza el sello de lacre.`n`n"
-         . "• Tinta Azul deja una rúbrica dorada.`n`n"
-         . "• Ceniza enciende la punta de la pluma.`n`n"
-         . "• Tinta Lunar dibuja constelaciones." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Agua y nácar (2/8)",
-      txt: "• Nácar suma dos perlas a la concha.`n`n"
-         . "• Agua añade gotas y ondas concéntricas.`n`n"
-         . "• Nenúfar abre flores en el estanque.`n`n"
-         . "• Porcelana detalla las flores de cobalto." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Hielo y refugio (3/8)",
-      txt: "• Escarcha añade un cristal turquesa.`n`n"
-         . "• Polar perfila el pelaje del zorro.`n`n"
-         . "• Malva ilumina las ventanas de la casa.`n`n"
-         . "• Menta añade vapor y gotas de rocío." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Huerto y café (4/8)",
-      txt: "• Limón ilumina la piel y los gajos.`n`n"
-         . "• Mandarina da relieve a la rodaja.`n`n"
-         . "• Café añade granos junto a la cafetera.`n`n"
-         . "• Jardín de Jade suma puentes y una luna." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Metal y cristal (5/8)",
-      txt: "• Cobre Verde anima la aguja de la brújula.`n`n"
-         . "• Vitral Ámbar ilumina los cristales.`n`n"
-         . "• Esmeralda talla nuevas facetas.`n`n"
-         . "• Obsidiana traza vetas violetas." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Luces nocturnas (6/8)",
-      txt: "• Luciérnaga ilumina la hierba.`n`n"
-         . "• Invernadero da brillo a los ventanales.`n`n"
-         . "• Veneno hace burbujear el elixir.`n`n"
-         . "• Profundo enciende el señuelo del pez." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Pulso digital (7/8)",
-      txt: "• Neón enciende el rótulo y un rayo.`n`n"
-         . "• Cyber envía pulsos por el circuito.`n`n"
-         . "• TikTok rodea la nota con luces de color.`n`n"
-         . "• Premium añade aros al engranaje RGB." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.20 · Cielo y fuego (8/8)",
-      txt: "• Naruto pule la placa de la bandana.`n`n"
-         . "• Fénix despliega las alas ante el sol.`n`n"
-         . "• Eclipse hace girar la corona de luz.`n`n"
-         . "• Void aviva el disco de acreción." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.19",
-      txt: "28 temas estrenan emblemas y fondos, entre ellos Minecraft, Spotify y Corona de Polen.`n`n"
-         . "Mejor contraste en 7 temas y en los botones de Rojo al pasar el cursor.`n`n"
-         . "Pulsa Siguiente para ver los cambios por tema o abre la galería para compararlos." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.19 · Flor y jardín (1/7)",
-      txt: "• Corona de Polen brilla con oro y jade.`n`n"
-         . "• Plantas vs Zombis ilumina el girasol.`n`n"
-         . "• Bambú suma hojas y un sol de fondo.`n`n"
-         . "• Rosa añade rocío y pétalos al viento." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.19 · Bloques y sonido (2/7)",
-      txt: "• Minecraft estrena una isla con cascada.`n`n"
-         . "• Spotify estrena tocadiscos y ecualizador.`n`n"
-         . "• Discord rodea los auriculares de ondas.`n`n"
-         . "• Brawl realza la estrella y las alas." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.19 · Cielos y brasas (3/7)",
-      txt: "• Cosmos suma lunas y constelaciones.`n`n"
-         . "• King of Curses enciende dos faroles.`n`n"
-         . "• Cobre Orbital añade un arco turquesa.`n`n"
-         . "• Ascua ilumina la llama desde el centro." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.19 · Luz de costa (4/7)",
-      txt: "• Atardecer añade una bandera y reflejos.`n`n"
-         . "• Sal Marina perfila la espuma de la ola.`n`n"
-         . "• Faro de Sal abre dos haces de luz.`n`n"
-         . "• One Piece marca el norte en rojo." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.19 · Trazos y piedra (5/7)",
-      txt: "• Monocromo sitúa el caballo en un tablero.`n`n"
-         . "• Grafito deja un trazo de tinta dorada.`n`n"
-         . "• Caliza marca las cámaras del fósil.`n`n"
-         . "• Pizarra añade estrellas y pinos en tiza." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.19 · Bruma y montaña (6/7)",
-      txt: "• Nube suaviza la luz alrededor del sol.`n`n"
-         . "• Bosque ilumina los ojos del ciervo.`n`n"
-         . "• Estación Niebla enciende los faros.`n`n"
-         . "• Barranco Índigo añade espuma a la caída." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.19 · Fruta y viento (7/7)",
-      txt: "• Melocotón suma otra hoja y más color.`n`n"
-         . "• Naranja da brillo a los gajos.`n`n"
-         . "• Siroco dibuja aves sobre las dunas.`n`n"
-         . "• Brújula Polar añade una escala al dial." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.18",
-      txt: "Puedes comparar los 22 temas renovados desde Personalización.`n`n"
-         . "Azul y Rojo estrenan aros con estelas. Los otros 20 temas tienen nuevos fondos y paletas.`n`n"
-         . "Pulsa Siguiente para ver qué cambió en cada tema." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.17 · Luz y órbitas (1/6)",
-      txt: "• El cristal de Valorant tiene un núcleo luminoso.`n`n"
-         . "• Sol Negro suma un destello en el eclipse.`n`n"
-         . "• Azul rodea el planeador con estelas turquesa.`n`n"
-         . "• Rojo rodea la cometa con luz roja y dorada." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.17 · Agua y hielo (2/6)",
-      txt: "• Submarino añade peces, algas y burbujas.`n`n"
-         . "• Tundra estrena montañas y hielo facetado.`n`n"
-         . "• Hielo refleja tonos azules y violetas.`n`n"
-         . "• Aurora refleja las luces boreales en el lago." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.17 · Flores y hojas (3/6)",
-      txt: "• Sakura suma flores en las ramas del fondo.`n`n"
-         . "• Lavanda renueva el lazo y las espigas.`n`n"
-         . "• Verde detalla las hojas y las gotas de rocío.`n`n"
-         . "• Tropical realza el pico y las plumas del tucán." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.17 · Dulces y espigas (4/6)",
-      txt: "• Chicle da brillo a los caramelos y las burbujas.`n`n"
-         . "• En Miel, el brillo acompaña a la gota.`n`n"
-         . "• Mostaza añade espigas y luz en las aspas." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.17 · Sol y luna (5/6)",
-      txt: "• El búho de Noche mueve la mirada.`n`n"
-         . "• Alba refleja el amanecer en el agua.`n`n"
-         . "• Nika anima la sonrisa y suaviza las nubes." },
-
-    { ico: Chr(0x1F306), tit: "v50.6.17 · Cristal y metal (6/6)",
-      txt: "• Sangre ilumina los extremos del pulso.`n`n"
-         . "• Abismo añade aros que giran en sentido inverso.`n`n"
-         . "• Dorado ilumina el bisel y la esfera del reloj.`n`n"
-         . "• Pokémon renueva la lupa y el mapa." },
-
-    { ico: Chr(0x1F306), tit: "MacroSmart v50.6.16",
-      txt: "22 emblemas y fondos revisados. Nuevos degradados para cristal, metal y luz. Los aros de Azul y Rojo y las aspas de Mostaza completan vueltas continuas." },
-
-    { ico: Chr(0x1F306), tit: "MacroSmart v50.6.15",
-      txt: "Nueve emblemas renovados y nuevos aros de luz en Azul y Rojo. El planeador y la cometa quedan dentro de las órbitas durante la transición." },
-
-    { ico: Chr(0x1F306), tit: "MacroSmart v50.6.14",
-      txt: "Once emblemas refinados con luces, curvas y detalles nuevos desde la miniatura hasta el modo principal. Puedes compararlos en la galería." },
-
-    { ico: Chr(0x1F306), tit: "MacroSmart v50.6.13",
-      txt: "18 temas con emblemas y fondos nuevos. Gojo estrena un iris de hielo, Matrix tiene lluvia de código y Retrowave recupera el sol entre montañas con una carretera de neón en movimiento." },
-
-    { ico: Chr(0x2728), tit: "MacroSmart v50.6.12",
-      txt: "El brillo recorre las barras y sus botones sin cortes. Al pasar el ratón, el icono se eleva y la luz se desvanece en el fondo. El barrido mantiene el ritmo en todos los modos de rendimiento." },
-
-    { ico: Chr(0x1F409), tit: "MacroSmart v50.6.11",
-      txt: "Leviatán estrena una cabeza más definida, escamas curvas, aletas de dos tonos y un movimiento suave del cuerpo y la cola." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.10",
-      txt: "Historial con rueda sin barra visible y lectura estable. 36 emblemas renovados, nuevos fondos para Sky, Naruto y Premium y botones integrados en el degradado RGB del historial." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.9",
-      txt: "Los 30 temas secretos se agrupan por color. Personalizado queda al final del selector, de Favoritos y de la galería." },
-
-    { ico: Chr(0x1F527), tit: "MacroSmart v50.6.8",
-      txt: "El actualizador reintenta la descarga desde la API de GitHub, comprueba que el archivo esté completo y distingue una versión anterior de una descarga ilegible." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.7",
-      txt: "Separador de AFK Smart más corto, decoraciones recortadas al contorno de la ventana y fundido de escenas sincronizado con el logo, con o sin partículas." },
-
-    { ico: Chr(0x1F527), tit: "MacroSmart v50.6.6",
-      txt: "TCT: enteringroom1 y enteringroom2 detectan en (1606, 566). El panel de Webhook muestra el título, los eventos y los botones sin emojis." },
-
-    { ico: Chr(0x1F3C5), tit: "MacroSmart v50.6.5",
-      txt: "20 logos redibujados, paletas revisadas en los 30 temas secretos y 8 públicos. Nueve logros en Rachas y días, con progreso y récords guardados." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.4",
-      txt: "Fundido suave de los emblemas sincronizado con la transición cromática, también en modo mini y tema personalizado. Dos temas secretos con emblemas propios, partículas y pistas en Logros." },
-
-    { ico: Chr(0x26A1), tit: "MacroSmart v50.6.3",
-      txt: "DSTV: círculo 20 píxeles más arriba. Cada cuadrado de 3×3 envía Espacio al detectar cuatro blancos, sin cooldown y con rearme al desaparecer la detección." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6.2",
-      txt: "Refinados 19 emblemas: siluetas más reconocibles, volumen, degradados, detalles y movimientos coordinados. Incluye los tres secretos de la colección 50.6." },
-
-    { ico: Chr(0x1F6E0), tit: "MacroSmart v50.6.1",
-      txt: "El selector agrupa los giros de rueda y dibuja las miniaturas fuera del repintado de Windows. La animación al pasar el ratón vuelve al dejar de desplazar la lista. El macro corrige la ruta de los watchdog antiguos." }
-    ]
-    paginas.Push(
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.6",
-      txt: "La transición de color llega a Estadísticas, Logros, Personalización, sus editores, Webhook, Tutorial, Parches, Actualizador y el modo mini. El selector suaviza el cambio de la cabecera al desplazarse. Llegan 10 temas públicos y 3 secretos con pistas en Logros." },
-
-    { ico: Chr(0x1F5C2), tit: "MacroSmart v50.5.4",
-      txt: "Las tres galerías se reúnen en un único selector de edición por tema. El grafo incluye la versión del macro y las zonas de detección de píxeles de TCT y SP." },
-
-    { ico: Chr(0x2699), tit: "MacroSmart v50.5.3",
-      txt: "El engranaje RGB de Premium es un 25 % más pequeño y gira alrededor del mismo centro." },
-
-    { ico: Chr(0x2699), tit: "MacroSmart v50.5.2",
-      txt: "Void tiene un agujero negro con disco de acreción rojo y un fondo a juego. Premium recupera el engranaje original del macro con un degradado RGB animado." },
-
-    { ico: Chr(0x1F33F), tit: "MacroSmart v50.5.1",
-      txt: "Luciérnaga bate las alas y enciende su abdomen. Invernadero estrena un pabellón de cristal con una orquídea que se mece. Los detalles de los emblemas recientes acompañan a su pieza y el selector permite ver el movimiento al pasar el ratón." },
-
-    { ico: Chr(0x1F451), tit: "MacroSmart v50.5",
-      txt: "Hotel Umbral estrena un portal con llave suspendida, Atlas Hundido una ballena celeste y Corona de Polen una diadema de ámbar. Kitsune y Tinta Lunar reciben nuevos degradados. Los 25 temas secretos tienen emojis en el selector." },
-
-    { ico: Chr(0x1F4D6), tit: "MacroSmart v50.4.3",
-      txt: "Reescritas las pistas de 15 logros secretos. Cada una da una referencia al panel, al gesto o a los temas implicados y deja parte del acertijo por resolver." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.4.2",
-      txt: "Los temas públicos se agrupan de claro a oscuro, con los nuevos junto a tonos parecidos. Los secretos desbloqueados aparecen al final. La galería y el selector de logos siguen el mismo orden." },
-
-    { ico: Chr(0x1F4D6), tit: "MacroSmart v50.4.1",
-      txt: "Las pistas de 15 logros secretos indican dónde hacer clic o qué temas elegir en orden. Las tarjetas dan más espacio al texto." },
-
-    { ico: Chr(0x2600), tit: "MacroSmart v50.4",
-      txt: "Acabado de los seis temas claros y los trece oscuros recientes. Los emblemas recuperan sus siluetas, con degradados en las superficies principales y contornos más legibles. Los fondos conservan una luz más suave." },
-
-    { ico: Chr(0x2600), tit: "MacroSmart v50.3.1",
-      txt: "Seis temas claros redibujados con más profundidad y nombres breves. Temas ordena el catálogo de claro a oscuro.`n`n"
-         . "La galería incluye el catálogo completo, las comparaciones y el historial de cambios." },
-
-    { ico: Chr(0x2600), tit: "MacroSmart v50.3",
-      txt: "Seis temas claros con fondos suaves, texto oscuro y emblemas propios.`n`n"
-         . "Papel y Tinta, Limonada, Porcelana Azul, Menta Helada, Tejado Malva y Duna de Nácar." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.2.1",
-      txt: "Rediseñados los 13 emblemas de la colección v50.2. Cada tema tiene una silueta y detalles propios. La galería muestra su evolución." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.2",
-      txt: "Diez temas abiertos y tres secretos, cada uno con emblema, fondo y partículas propios.`n`n"
-         . "Las pistas de los secretos nuevos están en Logros → Temas." },
-
-    { ico: Chr(0x1F504), tit: "Parche v50.1.2",
-      txt: "En esta versión, TCT y SP reanudaban las acciones al volver al juego." },
-
-    { ico: Chr(0x2715), tit: "Parche v50.1.1",
-      txt: "Restaurado el botón de cierre en la ventana principal, junto al de minimizar." },
-
-    { ico: Chr(0x1F3A8), tit: "MacroSmart v50.1",
-      txt: "Kitsune renovado. Jardín de Jade, Cobre Orbital y Tinta Lunar tienen emblema, fondo y partículas propios.`n`n"
-         . "Tinta Lunar es un tema secreto. Su pista está en el logro Tinta de medianoche." },
-
-    { ico: Chr(0x1F98A), tit: "MacroSmart v50",
-      txt: "Nuevo tema secreto: Kitsune, con máscara de zorro, fuegos fatuos y un santuario al fondo.`n`n"
-         . "Seis logros nuevos. El panel Temas incorpora los ajustes de tamaño y favoritos de las versiones recientes." },
-
-    { ico: Chr(0x2605), tit: "Parche v32.21.2",
-      txt: "Azar y Todos ocupan menos en la barra de Temas. Las estrellas de favoritos dejan más espacio a los nombres y los logos." },
-
-    { ico: Chr(0x1F3A8), tit: "Parche v32.21.1",
-      txt: "Intro de un segundo. Temas compacto con Azar a la izquierda, Todos a la derecha y el color del primer tema visible. La ventana principal conserva el borde inferior. El doble clic no cierra el macro ni el historial." },
-
-    { ico: Chr(0x1F3AE), tit: "Parche v32.21.0",
-      txt: "Retirados dos perfiles obsoletos. Las pistas de Logros ocupan menos y tienen más espacio. Un doble clic en la barra de Temas cierra el panel." },
-
-    { ico: Chr(0x2605), tit: "Parche v32.20.3",
-      txt: "Las estrellas de favoritos ahora son pequeñas y quedan integradas en la esquina superior de cada tarjeta." },
-
-    { ico: Chr(0x1F3A8), tit: "Parche v32.20.2",
-      txt: "Los botones de Estadísticas siguen el tema. Haz doble clic en la barra superior para cerrar una ventana. En Mini, el doble clic vuelve a la ventana principal." },
-
-    { ico: Chr(0x1F3A8), tit: "Parche v32.20.1",
-      txt: "• Panel Temas simplificado. Usa la rueda para recorrer la lista y Esc o Temas para cerrarla. Favoritos y Azar usan el estilo de los botones del macro." },
-
-    { ico: Chr(0x1F5A5), tit: "Parche v32.20",
-      txt: "• Retirado el selector de resolución y el código que cambiaba el modo de pantalla." },
-
-    { ico: Chr(0x1F527), tit: "Parche v32.18.1",
-      txt: "• Corregido el error al comparar versiones en Update.`n"
-         . "• parches.txt publica solo el número de versión para admitir actualizadores antiguos.`n"
-         . "• Las notas de las versiones se encuentran aquí y en CAMBIOS.md." },
-
-    { ico: Chr(0x2726), tit: "Parche v32.18",
-      txt: "• Intro de cuatro segundos con opción de saltarla.`n"
-         . "• Instalaciones nuevas con el decorado y los efectos opcionales apagados.`n"
-         . "• Estela del ratón recuperada al volver a la ventana.`n"
-         . "• Avisos de logros renovados, envío opcional a Discord y pistas más sutiles.`n"
-         . "• Personalización con menos texto." },
-
-    { ico: Chr(0x1F4CA), tit: "Parche v32.17",
-      txt: "• Estadísticas separadas en sesión y total, con datos en vivo.`n"
-         . "• Seis logros nuevos y una página nueva en el panel de logros.`n"
-         . "• Herramientas incluye la galería de temas antes y después.`n"
-         . "• Retirados el RGB global, los sonidos retro y el editor de pasos." },
-
-    { ico: Chr(0x2605), tit: "Parche v32.16",
-      txt: "• Buscador de temas por nombre. Ignora mayúsculas y tildes.`n"
-         . "• Marca favoritos con la estrella y fíjalos arriba o usa el filtro.`n"
-         . "• Azar elige un tema desbloqueado cada vez que abres el macro." },
-
-    { ico: Chr(0x2728), tit: "Parche v32.15",
-      txt: "• Emblemas con contornos más definidos y luces más suaves.`n"
-         . "• Fondos dibujados por capas y un motivo de partículas para cada tema.`n"
-         . "• El infinito de Gojo conserva su glifo blanco y el punto de luz." },
-
-    { ico: Chr(0x26A1), tit: "Parche v32.14.1",
-      txt: "• Tres modos visuales con densidades distintas: Eco, Medio y Ultra.`n"
-         . "• Retirado el indicador de partículas de la ventana principal.`n"
-         . "• El movimiento de las partículas sigue el tiempo real entre fotogramas." },
-
-    { ico: Chr(0x1F3A8), tit: "Parche v32.13",
-      txt: "• Selector de logo para el tema personalizado. Automático adapta el emblema a la paleta.`n"
-         . "• Aleatorizar conserva el logo y la decoración por defecto. Puedes desmarcar cada opción por separado." },
-
-    { ico: Chr(0x2728), tit: "Parche v32.12.2",
-      txt: "• Neon tiene un rótulo de tubos verdes con reflejos que recorren el marco." },
-
-    { ico: Chr(0x1F527), tit: "Parche v32.12.1",
-      txt: "• Corregido el error de sintaxis en los saltos de línea del tutorial que impedía iniciar el macro." },
-
-    { ico: Chr(0x1F3A8), tit: "Parche v32.12",
-      txt: "• Gojo recupera el infinito blanco original y su punto de luz.`n"
-         . "• 14 decoraciones nuevas. Entre ellas, el sonar de Submarino, el panal de Miel y la cordillera de Polar.`n"
-         . "• Editor personalizado con listas, vista previa, Aleatorizar y Guardar y activar.`n"
-         . "• Tutorial ampliado con primeros pasos, Overlay, Pixelfinder y pausa al cambiar de ventana." },
-
-    { ico: Chr(0x2728), tit: "Rediseño de temas",
-      txt: "• Emblemas animados por tema, visibles en la ventana principal y en modo mini.`n"
-         . "• Miniaturas en el selector de temas.`n"
-         . "• En tct y sp, el macro se pausa al salir de Brawlhalla. Vuelve al juego y pulsa Iniciar para continuar.`n"
-         . "• Retirado el ajuste automático de resolución." },
-
-    { ico: Chr(0x2728), tit: "Parche v32.10",
-      txt: "· El arañazo del cursor ya no se repite entre`n"
-         . "   temas de la misma familia: cada tema tiene su`n"
-         . "   propia velocidad, tamaño, aspecto y paleta`n"
-         . "· ♾ Gojo distorsiona el espacio: motas succionadas`n"
-         . "   en espiral + ondas de Ilimitado azul/púrpura`n"
-         . "· ⛩ Sukuna araña con cortes de katana: filo blanco`n"
-         . "   incandescente y halo rojo siguiendo el arrastre`n"
-         . "· Fix: Premium y Miel recuperaban su confeti/abejas`n"
-         . "   en el arrastre (antes caían en chispas genéricas)`n" },
-
-    { ico: Chr(0x2728), tit: "Parche v32.9",
-      txt: "· Cada tema tiene ahora SUS partículas: forma,`n"
-         . "   colores y movimiento propios (¡ninguno repite!)`n"
-         . "· La ráfaga al detectar también lleva el sello del`n"
-         . "   tema: su silueta, su paleta y su ritmo`n"
-         . "· Transición de tema nueva: el viento barre las`n"
-         . "   partículas viejas y las nuevas brotan creciendo`n" },
-
-    { ico: Chr(0x1F50A), tit: "Parche v32.8",
-      txt: "· Intro de arranque estilo consola retro`n"
-         . "· El ratón araña la pantalla: partículas del tema`n"
-         . "· Personalizar rediseñado: 4 categorías con sidebar`n"
-         . "· Paneles más amplios: Logros, Stats, Optimización`n"
-         . "· Decoración del tema a lo GRANDE (escala 160%)`n"
-         . "· Controles adicionales de Optimización`n" },
-
-    { ico: Chr(0x1F4CB), tit: "Parche v32.7",
-      txt: "· Humanización (tct/sp): jitter en cada click y`n"
-         . "   variación en los tiempos, para no repetir`n"
-         . "   siempre el mismo patrón exacto`n"
-         . "· Toggle nuevo en Personalizar: Humanizar clicks`n" },
-
-    { ico: Chr(0x1F4CB), tit: "Parche v32.6",
-      txt: "· Grafo x100: orbes con glow, estelas y minimapa`n"
-         . "· Simular flujo: onda que recorre las llamadas`n"
-         . "· Camino dorado desde Iniciar a cualquier función`n"
-         . "· Modo cine (tour solo) y Big Bang (espacio)`n"
-         . "· Curiosidades: la más llamada, la más profunda,`n"
-         . "   posibles funciones sin uso...`n"
-         . "· Guardar PNG, pantalla completa, FX automáticos`n" },
-
-    { ico: Chr(0x1F4CB), tit: "Parche v32.5.1",
-      txt: "· 🕸 Grafo de llamadas: botón nuevo en Personalizar`n"
-         . "· Mapa vivo de qué función llama a cuál, en el`n"
-         . "   navegador y sin internet`n"
-         . "· Pulsos animados viajando por las llamadas`n"
-         . "· Clusters por área con etiqueta y color propios`n"
-         . "· Top conexiones, modo enfoque (ver solo su red),`n"
-         . "   zoom, buscador y filtro de flujo principal`n" },
-
-    { ico: Chr(0x1F4CB), tit: "Parche v32.4",
-      txt: "· Fix: el total de secuencias del webhook se`n"
-         . "   quedaba pegado si el macro se reiniciaba antes`n"
-         . "   de guardar — ahora se guarda al completar cada`n"
-         . "   secuencia, no solo cada 5 min`n" },
-
-    { ico: Chr(0x1F4CB), tit: "Parche v32.3",
-      txt: "· Revertido: los archivos de datos (logs, config...)`n"
-         . "   ya NO se ocultan — vuelven a verse en la carpeta`n"
-         . "· Ocultarlos + reescribirlos sin parar podía ser lo`n"
-         . "   que hacía que un antivirus vigilara el proceso`n" },
-
-    { ico: Chr(0x1F4CB), tit: "Parche v32.2",
-      txt: "· Fix: si el macro se reiniciaba solo, a veces se`n"
-         . "   quedaba parado para siempre sin volver a iniciarse`n"
-         . "· Ahora la intención de Iniciar/Parar se guarda al`n"
-         . "   instante, no depende del heartbeat de cada 5s`n" },
-
-    { ico: Chr(0x1F4CB), tit: "Parche v32.1",
-      txt: "· Historial: registra cada acción, no solo cooldowns`n"
-         . "· Anti-AFK: cierra y reabre Brawlhalla a los 4 min`n"
-         . "· Quitado el spam de Esc/c antes del cierre`n"
-         . "· Watchdog reintenta si el macro no arranca`n"
-         . "· Carpeta limpia: logs y config quedan ocultos`n"
-         . "· 🔍 Pixelfinder: botón nuevo en Personalizar`n" },
-
-    { ico: Chr(0x1F4CB), tit: "Parche 31.5.28",
-      txt: "· Estabilidad: revertida la optimización de partículas que crasheaba`n"
-         . "· Resumen de sesión en el historial cada 5 min de actividad`n"
-         . "· Quitado el destrabar con 'c' cada 5s (molestaba)`n"
-         . "· Temas Gojo y Sukuna → The Honored One / King of Curses`n"
-         . "· Logros nuevos: consigue ambos temas (cada uno con su pista)`n"
-         . "· 'Expansión de Dominio' ya no aparece en el historial`n" },
-
-    { ico: Chr(0x1F4CB), tit: "Parche 31.5",
-      txt: "· Personalizar: opción para NO abrir Brawlhalla al iniciar`n"
-         . "· Botones y luces SIEMPRE redondos (iniciar/minimizar/tema/mini)`n"
-         . "· Logo del modo mini: sombra alineada y bajado a su sitio`n"
-         . "· Botón 📋 Parches reaparece (estaba invisible)`n"
-         . "· Efectos de acción más vistosos + actualizador arreglado`n" },
-
-    { ico: Chr(0x1F4CB), tit: "Parche 31.2",
-      txt: "· Botones y luces redondeados al cambiar de color`n"
-         . "· Líneas decorativas a ancho completo`n"
-         . "· Botón 'Abrir en bloc de notas' eliminado`n"
-         . "· 5 botones superiores recentrados`n"
-         . "· Personalización: incluye temas y partículas`n"
-         . "· Efectos de acción movidos a Optimización`n"
-         . "· Efecto de acción según el tema (lluvia, viento...)`n" },
-
-    { ico: Chr(0x1F3A8), tit: "Parche 31.1 — Mejoras UI",
-      txt: "· Aviso en historial al arrancar cerrando Brawlhalla`n"
-         . "· Modo dormir: cierre fiable, sin despertar al instante`n"
-         . "· Relanzamiento correcto tras cancelar el descanso`n"
-         . "· Cierre directo del proceso, sin Alt+F4`n"
-         . "· Modo dormir mantiene la PC despierta (mov. ratón)`n"
-         . "· Efectos de acción en TODOS los temas`n"
-         . "· Expansión de Dominio Gojo: animación de 30 frames`n"
-         . "· Temas 100% personalizables: editor de colores`n"
-         . "· Hotkeys F1/F2/Mini reasignables desde la UI`n"
-         . "· Visor en vivo: ● muestra el paso detectado`n"
-         . "· Botón 📝 abre el macro en el Bloc de notas`n" },
-
-    { ico: Chr(0x1F4D6), tit: "Parche 30.7.9 — Rendimiento",
-      txt: "· Estimador de oro y XP en historial, Stats y webhook`n"
-         . "· Lo nuevo SIEMPRE arriba; rueda de scroll respeta 10s`n"
-         . "· Modo mini: botones, ✕ y mini historial`n"
-         . "· Descanso de 1h: reabre Brawlhalla solo`n"
-         . "· Sistema de velocidad (🐢/🚶/⚡) por paso`n"
-         . "· Stats se guardan cada 5 min`n"
-         . "· Webhook arreglado: secuencias contadas`n"
-         . "· Libro de parches 📋 separado del tutorial`n"
-         . "· 25 temas mejorados o rediseñados`n"
-         . "· Bugs arreglados" },
-
-    { ico: Chr(0x1F30C), tit: "Parche 30.5-30.6 — Visual",
-      txt: "· Tutorial 📖 con libro navegable de páginas`n"
-         . "· Decoración única para los 65 temas (cero repetición)`n"
-         . "· Temas Agua, Hielo, Polar, Nube y más mejorados`n"
-         . "· Sukuna sin cortes feos en la decoración`n"
-         . "· Decoración independiente del preset de partículas`n"
-         . "· Fix del botón Tutorial tapado por el hover`n"
-         . "· Bugs arreglados" }
-    )
-    return paginas
-}
-
 AbrirParches(*) {
-    global parchesGui, parchesGuiVisible, parchesPagina
+    global parchesGui, parchesGuiVisible
     global colorFondoPrincipal, colorTextoPrincipal, colorBarra, colorTextoBarra
     global colorBotonNormal, colorBtnTexto
 
@@ -10124,7 +9414,6 @@ AbrirParches(*) {
         return
     }
 
-    parchesPagina := 1
     parchesGui := Gui("+AlwaysOnTop -Caption +ToolWindow")
     parchesGuiVisible := true
     PanelFondoConTema(parchesGui, colorFondoPrincipal)
@@ -10138,61 +9427,15 @@ AbrirParches(*) {
     ConfigurarBarraPanel(barr, CerrarParches)
 
 
-    lblTit := PanelAgregar(parchesGui, "Text", "x20 y44 w" (W - 40) " h26 Background" colorFondoPrincipal " c" colorTextoPrincipal)
-    lblTit.SetFont("s13 Bold", "Segoe UI Semibold")
-
-    PanelAgregar(parchesGui, "Text", "x20 y72 w" (W - 40) " h1 Background" colorBarra, "")
-
-    lblTxt := PanelAgregar(parchesGui, "Text", "x20 y82 w" (W - 40) " h188 Background" colorFondoPrincipal " c" colorTextoPrincipal)
-    lblTxt.SetFont("s10", "Segoe UI")
-
-    PanelAgregar(parchesGui, "Text", "x20 y276 w" (W - 40) " h1 Background" colorBarra, "")
-
-    btnPrev := PanelAgregar(parchesGui, "Text", "x20 y286 w120 h30 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
-                          Chr(0x25C0) "  Anterior")
-    btnPrev.SetFont("s10 Bold", "Segoe UI Semibold")
-    btnPrev.OnEvent("Click", (*) => ParchesNav(-1))
-    RegistrarHover(btnPrev, () => colorBotonNormal)
-
-    lblCount := PanelAgregar(parchesGui, "Text", "x140 y292 w" (W - 280) " h20 +0x201 Background" colorFondoPrincipal " c" colorTextoPrincipal " Center")
-    lblCount.SetFont("s10 Bold", "Segoe UI")
-
-    btnNext := PanelAgregar(parchesGui, "Text", "x" (W - 20 - 120) " y286 w120 h30 +0x201 Background" colorBotonNormal " c" colorBtnTexto " Center",
-                          "Siguiente  " Chr(0x25B6))
-    btnNext.SetFont("s10 Bold", "Segoe UI Semibold")
-    btnNext.OnEvent("Click", (*) => ParchesNav(1))
-    RegistrarHover(btnNext, () => colorBotonNormal)
-
-    parchesGui._lblTit := lblTit
-    parchesGui._lblTxt := lblTxt
-    parchesGui._lblCount := lblCount
-
-    ParchesRender()
-    parchesGui.Show("w" W " h328 Center")
+    titulo := PanelAgregar(parchesGui, "Text", "x20 y44 w360 h26 Background" colorFondoPrincipal " c" colorTextoPrincipal, "Novedades de " VERSION_VISIBLE)
+    titulo.SetFont("s13 Bold", "Segoe UI Semibold")
+    PanelAgregar(parchesGui, "Text", "x20 y75 w360 h1 Background" colorBarra, "")
+    texto := "Al pulsar el logo de King of Curses aparece el santuario vectorial de Sukuna. La mandíbula se abre y 40 cortes cambian de dirección en cada invocación.`n`n"
+        . "Gojo combina rojo y azul en el infinito. Premium forma una gema y Valorant fija tres blancos con la mira.`n`n"
+        . "En Personalización puedes elegir el diseño de ventana y ver los efectos en la galería."
+    PanelAgregar(parchesGui, "Text", "x20 y88 w360 h192 Background" colorFondoPrincipal " c" colorTextoPrincipal, texto).SetFont("s10", "Segoe UI")
+    parchesGui.Show("w" W " h288 Center")
     try RedondearVentana(parchesGui.Hwnd, 14)
-}
-
-ParchesRender() {
-    global parchesGui, parchesPagina
-    if (!IsObject(parchesGui))
-        return
-    pgs := ParchesPaginas()
-    if (parchesPagina < 1)
-        parchesPagina := 1
-    if (parchesPagina > pgs.Length)
-        parchesPagina := pgs.Length
-    p := pgs[parchesPagina]
-    try {
-        parchesGui._lblTit.Value   := p.ico "  " p.tit
-        parchesGui._lblTxt.Value   := p.txt
-        parchesGui._lblCount.Value := parchesPagina " / " pgs.Length
-    }
-}
-
-ParchesNav(dir) {
-    global parchesPagina
-    parchesPagina += dir
-    ParchesRender()
 }
 
 CerrarParches(*) {
@@ -10717,7 +9960,7 @@ ClickLuzSecuencia(n) {
 ; Trigger NIKA: clic en la barra del historial ×8 rápido mientras historial está abierto
 ClickBarraHistorialNika(*) {
     global nikaHistClicks, nikaHistUltimo, eggBlancoDesbloqueado, historialVisible
-    if (eggBlancoDesbloqueado || !historialVisible)
+    if (eggBlancoDesbloqueado || !(disenoMacro ? historialIntegrado : historialVisible))
         return
     if (A_TickCount - nikaHistUltimo < 2500)
         nikaHistClicks += 1
@@ -11315,6 +10558,8 @@ TransicionTema(tema, guardar := true) {
     logoFundidoT := 0.0
     colorLogoEnTransicion := colorLogoMacro
     colorFondoEnTransicion := colorFondoPrincipal
+    if disenoMacro && !modoMini
+        PrepararFundidoVista(lienzoMacro)
     temaEnTransicion := true
     temaTransInicio  := A_TickCount
     temaTransTema    := logoTemaDestino
@@ -11387,7 +10632,7 @@ TransicionPaso() {
     ; WinTitle cada vez y con redraws deshabilitados puede fallar el lookup.
     ; Si el historial está OCULTO no hace falta repintarlo por frame (los Opt()
     ; de colores se aplican igual y el AplicarTema final lo deja perfecto).
-    if !modoMini {
+    if !modoMini && !disenoMacro {
         DllCall("SendMessageW", "Ptr", miGui.Hwnd,        "UInt", WM_SETREDRAW, "Ptr", 0, "Ptr", 0)
         if (historialVisible)
             DllCall("SendMessageW", "Ptr", historialGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 0, "Ptr", 0)
@@ -11525,7 +10770,7 @@ TransicionPaso() {
     if (t >= 1.0) {
         TestTrace("TPfin>")
         colorBarraOverride := ""
-        AplicarTema(temaTransTema, temaTransGuardar, !modoMini)
+        AplicarTema(temaTransTema, temaTransGuardar, !modoMini && !disenoMacro)
         TestTrace("TPfin AT ok")
         SetTimer(TransicionPaso, 0)
         temaEnTransicion := false
@@ -11553,9 +10798,9 @@ TransicionPaso() {
         escenasFundido := 0
         logoTemaOrigen := 0, logoTemaDestino := 0, logoFundidoT := 0.0
         colorBarraOverride := ""
-        if !modoMini
+        if !modoMini && !disenoMacro
             try DllCall("SendMessageW", "Ptr", miGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
-        if historialVisible
+        if historialVisible && !disenoMacro && !modoMini
             try DllCall("SendMessageW", "Ptr", historialGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
         if (modoMini && IsObject(miniGui))
             try DllCall("SendMessageW", "Ptr", miniGui.Hwnd, "UInt", WM_SETREDRAW, "Ptr", 1, "Ptr", 0)
@@ -11712,7 +10957,7 @@ AplicarTema(tema, guardar := true, fromTrans := false) {
     temaPremiumActivo := InStr(tema.nombre, "P R E M I U M") > 0
 
     ; Congelar redraws mientras se aplican todos los cambios — evita el frame en blanco
-    if (fromTrans) {
+    if (fromTrans && !disenoMacro) {
         DllCall("SendMessage", "Ptr", miGui.Hwnd,        "UInt", 0xB, "Ptr", 0, "Ptr", 0)
         if (historialVisible)
             DllCall("SendMessage", "Ptr", historialGui.Hwnd, "UInt", 0xB, "Ptr", 0, "Ptr", 0)
@@ -11817,7 +11062,7 @@ AplicarTema(tema, guardar := true, fromTrans := false) {
     ActualizarEstadoVisual()
     if (modoMini && IsObject(miniGui))
         AplicarTemaAlMini(tema)
-    if (fromTrans) {
+    if (fromTrans && !disenoMacro) {
         ; Reactivar redraws y forzar un único repintado atómico — sin frame en blanco
         DllCall("SendMessage", "Ptr", miGui.Hwnd,        "UInt", 0xB, "Ptr", 1, "Ptr", 0)
         DllCall("RedrawWindow", "Ptr", miGui.Hwnd, "Ptr", 0, "Ptr", 0, "UInt", 0x85)
@@ -12048,6 +11293,17 @@ CambiarPerfil(*) {
 }
 
 ToggleHistorial(*) {
+    global historialIntegrado, indiceHistorial
+    if disenoMacro {
+        historialIntegrado := !historialIntegrado
+        indiceHistorial := 0
+        IniWrite(Integer(historialIntegrado),configPath,"UI","HistorialDiseno" disenoMacro)
+        if disenoMacro=3
+            AplicarDiseno(3,false)
+        else
+            lienzoMacro.vista.estadoPrevio := ""
+        return
+    }
     global historialGui, historialVisible, configPath, overlayPartHist, barraHistorial
     hwnd := historialGui.Hwnd
     if historialVisible {
@@ -12311,6 +11567,8 @@ SetLuz(control, color) {
 
 LuzAccionFlash(catColor := "") {
     global luzAccion, colorLuzAccion, colorBotonNormal
+    global finLuzDiseno
+    finLuzDiseno := A_TickCount+160
     EfectoAccion(catColor)   ; efectos dinámicos (glow/fade/zoom/slide) — no bloqueante
     flashColor := (catColor != "" ? catColor : colorLuzAccion)
     SetLuz(luzAccion, "FFFFFF")
@@ -12360,7 +11618,7 @@ PulsoBarraActivo(*) {
 PulsoLogoActivo(*) {
     global activo, logoMacro, colorLogoMacro, temaEnTransicion, optPulsoLogo
     global logosPulsoDir, logosPulsoT
-    if (!activo || temaEnTransicion || !optPulsoLogo)
+    if (disenoMacro || !activo || temaEnTransicion || !optPulsoLogo)
         return
     logosPulsoT += 0.05 * logosPulsoDir
     if (logosPulsoT >= 1.0) {
@@ -12580,7 +11838,11 @@ PasoLogo(t) {
     return t*t*(3-2*t)
 }
 
+EscenaExtendida(tipo) => tipo="prisma" || tipo="tactico" || tipo="gojo" || tipo="sukuna"
+
 OpacidadLogo(tipo,t) {
+    if EscenaExtendida(tipo)
+        return PasoLogo(t/.12)*PasoLogo((1-t)/.16)
     if tipo!="cortes" && tipo!="purpura"
         return PasoLogo(t/.165)*PasoLogo((1-t)/.21)
     entrada := tipo="cortes" ? .055 : .13
@@ -12588,9 +11850,20 @@ OpacidadLogo(tipo,t) {
     return PasoLogo(t/entrada)*PasoLogo((1-t)/salida)
 }
 
-DibujarEscenaLogo(d,tipo,t,mini:=false,semilla:=0) {
+DibujarEscenaLogo(d,tipo,t,mini:=false,semilla:=0,marco:=0) {
     x := mini ? 55 : 66.5, y := mini ? 40 : 53.5
     w := mini ? 120 : 400, h := mini ? 85 : 215
+    if tipo="sukuna" {
+        escala := mini ? .3 : 1
+        e := d.Guardar(w/2,h/2,escala)
+        try {
+            mx := marco ? marco.x : w/(2*escala), my := marco ? marco.y : h/(2*escala)
+            SantuarioSukuna(d,t,semilla,mx,my)
+        } finally {
+            d.Volver(e)
+        }
+        return
+    }
     if tipo="cortes" {
         BarridoSukuna(d,t,w,h,semilla)
         return
@@ -12603,13 +11876,15 @@ DibujarEscenaLogo(d,tipo,t,mini:=false,semilla:=0) {
     }
     ; Una sola composición centrada desde el primer fotograma. El fundido se aplica
     ; a la capa completa para evitar rectángulos móviles y saltos de escala.
-    d.Caja(0x040411,247,0,0,w,h)
+    if !marco
+        d.Caja(0x040411,247,0,0,w,h)
     estado := d.Guardar(w/2,h/2,mini ? .312 : 1)
     if mini
         DllCall("gdiplus\GdipSetClipRect","Ptr",d.g,"Float",-200,"Float",-107.5,"Float",400,"Float",215,"Int",1)
     switch tipo {
-        case "gojo": VacioIlimitado(d,t)
-        case "sukuna": SantuarioSukuna(d,t)
+        case "prisma": CoronaPremium(d,t,marco)
+        case "tactico": DistritoValorant(d,t,marco)
+        case "gojo": VacioIlimitado(d,t,marco)
         case "kitsune": FuegosKitsune(d,t)
         case "leviatan": EspiralLeviatan(d,t)
         case "solNegro": EclipseSolNegro(d,t)
@@ -12742,133 +12017,994 @@ BarridoSukuna(d,t,w,h,semilla) {
 }
 
 
-VacioIlimitado(d,t) {
-    d.Luz(0x261685,235,0,0,225,129)
-    d.Luz(0x1C98FF,195,0,0,105)
-    ; La profundidad acelera el polvo estelar al acercarse al espectador.
-    loop 148 {
-        i := A_Index, a := i*2.399963+.33*t
-        z := Mod(.41421356*i+1.72*t,1)
-        r := 22+202*z**2.6
-        x := 1.28*r*Cos(a), y := r*Sin(a)
-        c := Mod(i,3) ? 0x7CEBFF : 0xE2B9FF
-        k := 1-.26*z*z
-        d.Linea(c,72+163*z,.55+z,x*k,y*k,x,y)
-        if !Mod(i,9)
-            d.Estrella(0xFFFFFF,235,x,y,1+2*z)
-    }
-    for i,angulo in [-16,21] {
-        e := d.Guardar()
-        d.Girar(angulo+9*Sin(t*6))
-        loop 7 {
-            j := A_Index, r := 58+j*12+4*Sin(j+8*t)
-            d.Arco(i=1 ? 0x68DAFF : 0x8B6AFF,140-j*12,1,0,0,r,r*.31,j*51+340*t,215)
+; Extender el ambiente a los márgenes de los diseños altos y de la barra
+; panorámica. El dibujo central mantiene sus proporciones.
+MargenesEscena(d,tipo,t,w,h,escala) {
+    horizontal := w>400*escala+1
+    largo := horizontal ? w/2 : h/2
+    ancho := horizontal ? h/2 : w/2
+    inicio := (horizontal ? 200 : 107.5)*escala
+    if largo-inicio<22
+        return
+    e := d.Guardar(w/2,h/2)
+    if !horizontal
+        d.Girar(90)
+    for l in [-1,1] {
+        switch tipo {
+            case "prisma": color := l<0 ? 0xFE5FBD : 0x45CFFF
+            case "tactico": color := 0xFF435F
+            case "gojo": color := l<0 ? 0x4BCFFF : 0xA072FF
         }
-        d.Volver(e)
-    }
-    e := d.Guardar()
-    d.Girar(-13+6*Sin(9*t))
-    d.Luz(0x4FFBFF,240,0,0,200,11)
-    d.Luz(0xE5F8FF,246,0,0,149,3)
-    r := 34+10*Sin(3.14*t)**4
-    d.Arco(0x279EFF,175,12,0,0,r,r)
-    d.Disco(0x030419,255,0,0,r)
-    loop 15 {
-        j := A_Index
-        a := j*137+420*t
-        rr := r+Mod(j,6)*1.75
-        d.Arco(Mod(j,2) ? 0xA7F6FF : 0x756BFF,212,1.3,0,0,rr,rr,a,30+Mod(27*j,90))
-    }
-    d.Arco(0xD6FFFF,245,2,0,0,r,r)
-    loop 6 {
-        a := 1.047198*A_Index+5.9*t
-        x := (r+8)*Cos(a), y := (r+8)*Sin(a)
-        d.Luz(0x45F1FF,255,x,y,16)
-        d.Estrella(0xFFFFFF,255,x,y,8,4)
-    }
-    ; Lazo continuo dentro de la singularidad.
-    loop 61 {
-        a := (A_Index-1)* .104719755
-        x := 29*Cos(a), y := 14*Sin(2*a)
-        if A_Index>1 {
-            d.Linea(0x326EFF,180,4.5,x,y,ax,ay)
-            d.Linea(0xDBFFFF,216+39*Sin(a-11*t),1.65,x,y,ax,ay)
+        d.Luz(color,75,l*(inicio+largo)*.5,0,(largo-inicio)*.83,ancho*1.16)
+        if tipo="tactico" && horizontal {
+            for j in [-1,1] {
+                y := ancho*.55*j
+                TrazoEscena(d,0x68FADD,165,1,[l*inicio,y,l*(inicio+ancho*.5),0,l*(largo-7),0])
+                u := inicio+(largo-inicio)*PasoLogo((t-.53)/.29)
+                d.Luz(0x68FADD,221,l*u,0,22,4)
+            }
         }
-        ax := x, ay := y
+        loop Min(24,Ceil((largo-inicio)*.25)) {
+            i := A_Index, k := Mod(i*.618034+1.6*t,1)
+            y := Sin(i*43.1)*ancho, x := l*(inicio+k*(largo-inicio))
+            alfa := 203*Sin(3.141593*k)
+            d.Linea(color,alfa,1.3,x,y,x+l*Min(34,(largo-inicio)*.13),y*1.08)
+            if !Mod(i,4)
+                d.Estrella(0xFFFFEF,alfa,x,y,4,2)
+        }
     }
-    d.Estrella(0xFFFFFF,255,29*Cos(t*11),14*Sin(t*22),6)
     d.Volver(e)
 }
 
-SantuarioSukuna(d,t) {
-    d.Luz(0xC20424,214,0,-13,227,144)
-    a := PasoLogo((t-.05)/.42)
-    y := 12-45*a
-    d.Luz(0xFF1E30,230,0,y,96)
-    d.Disco(0xE71F35,245,0,y,54)
-    d.Luz(0xFFB63F,220,0,y+19,50,33)
-    d.Arco(0xFF916A,254,1.3,0,y,54,54)
-    loop 7 {
-        j := A_Index, x := 116*Cos(3*j+t*1.6)
-        d.Disco(0x39031A,158,x,y+j*10-45,53+14*Sin(j),1.6)
+; Cada escena recibe el tiempo normalizado del reloj común. Una sola llamada
+; por curva evita remates superpuestos al dibujar estelas con transparencia.
+TrazoEscena(d,c,alfa,grosor,puntos) {
+    if alfa<1 || puntos.Length<4
+        return
+    if puntos.Length*4>d.puntos.Size
+        d.puntos := Buffer(puntos.Length*4)
+    for i,valor in puntos
+        NumPut("Float",valor,d.puntos,(i-1)*4)
+    DllCall("gdiplus\GdipDrawLines","Ptr",d.g,"Ptr",d.Filo(c,alfa,grosor),"Ptr",d.puntos,"Int",puntos.Length//2)
+}
+
+; Un brillante en tres dimensiones. La tabla, la corona y el pabellón
+; comparten vértices. La luz recorre las caras según la rotación de la talla.
+BrillantePremium(d,t,union,pulso) {
+    static espectro := [0xFB4286,0xFF9353,0xFFF0A1,0x63FFCC,0x10C9FF,0x737AFF,0xC965FF,0xFF8FDC]
+    giro := 2.4*t+1.6*union, ang := .24+.14*Sin(7*t)
+    ca := Cos(ang), sa := Sin(ang), tabla := [], borde := [], base := []
+    loop 12 {
+        a := giro+A_Index*.523598776, b := a+.261799388
+        x := Cos(a), z := Sin(a)
+        tabla.Push([34*x,-33*ca+34*z*sa])
+        borde.Push([59*x,-10*ca+59*z*sa])
+        base.Push([41*Cos(b),11*ca+41*Sin(b)*sa])
     }
-    ; El santuario se eleva por estratos, primero las escaleras.
-    s := d.Guardar(0,51*(1-a))
-    tinta := 0x100718
-    for lado in [-1,1] {
-        loop 3 {
-            j := A_Index, x := lado*(92+38*(j-1)), y := -39+13*j
-            d.Caja(tinta,248,x-5,y,10,120)
-            d.Linea(0xFF3344,220,1.4,x-5*lado,y,x-5*lado,78)
-            d.Poligono(tinta,255,x-23,y-5,x,y,x+23,y-5,x+15,y+5,x-15,y+5)
-            d.Caja(tinta,250,x-15,y+9,30,4)
-            d.Linea(0xC33D34,225,1,x+13*lado,y+11,x+13*lado,y+26)
-            d.Luz(0xFF4522,234,x+13*lado,y+31,15)
-            d.Caja(0xFF9C4F,252,x+13*lado-3,y+26,6,9,2)
+    ; El orden de pintado cambia al pasar una cara a primer plano.
+    for plano in [-1,1] {
+        loop 12 {
+            i := A_Index, j := Mod(i,12)+1, a := giro+i*.523598776+.261799388
+            if (Sin(a)>=0)!=(plano=1)
+                continue
+            c := espectro[1+Mod(i,8)], c2 := espectro[1+Mod(i+3,8)]
+            p := tabla[i], q := tabla[j], u := borde[i], v := borde[j]
+            m := base[i], n := base[j]
+            separacion := (1-union)*(65+Mod(i*29,79))
+            e := d.Guardar(separacion*Cos(a),separacion*Sin(a)*.69)
+            luz := Max(0,Cos(a*3+9*t))**8
+            d.Poligono(0x17144A,245,p[1],p[2],q[1],q[2],v[1],v[2],0,58*ca,u[1],u[2])
+            d.Poligono(c,203,u[1],u[2],v[1],v[2],m[1],m[2])
+            d.Poligono(c2,130+110*luz,m[1],m[2],n[1],n[2],v[1],v[2])
+            d.Poligono(c,140+114*luz,m[1],m[2],n[1],n[2],0,58*ca)
+            d.Poligono(0xE2FAFF,130+120*luz,p[1],p[2],q[1],q[2],u[1],u[2])
+            d.Poligono(c2,247,q[1],q[2],u[1],u[2],v[1],v[2])
+            d.Poligono(0xFFF6D8,211*luz,q[1],q[2],v[1],v[2],0,58*ca)
+            d.Linea(0xEDFAFF,176,.85,m[1],m[2],0,58*ca)
+            TrazoEscena(d,0xFFFFFF,232,1,[p[1],p[2],u[1],u[2],v[1],v[2],q[1],q[2]])
+            d.Volver(e)
         }
     }
-    d.Caja(tinta,255,-205,68,410,62)
-    loop 7 {
-        j := A_Index, w := 35+j*9
-        d.Linea(0xC6182E,235-j*19,2,-w,60+j*6,w,60+j*6)
-    }
-    d.Caja(0x200819,255,-54,0,108,66)
-    d.Luz(0xFF2C1B,220,0,44,55,45)
-    loop 13 {
-        x := (A_Index-7)*7
-        d.Caja(0xFF5929,224,x-1,12,2,43)
-        d.Caja(0xFFBA54,220,x-1,18,2,9)
-    }
-    for i,w in [85,58,37] {
-        y := 12-(i-1)*22
-        d.Caja(tinta,255,-w*.53,y-22,w*1.06,22)
-        d.Poligono(tinta,255,-w,y-10,-w*.71,y-5,-w*.35,y-13,0,y-30,
-            w*.35,y-13,w*.71,y-5,w,y-10,w*.84,y+2,w*.46,y+6,-w*.46,y+6,-w*.84,y+2)
-        for lado in [-1,1] {
-            d.Linea(0xF1372F,245,1.5,lado*w,y-10,lado*w*.82,y+1)
-            d.Linea(0xFF7238,217,1,lado*w*.82,y+1,0,y+4)
-            d.Linea(0x8D1323,235,1.5,lado*w*.63,y-3,0,y-26)
-            d.Linea(0xFFB343,228,2,lado*w*.6,y+5,lado*w*.6,y+9)
-        }
-    }
-    for lado in [-1,1] {
-        x := lado*27
-        d.Caja(tinta,255,x-4,9,8,52)
-        d.Caja(0xBE1D20,248,x-2,12,4,43)
-        d.Poligono(tinta,255,0,19,12*lado,32,12*lado,60,0,60)
-        d.Linea(0xFFB471,255,2,lado*3,40,lado*9,37)
-    }
-    d.Volver(s)
-    loop 51 {
-        i := A_Index, x := Mod(i*137,401)-200+11*Sin(i+8*t), y := 112-Mod(i*39+235*t,225)
-        d.Linea(Mod(i,3) ? 0xFF3122 : 0xFFCE65,210,1.5,x,y,x+2*Sin(i),y-2-Mod(i,4))
-    }
-    loop 6 {
-        j := A_Index, lado := Mod(j,2) ? 1 : -1
-        FiloCurvo(d,-lado*220,-142+j*25,lado*220,151-j*19,lado*10,(t-.48-.049*j)/.27,.68)
+    if union>.86 {
+        k := PasoLogo((union-.86)/.14)
+        d.Disco(0xF5F9FF,223*k,0,-33*ca,34,34*sa)
+        d.Disco(0x8B6AFF,228*k,0,-33*ca,30,27*sa)
+        d.Luz(0xFFFDF5,244*k,0,-33*ca,34,8)
+        d.Luz(0xFFFFFF,223*pulso,0,-8,64,55)
+        a := giro+2.617994, x := 59*Cos(a), y := -10*ca+59*Sin(a)*sa
+        d.Estrella(0xFFFFFF,250*k,x,y,10+19*pulso,9+8*pulso)
     }
 }
 
+CoronaPremium(d,t,marco:=0) {
+    static tonos := [0xFF63BD,0xFFAE51,0xFFED83,0x60F7BF,0x31E3FF,0x9693FF,0xE477FF]
+    union := PasoLogo((t-.05)/.33), pulso := Sin(3.141593*PasoLogo((t-.34)/.23))
+    abrir := PasoLogo((t-.41)/.28), salida := PasoLogo((t-.77)/.22)
+    d.Luz(0x551572,198,-120,12,164,126)
+    d.Luz(0x004C90,185,127,-9,176,141)
+    d.Luz(0x3852AF,187,0,66,167,43)
+    loop 78 {
+        i := A_Index, a := i*2.399963, r := 44+Mod(73*i+28*t+70*abrir,172)
+        x := 1.16*r*Cos(a), y := .64*r*Sin(a)
+        d.Estrella(tonos[1+Mod(i,7)],140+100*Sin(i+13*t),x,y,1+Mod(i,4),2+Mod(i,5))
+    }
+    extremo := marco ? Max(216,marco.x+2) : 216
+    ; Dos abanicos espectrales y un reflejo sobre el pedestal.
+    for l in [-1,1] {
+        for j,c in tonos {
+            y := (j-4)*(11+17*abrir)+12*Sin(6*t)
+            d.Poligono(c,(60+68*pulso)*union,l*18,-8,l*extremo,y-13,l*extremo,y+12)
+            d.Linea(c,153*abrir,1,l*44,-8,l*extremo,y)
+        }
+    }
+    d.Luz(0x8C6EFF,235,0,69,127,15)
+    loop 3 {
+        k := Mod(A_Index/3+t*1.52,1)
+        d.Arco(0x84DFFF,185*(1-k),1.2,0,68,31+k*123,3+k*13)
+    }
+    d.Luz(0xFFF3B1,228,0,67,55,4)
+    y := -6+5*Sin(10*t)
+    e := d.Guardar(0,y,.82+.18*union+.07*pulso-.18*salida)
+    ; La corona mecánica original se ve por detrás de la piedra.
+    if abrir>.01
+        InsigniaEscena(d,"♦ P R E M I U M ♦",t,0,0,1+203*abrir)
+    for frente in [false,true] {
+        if frente
+            BrillantePremium(d,t,union,pulso)
+        else
+            d.Luz(0xAF8AFF,160,0,0,100)
+        for j,c in tonos {
+            a := j*.897598+3.4*t+1.22*abrir
+            if (Sin(a)>=0)!=frente
+                continue
+            k := .77+.26*Sin(a), linea := []
+            loop 19 {
+                b := a-(19-A_Index)*.034
+                x := 153*Cos(b), z := 58*Sin(b)-x*.18
+                linea.Push(x,z)
+            }
+            TrazoEscena(d,c,94,3*k,linea)
+            TrazoEscena(d,0xFFF6CC,198,1*k,linea)
+            h := d.Guardar(x,z,k)
+            d.Girar(19*Cos(a))
+            d.Luz(c,235,0,0,22)
+            d.Poligono(c,255,-7,0,0,-13,7,0,0,13)
+            d.Poligono(0xFFFFFF,210,0,-13,-7,0,0,3)
+            d.Poligono(0x1B0E46,148,0,3,7,0,0,13)
+            d.Volver(h)
+        }
+    }
+    d.Volver(e)
+    d.Luz(0xFFFFFF,246*pulso,0,y-9,206,6)
+}
+
+; Escenario táctico. La cámara recorre los tejados mientras la retícula
+; visita tres marcas de la ilustración. Todo se dibuja en la capa del logo.
+DistritoValorant(d,t,marco:=0) {
+    mx := marco ? Max(205,marco.x+1) : 205, my := marco ? Max(111,marco.y+1) : 111
+    coral := 0xFF435F, menta := 0x65FFE1, marfil := 0xFFF6DC
+    cierre := PasoLogo((t-.495)/.19), eco := PasoLogo((t-.53)/.36)
+    d.Luz(0xB32045,240,-61,-19,296,197)
+    d.Disco(0xFF6264,240,-55+26*t,-14,69)
+    d.Luz(0xFFA06C,217,-55+26*t,0,81)
+    loop 5 {
+        y := -51+A_Index*12
+        d.Poligono(0x9E2848,135,-180,y,16,y,42,y-3,-130,y-3)
+    }
+    loop 2 {
+        nivel := A_Index, paso := nivel=1 ? 23 : 39, piso := nivel=1 ? 15 : 45
+        loop 22 {
+            j := A_Index, x := j*paso-268-t*nivel*33
+            if x>203 || x+paso < -202
+                continue
+            y := piso-Mod(j*73+11*nivel,56)
+            d.Poligono(nivel=1 ? 0x5D2944 : 0x1C2136,255,x,y+7,x+7,y,x+paso,y,x+paso,91,x,91)
+            d.Linea(0xF47D75,184,1,x+7,y,x+paso,y)
+            d.Linea(0x170F25,238,1,x+14,y,x+14,y-Mod(j*17,23))
+            loop 3 {
+                h := y+7+A_Index*6
+                d.Linea(Mod(j,3) ? coral : menta,146,1.3,x+3,h,x+7+Mod(j,11),h)
+            }
+        }
+    }
+    d.Poligono(0x101924,255,-mx,-74,-171,-74,-119,-22,-119,31,-87,63,89,63,123,29,123,-26,182,-85,mx,-85,mx,my,-mx,my)
+    for l in [-1,1] {
+        e := d.Guardar()
+        if l=-1
+            DllCall("gdiplus\GdipScaleWorldTransform","Ptr",d.g,"Float",-1,"Float",1,"Int",0)
+        d.Poligono(0x263346,255,124,-23,174,-73,174,55,124,39)
+        d.Poligono(0x172437,255,123,-8,155,-41,155,44,123,36)
+        d.Poligono(coral,246,122,-26,182,-86,mx,-86,mx,-80,183,-80,122,-19)
+        d.Poligono(menta,229,133,2,147,-12,147,-7,133,7)
+        loop 5 {
+            x := 105+(A_Index-1)*23
+            d.Linea(0x6E4755,176,1,x,108,x*.54,63)
+        }
+        d.Volver(e)
+    }
+    ; Instante y coordenadas locales de los tres impactos.
+    static marcas := [[-89,12,.176],[81,-28,.342],[0,0,.512]]
+    px := -168, py := -70, antes := 0
+    for j,m in marcas {
+        x := m[1], y := m[2], dt := t-m[3]
+        if t>=antes {
+            k := PasoLogo((t-antes-.02)/(m[3]-antes-.048))
+            cx := px+(x-px)*k, cy := py+(y-py)*k-26*Sin(k*3.141593)
+            objetivo := j
+        }
+        if dt<0 {
+            r := 10+2*Cos(15*t+j)
+            d.Luz(coral,231,x,y,32)
+            d.Poligono(0x160F1B,244,x-r,y,x,y-r,x+r,y,x,y+r)
+            TrazoEscena(d,j=objetivo ? marfil : coral,255,1.6,[x-r,y,x,y-r,x+r,y,x,y+r,x-r,y])
+            d.Disco(coral,255,x,y,3)
+        } else if dt<.14 {
+            k := dt/.14, f := 1-k
+            d.Luz(0xFF6026,245*f,x,y,68)
+            d.Estrella(marfil,255*f,x,y,58*f,32*f)
+            d.Linea(marfil,245*f*f,2.4,x,y,41,113)
+            loop 14 {
+                a := 2.4*A_Index, r := (12+Mod(27*A_Index,62))*Sqrt(k)
+                u := r*Cos(a), v := r*Sin(a)
+                d.Linea(Mod(A_Index,2) ? menta : coral,244*f,2,x+.6*u,y+.6*v,x+u,y+v)
+            }
+        }
+        px := x, py := y, antes := m[3]
+    }
+    if t<.526 {
+        d.Linea(menta,82,1,cx,-110,cx,110)
+        d.Linea(menta,82,1,-208,cy,208,cy)
+        e := d.Guardar(cx,cy)
+        loop 4 {
+            d.Girar(90)
+            r := 19+13*(1-PasoLogo((.06+t-marcas[objetivo][3])/.055))
+            d.Linea(0x080C19,239,4,6,0,r,0)
+            d.Linea(menta,255,1.7,6,0,r,0)
+            d.Arco(marfil,215,1,0,0,r+4,r+4,18,53)
+        }
+        d.Volver(e)
+    }
+    if cierre>0 {
+        d.Caja(0x081321,218*cierre,-mx,-my,mx*2,my*2)
+        d.Luz(coral,171*cierre,0,0,138,103)
+        for l in [-1,1] {
+            x := l*205*(1-cierre)
+            d.Poligono(coral,243*Min(1,cierre*5),x+l*28,41,x+l*138,-69,x+l*138,-33,x+l*64,41)
+            d.Poligono(0x9D183D,254*Min(1,cierre*5),x+l*64,41,x+l*139,-33,x+l*90,41)
+            d.Linea(menta,240,1.3,x+l*87,49,x+l*164,-28)
+            loop 5 {
+                j := A_Index, h := 66+j*7+43*eco
+                d.Poligono(j=1 ? marfil : coral,240-j*26,l*h,19,l*(h+17),2,l*(h+17),10,l*h,27)
+            }
+        }
+        InsigniaEscena(d,"⌖ Valorant",t,0,-1,16+163*cierre+7*Sin(3.14159*eco))
+        d.Luz(0xFFF4EA,217*Sin(3.14159*cierre),0,1,225,17)
+        if eco>0 {
+            ; Reflejo de barrido sobre los dos filos al quedar fijada la insignia.
+            brillo := Sin(3.141593*eco)
+            for lado in [-1,1] {
+                x := lado*(28+110*eco), y := 41-110*eco
+                d.Luz(0xFFBBA5,225*brillo,x,y,28)
+                d.Estrella(0xFFFAE3,255*brillo,x,y,24,6)
+            }
+            for l in [-1,1] {
+                x := 206*eco
+                d.Linea(menta,240*(1-eco),2,l*(x-13),-74,l*(x+29),-74)
+                d.Linea(coral,248*(1-eco),2,l*(x-26),71,l*(x+10),71)
+            }
+        }
+    }
+    ; Marcas de encuadre y tres indicadores sincronizados con los impactos.
+    for l in [-1,1] {
+        for h in [-1,1]
+            TrazoEscena(d,menta,215,1.2,[l*182,h*64,l*182,h*89,l*136,h*89])
+    }
+    for j,m in marcas {
+        x := (j-2)*19
+        d.Poligono(t>=m[3] ? menta : 0x646478,255,x-8,94,x-4,88,x+8,88,x+4,94)
+    }
+}
+
+; El párpado enmarca el iris al principio y se abre hasta revelar el vacío.
+; El contorno de luz y el recorte usan exactamente las mismas curvas.
+ParpadoInfinito(d,alto) {
+    ruta := d.trazo
+    DllCall("gdiplus\GdipResetPath","Ptr",ruta)
+    for l in [-1,1]
+        DllCall("gdiplus\GdipAddPathBezier","Ptr",ruta,"Float",l*141,"Float",0,
+            "Float",l*58,"Float",l*alto,"Float",-l*58,"Float",l*alto,"Float",-l*141,"Float",0)
+    DllCall("gdiplus\GdipClosePathFigure","Ptr",ruta)
+    DllCall("gdiplus\GdipDrawPath","Ptr",d.g,"Ptr",d.Filo(0x2687FF,122,7),"Ptr",ruta)
+    DllCall("gdiplus\GdipDrawPath","Ptr",d.g,"Ptr",d.Filo(0xC0F9FF,248,2.1),"Ptr",ruta)
+    DllCall("gdiplus\GdipSetClipPath","Ptr",d.g,"Ptr",ruta,"Int",1)
+}
+
+VacioIlimitado(d,t,marco:=0) {
+    abrir := PasoLogo((t-.03)/.21), viajar := PasoLogo((t-.235)/.27)
+    fusion := PasoLogo((t-.32)/.27), onda := PasoLogo((t-.56)/.32)
+    destello := Sin(3.141593*PasoLogo((t-.535)/.151)), violeta := Sin(3.141593*onda)
+    d.Luz(0x172677,223,-96,-19,193,153)
+    d.Luz(0x510F98,218,101,24,189,145)
+    ; Efecto de paralaje. Las estrellas próximas recorren arcos más largos.
+    loop 134 {
+        i := A_Index, z := Mod(.41421356*i+.49*t+.43*viajar+.31*onda,1)
+        a := i*2.399963+.3*t+viajar*.21
+        r := 22+199*z**2.5, k := 1-(.08+.36*Sin(viajar*3.141593)+.22*violeta)*z
+        x := 1.24*r*Cos(a), y := r*Sin(a)
+        c := Mod(i,3) ? 0x7CEBFF : 0xE2B9FF
+        d.Linea(c,60+182*z,.5+.9*z,x*k,y*k,x,y)
+        if !Mod(i,9)
+            d.Estrella(0xFFFFFF,238,x,y,1+2*z)
+    }
+    e := d.Guardar()
+    d.Girar(-9+6*Sin(7*t))
+    borde := marco ? Max(210,marco.x+40) : 210
+    ; Dos corrientes de luz se curvan alrededor del horizonte.
+    for l in [-1,1] {
+        loop 5 {
+            j := A_Index, camino := []
+            loop 31 {
+                x := (A_Index-16)*14, q := x/(56+4*j)
+                y := l*(7+j*2+(37+4*j+4*Sin(j+9*t))/(1+q*q)+.07*x)
+                camino.Push(x,y)
+            }
+            if borde>210 {
+                camino.InsertAt(1,-borde,l*(7+j*2-.07*borde))
+                camino.Push(borde,l*(7+j*2+.07*borde))
+            }
+            TrazoEscena(d,l=1 ? 0xB482FF : 0x74EFFF,175-22*j,1.2,camino)
+        }
+    }
+    d.Luz(0x83EFFF,174,0,0,215,16)
+    d.Luz(0xEBFFFF,246,0,0,195,3)
+    iris := d.Guardar()
+    if viajar<1 {
+        k := 1+1.25*viajar, luz := 1-viajar
+        DllCall("gdiplus\GdipScaleWorldTransform","Ptr",d.g,"Float",k,"Float",k,"Int",0)
+        ParpadoInfinito(d,2+72*abrir+111*viajar)
+        d.Disco(0x163680,255*luz,0,0,205,202)
+        d.Luz(0x51DEFF,245*luz,0,0,154,81)
+        d.Luz(0xF5FFFF,245*luz*luz,0,0,134,70)
+        DllCall("gdiplus\GdipScaleWorldTransform","Ptr",d.g,"Float",1/k,"Float",1/k,"Int",0)
+    }
+    r := 52+8*viajar+11*destello-6*onda
+    d.Luz(0x2483FF,234,0,0,r*1.58)
+    d.Disco(0x031038,255,0,0,r)
+    d.Luz(0x018EFF,237,0,0,r)
+    d.Arco(0x1B6AFF,195,11,0,0,r-7,r-7)
+    d.Arco(0x7EFAFF,246,1.6,0,0,r,r)
+    d.Arco(0xB288FF,226,1,0,0,r+3,r+3)
+    rp := 14+12*abrir+12*viajar+5*destello
+    loop 136 {
+        i := A_Index, a := i*.04619989+.57*t+.45*viajar
+        ri := rp+2+4*Sin(i*13+2*t), re := r-2-9*Cos(i*17-4*t)**2
+        c := Mod(i,3) ? 0x52DBFF : 0xE3FFFF
+        d.Linea(c,171+76*Sin(i+7*t),Mod(i,4) ? .78 : 1.75,ri*Cos(a),ri*Sin(a),re*Cos(a+.086),re*Sin(a+.086))
+    }
+    d.Disco(0x04031A,254,0,0,rp)
+    d.Arco(0xA8FFFF,211,1.1,0,0,rp,rp)
+    d.Luz(0x861DFA,159+93*violeta,0,0,rp,rp*.78)
+    if viajar<1 {
+        d.Disco(0xF4FFFF,209*(1-viajar),-22,-24,11,6)
+        d.Estrella(0xFFFFFF,249*(1-viajar),-30,-26,13,16)
+    }
+    d.Volver(iris)
+    ; Seis puntos de luz orbitan alrededor del iris.
+    loop 6 {
+        i := A_Index, a := i*1.04719755+4*t+1.35*onda
+        u := r+9+4*Sin(i+10*t)+onda*16
+        x := u*Cos(a), y := u*Sin(a)
+        d.Arco(Mod(i,2) ? 0x89EFFF : 0xC586FF,185*abrir,1.45,0,0,u,u,a*57.29578-39,39)
+        d.Luz(0x3BBAFF,251*abrir,x,y,16)
+        d.Estrella(0xFFFFFF,251*abrir,x,y,8,4)
+    }
+    if t<.61 {
+        for l in [-1,1] {
+            color := l<0 ? 0x137AFF : 0xFF174E
+            cola := []
+            loop 32 {
+                a := PasoLogo((t-.32-(32-A_Index)*.0035)/.27)
+                ang := 4.77*a+.09, distancia := 158*(1-a)
+                x := l*distancia*Cos(ang), y := l*distancia*.61*Sin(ang)
+                cola.Push(x,y)
+            }
+            k := abrir*(1-fusion**6)
+            TrazoEscena(d,color,179*k,7,cola)
+            TrazoEscena(d,0xF0FDFF,212*k,1.3,cola)
+            d.Luz(color,254*k,x,y,41)
+            d.Disco(color,252*k,x,y,8)
+            d.Estrella(0xFFFFFF,252*k,x,y,11,6)
+        }
+    }
+    if onda>0 {
+        loop 4 {
+            j := A_Index, v := rp+(136+j*24)*onda
+            d.Arco(j=2 ? 0xEBFDFF : 0xA882FF,231*(1-onda),j=2 ? 2 : 1,0,0,v,v*(1-j*.09))
+        }
+    }
+    ; Dos hebras dibujan el infinito desde el punto de fusión.
+    avance := PasoLogo((t-.54)/.21)
+    if avance>0 {
+        for l in [-1,1] {
+            linea := []
+            loop 42 {
+                a := (A_Index-1)*.07662421*avance
+                x := l*31*Sin(a), y := 14*Sin(2*a)
+                linea.Push(x,y)
+            }
+            TrazoEscena(d,l<0 ? 0x1870FF : 0xAA44FF,159,8,linea)
+            TrazoEscena(d,l<0 ? 0x51DFFF : 0xEE99FF,249,4,linea)
+            TrazoEscena(d,0xFFFFFF,249,1.5,linea)
+            d.Estrella(0xFFFFFF,240,x,y,7)
+        }
+    }
+    d.Luz(0xCD69FF,248*destello,0,0,212,131)
+    d.Luz(0xEBFAFF,251*destello,0,0,178,11)
+    d.Volver(e)
+}
+
+
+; Arte vectorial del dominio. Unidades de dibujo de 0 a 190 en vertical,
+; con el eje de simetría en x=0. Misma gramática de curvas que los logos.
+PiezaSantuario(filas) {
+    ; Obsidiana, lacas, oro, encía, marfil y reflejos fríos.
+    static paleta := "090510 190716 37091E 661129 A41630 F02343 FF6547 FFA844 FFF0AD 674055 B97689 FBD0C6 FFF4DF 39253E 1B142B 6E7292 B9E7FF FF9E88 E34864 8E421E"
+    capas := []
+    for fila in filas
+        capas.Push(StrReplace(fila,"|M ","|0 0 0 0 0 0|M ",true,,1))
+    return EmblemaTema({nombre:"Santuario",capas:capas},paleta)
+}
+
+MitadSantuario(d,lado) {
+    estado := d.Guardar()
+    if lado<0
+        DllCall("gdiplus\GdipScaleWorldTransform","Ptr",d.g,"Float",-1,"Float",1,"Int",0)
+    return estado
+}
+
+TejadoSantuario(d) {
+    ; Cada asta arranca detrás de la pendiente y termina en un único ápice.
+    static astas := PiezaSantuario([
+        "1|0|.95|M 4 41 C 9 37 12 33 10.6 27.8 C 13.7 34 10.9 40 7 44 Z M 9 46 C 15 42 19 39 18.5 31.3 C 21.3 39 17.2 45.6 13 49 Z M 17 53 C 24 50 30.5 46.5 30.4 37 C 33 47 28.5 53 24 57.5 Z M 28 59 C 36 56 43.8 52 44.4 41.4 C 47 52.8 40.1 59.4 35.6 63 Z M 42 65 C 52 62.5 62.2 54 62.5 43.4 C 65.5 57.8 57.6 64 50 68.7 Z|13 1 0 14",
+        "13|-1|1|M 10.6 28 C 12.6 33 10.1 38 6 40 L 8 40 C 12 37 12.7 33.2 10.6 28 Z M 18.6 31 C 19 40 14 43 11 45 L 13 46 C 18 42 20.7 36 18.6 31 Z M 30.4 37 C 31 45 26 51 20 52 L 24 53 C 29 51 32 44 30.4 37 Z M 44.4 41 C 45 50 37 56 31 58 L 36 58 C 42 55 46 49 44.4 41 Z M 62.5 43 C 63 55 53 62 45 65 L 52 64 C 61 59 64.5 51 62.5 43 Z",
+        "-1|18|.52|M 10.6 27.8 C 12 33 8.7 37 5.3 39 M 18.5 31.3 C 19 38 15 42.6 10 44 M 30.4 37 C 30.7 45 24.8 50.2 18 51.5 M 44.4 41.4 C 44 51 37 55 29 58 M 62.5 43.4 C 61.2 54.6 52 61 43 64",
+        "-1|9|.53|M 24 49 L 27 51 M 35 55 L 38 58 M 39 53 L 41 55 M 49 62 L 53 64 M 53 59 L 56 61 M 57 56 L 59 57"
+    ])
+    static hastial := PiezaSantuario([
+        ; Triángulo de celosía y fachadas laterales.
+        "0|0|.8|M -0.3 32 C 9 46 29 58 47 66 L 59 71 L 36 106 L 26 89 L -.3 82 Z|1 0 2 0",
+        "4|1|1|M 0 47 L 25 68.6 L 0 68.6 Z|2 5 4",
+        "-1|0|.86|M 0 54 L 6 54 M 0 56 L 9 56 M 0 58 L 12 58 M 0 60 L 15 60 M 0 62 L 17 62 M 0 64 L 19 64 M 0 66 L 22 66 M 1 51 L 1 69 M 3 52 L 3 69 M 5 53 L 5 69 M 7 54 L 7 69 M 9 56 L 9 69 M 11 57 L 11 69 M 13 59 L 13 69 M 15 61 L 15 69 M 17 62 L 17 69 M 19 64 L 19 69",
+        "1|0|.8|M 14.3 57 L 18 59 L 18 70 L 14 70 Z M -.4 59 L 16 59 L 16 61 L -.4 61 Z M -.3 60 C 6 60 8 63 8.3 69 L -.3 69 Z",
+        ; Perfil inclinado y parte inferior de los aleros.
+        "2|0|.9|M -.3 31 C 9 44.5 26 54.5 41 63 C 48 67 56 64 61 61 L 57 73 L 44 85 L 0 83 L 0 69 L 31 68 C 19 60 8 51 0 43 Z|3 1 0 3",
+        "1|4|.62|M 0 32 C 12 48 29 57.4 43 64.1 L 38 66.8 C 22 58 10 50.6 0 37 Z|3 14 1",
+        "-1|9|.72|M 0 34 C 9.5 47.5 27 57.6 41 65.2 M 39 63 C 45 68 54 65.1 60 62",
+        "-1|6|.55|M 0 37 C 12 52 26 59.4 39 66.6",
+        ; Talla de oro calado en el vértice.
+        "7|1|.61|M -.2 35.5 C 3.4 40.8 7.7 46 12.8 50.6 L 10.1 49.5 L 11.6 52.5 L 6.7 49.1 L 8.3 53 L 0 45 Z|8 7 6 7",
+        "3|6|.48|M -.2 45 L 7.6 52.8 L 4.7 52 L 2 53 L 0 56 L 0 56 Z",
+        "-1|8|.55|M 0 36.2 C 3.4 41.5 7.6 45.7 12.1 50.1 M 0 44 L 8 51",
+        "-1|19|.59|M .4 42.8 C 0 40.5 2.8 40.7 2.9 43 C 3.2 44.7 1.6 44.1 1.8 43 M 3 44.8 C 6 43 6 48.5 4.6 46.6 M 6.3 46 C 7 46 9.2 49.5 7.2 48.6",
+        "-1|6|.54|M 0 48 C 4.2 46.6 4.4 52.6 2 51.8 C .4 51 .9 49.6 2.4 49.7 M 0 53 L 0 57",
+        "8|-1|1|M 0 47.3 L .8 48.6 L 0 50 Z M 18.1 58 L 26 63 L 21 61.5 Z"
+    ])
+    static remate := PiezaSantuario([
+        "1|9|.75|M -.83 29 L -.68 24.9 L 0 23.8 L .8 24.8 L .8 29 Z",
+        "7|-1|1|M 0 24.6 L .55 25.7 L 0 26.6 L -.55 25.7 Z",
+        "13|0|.75|M 0 28.6 C 4.3 28.4 1.4 34 4.6 33 C 2 31.2 6.4 30.3 5.5 34.2 L 6.3 35.6 L 3.4 34.7 L 5 38 L 0 33.3 L -5 38 L -3.4 34.7 L -6.3 35.6 L -5.5 34.2 C -6.4 30.3 -2 31.2 -4.6 33 C -1.4 34 -4.3 28.4 0 28.6 Z|18 9 3 1",
+        "-1|17|.6|M -5 34 C -3 35 -2 33 -2 31 C -2 28.5 2 28.5 2 31 C 2 33 3 35 5 34",
+        "0|6|.5|M 0 29.8 L 1.4 31.5 L 0 33.5 L -1.4 31.5 Z"
+    ])
+    for l in [-1,1] {
+        e := MitadSantuario(d,l)
+        astas.Pintar(d.g,96,96,0)
+        hastial.Pintar(d.g,96,96,0)
+        ; Clavos de bronce sobre una curva que acompaña el lomo del techo.
+        loop 13 {
+            f := A_Index/13, u := 1-f
+            x := 3*u*u*f*10+3*u*f*f*26+f**3*40
+            y := 34*u**3+3*u*u*f*48+3*u*f*f*57.5+f**3*65.3
+            d.Linea(0x140912,255,.82,x+.6,y-1.6,x-1.2,y+1.4)
+            d.Disco(0xE08B48,255,x,y,.81,.94)
+            d.Disco(0x421420,255,x,y,.46,.58)
+        }
+        d.Volver(e)
+    }
+    ; Rosetón de latón y colgante sobre el eje común de la cumbrera.
+    d.Poligono(0xFFA844,255,0,35.6,2.4,41,0,44.6,-2.4,41)
+    d.Poligono(0x68201D,255,0,37.7,1.3,40.9,0,42.7,-1.3,40.9)
+    d.Disco(0xFFDE82,255,0,40.7,.76)
+    d.Linea(0xC02727,255,.92,0,45.4,0,53)
+    d.Poligono(0xFF7C3A,255,0,51.4,1.2,53.8,0,56.5,-1.2,53.8)
+    remate.Pintar(d.g,96,96,0)
+}
+
+; Dientes anchos, con una cara de marfil iluminada desde el interior.
+; La curvatura es diferente en el maxilar y en la mandíbula.
+DentaduraSantuario(d,abajo:=false) {
+    static superior := PiezaSantuario([
+        "3|0|1|M -.4 101 C 10 100 23 105 27 119 L 27 124 C 19 113 9 111 -.3 111 Z|0 2 4",
+        "11|0|.95|M .2 110.2 L .2 105 C .2 101.5 6.7 101.9 8.3 104.8 L 8.7 110.2 C 7.7 111.8 4 109.6 .2 110.2 Z|9 10 11 12",
+        "11|0|.92|M 8.8 110.6 L 8.8 105.3 C 10 103.3 14.7 105.6 15.6 108.4 L 15.7 112.6 C 14.7 113 10.1 111.5 8.8 110.6 Z|9 10 11 12",
+        "11|0|.85|M 16 112.8 L 16.3 108.6 C 18 107.5 20.4 110.7 20.5 113 L 20.7 115.1 C 19.5 115 16.6 113.8 16 112.8 Z|9 10 11",
+        "10|0|.8|M 21 115.6 L 20.7 112.3 C 22.1 111.6 23.9 114.2 24.2 116.7 L 24.1 119.5 Z M 24.5 119 L 24 115.4 C 26.4 116.4 26.5 120 26.5 122.8 Z|13 9 10",
+        "9|-1|1|M 1 104 L 1.8 108.8 L .8 109.7 Z M 10 106.3 L 11 111 L 9.7 110.4 Z",
+        "-1|12|.6|M 1 109 C 3 108.7 6.5 109.7 7.6 109.9 M 10 110.4 L 14.6 111.8 M 16.8 112.3 L 19.6 114.1"
+    ])
+    static inferior := PiezaSantuario([
+        "2|0|1|M -.3 136 L 26 135 L 27 145 L -.3 148 Z|4 2 0",
+        "11|0|.95|M .1 135 C .4 133.2 6.1 133.6 7.5 134.2 L 7.1 139.6 C 6.7 142.6 .8 142 .5 140 Z|12 11 10 9",
+        "11|0|.9|M 8 134.2 C 9.7 133.8 12.6 133.6 14 134.8 L 13.3 139.4 C 12.5 141.8 8.6 141.7 7.6 140 Z|12 11 10 9",
+        "11|0|.85|M 14.6 134.7 L 19.4 135.2 L 18.5 138.9 C 17.6 141.4 14 141 14 139.2 Z|11 11 10 9",
+        "10|0|.8|M 20 135.1 L 23.1 134.8 L 22.7 138.8 C 22 140.6 19.6 140.7 19 139.7 Z M 23.5 134.7 L 25.7 133 L 25 139 L 23 139.2 Z|10 9 13",
+        "-1|12|.6|M 1 135 L 6.6 135.2 M 9 134.9 L 12.4 135.2"
+    ])
+    pieza := abajo ? inferior : superior
+    for l in [-1,1] {
+        e := MitadSantuario(d,l)
+        pieza.Pintar(d.g,96,96,0)
+        d.Volver(e)
+    }
+}
+
+PortalSantuario(d) {
+    static arco := PiezaSantuario([
+        "1|0|1|M -35 90 L 35 90 L 35 151 L -35 151 Z|0 2 1 0",
+        "3|0|1|M -29 122 C -29 91 29 91 29 122 L 28 142 L -28 142 Z|3 2 0",
+        "0|1|.9|M -27 121 C -25 96 24 96 27 121 L 27 141 L -27 141 Z|1 0 0 2"
+    ])
+    static costado := PiezaSantuario([
+        "1|0|1|M 31 97 C 38 98 43 105 43 112 L 33 120 Z M 31 139 L 44 131 L 42 143 L 33 145 Z",
+        "10|0|.8|M 33 104 L 35 102 C 36 102 39 108 39 113 L 34 116 Z M 36 102 C 38 101 41 108 41 111 L 39.5 112.5 Z M 39 104 C 42 105 43 110 43 111 L 41.5 111.4 Z|13 10 11 9",
+        "10|0|.9|M 34 135 L 37 135 L 38 141 L 33 142 Z M 37 135 L 41.5 133 L 41 140 L 39 141 Z|11 9 2"
+    ])
+    arco.Pintar(d.g,96,96,0)
+    for l in [-1,1] {
+        e := MitadSantuario(d,l)
+        costado.Pintar(d.g,96,96,0)
+        d.Volver(e)
+    }
+}
+
+MandibulaSantuario(d,t,impulso) {
+    abrir := PasoLogo((t-.05)/.2), cierre := PasoLogo((t-.84)/.16)
+    respirar := 1.2*Sin(t*17)-1.2*impulso
+    d.Luz(0xBD0029,221,0,131,28,21)
+    d.Luz(0x60001B,245,0,118,22,10)
+    d.Luz(0xFF113E,238*abrir,0,131,21,10)
+    ; La encía y los incisivos se mueven juntos.
+    e := d.Guardar(0,-16*(1-abrir)-7*cierre+respirar)
+    DentaduraSantuario(d,true)
+    d.Volver(e)
+    e := d.Guardar(0,5*(1-abrir)+cierre-.42*respirar)
+    DentaduraSantuario(d)
+    d.Volver(e)
+    ; Segunda boca pequeña en la celosía situada bajo el remate.
+    e := d.Guardar(0,36,.281)
+    DentaduraSantuario(d)
+    h := d.Guardar(0,-24+1.6*Sin(22*t))
+    DentaduraSantuario(d,true)
+    d.Volver(h)
+    d.Volver(e)
+}
+
+ArquitrabeSantuario(d) {
+    static vigas := PiezaSantuario([
+        ; Alero de los extremos, cabios en perspectiva, dintel y ménsulas.
+        "1|0|1|M 28 68 C 38 66.5 46 68.5 61 60.8 L 57.8 70 L 56.4 75 L 36 105 L 31 98 Z|2 1 3 0",
+        "-1|18|.9|M 30 68 C 42 67 47 67.7 61 60.8 M 35 69.5 C 46 69 55 68 59.3 66",
+        "0|2|.7|M 45 74 L 56 74 L 36 105 L 31 96 Z|0 2 0",
+        "1|0|.75|M -.4 78 L 44 78 L 34 99 C 27 99 23 95.7 14 95.8 C 6 95.7 5 96 0 98 Z|1 0 2 4",
+        "2|0|.85|M 10 82 L 22.8 82 L 21.3 85 L 18 85.4 L 17.4 88 L 16.2 88 L 16 92 L 14.5 92 L 14.1 88 L 12.6 88 L 12 85 L 10 85 Z|3 1 2",
+        "2|0|.8|M 26 82 L 42 82 L 41 86 L 40 86 L 38 92 L 36 93 L 36 98 L 32 102 L 27 100 Z|1 4 2 0",
+        "-1|5|.6|M 10 83 L 12 83 L 13.4 87 L 15.5 87 L 15.5 91 M 26 83 L 29 85 L 29 89 M 38 83 L 38 88 L 35 91 M 19 84 L 18 87 L 16.7 87",
+        ; Flor calada del dintel y borde interior del arco.
+        "2|4|.62|M -.2 91.3 C 10 91 19 91 28 95 L 28 101 C 21 96 11 95 5 96 C 2 96 1 98 0 98 Z|1 3 2",
+        "-1|6|.63|M 0 92 C 10 91 23 93 27 96 M 0 97 C 6 93 21 95 26 98 M 0 96 C 5 91 10 95 6 95.4 C 4.2 95 4.7 93.4 5.8 94 M 8 94 C 9.5 92 14 93 14 94",
+        "7|-1|1|M 0 93 L 1.6 94 L 0 96 Z M 2 93 L 3 93.5 L 2 94.2 Z",
+        ; Columnas de laca con brillos verticales.
+        "3|0|1|M 25.6 84 L 33.2 84 L 35.6 145 L 26.6 145 Z|1 3 2 3 1",
+        "1|-1|1|M 26.9 88 L 30.4 85 L 32.4 142 L 27 145 Z",
+        "-1|5|.77|M 26 94 L 27.1 141 M 32.6 91 L 34.8 142",
+        "-1|18|.46|M 32.7 107 L 33.6 134",
+        "1|0|.8|M 24 83 L 35 83 L 35 86 L 33 87 L 33 89 L 26 89 L 26 87 L 24 86 Z M 25 139 L 36 139 L 37 146 L 24 146 Z|3 0 3",
+        "-1|6|.62|M 26 87 L 32 87 M 25 139 L 34 139",
+        ; Franja de tejas y viga dorada.
+        "2|0|.85|M -.4 69 L 58.2 69 L 55 75 L 43 82 L -.4 82 Z|3 1 0 2",
+        "7|0|.83|M -.5 78.4 L 43.5 78.4 L 44.6 81 L 43 82.4 L 40 82 L 40 80.4 L -.5 80.4 Z|19 8 7 19",
+        "3|0|.84|M -.5 70 L 61.2 70.7 L 61.6 73 L 59.8 72.3 L -.4 72 Z|9 3 0",
+        "-1|18|.56|M 0 70.5 L 60.8 71.2 M 42 79 L 43.5 80.7"
+    ])
+    for l in [-1,1] {
+        e := MitadSantuario(d,l)
+        vigas.Pintar(d.g,96,96,0)
+        loop 32 {
+            j := A_Index, x := 1.71*j
+            d.Linea(0x9E1023,242,1.1,x,72.7,x*.96,75.2)
+            d.Linea(0xF44327,227,.76,x,72.7,x*.99,73.4)
+        }
+        loop 8 {
+            j := A_Index, x := 54-j*2.15, y := 76+3.1*j
+            d.Linea(0x94112C,220,.76,x,y,x-3.1,y-.9)
+        }
+        d.Volver(e)
+    }
+    ; Traviesas continuas entre las dos columnas.
+    d.Linea(0x290A16,255,1.1,-54,70.9,54,70.9)
+    d.Linea(0xB8323F,255,.65,-55,70.4,55,70.4)
+    d.Caja(0x12030D,255,-1.2,72,2.4,6)
+    d.Caja(0xFFAC51,255,-40,78.85,80,1.15)
+    d.Linea(0xFFEA91,255,.4,-40,79.55,40,79.55)
+    d.Caja(0x150310,255,-2,80.8,4,10.3)
+    d.Linea(0x6E1322,255,1,-1.7,73,1.7,73)
+    d.Linea(0xC92327,255,.82,0,73.2,0,75)
+    d.Linea(0xE88735,255,.73,-3,79.7,3,79.7)
+    d.Linea(0x240A13,255,2.3,-4,82.5,4,82.5)
+    d.Linea(0x79162B,255,.62,-22,82.9,22,82.9)
+    d.Poligono(0xF79048,255,0,92,1.7,94,0,96.8,-1.7,94)
+    d.Disco(0x630C24,255,0,94,.85)
+}
+
+; Capas de nubes en planos sucesivos. Los huecos oscuros conservan
+; el contorno de los cinco cuernos de cada faldón.
+NubesSantuario(d) {
+    static cielo := PiezaSantuario([
+        "2|-1|1|M -191 -1 L 191 -1 L 191 191 L -191 191 Z|1 2 3 2 0 14",
+        "3|-1|1|M -181 33 C -127 16 -113 44 -81 33 C -39 15 -27 36 0 44 C 35 33 65 19 88 34 C 112 46 140 21 183 30 L 191 144 L -191 145 Z|2 4 3 2 1"
+    ])
+    static lejana := PiezaSantuario([
+        "1|-1|1|M -2 -12 L 202 -12 L 205 66 C 189 42 178 63 157 45 L 171 48 C 157 28 142 44 131 26 C 110 16 108 34 85 23 C 68 18 58 45 37 36 L 53 32 C 37 34 31 16 18 24 L 27 16 C 4 19 10 5 -2 6 Z|0 2 3",
+        "2|-1|1|M 12 32 C 25 15 38 32 47 21 C 64 6 80 32 91 23 L 86 31 C 111 33 112 9 151 25 C 116 19 139 40 104 42 L 110 39 C 81 37 78 54 54 48 L 63 45 C 39 48 35 30 12 32 Z|1 2 3",
+        "3|-1|1|M 26 48 C 46 35 55 61 74 42 C 92 31 95 43 112 38 L 105 42 C 134 42 125 21 156 28 C 141 26 135 45 145 47 L 120 51 C 99 61 61 67 26 48 Z|4 3 2",
+        "-1|4|.48|M 48 44 C 83 63 81 29 107 38 M 110 28 C 123 26 126 21 140 24"
+    ])
+    static baja := PiezaSantuario([
+        "2|-1|1|M 17 107 C 51 98 62 56 93 71 L 81 69 C 109 88 119 48 139 66 C 152 77 163 48 199 58 L 201 131 L 8 130 Z|3 2 1",
+        "1|-1|1|M 58 109 C 88 118 92 84 128 94 L 118 96 C 144 106 150 70 179 78 L 199 72 L 207 151 L 34 150 Z|1 2 0",
+        "3|-1|1|M 73 111 C 103 102 111 114 130 103 C 150 95 156 112 189 92 C 161 123 120 102 97 113 Z|4 2"
+    ])
+    static jiron := PiezaSantuario([
+        "3|-1|1|M 27 68 C 44 51 58 67 72 56 C 85 43 90 60 105 53 C 113 46 122 42 138 48 C 130 47 128 49 125 51 C 136 52 138 61 165 50 C 149 64 126 63 108 61 C 94 62 70 77 57 70 C 64 72 72 67 75 63 C 59 69 44 60 27 68 Z|3 4 3",
+        "2|-1|1|M 35 89 C 48 78 65 84 78 74 C 90 65 102 73 117 67 C 101 81 93 71 83 80 C 88 78 98 77 103 82 C 81 79 66 94 35 89 Z|4 3 2",
+        "-1|18|.46|M 63 62 C 84 53 73 52 103 54 C 111 53 111 49 121 48 M 70 79 C 87 69 91 73 100 71"
+    ])
+    cielo.Pintar(d.g,96,96,0)
+    d.Luz(0xCF101C,241,0,56,95,85)
+    for l in [-1,1] {
+        e := MitadSantuario(d,l)
+        s := d.Guardar(-8+4*l,4*l)
+        lejana.Pintar(d.g,96,96,0)
+        d.Volver(s)
+        s := d.Guardar(6*l,5-3*l)
+        baja.Pintar(d.g,96,96,0)
+        d.Volver(s)
+        s := d.Guardar(4*l,-6*l)
+        jiron.Pintar(d.g,96,96,0)
+        d.Volver(s)
+        d.Volver(e)
+    }
+    d.Luz(0x41031B,245,0,19,53,43)
+    d.Luz(0xFA2121,167,0,77,104,57)
+}
+
+ArboledaSantuario(d) {
+    static ramas := PiezaSantuario([
+        "1|0|.5|M -5 5 C -1 -6 -3 -12 1 -18 L -3 -27 L -8 -32 L -12 -39 L -8 -34 L -10 -41 L -6 -32 L -2 -30 L -4 -39 L -1 -34 L 0 -29 L 3 -22 L 6 -29 L 3 -37 L 1 -39 L 0 -46 L 3 -40 L 5 -39 L 6 -48 L 7 -39 L 8 -33 L 10 -37 L 13 -54 L 13 -42 L 18 -48 L 12 -38 L 11 -32 L 9 -26 L 6 -21 L 6 -17 L 11 -25 L 16 -26 L 18 -34 L 20 -29 L 24 -34 L 20 -26 L 14 -23 L 12 -22 L 6 -12 L 10 -17 L 15 -17 L 17 -21 L 16 -16 L 13 -14 L 9 -12 L 5 -6 L 8 5 Z|4 2 0",
+        "-1|18|.52|M 3 -22 L 6 -29 L 3 -37 M -3 -27 L -8 -32 L -12 -39 M 13 -52 L 10 -37 L 8 -32 M 6 -17 L 11 -25 L 16 -26 M 12 -22 L 6 -12 M 1 -18 L -1 -12 L 1 -6",
+        "-1|3|.82|M 7 -35 L 13 -34 L 18 -39 M 14 -23 L 17 -19 L 23 -21 M 2 -17 L -7 -23 L -11 -22 M -1 -31 L 2 -36 L 0 -42 M -6 -32 L -5 -38 L -7 -43",
+        "3|-1|1|M 9 -34 L 13 -41 L 14 -37 Z M -6 -33 L -11 -37 L -9 -34 Z M 13 -25 L 15 -29 L 16 -25 Z"
+    ])
+    for l in [-1,1] {
+        e := MitadSantuario(d,l)
+        ; Tres profundidades de ramas, contra la bruma de los laterales.
+        for j,pos in [[118,161,1.44],[84,148,.73],[54,153,.98]] {
+            s := d.Guardar(pos[1],pos[2],pos[3])
+            d.Girar(j=1 ? -19 : j=2 ? 18 : -2)
+            ramas.Pintar(d.g,96,96,0)
+            d.Volver(s)
+        }
+        d.Volver(e)
+    }
+}
+
+FarolesSantuario(d,t) {
+    static lampara := PiezaSantuario([
+        "0|0|.82|M -3.4 -3.7 L -2.6 -4.7 L 0 -5.7 L 2.6 -4.7 L 3.4 -3.7 L 2.6 -3.2 L 2.45 3.6 L 3 4.3 L -3 4.3 L -2.45 3.6 L -2.6 -3.2 Z",
+        "16|15|.46|M -2 -3 L 2 -3 L 1.8 3.2 L -1.8 3.2 Z|15 16 12 16 15",
+        "-1|0|.5|M 0 -3 L 0 3 M -2 2 L 2 2",
+        "-1|18|.55|M -3 -3.7 L -.4 -5.4 L 2.8 -4 M 0 4.1 L 0 6"
+    ])
+    for l in [-1,1] {
+        e := MitadSantuario(d,l)
+        for j,x in [45.8,68.3] {
+            y := j=1 ? 128 : 130.5, poste := j=1 ? 54 : 59
+            d.Linea(0x110610,255,2.4,poste,148,poste,y-10)
+            d.Linea(0x95122D,248,.58,poste-1,143,poste-1,y-10)
+            d.Linea(0x170610,255,1.48,poste,y-9,x,y-9)
+            d.Linea(0xAC2741,215,.46,poste,y-9.8,x,y-9.8)
+            s := d.Guardar(x,y-9)
+            d.Girar(8*Sin(9*t+2*j+l))
+            d.Linea(0x140912,255,.82,0,0,0,5)
+            h := d.Guardar(0,9)
+            d.Luz(0x8589FF,205+35*Sin(17*t+j),0,0,12)
+            lampara.Pintar(d.g,96,96,0)
+            d.Luz(0xF0FFFF,196+46*Sin(17*t+j),0,0,4.5,5)
+            d.Estrella(0xFFFFFF,142+73*Sin(15*t+l),0,0,6,2)
+            d.Volver(h)
+            d.Volver(s)
+        }
+        d.Volver(e)
+    }
+}
+
+; La frente, las cuencas oblicuas y las dos fosas forman una sola pieza.
+; La silueta se repite a varias profundidades a lo largo del agua.
+OrillaSantuario(d) {
+    static osamenta := PiezaSantuario([
+        "9|0|.7|M -4 -2 C -10 -3 -12 -8 -9.6 -13 C -9.8 -7 -6 -7 -3 -7 L 3 -7 C 6 -7 9.8 -7 9.6 -13 C 12 -8 10 -3 4 -2 Z|11 10 3 1",
+        "-1|18|.62|M -9.6 -13 C -10 -7 -6 -7 -3 -7 M 9.6 -13 C 10 -7 6 -7 3 -7",
+        "9|0|.83|M -6 -5 L -3 -7 L 0 -6 L 3 -7 L 6 -5 L 5 -2 L 6.4 1 L 3 4 L 2 10 L -2 10 L -3 4 L -6.4 1 L -5 -2 Z|10 9 13 14",
+        "13|-1|1|M 0 -5 L 3 -6 L 2 0 L 3 3 L 1 9 L 0 8 Z",
+        "0|-1|1|M -5 -3 L -1 -1 L -2 2 L -4 1 Z M 5 -3 L 1 -1 L 2 2 L 4 1 Z M -.5 8 L -1.6 8 L -.8 3 Z M .5 8 L 1.6 8 L .8 3 Z",
+        "-1|18|.55|M -5 -4 L -2 -5 L 0 -4 L 2 -5 L 5 -4 M 4 2 L 2 3 L 1 6 M -4 2 L -2 3 L -1 6"
+    ])
+    static roca := PiezaSantuario([
+        "14|0|.82|M -1 145 L 21 142 L 27 147 L 38 139 L 49 147 L 65 141 L 72 147 L 90 142 L 102 151 L 121 144 L 130 155 L 168 148 L 192 155 L 192 191 L -1 191 Z|13 0 14 0",
+        "1|0|.54|M 0 151 L 14 146 L 26 155 L 41 149 L 51 152 L 57 149 L 73 157 L 92 147 L 105 158 L 123 154 L 141 162 L 0 167 Z|2 14 0",
+        "-1|9|.65|M 41 149 L 51 152 L 57 149 L 64 153 M 66 143 L 71 148 L 90 142 L 98 148 M 101 151 L 121 144 L 130 155 M 72 157 L 90 160 M 102 164 L 119 165"
+    ])
+    for l in [-1,1] {
+        e := MitadSantuario(d,l)
+        roca.Pintar(d.g,96,96,0)
+        for pos in [[79,150,.49,-24],[66,148,.59,23],[52,149,.74,-12],[38,147,.88,17],[26,150,.92,-16],[14,148,.93,6]] {
+            s := d.Guardar(pos[1],pos[2],pos[3])
+            d.Girar(pos[4])
+            osamenta.Pintar(d.g,96,96,0)
+            d.Volver(s)
+        }
+        d.Volver(e)
+    }
+    d.Caja(0x0C0914,255,-2,159,4,31)
+    s := d.Guardar(0,149,1.08)
+    osamenta.Pintar(d.g,96,96,0)
+    d.Volver(s)
+}
+
+AguaSantuario(d,t) {
+    loop 19 {
+        j := A_Index, z := Mod(j*.618+.64*t,1)
+        x := Sin(4.23*j)*108, y := 158+25*z
+        d.Linea(Mod(j,3) ? 0x64526D : 0xFE2344,138*(1-z),.73,x-6,y,x+13+7*Cos(13*t+j),y)
+    }
+}
+
+; Solo la carpintería, la orilla y las ramas se mantienen entre fotogramas.
+; Las tres superficies se dibujan en memoria a partir de las curvas del tema.
+class TallerSantuario {
+    __New() {
+        this.arquitectura := LienzoOverlay(760,380,true)
+        this.frente := LienzoOverlay(760,120,true)
+        this.cuadro := LienzoOverlay(760,380,true)
+        if !this.arquitectura.g || !this.frente.g || !this.cuadro.g
+            throw Error("No se pudo preparar el dibujo del dominio.")
+        this.tinta := TintaMacro(this.cuadro.g)
+        d := TintaMacro(this.arquitectura.g)
+        DllCall("gdiplus\GdipGraphicsClear","Ptr",d.g,"UInt",0xFF280518)
+        e := d.Guardar(380,0,2)
+        NubesSantuario(d)
+        ArboledaSantuario(d)
+        TejadoSantuario(d)
+        PortalSantuario(d)
+        ArquitrabeSantuario(d)
+        this.Bordes(d)
+        d.Volver(e)
+        DllCall("gdiplus\GdipFlush","Ptr",d.g,"Int",1)
+        d := TintaMacro(this.frente.g)
+        DllCall("gdiplus\GdipGraphicsClear","Ptr",d.g,"UInt",0)
+        e := d.Guardar(380,-260,2)
+        OrillaSantuario(d)
+        this.Bordes(d)
+        d.Volver(e)
+        DllCall("gdiplus\GdipFlush","Ptr",d.g,"Int",1)
+    }
+
+    ; La barra compacta llega a mostrar los extremos del paisaje.
+    Bordes(d) {
+        loop 48 {
+            i := A_Index-1, a := 255*PasoLogo(i/46)
+            d.Caja(0x100008,a,142+i,0,1,190)
+            d.Caja(0x100008,a,-143-i,0,1,190)
+        }
+    }
+
+    Pintar(t,impulso) {
+        d := this.tinta
+        DllCall("BitBlt","Ptr",this.cuadro.hdc,"Int",0,"Int",0,"Int",760,"Int",380,
+            "Ptr",this.arquitectura.hdc,"Int",0,"Int",0,"UInt",0xCC0020)
+        DllCall("GdiFlush")
+        estado := d.Guardar(380,0,2)
+        try {
+            MandibulaSantuario(d,t,impulso)
+            FarolesSantuario(d,t)
+            DllCall("gdiplus\GdipDrawImageRectI","Ptr",d.g,"Ptr",this.frente.imagen,
+                "Int",-190,"Int",130,"Int",380,"Int",60)
+            AguaSantuario(d,t)
+            for l in [-1,1] {
+                d.Luz(0xFFB63B,204,l*39*Mod(1.7*t,1),79.6,10,1.3)
+                d.Luz(0xFF3032,Min(163,98*impulso),l*27,107,9,38)
+            }
+        } finally {
+            d.Volver(estado)
+        }
+        DllCall("gdiplus\GdipFlush","Ptr",d.g,"Int",1)
+        return this.cuadro
+    }
+}
+
+DibujarSantuario(t,impulso) {
+    static taller := TallerSantuario()
+    return taller.Pintar(t,impulso)
+}
+
+; Las posiciones se eligen al comenzar. Un tajo conserva su ángulo, velocidad
+; y punto de paso incluso si se pierde un fotograma o se cambia el preset.
+PlanCortesDominio(semilla,mx,my) {
+    static anterior := 0
+    if anterior && anterior.id=semilla && anterior.mx=mx && anterior.my=my
+        return anterior.cortes
+    cortes := []
+    ; Un corte por celda, en orden mezclado, para alcanzar también las esquinas.
+    ; Las dos primeras ráfagas dejan ver el santuario. La última rompe el plano.
+    for tanda,grupo in [[.263,.113,3,1,.131],[.411,.149,4,2,.096],[.584,.14,5,2,.083],[.755,.097,6,3,.087]] {
+        nx := grupo[3], ny := grupo[4], cantidad := nx*ny
+        paso := [2,3,7,5][tanda], origen := Mod(semilla+tanda*17,cantidad)
+        loop cantidad {
+            i := A_Index-1, celda := Mod(origen+i*paso,cantidad)
+            f := semilla*.1176+tanda*6.17+i*27.43
+            x := mx*((Mod(celda,nx)+.5+.34*Sin(f*4.77))*2/nx-1)
+            y := my*((celda//nx+.5+.31*Cos(f*8.53))*2/ny-1)
+            ang := f*4.339+3.1*Sin(f*8.12)
+            inicio := grupo[1]+grupo[2]*(i+.28*Sin(f*2.83))/cantidad
+            dur := grupo[5]*(.93+.18*Cos(f))
+            fuerza := (tanda=1 ? 1.4 : .51+.48*Abs(Sin(f*9.67)))
+            cortes.Push(GeometriaCorte(x,y,ang,mx,my,inicio,dur,fuerza,f))
+        }
+    }
+    a := .08+.31*Sin(semilla*1.96)+(Mod(semilla,2) ? 3.141593 : 0)
+    cortes.Push(GeometriaCorte(0,7,a,mx,my,.826,.151,1.96,semilla))
+    anterior := {id:semilla,mx:mx,my:my,cortes:cortes}
+    return cortes
+}
+
+GeometriaCorte(x,y,a,mx,my,inicio,dur,fuerza,fase) {
+    dx := Cos(a), dy := Sin(a)
+    kx := Max(.0001,Abs(dx)), ky := Max(.0001,Abs(dy))
+    ; Distancia real a las dos intersecciones de la recta con el marco.
+    izquierda := Min((mx+(dx>0 ? x : -x))/kx,(my+(dy>0 ? y : -y))/ky)+6
+    derecha := Min((mx-(dx>0 ? x : -x))/kx,(my-(dy>0 ? y : -y))/ky)+6
+    return {x:x,y:y,angulo:a*57.29578,dx:dx,dy:dy,desde:-izquierda,hasta:derecha,
+        inicio:inicio,dur:dur,peso:fuerza,fase:fase}
+}
+
+; Un núcleo blanco afilado, el vacío negro que deja el corte y esquirlas
+; que salen despedidas según la normal de cada filo.
+TajoDominio(d,c,u) {
+    e := d.Guardar(c.x,c.y)
+    d.Girar(c.angulo)
+    k := c.peso, f := c.fase, largo := c.hasta-c.desde
+    punta := c.desde+largo*Min(1,u/.235), cola := c.desde+largo*PasoLogo((u-.59)/.45)
+    medio := cola+.64*(punta-cola)
+    v := 1-PasoLogo((u-.22)/.78), ancho := k*(.4+1.6*v)
+    if punta>cola {
+        d.Poligono(0x050008,243*v,cola,0,medio,-ancho*2.5,punta,0,medio,ancho*3)
+        d.Poligono(0xFF0036,154*v,cola,0,medio,-ancho*3.1,punta,0,medio,ancho*1.2)
+        d.Poligono(0xFF1943,245*v,cola,0,medio,-ancho*1.6,punta,0,medio,ancho*.64)
+        d.Poligono(0xFFF9E6,255*Min(1,v*1.9),cola,0,medio,-ancho*.63,punta,0,medio,ancho*.44)
+        if k>.82 {
+            d.Linea(0xFF8775,180*v,.57,cola,ancho*2,punta,ancho*.75)
+            d.Poligono(0x110009,230*v,cola,ancho*3,medio,ancho*5,punta,ancho*1.7)
+            d.Linea(0xFF2C42,177*v,.7,medio,ancho*5,punta,ancho*1.7)
+        }
+    }
+    if u<.26 {
+        d.Luz(0xFF1528,244,punta,0,37*k,17*k)
+        d.Estrella(0xFFFFFF,253,punta,0,26*k,6*k)
+    }
+    loop (k>1 ? 12 : 5) {
+        i := A_Index, fr := .5+.48*Sin(63.53*i+f), edad := (u-.235*fr)*1.25
+        if edad<=0 || edad>=1
+            continue
+        x := c.desde+fr*largo+12*edad, y := k*(8+29*edad)*Sin(i*13.9+f)
+        d.Poligono(Mod(i,3) ? 0xFF3D39 : 0xFFDEB8,228*(1-edad),x,y*edad,
+            x-9*k*(1-edad),y*edad-1.6*k,x-14*k*(1-edad),y*(edad-.19))
+    }
+    d.Volver(e)
+}
+
+; La banda desplazada de cada tajo procede del mismo fotograma vectorial.
+PlanoSantuario(d,fondo,x,y,lado) {
+    DllCall("gdiplus\GdipDrawImageRect","Ptr",d.g,"Ptr",fondo.imagen,
+        "Float",x-lado,"Float",y-lado*.5,"Float",2*lado,"Float",lado)
+}
+
+DesfaseSantuario(d,fondo,x,y,lado,c,u) {
+    ; Recortar en el eje del corte y desplazar solo la franja afectada.
+    e := d.Guardar(c.x,c.y)
+    d.Girar(c.angulo)
+    ancho := 4+10*c.peso, k := 1-PasoLogo(u/.68)
+    DllCall("gdiplus\GdipSetClipRect","Ptr",d.g,"Float",c.desde,"Float",0,
+        "Float",(c.hasta-c.desde)*Min(1,u/.235),"Float",ancho,"Int",1)
+    d.Girar(-c.angulo)
+    PlanoSantuario(d,fondo,x-c.x+8*k*c.peso*c.dx,y-c.y+8*k*c.peso*c.dy,lado)
+    d.Volver(e)
+}
+
+SantuarioSukuna(d,t,semilla,mx,my) {
+    cortes := PlanCortesDominio(semilla,mx,my)
+    llegada := PasoLogo((t-.015)/.235), remate := PasoLogo((t-.805)/.125)
+    tam := Max(2.16*my,Min(2.46*my,2.13*mx))
+    lado := tam*(1+.62*(1-llegada)+.09*t+.16*remate)
+    x := 0, y := lado*(.021-.104*(1-llegada)-.032*remate)
+    impulso := 0
+    for c in cortes {
+        u := (t-c.inicio)/c.dur
+        if u>0 && u<.48 {
+            fuerza := c.peso*Sin(3.141593*u/.48)*(1-u)
+            x += 1.65*fuerza*c.dx, y += 1.65*fuerza*c.dy
+            impulso := Max(impulso,fuerza)
+        }
+    }
+    d.Caja(0x100008,255,-mx,-my,mx*2,my*2)
+    fondo := DibujarSantuario(t,impulso)
+    PlanoSantuario(d,fondo,x,y,lado)
+    ; Vapor a distintas profundidades y reflejos en el agua.
+    k := lado/1900, luz := .73+.17*Sin(21*t)+.07*Cos(71*t)
+    for l in [-1,1] {
+        d.Luz(0x83001D,136+32*Sin(11*t+l),l*mx*.82,-my*.57,mx*.63,my*.86)
+        loop 5 {
+            i := A_Index, z := Mod(t*.9+i*.21,1)
+            px := l*(.41+.56*z)*mx, py := (.43+.12*Sin(i*13+t*6))*my
+            d.Luz(0xCE0426,93*Sin(z*3.141593),px,py,Min(mx*.35,my*.85),my*.18)
+        }
+    }
+    ; Humo que sale de la garganta, sin tapar la dentadura.
+    garganta := y+(338-125*(1-PasoLogo((t-.05)/.2)))*k
+    d.Luz(0xFF0036,213*luz,x,garganta,253*k,108*k)
+    loop 9 {
+        i := A_Index, z := Mod(1.7*t+.618*i,1)
+        px := x+k*(140*Sin(31*i+z*2)), py := garganta+k*(36-181*z)
+        d.Luz(0xFC003F,113*Sin(z*3.14159),px,py,87*k,72*k)
+    }
+    if impulso>.8
+        d.Luz(0xFF1735,67*impulso,x,garganta,lado*.43,lado*.29)
+    ; Ondas concéntricas de la superficie al pie de los cráneos.
+    loop 6 {
+        z := Mod(1.26*t+A_Index*.16667,1), yy := y+lado*(.36+.07*z)
+        d.Arco(0xFD2146,157*(1-z),.74,x,yy,lado*z*.94,2+z*12,A_Index*129,112)
+    }
+    ; Brasas y ceniza en primer plano.
+    loop 62 {
+        i := A_Index, z := Mod(i*.41421356+t*(.36+.085*Mod(i,9)),1)
+        xx := (2*Mod(i*.618034,1)-1)*mx+11*Sin(7*z+i)
+        yy := (1-2*z)*my
+        r := .5+.49*Mod(i,5)
+        if Mod(i,3)
+            d.Linea(Mod(i,7) ? 0xFF2824 : 0xFFC992,224*Sin(z*3.14159),r*.57,xx,yy,xx+r*Sin(i+z),yy+r*1.6)
+        else
+            d.Poligono(0x1B0010,190,xx-.64*r,yy+r,xx+r*Cos(i),yy-1.6*r,xx+.46*r,yy,xx,yy+1.4*r)
+    }
+    for c in cortes {
+        u := (t-c.inicio)/c.dur
+        if u>0 && u<.68 && c.peso>.82
+            DesfaseSantuario(d,fondo,x,y,lado,c,u)
+    }
+    for c in cortes {
+        u := (t-c.inicio)/c.dur
+        if u>0 && u<1
+            TajoDominio(d,c,u)
+    }
+}
 
 FuegosKitsune(d,t) {
     static mascara := 0
@@ -14226,7 +14362,8 @@ ClicEscenaLogo(*) {
     tema := temas[temaActual], tipo := TipoEscenaLogo(tema)
     if tipo=""
         return false
-    IniciarEscenaLogo(tipo,3500,true)
+    duracion := EscenaExtendida(tipo) ? 4200 : 3500
+    IniciarEscenaLogo(tipo,duracion,true)
     return true
 }
 
@@ -14303,13 +14440,21 @@ FotogramaLogo() {
                 l.tinta := TintaMacro(l.g)
             d := l.tinta
             DllCall("gdiplus\GdipGraphicsClear","Ptr",l.g,"UInt",0)
+            marco := 0
             if disenoMacro && !f.mini {
                 escala := Min(area.w/400,area.h/215)
+                if EscenaExtendida(f.tipo) {
+                    escala := Min(escala*1.04,Max(area.w/400,area.h/215))
+                    marco := {x:area.w/(2*escala),y:area.h/(2*escala)}
+                    d.Caja(0x040411,247,0,0,area.w,area.h)
+                }
                 estado := d.Guardar((area.w-400*escala)/2,(area.h-215*escala)/2,escala)
             } else
                 estado := d.Guardar(0,0,area.w/(f.mini ? 120 : 400))
-            DibujarEscenaLogo(d,f.tipo,t,f.mini,f.semilla)
+            DibujarEscenaLogo(d,f.tipo,t,f.mini,f.semilla,marco)
             d.Volver(estado)
+            if marco && f.tipo!="sukuna"
+                MargenesEscena(d,f.tipo,t,area.w,area.h,escala)
             DllCall("gdiplus\GdipFlush","Ptr",l.g,"Int",1)
             NumPut("UChar",Round(255*OpacidadLogo(f.tipo,t)),l.blend,2)
             if !DllCall("UpdateLayeredWindow","Ptr",f.capa.Hwnd,"Ptr",0,"Ptr",0,"Ptr",l.tam,
@@ -14662,12 +14807,6 @@ ActualizarCooldowns(*) {
         return
     }
 
-    if fueraDelJuegoDesde && !PerfilSinGestion() && !enDescanso {
-        out := "Pantalla · solo lectura`n" (lecturaPantalla!="" ? lecturaPantalla : "Sin coincidencias")
-        if cooldownText.Value!=out
-            cooldownText.Value := out
-        return
-    }
     enEspera := ""
     restanteGlobal := BloqueoGlobalRestante()
     if (restanteGlobal > 0)
@@ -15524,6 +15663,32 @@ CheckPrioridad(barrido) {
     return false
 }
 
+ClicTrasInactividad(turno,barrido) {
+    global inicioSinPaso
+    ahora := A_TickCount
+    if !barrido.HasOwnProp("lector") || !barrido.lector || lecturaPantalla!="" || modoCadena || BloqueoGlobalActivo() {
+        inicioSinPaso := 0
+        return
+    }
+    for lista in [pasosPrioridad,pasosNormales] {
+        for paso in lista {
+            if PasoActivoEnPerfil(paso) && paso.HasProp("cooldown") && paso.lastUsed && ahora-paso.lastUsed<paso.cooldown {
+                inicioSinPaso := 0
+                return
+            }
+        }
+    }
+    if !inicioSinPaso
+        inicioSinPaso := ahora
+    if ahora-inicioSinPaso<30000
+        return
+    if enDescanso || !PermitirEntradaJuego(turno) || GetKeyState("LButton","P")
+        return
+    ; El clic usa un reloj propio. Solo los pasos del juego alimentan el anti-AFK.
+    inicioSinPaso := ahora
+    Click(A_ScreenWidth // 2, A_ScreenHeight // 2)
+}
+
 EjecutarMacro(*) {
     global activo, pasosNormales, accionEnCurso, ultimoCambio, contadorEsc
     global modoCadena, pasoCadena, finCadena
@@ -15545,6 +15710,8 @@ EjecutarMacro(*) {
     barrido := {}
     if !PerfilSinGestion()
         ObservarPantalla(generacionEntrada,barrido)
+    if !PerfilSinGestion() && entrada && activo && turno=generacionEntrada
+        ClicTrasInactividad(turno,barrido)
     if !entrada || !activo || turno!=generacionEntrada || BloqueoGlobalActivo()
         return
     accionEnCurso := true
@@ -15746,20 +15913,8 @@ EjecutarMacro(*) {
         AgregarHistorial("MODO DESTRUCCION: reinicio de Brawlhalla", "FF0000")
         EnviarWebhookEvento("altf4")
 
-        ; Antes usabamos Alt+F4 pero es lento (animacion de cierre) y poco fiable
-        ; (si la ventana esta en un menu o dialogo, no cierra). Mejor matar el proceso
-        ; directamente — instantaneo y 100% fiable.
-        if ProcessExist("Brawlhalla.exe") {
-            try ProcessClose("Brawlhalla.exe")
-            ; Backup: taskkill /F por si ProcessClose no tiene permisos
-            if ProcessExist("Brawlhalla.exe") {
-                try Run(A_ComSpec ' /c taskkill /F /IM Brawlhalla.exe', , "Hide")
-            }
-        }
-
-        ; Un solo arranque después del cierre por inactividad, sin sondeo ni reintentos.
         if activo && !enDescanso && !PerfilSinGestion() && turno=generacionEntrada
-            SetTimer(SolicitarInicioBrawlhalla,-1500)
+            ReiniciarPorDestruccion()
     }
 
     }  ; cierre del bloque if (!enDescanso)
@@ -16880,8 +17035,54 @@ LanzarJuegoDelPerfil() {
 CancelarInicioBrawl() {
     global plazoInicioBrawl
     plazoInicioBrawl := 0
-    SetTimer(SolicitarInicioBrawlhalla,0)
+    global reinicioDestruccion
+    reinicioDestruccion := 0
+    SetTimer(EsperarCierreBrawl,0)
     SetTimer(CompletarInicioBrawl,0)
+}
+
+ReiniciarPorDestruccion() {
+    global reinicioDestruccion
+    CancelarInicioBrawl()
+    pid := ProcessExist("Brawlhalla.exe")
+    ; Registrar el reinicio antes de perder el foco o cambiar de resolución.
+    reinicioDestruccion := {pid:pid, limite:A_TickCount+30000}
+    SetTimer(EsperarCierreBrawl,-250)
+    if pid {
+        try ProcessClose(pid)
+        if ProcessExist(pid)
+            try Run(A_ComSpec " /c taskkill /F /PID " pid, , "Hide")
+    }
+}
+
+EsperarCierreBrawl() {
+    global reinicioDestruccion
+    pendiente := reinicioDestruccion
+    if !pendiente
+        return
+    if !activo || enDescanso || pausaSistemaDesde || PerfilSinGestion() {
+        CancelarInicioBrawl()
+        return
+    }
+    if pendiente.pid && ProcessExist(pendiente.pid) {
+        if A_TickCount>=pendiente.limite {
+            CancelarInicioBrawl()
+            AgregarHistorial("Brawlhalla sigue abierto tras el intento de cierre", "FF5555")
+            return
+        }
+        SetTimer(EsperarCierreBrawl,-250)
+        return
+    }
+    ; Dar tiempo a Steam a registrar el cierre antes de solicitar el inicio una vez.
+    if !pendiente.HasOwnProp("cerrado") {
+        pendiente.cerrado := true
+        SetTimer(EsperarCierreBrawl,-2500)
+        return
+    }
+    if reinicioDestruccion=pendiente {
+        reinicioDestruccion := 0
+        SolicitarInicioBrawlhalla()
+    }
 }
 
 SolicitarInicioBrawlhalla() {
@@ -16889,7 +17090,7 @@ SolicitarInicioBrawlhalla() {
     if !activo || enDescanso || pausaSistemaDesde || PerfilSinGestion()
         return false
     ; Una única petición por arranque, incluso si se pulsa varias veces mientras carga Steam.
-    if plazoInicioBrawl>A_TickCount
+    if reinicioDestruccion || plazoInicioBrawl>A_TickCount
         return true
     plazoInicioBrawl := A_TickCount+60000
     if !WinExist("ahk_exe Brawlhalla.exe") && !ProcessExist("Brawlhalla.exe") {
@@ -16948,9 +17149,13 @@ MantenerFocoBrawl(wp,lp,msg,hwnd) {
         return 3
 }
 
-DescartarLecturaAnterior() {
+DescartarLecturaAnterior(conservarVisor := false) {
+    global inicioSinPaso
+    inicioSinPaso := 0
     global pasosPrioridad, pasosNormales, modoCadena, lecturaPantalla
-    lecturaPantalla := "", modoCadena := false
+    if !conservarVisor
+        lecturaPantalla := ""
+    modoCadena := false
     for lista in [pasosPrioridad,pasosNormales] {
         for paso in lista {
             paso.tiempoDetectando := 0
@@ -17015,13 +17220,13 @@ PermitirEntradaJuego(turno) {
         if !fueraDelJuegoDesde {
             fueraDelJuegoDesde := A_TickCount
             generacionEntrada += 1
-            DescartarLecturaAnterior()
+            DescartarLecturaAnterior(true)
         }
         return false
     }
     if fueraDelJuegoDesde {
         ; El primer barrido tras volver al juego siempre parte de una lectura nueva.
-        DescartarLecturaAnterior()
+        DescartarLecturaAnterior(true)
         ; No contar tiempo en otras ventanas para las recuperaciones del juego.
         ahora := A_TickCount
         ultimoCambio += ahora - Max(ultimoCambio, fueraDelJuegoDesde)
@@ -18307,11 +18512,11 @@ ToggleHumanizar() {
 CatalogoDisenos() {
     static lista := [
         {nombre:"Clásico", w:400, h:240},
-        {nombre:"Panorámica", w:600, h:350},
-        {nombre:"Reloj orbital", w:340, h:382},
+        {nombre:"Panorámica", w:600, h:384},
+        {nombre:"Reloj orbital", w:340, h:416},
         {nombre:"Barra compacta", w:1024, h:88},
-        {nombre:"Historial lateral", w:560, h:326},
-        {nombre:"Resumen de sesión", w:510, h:326}]
+        {nombre:"Historial lateral", w:560, h:360},
+        {nombre:"Resumen de sesión", w:510, h:360}]
     return lista
 }
 
@@ -18338,20 +18543,50 @@ RegistrarPuntoDiseno() {
 }
 
 RegistrarLineaDiseno(hora,texto,repetida) {
-    global lineasDiseno
+    global lineasDiseno, indiceHistorial, revisionHistorial
+    revisionHistorial++
+    if indiceHistorial && !repetida
+        indiceHistorial++
     if repetida && lineasDiseno.Length
         lineasDiseno.RemoveAt(1)
     lineasDiseno.InsertAt(1,[hora,texto])
-    if lineasDiseno.Length>5
+    if lineasDiseno.Length>500
         lineasDiseno.Pop()
+    indiceHistorial := Min(indiceHistorial,Max(0,lineasDiseno.Length-1))
 }
 
 class VistaMacro extends TintaMacro {
     zonas := []
+    ultimoFrame := 0
+    estadoPrevio := ""
+    NecesitaPintar(id) {
+        ahora := A_TickCount
+        ; Los cambios de estado y los controles tienen prioridad sobre la animación.
+        estado := temaActual "|" activo "|" enDescanso "|" perfilActivo "|" contadorSecuencias
+            . "|" velocidadPasos "|" presetRendimiento "|" historialVisible "|" (ahora<finLuzDiseno)
+            . "|" (ahora<finTituloDiseno) "|" hkIniciar "|" hkParar "|" (TiempoDiseno()//1000)
+        if historialIntegrado
+            estado .= "|" revisionHistorial "|" indiceHistorial "|" contadorDestruccion "|" lecturaPantalla
+        if id!=2 && id!=3
+            estado .= activo ? "|" lecturaPantalla "|" Ceil(BloqueoGlobalRestante()/1000) : "|" this.EstadoJuego()
+        if estado!=this.estadoPrevio || temaEnTransicion {
+            this.estadoPrevio := estado
+            return true
+        }
+        animado := ParticulasDeFondoActivas() || optLogoGiratorio || (id=1 && optEscena)
+            || (id=2 && timerActivo) || temas[temaActual].nombre="♾ The Honored One"
+            || (presetDecoraciones && optDecoraciones && (temas[temaActual].nombre="Azul" || temas[temaActual].nombre="Rojo"))
+        return ahora-this.ultimoFrame >= (animado ? presetDecoFps : 1000)
+    }
     sobre := ""
     muestra := false
     Zona(id,x,y,w,h,ayuda:="") {
-        this.zonas.Push({id:id,x:x,y:y,w:w,h:h,ayuda:ayuda})
+        this.indiceZona++
+        if this.indiceZona>this.zonas.Length
+            this.zonas.Push({})
+        z := this.zonas[this.indiceZona]
+        z.indice := this.indiceZona
+        z.id := id, z.x := x, z.y := y, z.w := w, z.h := h, z.ayuda := ayuda
         return id=this.sobre
     }
     Buscar(x,y) {
@@ -18374,7 +18609,7 @@ class VistaMacro extends TintaMacro {
         this.Poligono(a,255,7,21,16,4,21,4,12,21)
         this.Poligono(a,255,15,21,20,11,23,17,21,21)
         this.Volver(e)
-        this.Texto("MacroSmart",this.fg,16,x+27*s,y-1,132,26,true)
+        this.Texto("MacroSmart",this.titulo,16,x+27*s,y-1,132,26,true)
         this.Zona("titulo",x,y,128,26,"MacroSmart")
     }
     Icono(id,x,y,c) {
@@ -18404,7 +18639,13 @@ class VistaMacro extends TintaMacro {
                 this.Arco(c,255,1.5,x,y,7,7)
                 for p in [[-3,1],[0,-3],[3,0]]
                     this.Disco(c,255,x+p[1],y+p[2],1.3)
-            case "stats","disenos":
+            case "overlay":
+                this.Arco(c,255,1.5,x,y,8,5)
+                this.Disco(c,255,x,y,2.5)
+            case "disenos":
+                this.Caja(c,255,x-8,y-6,16,12,2,1.4)
+                this.Linea(c,255,1.4,x-2,y-6,x-2,y+6)
+            case "stats":
                 for i,h in [7,14,10]
                     this.Caja(c,255,x-7+(i-1)*5,y+7-h,3,h,1)
             case "mini":
@@ -18456,6 +18697,91 @@ class VistaMacro extends TintaMacro {
         this.Texto("Perfil " this.nombrePerfil,this.fg,13,x+6,y,w-29,h,true,true)
         this.Icono("perfil",x+w-17,y+h/2,this.fg)
     }
+    Luces(x,y) {
+        for i,ayuda in ["Activo","Acción","Detenido"] {
+            cx := x+(i-1)*23
+            encendida := i=1 ? activo : i=2 ? A_TickCount<finLuzDiseno : !activo
+            tono := this.Color(i=1 ? this.tema.luzOn : i=2 ? this.tema.luzAccion : this.tema.luzOff)
+            if this.Zona("luz" i,cx-11,y-11,22,22,ayuda)
+                this.Disco(this.fg,42,cx,y,10)
+            this.Disco(this.fg,encendida ? 190 : 55,cx,y,6)
+            this.Disco(tono,encendida ? 255 : 55,cx,y,4.8)
+            if encendida
+                this.Disco(this.fg,170,cx-1,y-1,1.4)
+        }
+    }
+    Opcion(id,txt,x,y,w,ayuda) {
+        if this.Zona(id,x,y,w,26,ayuda)
+            this.Caja(this.fg,30,x,y,w,26,6)
+        this.Texto(txt,this.muted,12,x,y,w,26,true,true)
+    }
+    Pie(w,h) {
+        y := h-32
+        this.Linea(this.fg,38,1,16,y-5,w-16,y-5)
+        this.Luces(27,y+13)
+        if w>=500 {
+            espera := BloqueoGlobalRestante()
+            estado := !activo ? this.EstadoJuego() : enDescanso ? "Descanso" : PerfilSinGestion() ? this.nombrePerfil
+                : espera ? "GLOBAL  " Ceil(espera/1000) "s" : lecturaPantalla!="" ? StrSplit(lecturaPantalla," (")[1] : "Sin coincidencias"
+            this.Opcion("historial",estado,90,y,w-332,"Abrir o cerrar el historial")
+        }
+        this.Opcion("vel","Pasos · " NombreVelocidad(),w-240,y,111,"Velocidad de pasos")
+        this.Linea(this.fg,42,1,w-126,y+6,w-126,y+20)
+        this.Opcion("preset","Preset · " NombrePreset(presetRendimiento),w-122,y,110,"Cambiar rendimiento")
+    }
+    filas := 4
+    Registro(x,y,w,h) {
+        this.Caja(this.fg,13,x,y,w,h,12)
+        this.Caja(this.ac,55,x+.5,y+.5,w-1,h-1,12,1)
+        this.Icono("historial",x+19,y+17,this.ac)
+        this.Texto("Historial",this.fg,15,x+33,y+1,95,32,true)
+        this.Zona("cabeceraHist",x+5,y+2,126,30,"Historial")
+        this.filas := Floor((h-90)/24)
+        inicio := Min(indiceHistorial,Max(0,lineasDiseno.Length-this.filas))
+        total := lineasDiseno.Length
+        if total
+            this.Texto((inicio+1) "–" Min(total,inicio+this.filas) " / " total,this.muted,12,x+w-183,y+1,91,32,false,2)
+        for i,id in ["anterior","siguiente"] {
+            cx := x+w-72+(i-1)*26
+            dy := i=1 ? -3 : 3
+            habilitado := i=1 ? inicio>0 : inicio+this.filas<total
+            if this.Zona(id,cx-12,y+4,24,26,i=1 ? "Más recientes" : "Más antiguos") && habilitado
+                this.Caja(this.fg,26,cx-12,y+4,24,26,6)
+            for signo in [-1,1]
+                this.Linea(this.fg,habilitado ? 235 : 65,1.6,cx+signo*5,y+17-dy,cx,y+17+dy)
+        }
+        if this.Zona("historial",x+w-31,y+4,26,26,"Ocultar historial")
+            this.Caja(this.fg,26,x+w-31,y+4,26,26,6)
+        this.Icono("cerrar",x+w-18,y+17,this.muted)
+        this.Linea(this.fg,34,1,x+12,y+34,x+w-12,y+34)
+        if !total
+            this.Texto("Sin actividad en esta sesión",this.muted,13,x,y+34,w,h-88,false,true)
+        loop Min(this.filas,total-inicio) {
+            item := lineasDiseno[inicio+A_Index]
+            yy := y+37+24*(A_Index-1)
+            this.Texto(item[1],this.muted,13,x+11,yy,72,24)
+            this.Disco(this.ac, A_Index=1 ? 245 : 110,x+87,yy+12,3)
+            limite := Floor((w-105)/8.3)
+            texto := StrLen(item[2])>limite ? SubStr(item[2],1,limite-1) "…" : item[2]
+            this.Texto(texto,this.fg,14,x+97,yy,w-103,24)
+            this.Zona("registro",x+5,yy,w-10,24,item[2])
+        }
+        pie := y+h-53
+        this.Linea(this.fg,34,1,x+12,pie,x+w-12,pie)
+        this.Opcion("secuenciasHist","Secuencias " this.sec,x+4,pie+1,(w-8)/2,"Secuencias")
+        this.Opcion("destruccionesHist","Destrucciones " contadorDestruccion,x+w/2,pie+1,(w-8)/2,"Destrucciones")
+        espera := BloqueoGlobalRestante()
+        estado := !activo ? "Detenido" : enDescanso ? "Descanso" : espera ? "GLOBAL  " Ceil(espera/1000) "s"
+            : lecturaPantalla!="" ? lecturaPantalla : PerfilSinGestion() ? this.nombrePerfil : "Sin coincidencias"
+        detalle := cooldownText.Value
+        if activo && !PerfilSinGestion()
+            detalle .= Chr(10) afkText.Value
+        if contadorLabel.Value!=""
+            detalle .= Chr(10) contadorLabel.Value
+        if this.Zona("detalleHist",x+5,pie+27,w-10,23,detalle)
+            this.Caja(this.fg,23,x+5,pie+27,w-10,23,6)
+        this.Texto(estado,this.ac,13,x+6,pie+26,w-12,22,true,true)
+    }
     Estado(x,y,pastilla:=true) {
         c := activo && !enDescanso ? (this.claro ? 0x15705B : 0x77EAC2) : (this.claro ? 0x994462 : 0xFFD19D)
         if pastilla
@@ -18464,11 +18790,11 @@ class VistaMacro extends TintaMacro {
         this.Texto(this.etiquetaEstado,c,12,x+20,y,79,25,true)
     }
     Logo(x,y,lado) {
-        if this.Zona("logo",x,y,lado,lado,"Logo del tema")
+        if this.Zona("logo",x,y,lado,lado,temas[temaActual].nombre)
             this.Luz(this.ac,65,x+lado/2,y+lado/2,lado*.64)
         e := this.Guardar(x,y)
         try {
-            if !PintarEmblemaTema(this.g,lado,lado,temas[temaActual])
+            if !PintarEmblemaTema(this.g,lado,lado,this.tema)
                 this.Texto("∞",this.ac,Round(lado*.68),0,0,lado,lado,true,true)
         } finally {
             this.Volver(e)
@@ -18483,16 +18809,20 @@ class VistaMacro extends TintaMacro {
     Estadisticas(x,y,w,h) {
         this.Zona("stats",x,y,w,h,"Estadísticas")
     }
-    Dibujar(id,sobre:="",muestra:=false) {
-        this.zonas := []
+    Dibujar(id,sobre:="",muestra:=false,abierto:=unset) {
+        this.indiceZona := 0
         this.sobre := sobre
         this.muestra := muestra
-        this.bg := this.Color(colorFondoPrincipal)
-        this.claro := TextoSobreAcentoTema(colorFondoPrincipal)="000000"
+        this.registroVisible := muestra ? id=4 : IsSet(abierto) ? abierto : historialIntegrado
+        this.tema := temaEnTransicion && IsObject(temaTransTema) ? temaTransTema : temas[temaActual]
+        this.variante := temaEnTransicion && IsObject(escenasFundido) ? escenasFundido.destino : partVar
+        this.bg := this.Color(this.tema.fondo)
+        this.claro := TextoSobreAcentoTema(this.tema.fondo)="000000"
         this.fg := this.claro ? 0x211F30 : 0xF6F7FF
+        this.titulo := A_TickCount<finTituloDiseno ? 0xF1656F : this.fg
         this.muted := this.Mezcla(this.fg,this.bg,.28)
         ; El acento se ajusta al fondo y conserva contraste al cambiar de tema.
-        ac := this.Color(colorLogoMacro)
+        ac := this.Color(this.tema.logo)
         this.ac := this.Mezcla(ac,this.fg,this.claro ? .14 : .23)
         tNombre := temas[temaActual].nombre
         this.ac := (tNombre="☀ Retrowave") ? 0x67EDFF : (tNombre="◆ Cyberpunk") ? 0x90F4DD : this.ac
@@ -18505,7 +18835,7 @@ class VistaMacro extends TintaMacro {
         this.hora := RelojDiseno(this.ms)
         this.sec := FormatearMiles(contadorSecuencias)
         this.oro := FormatearMiles(Round(contadorSecuencias*OroPorSecuencia()))
-        tam := CatalogoDisenos()[id+1]
+        tam := MedidasVista(id,this.registroVisible)
         this.Caja(this.bg,255,0,0,tam.w,tam.h)
         switch id {
             case 0: this.Clasico()
@@ -18515,6 +18845,9 @@ class VistaMacro extends TintaMacro {
             case 4: this.Historial()
             case 5: this.Sesion()
         }
+        if id && id!=3
+            this.Pie(tam.w,tam.h)
+        this.zonas.Length := this.indiceZona
         this.Caja(this.fg,32,.5,.5,tam.w-1,tam.h-1,10,1)
     }
     ; Vista reducida del diseño clásico en el selector.
@@ -18543,7 +18876,7 @@ class VistaMacro extends TintaMacro {
         }
     }
     Particulas(x,y,w,h) {
-        if this.muestra || !ParticulasDeFondoActivas() || !IsObject(partVar)
+        if this.muestra || !ParticulasDeFondoActivas() || !IsObject(this.variante)
             return
         tiempo := A_TickCount/1000
         for i,p in particulasMain {
@@ -18552,14 +18885,14 @@ class VistaMacro extends TintaMacro {
             px := x+Mod(Abs(p.x+tiempo*p.vx*19),w)
             py := y+Mod(Abs(p.y+tiempo*p.vy*19),h)
             brillo := Round(50+28*Sin(tiempo+i))
-            if partVar.firma.id="" || !PintarParticulaPropia(this.g,partVar.firma,px,py,Min(3,p.r),tiempo*.14,this.Tono(this.ac,brillo))
+            if this.variante.firma.id="" || !PintarParticulaPropia(this.g,this.variante.firma,px,py,Min(3,p.r),tiempo*.14,this.Tono(this.ac,brillo))
                 this.Disco(this.ac,brillo,px,py,1.3)
         }
     }
     Panorama() {
         e := this.Guardar(166,0)
-        if optEscena && IsObject(partVar)
-            PintarEscenaVariante(this.g,490,222,partVar)
+        if optEscena && IsObject(this.variante)
+            PintarEscenaVariante(this.g,490,222,this.variante)
         this.Volver(e)
         this.Caja(this.bg,255,0,0,171,226)
         this.Degradado(170,0,217,225)
@@ -18572,19 +18905,26 @@ class VistaMacro extends TintaMacro {
         this.Tool("mini",513,27,"Modo mini")
         this.Tool("min",543,27,"Minimizar")
         this.Tool("cerrar",573,27,"Cerrar")
-        this.Estado(23,66)
-        this.Reloj(17,92,270,61,46)
-        this.Texto(this.sec " secuencias  ·  " this.oro " de oro estimado",this.muted,13,22,157,301,25)
-        this.Estadisticas(20,155,300,30)
-        lado := temas[temaActual].nombre="☀ Retrowave" ? 111 : 155
-        this.Logo(412-lado/2,207-lado,lado)
+        if this.registroVisible {
+            this.Caja(this.bg,255,0,47,600,175)
+            this.Registro(20,50,560,164)
+        } else {
+            this.Estado(23,66)
+            this.Reloj(17,92,270,61,46)
+            this.Texto(this.sec " secuencias  ·  " this.oro " de oro estimado",this.muted,13,22,157,301,25)
+            this.Estadisticas(20,155,300,30)
+            lado := temas[temaActual].nombre="☀ Retrowave" ? 111 : 155
+            this.Logo(412-lado/2,207-lado,lado)
+        }
         this.Perfil(22,225,172,46)
         this.Par(206,225,180,46)
         this.Linea(this.fg,38,1,22,290,578,290)
         this.Enlace("historial","Historial",19,299,105)
         this.Enlace("temas","Temas",133,299,91)
         this.Enlace("stats","Sesión",233,299,96)
-        this.Texto(this.EstadoJuego(),this.muted,12,331,299,248,35,false,2)
+        this.Tool("overlay",413,316,"Mostrar píxeles")
+        this.Tool("disenos",451,316,"Diseño de ventana")
+        this.Opcion("galeria","Galería",480,303,95,"Galería de temas")
     }
     Enlace(id,txt,x,y,w,resaltado:=false) {
         if this.Zona(id,x,y,w,35,txt) || resaltado
@@ -18607,23 +18947,32 @@ class VistaMacro extends TintaMacro {
         this.Luz(this.ac,35,170,134,221,210)
         this.Particulas(12,48,316,194)
         this.Tool("menu",25,26,"Más opciones")
+        this.Tool("historial",56,26,"Historial")
+
         this.Marca(96,14)
+        this.Tool("min",246,26,"Minimizar")
         this.Tool("ajustes",278,26,"Personalización")
         this.Tool("cerrar",313,26,"Cerrar")
-        r := 95, x := 170, y := 155
-        this.Arco(this.fg,42,5,x,y,r,r)
-        loop 60 {
-            a := A_Index*.104719755
-            this.Linea(this.ac,160,1,x+102*Cos(a),y+102*Sin(a),x+106*Cos(a),y+106*Sin(a))
+        if this.registroVisible {
+            this.Registro(10,48,320,218)
+        } else {
+            this.Tool("temas",57,66,"Temas")
+            this.Tool("mini",282,66,"Modo mini")
+            r := 95, x := 170, y := 155
+            this.Arco(this.fg,42,5,x,y,r,r)
+            loop 60 {
+                a := A_Index*.104719755
+                this.Linea(this.ac,160,1,x+102*Cos(a),y+102*Sin(a),x+106*Cos(a),y+106*Sin(a))
+            }
+            avance := Mod(this.ms/1000,60)/60
+            if avance>0
+                this.Arco(this.ac,255,5,x,y,r,r,-90,avance*360)
+            a := avance*6.2831853-1.570796
+            this.Disco(this.fg,255,x+r*Cos(a),y+r*Sin(a),4.4)
+            this.Logo(129,73,82)
+            this.Reloj(84,156,172,40,30,true)
+            this.Estado(127,196,false)
         }
-        avance := Mod(this.ms/1000,60)/60
-        if avance>0
-            this.Arco(this.ac,255,5,x,y,r,r,-90,avance*360)
-        a := avance*6.2831853-1.570796
-        this.Disco(this.fg,255,x+r*Cos(a),y+r*Sin(a),4.4)
-        this.Logo(128,74,84)
-        this.Reloj(84,156,172,40,30,true)
-        this.Estado(127,196,false)
         this.Perfil(23,272,137,35,false)
         this.Linea(this.fg,53,1,166,280,166,299)
         this.Texto(this.sec " secuencias",this.muted,13,174,272,137,35,true,true)
@@ -18637,61 +18986,63 @@ class VistaMacro extends TintaMacro {
             for y in [36,43,50]
                 this.Disco(this.muted,174,x,y,1.3)
         this.Logo(29,12,65)
-        this.Texto("MacroSmart",this.fg,16,103,15,114,29,true)
+        this.Texto("MacroSmart",this.titulo,16,103,15,114,29,true)
+        this.Zona("titulo",103,15,114,29,"MacroSmart")
         this.Estado(96,42,false)
-        for x in [226,356,831]
+        for x in [226,356]
             this.Linea(this.fg,46,1,x,23,x,65)
-        this.Perfil(233,25,116,38,false)
-        this.Texto("Tiempo activo",this.muted,12,375,14,137,23)
-        this.Reloj(373,35,135,36,23)
-        this.Texto("Secuencias",this.muted,12,510,14,91,23)
-        this.Texto(this.sec,this.fg,19,510,37,88,31,true)
-        this.Estadisticas(504,11,89,63)
-        this.Par(602,22,101,44)
-        this.Tool("historial",852,44,"Historial")
-        this.Tool("ajustes",882,44,"Personalización")
-        this.Tool("menu",912,44,"Más opciones")
-        this.Tool("mini",942,44,"Modo mini")
-        this.Tool("min",972,44,"Minimizar")
-        this.Tool("cerrar",1002,44,"Cerrar")
+        this.Perfil(233,9,116,35,false)
+        this.Luces(268,59)
+        this.Opcion("vel","Pasos · " NombreVelocidad(),369,10,120,"Velocidad de pasos")
+        this.Reloj(373,36,135,36,23)
+        this.Opcion("preset","Preset · " NombrePreset(presetRendimiento),490,10,104,"Cambiar rendimiento")
+        this.Texto(this.sec " sec.",this.fg,16,510,37,88,31,true,true)
+        this.Estadisticas(508,37,86,31)
+        this.Par(598,22,100,44)
+        this.Tool("temas",826,44,"Temas")
+        this.Tool("historial",856,44,"Historial")
+        this.Tool("ajustes",886,44,"Personalización")
+        this.Tool("menu",916,44,"Más opciones")
+        this.Tool("mini",946,44,"Modo mini")
+        this.Tool("min",976,44,"Minimizar")
+        this.Tool("cerrar",1006,44,"Cerrar")
+        if this.registroVisible
+            this.Registro(15,86,994,166)
     }
     Historial() {
-        this.Caja(this.ac,17,0,0,146,326)
+        this.Caja(this.ac,17,0,0,146,321)
         this.Particulas(11,10,124,70)
-        this.Linea(this.fg,28,1,146,0,146,326)
+        this.Linea(this.fg,28,1,146,0,146,321)
         this.Logo(33,8,79)
-        this.Texto("MacroSmart",this.fg,15,4,85,138,25,true,true)
+        this.Texto("MacroSmart",this.titulo,15,4,87,138,24,true,true)
+        this.Zona("titulo",4,87,138,24,"MacroSmart")
         this.Enlace("stats","Sesión",11,118,124)
-        this.Enlace("historial","Historial",11,155,124,true)
+        this.Enlace("historial","Historial",11,155,124,this.registroVisible)
         this.Enlace("temas","Temas",11,192,124)
         this.Enlace("ajustes","Ajustes",11,229,124)
         this.Perfil(8,275,130,38,false)
-        this.Texto("Historial",this.fg,20,164,11,119,38,true)
+        this.Texto("Sesión",this.fg,20,164,11,119,38,true)
         this.Estado(296,18,false)
+        this.Tool("overlay",411,30,"Mostrar píxeles")
         this.Tool("menu",441,30,"Más opciones")
         this.Tool("mini",471,30,"Modo mini")
         this.Tool("min",501,30,"Minimizar")
         this.Tool("cerrar",531,30,"Cerrar")
-        for y in [60,247]
-            this.Linea(this.fg,36,1,167,y,538,y)
-        if !lineasDiseno.Length {
-            this.Icono("historial",352,122,this.muted)
-            this.Texto("Sin actividad en esta sesión",this.muted,14,155,137,390,36,false,true)
+        if this.registroVisible
+            this.Registro(158,55,390,194)
+        else {
+            this.Texto(this.sec,this.fg,48,160,82,386,70,true,true)
+            this.Texto("Secuencias",this.muted,15,160,149,386,30,true,true)
+            this.Texto(this.oro " de oro estimado",this.muted,13,160,183,386,28,false,true)
+            this.Estadisticas(160,82,386,129)
         }
-        for i,p in lineasDiseno {
-            y := 66+(i-1)*35
-            this.Texto(p[1],this.muted,12,165,y,73,35)
-            this.Disco(i=1 ? this.ac : this.muted,i=1 ? 255 : 146,244,y+18,3.3)
-            txt := StrLen(p[2])>37 ? SubStr(p[2],1,34) "…" : p[2]
-            this.Texto(txt,this.fg,13,258,y,282,35)
-        }
-        this.Zona("historial",158,64,385,176,"Mostrar u ocultar el historial completo")
         this.Reloj(162,262,118,43,22)
         this.Par(290,262,118,43)
     }
     Sesion() {
         this.Marca(17,14)
         this.Estado(166,13)
+        this.Tool("temas",307,26,"Temas")
         this.Tool("historial",337,26,"Historial")
         this.Tool("ajustes",367,26,"Personalización")
         this.Tool("menu",397,26,"Más opciones")
@@ -18699,35 +19050,39 @@ class VistaMacro extends TintaMacro {
         this.Tool("min",457,26,"Minimizar")
         this.Tool("cerrar",487,26,"Cerrar")
         this.Linea(this.fg,39,1,19,54,490,54)
-        this.Texto("Tiempo activo",this.muted,12,19,66,135,23)
-        this.Reloj(17,85,142,36,25)
-        this.Texto("Secuencias",this.muted,12,169,66,115,23)
-        this.Texto(this.sec,this.fg,24,168,85,116,36,true)
-        this.Texto("Oro estimado",this.muted,12,280,66,119,23)
-        this.Texto(this.oro,this.fg,StrLen(this.oro)>7 ? 17 : 24,279,85,124,36,true)
-        this.Particulas(418,66,74,60)
-        this.Logo(419,61,72)
-        this.Estadisticas(163,61,242,65)
-        for y in [142,177,212]
-            this.Linea(this.fg,26,1,22,y,487,y)
-        px := 23, py := 212, fin := Max(1,this.ms)
-        for p in puntosDiseno {
-            xx := 23+Min(1,p[1]/fin)*462
-            yy := 212-70*p[2]/Max(1,contadorSecuencias)
-            this.Caja(this.ac,28,px,py,xx-px,212-py)
-            this.Linea(this.ac,235,2,px,py,xx,py)
-            this.Linea(this.ac,235,2,xx,py,xx,yy)
-            px := xx, py := yy
+        if this.registroVisible {
+            this.Registro(17,61,476,190)
+        } else {
+            this.Texto("Tiempo activo",this.muted,12,19,66,135,23)
+            this.Reloj(17,85,142,36,25)
+            this.Texto("Secuencias",this.muted,12,169,66,115,23)
+            this.Texto(this.sec,this.fg,24,168,85,116,36,true)
+            this.Texto("Oro estimado",this.muted,12,280,66,119,23)
+            this.Texto(this.oro,this.fg,StrLen(this.oro)>7 ? 17 : 24,279,85,124,36,true)
+            this.Particulas(418,66,74,60)
+            this.Logo(419,61,72)
+            this.Estadisticas(163,61,242,65)
+            for y in [142,177,212]
+                this.Linea(this.fg,26,1,22,y,487,y)
+            px := 23, py := 212, fin := Max(1,this.ms)
+            for p in puntosDiseno {
+                xx := 23+Min(1,p[1]/fin)*462
+                yy := 212-70*p[2]/Max(1,contadorSecuencias)
+                this.Caja(this.ac,28,px,py,xx-px,212-py)
+                this.Linea(this.ac,235,2,px,py,xx,py)
+                this.Linea(this.ac,235,2,xx,py,xx,yy)
+                px := xx, py := yy
+            }
+            this.Caja(this.ac,28,px,py,485-px,212-py)
+            this.Linea(this.ac,235,2,px,py,485,py)
+            this.Disco(this.ac,255,485,py,4)
+            if !contadorSecuencias
+                this.Texto("Las secuencias aparecerán aquí",this.muted,13,23,149,462,28,false,true)
+            this.Texto("Inicio",this.muted,11,20,216,72,23)
+            this.Texto("Secuencias acumuladas",this.muted,11,106,216,298,23,false,true)
+            this.Texto("Ahora",this.muted,11,408,216,80,23,false,2)
+            this.Estadisticas(17,135,475,106)
         }
-        this.Caja(this.ac,28,px,py,485-px,212-py)
-        this.Linea(this.ac,235,2,px,py,485,py)
-        this.Disco(this.ac,255,485,py,4)
-        if !contadorSecuencias
-            this.Texto("Las secuencias aparecerán aquí",this.muted,13,23,149,462,28,false,true)
-        this.Texto("Inicio",this.muted,11,20,216,72,23)
-        this.Texto("Secuencias acumuladas",this.muted,11,106,216,298,23,false,true)
-        this.Texto("Ahora",this.muted,11,408,216,80,23,false,2)
-        this.Estadisticas(17,132,475,109)
         this.Perfil(19,258,143,45)
         this.Par(174,258,152,45)
     }
@@ -18741,6 +19096,7 @@ PrepararDisenos() {
     superficieMacro := miGui.Add("Text","Hidden x0 y0 w1 h1 +0x100 +0x04000000","")
     if !DllCall("Comctl32\SetWindowSubclass","Ptr",superficieMacro.Hwnd,"Ptr",cb,"Ptr",57,"Ptr",0)
         throw OSError()
+    OnMessage(0x200,MoverTituloDiseno)
     OnMessage(0x201,PulsarVistaMacro)
     OnMessage(0x203,PulsarVistaMacro)
     OnMessage(0x202,SoltarVistaMacro)
@@ -18774,15 +19130,26 @@ PintarSuperficieMacro(hwnd,msg,wp,lp,subid,ref) {
     return DllCall("Comctl32\DefSubclassProc","Ptr",hwnd,"UInt",msg,"Ptr",wp,"Ptr",lp,"Ptr")
 }
 
+MedidasVista(id,abierto) {
+    tam := CatalogoDisenos()[id+1]
+    return id=3 && abierto ? {w:tam.w,h:266} : tam
+}
+
 AplicarDiseno(id,guardar:=true,*) {
+    global historialIntegrado, indiceHistorial
     global miGui, superficieMacro, lienzoMacro, disenoMacro, controlesClasicos, hoverDiseno, botonDiseno
     if id<0 || id>=CatalogoDisenos().Length
         return
     previo := A_IsCritical
     Critical("On")
     try {
-        tam := CatalogoDisenos()[id+1]
-        miGui.GetPos(&x,&y,&w,&h)
+        abierto := id && IniRead(configPath,"UI","HistorialDiseno" id,id=4 ? "1" : "0")="1"
+        tam := MedidasVista(id,abierto)
+        rect := Buffer(16)
+        if !DllCall("GetWindowRect","Ptr",miGui.Hwnd,"Ptr",rect)
+            return
+        x := NumGet(rect,0,"Int"), y := NumGet(rect,4,"Int")
+        w := NumGet(rect,8,"Int")-x, h := NumGet(rect,12,"Int")-y
         ; Permanecer en el monitor que contiene la mayor parte del diseño anterior.
         ; Una barra que crece hacia la derecha debe conservar accesible el cierre.
         escala := A_ScreenDPI/96, mayor := -1
@@ -18794,7 +19161,7 @@ AplicarDiseno(id,guardar:=true,*) {
         if mayor<0
             return
         if id
-            escala := Min(escala,(area.der-area.izq-12)/tam.w,(area.abajo-area.arriba-12)/tam.h)
+            escala := Min(escala*(id=2 ? 0.88 : 0.8),(area.der-area.izq-12)/tam.w,(area.abajo-area.arriba-12)/tam.h)
         ancho := Round(tam.w*escala), alto := Round(tam.h*escala)
         destinoX := Max(area.izq,Min(x,area.der-ancho))
         destinoY := Max(area.arriba,Min(y,area.abajo-alto))
@@ -18806,16 +19173,24 @@ AplicarDiseno(id,guardar:=true,*) {
             nuevo.vista := VistaMacro(nuevo.g)
             nuevo.escala := escala
             DllCall("gdiplus\GdipScaleWorldTransform","Ptr",nuevo.g,"Float",escala,"Float",escala,"Int",0)
-            nuevo.vista.Dibujar(id)
+            nuevo.vista.Dibujar(id,"",false,abierto)
             DllCall("gdiplus\GdipFlush","Ptr",nuevo.g,"Int",1)
         }
         SetTimer(ActualizarVistaMacro,0)
         DetenerEscenaLogo()
-        if hoverDiseno!=""
-            ToolTip(,,,18)
+        if DllCall("GetCapture","Ptr")=superficieMacro.Hwnd
+            DllCall("ReleaseCapture")
+        ToolTip(,,,18)
         hoverDiseno := "", botonDiseno := ""
+        if disenoMacro!=id
+            indiceHistorial := 0
+        historialIntegrado := abierto
         disenoMacro := id
         lienzoMacro := nuevo
+        if id
+            historialGui.Hide()
+        else if historialVisible && !modoMini
+            historialGui.Show("NoActivate")
         if id {
             for ctrl in controlesClasicos
                 ctrl.Visible := false
@@ -18830,7 +19205,6 @@ AplicarDiseno(id,guardar:=true,*) {
         AsegurarPosicionMacro(miGui,"Main")
         if id {
             DllCall("InvalidateRect","Ptr",superficieMacro.Hwnd,"Ptr",0,"Int",0)
-            SetTimer(ActualizarVistaMacro,33)
         } else {
             RestaurarRedondeoCompleto()
             DllCall("RedrawWindow","Ptr",miGui.Hwnd,"Ptr",0,"Ptr",0,"UInt",0x185)
@@ -18856,18 +19230,30 @@ ZonaDiseno(lp) {
     return l.vista.Buscar((lp&65535)/l.escala,((lp>>16)&65535)/l.escala)
 }
 
+MoverTituloDiseno(wp,lp,msg,hwnd) {
+    global botonDiseno
+    if !IsObject(botonDiseno) || !disenoMacro || hwnd!=superficieMacro.Hwnd || !(wp&1)
+        return
+    if Abs((lp&65535)-botonDiseno.x)<4 && Abs(((lp>>16)&65535)-botonDiseno.y)<4
+        return
+    botonDiseno := ""
+    DllCall("ReleaseCapture")
+    ArrastrarGenerico(miGui)
+    return 0
+}
+
 PulsarVistaMacro(wp,lp,msg,hwnd) {
     global botonDiseno
     if !disenoMacro || hwnd!=superficieMacro.Hwnd
         return
     z := ZonaDiseno(lp)
-    if !z || z.id="titulo" {
-        if msg=0x203 && z
-            ClickTitulo()
-        else
-            ArrastrarGenerico(miGui)
+    if !z {
+        ArrastrarGenerico(miGui)
+    } else if z.id="titulo" && msg=0x203 {
+        ClickTitulo()
     } else {
-        botonDiseno := z.id
+        ; Separar el doble clic del arrastre hasta que el puntero se desplace.
+        botonDiseno := z.id="titulo" ? {x:lp&65535,y:(lp>>16)&65535} : z.indice
         DllCall("SetCapture","Ptr",hwnd)
     }
     return 0
@@ -18875,22 +19261,28 @@ PulsarVistaMacro(wp,lp,msg,hwnd) {
 
 SoltarVistaMacro(wp,lp,msg,hwnd) {
     global botonDiseno
-    if !disenoMacro || hwnd!=superficieMacro.Hwnd
+    if !disenoMacro || hwnd!=superficieMacro.Hwnd || botonDiseno=""
         return
     z := ZonaDiseno(lp)
     prev := botonDiseno
     botonDiseno := ""
     DllCall("ReleaseCapture")
-    if z && z.id=prev
-        AccionDiseno(z.id)
+    if z && !IsObject(prev) && z.indice=prev
+        SetTimer(AccionDiseno.Bind(z.id),-1)
     return 0
 }
 
 MenuVistaMacro(wp,lp,msg,hwnd) {
     if !disenoMacro || hwnd!=superficieMacro.Hwnd
         return
-    MenuDiseno()
+    SetTimer(MenuDiseno,-1)
     return 0
+}
+
+DesplazarRegistro(delta) {
+    global indiceHistorial
+    if disenoMacro && historialIntegrado
+        indiceHistorial := Max(0,Min(indiceHistorial+delta,lineasDiseno.Length-lienzoMacro.vista.filas))
 }
 
 AccionDiseno(id,*) {
@@ -18901,6 +19293,21 @@ AccionDiseno(id,*) {
         case "logo": ClickLogo()
         case "reloj": ClickTimer()
         case "historial": ToggleHistorial()
+        case "anterior": DesplazarRegistro(-1)
+        case "siguiente": DesplazarRegistro(1)
+        case "detalleHist":
+            if lienzoMacro && historialIntegrado {
+                for z in lienzoMacro.vista.zonas {
+                    if z.id="detalleHist" {
+                        ToolTip(z.ayuda,,,17)
+                        SetTimer(() => ToolTip(,,,17),-3500)
+                        break
+                    }
+                }
+            }
+        case "cabeceraHist": ClickBarraHistorialNika()
+        case "secuenciasHist": ClickSecuenciasGamer()
+        case "destruccionesHist": ClickDestruccionesSukuna()
         case "temas": CambiarTema()
         case "stats": MostrarEstadisticas()
         case "ajustes": AbrirCentroPersonalizacion()
@@ -18909,24 +19316,85 @@ AccionDiseno(id,*) {
         case "cerrar": Cerrar()
         case "menu": MenuDiseno()
         case "disenos": AbrirDisenos()
+        case "luz1","luz2","luz3": ClickLuzSecuencia(Integer(SubStr(id,4)))
+        case "logros": AbrirPanelLogros()
+        case "parches": AbrirParches()
+        case "tutorial": AbrirTutorial()
+        case "webhook": AbrirPanelWebhook()
+        case "codigo": AbrirCodigo()
+        case "actualizar": AbrirVentanaActualizacion()
+        case "vel","opt","galeria","part","hotkeys","tema","grafo","pixelfinder": CentroPersAbrir(id)
         case "preset": ClickPresetLeyendas()
         case "overlay": ToggleOverlayPixeles()
         case "reset": Reiniciar()
     }
 }
 
-MenuDiseno(*) {
+OpcionesDiseno(items) {
     opciones := Menu()
-    for par in [["Diseño de ventana","disenos"],["Temas","temas"],["Personalización","ajustes"],
-        ["Historial","historial"],["Estadísticas","stats"],["Modo mini","mini"],["Mostrar píxeles","overlay"],
-        ["Rendimiento · " NombrePreset(presetRendimiento),"preset"],["Minimizar","min"],["Reiniciar","reset"],["Cerrar","cerrar"]]
-        opciones.Add(par[1],AccionDiseno.Bind(par[2]))
+    for par in items {
+        if !par.Length
+            opciones.Add()
+        else
+            opciones.Add(par[1],IsObject(par[2]) ? par[2] : AccionDiseno.Bind(par[2]))
+    }
+    return opciones
+}
+
+MenuDiseno(*) {
+    aspecto := OpcionesDiseno([["Diseño de ventana","disenos"],["Temas","temas"],["Galería","galeria"],
+        ["Editar tema","tema"],["Partículas","part"],["Personalización","ajustes"]])
+    herramientas := OpcionesDiseno([["Mostrar píxeles","overlay"],["PixelFinder","pixelfinder"],
+        ["Atajos de teclado","hotkeys"],["Webhook","webhook"],["Grafo de llamadas","grafo"],["Código","codigo"]])
+    opciones := OpcionesDiseno([["Apariencia",aspecto],["Herramientas",herramientas],
+        ["Velocidad de pasos · " NombreVelocidad(),"vel"],["Rendimiento · " NombrePreset(presetRendimiento),"preset"],
+        ["Optimización","opt"],[],["Historial","historial"],["Estadísticas","stats"],["Logros","logros"],
+        [],["Tutorial","tutorial"],["Parches","parches"],["Buscar actualización","actualizar"],
+        [],["Modo mini","mini"],["Minimizar","min"],["Reiniciar","reset"],["Cerrar","cerrar"]])
+    if historialIntegrado
+        opciones.Check("Historial")
     opciones.Show()
+}
+
+PrepararFundidoVista(l) {
+    ; Una sola copia del fotograma anterior, incluidas las ilustraciones y el historial.
+    anterior := LienzoOverlay(l.w,l.h,false)
+    if anterior.hbm && DllCall("BitBlt","Ptr",anterior.hdc,"Int",0,"Int",0,"Int",l.w,"Int",l.h,
+        "Ptr",l.hdc,"Int",0,"Int",0,"UInt",0xCC0020)
+        l.fundido := anterior
+}
+
+PintarVistaActual(l,id,sobre) {
+    l.vista.Dibujar(id,sobre)
+    DllCall("gdiplus\GdipFlush","Ptr",l.g,"Int",1)
+    if !l.HasOwnProp("fundido")
+        return
+    if !temaEnTransicion || logoFundidoT>=1 {
+        l.DeleteProp("fundido")
+        return
+    }
+    ; Mantener legibles los dos extremos al pasar de un fondo claro a uno oscuro.
+    banda := Round(l.w*0.22)
+    borde := Round((l.w+banda)*logoFundidoT)
+    anterior := l.fundido.hdc
+    if borde<l.w
+        DllCall("BitBlt","Ptr",l.hdc,"Int",borde,"Int",0,"Int",l.w-borde,"Int",l.h,
+            "Ptr",anterior,"Int",borde,"Int",0,"UInt",0xCC0020)
+    x := Max(0,borde-banda)
+    fin := Min(l.w,borde)
+    while x<fin {
+        ancho := Min(3,fin-x)
+        alfa := Round(255*(1-(borde-x-ancho/2)/banda))
+        DllCall("Msimg32\AlphaBlend","Ptr",l.hdc,"Int",x,"Int",0,"Int",ancho,"Int",l.h,
+            "Ptr",anterior,"Int",x,"Int",0,"Int",ancho,"Int",l.h,"UInt",alfa<<16)
+        x += ancho
+    }
+    DllCall("GdiFlush")
 }
 
 ActualizarVistaMacro(*) {
     global hoverDiseno, lienzoMacro
-    static desde := 0, ayuda := false, tick := 0
+    static desde := 0, ayuda := false, pt := Buffer(8)
     if !disenoMacro || modoMini || !lienzoMacro || DllCall("IsIconic","Ptr",miGui.Hwnd) || !DllCall("IsWindowVisible","Ptr",miGui.Hwnd) {
         if ayuda
             ToolTip(,,,18)
@@ -18935,7 +19403,6 @@ ActualizarVistaMacro(*) {
     }
     Critical("On")
     l := lienzoMacro
-    pt := Buffer(8)
     DllCall("GetCursorPos","Ptr",pt)
     ventana := DllCall("WindowFromPoint","Int64",NumGet(pt,"Int64"),"Ptr")
     z := 0
@@ -18944,21 +19411,20 @@ ActualizarVistaMacro(*) {
         z := l.vista.Buscar(NumGet(pt,0,"Int")/l.escala,NumGet(pt,4,"Int")/l.escala)
     }
     sobre := z ? z.id : ""
-    cambio := sobre!=hoverDiseno
+    zona := z ? z.indice : 0
+    cambio := zona!=hoverDiseno
     if cambio {
         if ayuda
             ToolTip(,,,18)
-        hoverDiseno := sobre, ayuda := false, desde := A_TickCount
+        hoverDiseno := zona, ayuda := false, desde := A_TickCount
     } else if z && z.ayuda!="" && !ayuda && A_TickCount-desde>640 {
         ToolTip(z.ayuda,,,18)
         ayuda := true
     }
-    periodo := ParticulasDeFondoActivas() ? Max(33,presetParticulas) : (optLogoGiratorio || (optEscena && disenoMacro=1)) ? Max(33,presetDecoFps) : 180
-    if !cambio && A_TickCount-tick<periodo && !temaEnTransicion
+    if !cambio && !l.HasOwnProp("fundido") && !l.vista.NecesitaPintar(disenoMacro)
         return
-    tick := A_TickCount
-    l.vista.Dibujar(disenoMacro,sobre)
-    DllCall("gdiplus\GdipFlush","Ptr",l.g,"Int",1)
+    l.vista.ultimoFrame := A_TickCount
+    PintarVistaActual(l,disenoMacro,sobre)
     DllCall("InvalidateRect","Ptr",superficieMacro.Hwnd,"Ptr",0,"Int",0)
 }
 
@@ -20440,7 +20906,7 @@ OcultarBarrasHistorial(h) {
 
 RatonSobreHistorial(x?, y?) {
     global historialVisible, historialGui, modoMini
-    if (!historialVisible || modoMini || !IsObject(historialGui))
+    if (disenoMacro || !historialVisible || modoMini || !IsObject(historialGui))
         return false
     if !IsSet(x) {
         pt := Buffer(8)
@@ -20456,6 +20922,21 @@ RuedaHistorial(wParam, lParam, msg, hwnd) {
     static resto := 0
     x := (lParam << 48) >> 48
     y := (lParam << 32) >> 48
+    if disenoMacro && historialIntegrado && !modoMini && lienzoMacro && TrailVentanaBajoCursor(x,y)=miGui.Hwnd {
+        pt := Buffer(8)
+        NumPut("Int",x,"Int",y,pt)
+        DllCall("ScreenToClient","Ptr",superficieMacro.Hwnd,"Ptr",pt)
+        z := lienzoMacro.vista.Buscar(NumGet(pt,0,"Int")/lienzoMacro.escala,NumGet(pt,4,"Int")/lienzoMacro.escala)
+        if z && z.id="registro" {
+            static ruedaVista := 0
+            ruedaVista += (wParam << 32) >> 48
+            salto := Integer(ruedaVista/120)
+            ruedaVista -= salto*120
+            if salto
+                DesplazarRegistro(-salto)
+            return 0
+        }
+    }
     if !RatonSobreHistorial(x, y)
         return
     ; Las ruedas de precisión pueden enviar fracciones de un paso de 120.
